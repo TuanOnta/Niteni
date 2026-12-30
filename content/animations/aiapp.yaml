@@ -1,0 +1,49 @@
+title: Everything becomes one long text
+actors:
+  - icon: user
+    name: User
+  - icon: document
+    name: Hidden instructions
+  - icon: database
+    name: Company files
+  - icon: robot
+    name: Model
+  - icon: gear
+    name: Tools
+steps:
+  - from: 0
+    to: 3
+    side: neutral
+    label: A question
+    text: "\"How many days off do I have left?\""
+    evidence: Text of the question
+  - from: 1
+    to: 3
+    side: neutral
+    label: Rules from the maker
+    text: "\"You are a friendly helper. Answer only questions about work.\""
+    evidence: Text of the instructions
+  - from: 2
+    to: 3
+    side: neutral
+    label: Pages that seem to fit
+    text: A search adds three pieces from the company handbook.
+    evidence: Text of three documents
+  - from: 3
+    to: 3
+    side: neutral
+    label: Guess the next word
+    text: "The model sees one long text and continues it, word by word."
+    evidence: An answer that sounds right
+  - from: 3
+    to: 4
+    side: neutral
+    label: Ask for a tool
+    text: "It writes \"look up days off for Rina\", and the program around it does that."
+    evidence: Call with its inputs
+  - from: 4
+    to: 0
+    side: blue
+    label: Check before you act
+    text: "The program decides what is allowed, not the model."
+    evidence: Allowed or refused call

@@ -1,0 +1,49 @@
+title: How a certificate comes to be trusted
+actors:
+  - icon: key
+    name: Root authority
+  - icon: key
+    name: Issuing authority
+  - icon: server
+    name: Server
+  - icon: laptop
+    name: Browser
+  - icon: document
+    name: Public log
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: Sign the helper
+    text: "The root key signs an issuing authority once, and goes back into the vault."
+    evidence: "Rare, planned ceremony"
+  - from: 2
+    to: 1
+    side: neutral
+    label: Please sign my key
+    text: The server makes its own key pair and sends only the public half.
+    evidence: Request with name and public key
+  - from: 1
+    to: 2
+    side: blue
+    label: Prove the name
+    text: The authority checks that the server really controls its name.
+    evidence: Check over DNS or web
+  - from: 1
+    to: 4
+    side: blue
+    label: Write it down in public
+    text: Every new certificate goes into a public log.
+    evidence: "Time, name and issuer"
+  - from: 2
+    to: 3
+    side: neutral
+    label: Show the chain
+    text: The server shows its certificate and the one of the issuer.
+    evidence: Chain in the handshake
+  - from: 3
+    to: 0
+    side: blue
+    label: Do I know the top?
+    text: The browser follows the chain up to a root it already trusts.
+    evidence: Trusted root in the device

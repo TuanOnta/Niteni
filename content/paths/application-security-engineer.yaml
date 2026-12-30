@@ -1,0 +1,24 @@
+title: Application security engineer
+side: build
+about: Helps developers build software that is safe by design.
+core:
+  - threat-modelling
+  - secure-code-review
+  - broken-access-control
+  - injection
+  - cross-site-scripting
+  - secrets-management
+advanced:
+  - api-and-oauth-security
+  - business-logic
+  - server-side-request-forgery
+  - security-in-ci-cd
+  - software-supply-chain
+  - mobile-app-security
+skills:
+  - Lead a threat model with a development team in one hour
+  - Review a change and explain each risk with an example
+  - Set up code, package and secret checks that developers trust
+  - Turn a finding into a safe default for every team
+project: Take one project from threat model to secure pipeline and document each decision.
+portfolio: The threat model, two review comments that led to a change, and the pipeline file with a reason for each check.

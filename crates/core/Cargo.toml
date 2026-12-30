@@ -1,0 +1,22 @@
+[package]
+name = "niteni-core"
+description = "Niteni's rules and data types. No database, no files, no network."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+cvss.workspace = true
+jiff.workspace = true
+pulldown-cmark.workspace = true
+quick-xml.workspace = true
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+ts-rs.workspace = true
+
+[lints]
+workspace = true

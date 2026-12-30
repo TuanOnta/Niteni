@@ -1,0 +1,45 @@
+title: When input becomes a command
+actors:
+  - icon: user
+    name: Browser
+  - icon: server
+    name: Web app
+  - icon: database
+    name: Database
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: "Search: shoes"
+    text: A normal search term arrives.
+    evidence: "Web log: normal request"
+  - from: 1
+    to: 2
+    side: neutral
+    label: Query built with text
+    text: Weak code pastes the term straight into the query.
+    evidence: Found in code review
+  - from: 0
+    to: 1
+    side: red
+    label: Input shaped like code
+    text: An attacker sends text the database would read as part of the command.
+    evidence: "WAF: suspicious characters"
+  - from: 1
+    to: 2
+    side: red
+    label: Meaning changes
+    text: The database runs a different question from the one intended.
+    evidence: Unusual query, errors, large result
+  - from: 1
+    to: 2
+    side: blue
+    label: Parameterised query
+    text: The fix sends the command and the value separately.
+    evidence: Fixed query shape every time
+  - from: 2
+    to: 1
+    side: blue
+    label: Treated as plain text
+    text: The same input is now just a strange search with no results.
+    evidence: Zero rows returned

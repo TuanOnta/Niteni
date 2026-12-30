@@ -1,0 +1,24 @@
+title: Web and mobile tester
+side: red
+about: Focuses on websites, APIs and mobile apps.
+core:
+  - planning-an-assessment
+  - web-testing-method
+  - broken-access-control
+  - injection
+  - cross-site-scripting
+  - api-and-oauth-security
+advanced:
+  - login-and-session-flaws
+  - file-upload
+  - path-traversal
+  - xml-parsing
+  - business-logic
+  - mobile-app-security
+skills:
+  - List every function of an app before testing one
+  - Test access with two accounts
+  - Read what an app really sends
+  - Explain a finding to the developer who wrote the code
+project: Assess an app you built yourself, fix the findings and show the retest.
+portfolio: The assessment of your own app, the fixes in its history, and the retest.

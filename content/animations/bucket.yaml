@@ -1,0 +1,43 @@
+title: A door without a sign
+actors:
+  - icon: database
+    name: Storage
+  - icon: cloud
+    name: Internet
+  - icon: skull
+    name: Searcher
+  - icon: user
+    name: Owner
+  - icon: shield
+    name: Lock for all
+steps:
+  - from: 3
+    to: 0
+    side: neutral
+    label: Share one file
+    text: "To show a file to a customer, the owner makes the whole bucket public."
+    evidence: Changed access setting
+  - from: 2
+    to: 1
+    side: red
+    label: Guess names
+    text: "Buckets have names that everyone can try, such as company-backup."
+    evidence: Nothing at your side yet
+  - from: 2
+    to: 0
+    side: red
+    label: List and download
+    text: "If listing is allowed, one request shows every file."
+    evidence: Anonymous reads in the storage log
+  - from: 4
+    to: 0
+    side: blue
+    label: "No public access, anywhere"
+    text: "One setting for the whole account forbids it, whatever single buckets say."
+    evidence: Setting at the top
+  - from: 3
+    to: 1
+    side: blue
+    label: A link for one hour
+    text: "A signed link shares one file with one person, and then ends."
+    evidence: Link with an end time

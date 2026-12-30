@@ -1,0 +1,22 @@
+title: Cybercrime investigator
+side: blue
+about: Connects traces to people, in a way that holds in court.
+core:
+  - cybercrime-investigation
+  - digital-evidence
+  - building-a-timeline
+  - disk-forensics
+advanced:
+  - mobile-forensics
+  - network-forensics
+  - cloud-forensics
+  - business-email-compromise
+  - blockchain-security
+  - laws-by-country
+skills:
+  - Collect evidence so that nobody can doubt it
+  - Tell an account from the person who uses it
+  - Ask for data in the right order, also across borders
+  - Write down what speaks for a suspect too
+project: Investigate a made-up fraud with a false invoice, from the first report to a file for the police.
+portfolio: The file with its timeline, its list of evidence with hashes, and a page about what stayed open.

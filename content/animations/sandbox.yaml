@@ -1,0 +1,49 @@
+title: "Let it run, and write everything down"
+actors:
+  - icon: document
+    name: Unknown file
+  - icon: laptop
+    name: Closed machine
+  - icon: gear
+    name: False internet
+  - icon: shield
+    name: Analyst
+  - icon: database
+    name: Report
+steps:
+  - from: 3
+    to: 1
+    side: blue
+    label: Take a picture of before
+    text: "Files, registry and programs are noted, so that changes stand out."
+    evidence: List of the clean state
+  - from: 0
+    to: 1
+    side: red
+    label: Now it runs
+    text: "First it looks around: how many processors, which user, is a mouse moving?"
+    evidence: Questions about the machine
+  - from: 1
+    to: 2
+    side: red
+    label: It calls home
+    text: The answer comes from a machine that only pretends to be the internet.
+    evidence: "Name, address, first words"
+  - from: 1
+    to: 1
+    side: red
+    label: It moves in
+    text: A copy in a hidden folder and an entry that starts it again.
+    evidence: New file and new task
+  - from: 3
+    to: 4
+    side: blue
+    label: Compare after with before
+    text: What is new is the behaviour of the program.
+    evidence: "Six changes, two addresses"
+  - from: 3
+    to: 1
+    side: blue
+    label: Back to the start
+    text: "The snapshot returns, and nothing is left."
+    evidence: Clean machine

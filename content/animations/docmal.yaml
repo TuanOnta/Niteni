@@ -1,0 +1,51 @@
+title: A letter that wants a click
+actors:
+  - icon: mail
+    name: Mail
+  - icon: document
+    name: Document
+  - icon: user
+    name: Reader
+  - icon: gear
+    name: Shell
+  - icon: cloud
+    name: Foreign server
+  - icon: shield
+    name: Protection
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: An offer arrives
+    text: It looks like an order from a customer.
+    evidence: Mail with an attachment
+  - from: 1
+    to: 2
+    side: red
+    label: "\"Please click here to see it\""
+    text: The picture says that the content is protected. That is a lie.
+    evidence: Request to turn on content
+  - from: 2
+    to: 1
+    side: red
+    label: One click
+    text: Only now the hidden part may run.
+    evidence: Macro or link started
+  - from: 1
+    to: 3
+    side: red
+    label: The document starts a shell
+    text: No normal document does that.
+    evidence: winword.exe starts powershell.exe
+  - from: 3
+    to: 4
+    side: red
+    label: Load the rest
+    text: The small part loads the big one.
+    evidence: Connection to a new address
+  - from: 5
+    to: 1
+    side: blue
+    label: Stopped at the source
+    text: "Macros from the internet are blocked, and Office may not start other programs."
+    evidence: Blocked start in the log

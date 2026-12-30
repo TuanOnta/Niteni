@@ -1,0 +1,49 @@
+title: "A small question, a huge answer"
+actors:
+  - icon: skull
+    name: Attacker
+  - icon: server
+    name: Open servers
+  - icon: server
+    name: Your website
+  - icon: shield
+    name: Filter in the cloud
+  - icon: user
+    name: Visitors
+steps:
+  - from: 0
+    to: 1
+    side: red
+    label: Ask in your name
+    text: "The attacker sends small questions to servers all over the world, with your address as the sender."
+    evidence: Nothing at your side yet
+  - from: 1
+    to: 2
+    side: red
+    label: The answers arrive
+    text: Every server sends its large answer to you. You never asked.
+    evidence: Answers without a question
+  - from: 2
+    to: 2
+    side: red
+    label: The line is full
+    text: "Your website still works, but nobody can reach it."
+    evidence: "Full line, idle processor"
+  - from: 2
+    to: 3
+    side: blue
+    label: Call for help
+    text: Traffic is sent through a provider with far more capacity.
+    evidence: Changed route or address
+  - from: 3
+    to: 2
+    side: blue
+    label: Only the clean part
+    text: The provider drops what nobody asked for and passes on real visitors.
+    evidence: Dropped and passed traffic
+  - from: 4
+    to: 2
+    side: neutral
+    label: Business goes on
+    text: "People notice a slow minute, and not a lost day."
+    evidence: Normal requests again

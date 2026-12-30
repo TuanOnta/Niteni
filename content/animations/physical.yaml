@@ -1,0 +1,43 @@
+title: "Through the smokers' door"
+actors:
+  - icon: skull
+    name: Tester
+  - icon: factory
+    name: Side door
+  - icon: user
+    name: Employee
+  - icon: laptop
+    name: Empty meeting room
+  - icon: shield
+    name: Security
+steps:
+  - from: 0
+    to: 1
+    side: red
+    label: Wait where people come out
+    text: "At the side door, someone holds it open. That is polite."
+    evidence: Person without a badge on the camera
+  - from: 1
+    to: 3
+    side: red
+    label: A cable in the wall
+    text: "In the empty room, a network socket is alive."
+    evidence: New device in the network
+  - from: 0
+    to: 3
+    side: red
+    label: Nobody asks
+    text: "Twenty minutes, four friendly nods."
+    evidence: Visitor without company
+  - from: 2
+    to: 4
+    side: blue
+    label: "\"Can I help you?\""
+    text: The most effective alarm system costs nothing.
+    evidence: Call to reception
+  - from: 4
+    to: 0
+    side: blue
+    label: "Letter, name, thanks"
+    text: "The test ends calmly, and everybody goes on working."
+    evidence: Time and place in the report

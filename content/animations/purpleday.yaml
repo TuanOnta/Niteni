@@ -1,0 +1,49 @@
+title: "One table, one step at a time"
+actors:
+  - icon: skull
+    name: Red
+  - icon: shield
+    name: Blue
+  - icon: database
+    name: Logs
+  - icon: gear
+    name: Rule
+  - icon: document
+    name: Results
+steps:
+  - from: 0
+    to: 1
+    side: blue
+    label: "\"I'm starting now\""
+    text: "Everybody knows what comes next, and when."
+    evidence: "Time, computer, account"
+  - from: 0
+    to: 2
+    side: red
+    label: One harmless step
+    text: A test account opens a planted file.
+    evidence: "One event, or none"
+  - from: 1
+    to: 2
+    side: blue
+    label: Look for it together
+    text: It is there. But nobody was alerted.
+    evidence: Logged only
+  - from: 1
+    to: 3
+    side: blue
+    label: Write the rule now
+    text: "It takes twenty minutes, because red can say what is typical."
+    evidence: First version
+  - from: 0
+    to: 2
+    side: red
+    label: "Again, please"
+    text: Red repeats the same step.
+    evidence: Alert after 40 seconds
+  - from: 1
+    to: 4
+    side: blue
+    label: Write it down
+    text: "Missed at 10:10, detected at 10:50. Both stand in the log."
+    evidence: Two results for one technique

@@ -1,0 +1,21 @@
+title: Insider threat analyst
+side: blue
+about: Notices when trusted access is misused, and treats people fairly.
+core:
+  - insider-threat
+  - behaviour-analytics
+  - data-loss-prevention
+  - privacy-and-data-protection
+advanced:
+  - access-governance
+  - logging-strategy
+  - deception
+  - digital-evidence
+  - human-factors
+skills:
+  - Tell careless, stolen and malicious use apart
+  - Look for the harmless reason first
+  - Decide together with others, and never alone
+  - End every right on someone's last day
+project: "Work through a made-up case: someone who leaves the company copies many files. Go from the first sign to a fair decision."
+portfolio: The timeline, the questions you asked before accusing anyone, and a checklist for the last day at work.

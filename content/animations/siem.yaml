@@ -1,0 +1,43 @@
+title: "Two logs, one story"
+actors:
+  - icon: server
+    name: VPN
+  - icon: laptop
+    name: Endpoint
+  - icon: database
+    name: SIEM
+  - icon: user
+    name: Analyst
+  - icon: gear
+    name: Rule
+steps:
+  - from: 0
+    to: 2
+    side: neutral
+    label: A sign-in arrives
+    text: "The VPN calls the person \"user\" and writes local time."
+    evidence: "user=rina, 09:15"
+  - from: 1
+    to: 2
+    side: neutral
+    label: A process arrives
+    text: "The endpoint calls the same person \"AccountName\" and writes UTC."
+    evidence: "AccountName=rina, 02:16"
+  - from: 2
+    to: 2
+    side: blue
+    label: "Same names, same clock"
+    text: "The SIEM translates both, so that they fit together."
+    evidence: "account=rina, 02:15 and 02:16 UTC"
+  - from: 3
+    to: 2
+    side: blue
+    label: Ask one question
+    text: What happened with this account in the ten minutes after the sign-in?
+    evidence: "Both lines, in the right order"
+  - from: 3
+    to: 4
+    side: blue
+    label: Make it a rule
+    text: A search that helped twice becomes an alert.
+    evidence: Rule with a name and an owner

@@ -1,0 +1,51 @@
+title: Who has the key has the money
+actors:
+  - icon: user
+    name: Owner
+  - icon: key
+    name: Key
+  - icon: database
+    name: Public list
+  - icon: gear
+    name: Program on the list
+  - icon: skull
+    name: Attacker
+  - icon: shield
+    name: Several signatures
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: The key is the ownership
+    text: No name and no bank stand behind it.
+    evidence: Signature with this key
+  - from: 1
+    to: 2
+    side: neutral
+    label: Written down forever
+    text: "Every payment is public, and nobody can turn it back."
+    evidence: Entry in the list
+  - from: 4
+    to: 0
+    side: red
+    label: "\"Please confirm\""
+    text: A nice page asks for a signature. It allows taking everything.
+    evidence: Signature with a wide permission
+  - from: 4
+    to: 3
+    side: red
+    label: Take out twice
+    text: The program pays before it writes down that it has paid.
+    evidence: Many calls in one step
+  - from: 5
+    to: 1
+    side: blue
+    label: Three of five
+    text: One stolen key alone moves nothing.
+    evidence: Payment waits for two more
+  - from: 5
+    to: 3
+    side: blue
+    label: "Write down first, pay then"
+    text: The order of two lines decides about millions.
+    evidence: Second try gets nothing

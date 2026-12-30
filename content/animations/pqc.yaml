@@ -1,0 +1,43 @@
+title: "Harvest now, read later"
+actors:
+  - icon: laptop
+    name: You
+  - icon: skull
+    name: Collector
+  - icon: database
+    name: Archive
+  - icon: chip
+    name: Quantum computer
+  - icon: shield
+    name: New key exchange
+steps:
+  - from: 0
+    to: 0
+    side: neutral
+    label: A conversation today
+    text: "It is protected with today's key exchange."
+    evidence: Normal TLS connection
+  - from: 1
+    to: 2
+    side: red
+    label: Record it
+    text: "Someone who can listen stores everything, although it is still unreadable."
+    evidence: Nothing can be seen
+  - from: 3
+    to: 2
+    side: red
+    label: Years later
+    text: A large quantum computer could work out the old keys and open the archive.
+    evidence: Nothing can be seen
+  - from: 0
+    to: 4
+    side: blue
+    label: Two locks
+    text: "Today's method and a new one are combined. Both would have to break."
+    evidence: Hybrid group in the handshake
+  - from: 4
+    to: 0
+    side: blue
+    label: Start with long secrets
+    text: What has to stay secret for ten years is changed first.
+    evidence: List of systems by lifetime

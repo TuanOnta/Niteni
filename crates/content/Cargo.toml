@@ -1,0 +1,18 @@
+[package]
+name = "niteni-content"
+description = "Reads the lessons and write-ups in the content folder."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+niteni-core.workspace = true
+rust-embed = { workspace = true, features = ["include-exclude"] }
+serde.workspace = true
+serde-saphyr.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

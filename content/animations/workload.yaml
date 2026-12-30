@@ -1,0 +1,49 @@
+title: A service proves who it is
+actors:
+  - icon: server
+    name: Service A
+  - icon: gear
+    name: Platform
+  - icon: key
+    name: Identity issuer
+  - icon: server
+    name: Service B
+  - icon: skull
+    name: Attacker
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: I am new here
+    text: A service starts. It has no password in its files.
+    evidence: Start of the service
+  - from: 1
+    to: 2
+    side: blue
+    label: I know this one
+    text: "The platform confirms what it started, where and from which image."
+    evidence: Signed proof of the platform
+  - from: 2
+    to: 0
+    side: blue
+    label: An identity for one hour
+    text: The service gets a short certificate or token with its own name.
+    evidence: Issued to service A
+  - from: 0
+    to: 3
+    side: neutral
+    label: "Hello, I am A"
+    text: Both sides show who they are before any data flows.
+    evidence: "Mutual TLS, both names"
+  - from: 4
+    to: 0
+    side: red
+    label: Steal it
+    text: "A copied token works only until the hour is over, and only for this name."
+    evidence: Use from another place
+  - from: 3
+    to: 3
+    side: blue
+    label: May A do this?
+    text: "Service B decides by name, not by network address."
+    evidence: Allowed or refused

@@ -1,0 +1,22 @@
+title: Detection engineer
+side: blue
+about: Builds and maintains the rules that find attacks.
+core:
+  - working-with-a-siem
+  - logging-strategy
+  - detection-engineering
+  - endpoint-investigation
+advanced:
+  - password-attacks
+  - network-monitoring
+  - behaviour-analytics
+  - deception
+  - cloud-monitoring
+  - running-purple-team-exercises
+skills:
+  - Turn a technique into a question that logs can answer
+  - Write a rule and test it with a safe trace
+  - Lower noise without going blind
+  - Write a guide that a tired analyst can follow at 3 in the morning
+project: Build five tested detections, each with its data source, known noise and triage guide.
+portfolio: The five rules in version control, each with its test, its known noise and its guide.

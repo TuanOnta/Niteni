@@ -1,0 +1,43 @@
+title: "Unusual isn't the same as bad"
+actors:
+  - icon: user
+    name: Employee
+  - icon: database
+    name: Habits
+  - icon: gear
+    name: Score
+  - icon: shield
+    name: Analyst
+  - icon: server
+    name: Payroll system
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: Learn what is normal
+    text: "For weeks, the system notes when and from where someone works."
+    evidence: "Office hours, two cities"
+  - from: 0
+    to: 4
+    side: neutral
+    label: First visit to payroll
+    text: That is new for this person. It happens to someone every day.
+    evidence: "New system: a few points"
+  - from: 0
+    to: 4
+    side: red
+    label: "4,000 files at night"
+    text: "A new place, a new hour and a new amount come together."
+    evidence: Three signs within an hour
+  - from: 1
+    to: 2
+    side: blue
+    label: Add it up
+    text: One sign is a coincidence. Three signs are a reason to look.
+    evidence: Score above the limit
+  - from: 2
+    to: 3
+    side: blue
+    label: Show why
+    text: "The alert lists every sign, so that a person can judge."
+    evidence: "Reasons, not only a number"

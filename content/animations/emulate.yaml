@@ -1,0 +1,49 @@
+title: "Play someone else's role"
+actors:
+  - icon: document
+    name: Public report
+  - icon: skull
+    name: Red as the group
+  - icon: shield
+    name: Blue
+  - icon: database
+    name: Expected traces
+  - icon: gear
+    name: Repair
+steps:
+  - from: 0
+    to: 1
+    side: blue
+    label: Read how they work
+    text: A public report describes nine steps of a group.
+    evidence: List with nine techniques
+  - from: 1
+    to: 3
+    side: blue
+    label: Write down what should be seen
+    text: "For each step, one line: log, alert, person."
+    evidence: Nine expectations
+  - from: 1
+    to: 2
+    side: red
+    label: "Step by step, harmlessly"
+    text: "Red does the same thing, with planted data and test accounts."
+    evidence: Time of each step
+  - from: 2
+    to: 3
+    side: blue
+    label: Compare
+    text: "Four were noticed, two only logged, three not at all."
+    evidence: Table with nine results
+  - from: 3
+    to: 4
+    side: blue
+    label: The gap becomes work
+    text: Each missed step gets an owner and a date.
+    evidence: Three tasks
+  - from: 4
+    to: 1
+    side: blue
+    label: And once again
+    text: "The same steps, after the repair."
+    evidence: Six more green lines

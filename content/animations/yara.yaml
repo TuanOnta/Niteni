@@ -1,0 +1,43 @@
+title: A description of a family
+actors:
+  - icon: document
+    name: Known file
+  - icon: shield
+    name: Analyst
+  - icon: gear
+    name: Rule
+  - icon: database
+    name: Clean files
+  - icon: server
+    name: All computers
+steps:
+  - from: 0
+    to: 1
+    side: blue
+    label: What is always the same?
+    text: Three copies of a family share an odd text and a strange path.
+    evidence: Three things in common
+  - from: 1
+    to: 2
+    side: blue
+    label: Write the description
+    text: "\"A Windows program, small, with two of these three things.\""
+    evidence: Rule with a reason
+  - from: 2
+    to: 3
+    side: blue
+    label: Try it on clean files
+    text: It finds a harmless tool too. The text was from a common library.
+    evidence: One false hit
+  - from: 1
+    to: 2
+    side: blue
+    label: Take the weak word out
+    text: Only what nobody else has stays in the rule.
+    evidence: Second version
+  - from: 2
+    to: 4
+    side: blue
+    label: Search everywhere
+    text: Now it looks on all computers and in old mail.
+    evidence: Two hits on forgotten laptops

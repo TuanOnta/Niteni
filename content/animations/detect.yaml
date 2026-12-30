@@ -1,0 +1,51 @@
+title: From an idea to a rule that works
+actors:
+  - icon: user
+    name: Author
+  - icon: document
+    name: Idea
+  - icon: database
+    name: Logs
+  - icon: gear
+    name: Rule
+  - icon: skull
+    name: Safe test
+  - icon: shield
+    name: On duty
+steps:
+  - from: 0
+    to: 1
+    side: blue
+    label: Say what you want to see
+    text: "\"A document starts a shell. That never happens here.\""
+    evidence: Idea with a technique
+  - from: 0
+    to: 2
+    side: blue
+    label: Is it in the logs?
+    text: "Without the parent process in the data, no rule can work."
+    evidence: Three real events
+  - from: 0
+    to: 3
+    side: blue
+    label: Write it and run it backwards
+    text: The rule runs over the last 30 days first.
+    evidence: "12 hits, all from one tool"
+  - from: 3
+    to: 0
+    side: blue
+    label: Take out the known one
+    text: "That tool is left out by its path and signer, and the reason is written down."
+    evidence: Exception with a name
+  - from: 4
+    to: 3
+    side: red
+    label: Try it for real
+    text: Red opens a harmless document that starts a shell.
+    evidence: The alert appears
+  - from: 3
+    to: 5
+    side: blue
+    label: Hand it over
+    text: The alert says what to do first.
+    evidence: "Rule, first step, owner"

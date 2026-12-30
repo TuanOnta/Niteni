@@ -1,0 +1,49 @@
+title: Four ways out
+actors:
+  - icon: database
+    name: Customer list
+  - icon: user
+    name: Employee
+  - icon: mail
+    name: Mail
+  - icon: cloud
+    name: Private cloud
+  - icon: shield
+    name: Check at the exit
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: Needed for work
+    text: The employee may read the list. Nothing is wrong so far.
+    evidence: Normal read
+  - from: 1
+    to: 2
+    side: neutral
+    label: The wrong Maria
+    text: "The mail program completes a name, and the list goes to a stranger."
+    evidence: Mail to an outside address
+  - from: 4
+    to: 1
+    side: blue
+    label: "\"Are you sure?\""
+    text: The check finds 400 customer numbers and asks.
+    evidence: Question with the reason
+  - from: 1
+    to: 2
+    side: blue
+    label: "Thank you, no"
+    text: The employee corrects the address. No ticket and no blame.
+    evidence: Mail changed before sending
+  - from: 1
+    to: 3
+    side: red
+    label: On purpose
+    text: Someone packs the list with a password and uploads it.
+    evidence: A closed file to a private account
+  - from: 4
+    to: 3
+    side: blue
+    label: "What can't be read is asked for"
+    text: "The check can't look inside, so this way is closed for the list."
+    evidence: "Upload stopped, and reported"

@@ -1,0 +1,20 @@
+title: Threat intelligence analyst
+side: blue
+about: Explains which threats matter and what to do about them.
+core:
+  - threat-intelligence
+  - profiling-threat-actors
+  - phishing-analysis
+advanced:
+  - open-source-intelligence
+  - threat-hunting
+  - detection-engineering
+  - adversary-emulation
+  - metrics-and-leadership
+skills:
+  - Turn a report into two or three actions
+  - Judge a source and say how sure you are
+  - Know what your readers have to decide
+  - Tell behaviour that lasts from addresses that change
+project: Write a threat brief for an invented company with sources, confidence and three actions.
+portfolio: The brief, its list of sources with confidence, and what someone did because of it.

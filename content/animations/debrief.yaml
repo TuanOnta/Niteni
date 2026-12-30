@@ -1,0 +1,43 @@
+title: Twenty minutes with the board
+actors:
+  - icon: document
+    name: Report with 60 pages
+  - icon: shield
+    name: Speaker
+  - icon: user
+    name: Management
+  - icon: coin
+    name: Three choices
+  - icon: gear
+    name: Decision
+steps:
+  - from: 0
+    to: 1
+    side: blue
+    label: What do they have to decide?
+    text: "From 60 pages, one question remains."
+    evidence: One sentence
+  - from: 1
+    to: 2
+    side: blue
+    label: The end comes first
+    text: "\"Someone could have stopped production for a week.\""
+    evidence: "One minute, no slides"
+  - from: 2
+    to: 1
+    side: neutral
+    label: "\"Are we worse than others?\""
+    text: The question always comes. An honest answer needs an example.
+    evidence: "Quiet, clear answer"
+  - from: 1
+    to: 3
+    side: blue
+    label: Three choices with a price
+    text: "What it costs, and what risk remains."
+    evidence: Table with three lines
+  - from: 2
+    to: 4
+    side: blue
+    label: "Decide, with a name"
+    text: "\"The second one. Rina, by the end of March.\""
+    evidence: Decision in the minutes

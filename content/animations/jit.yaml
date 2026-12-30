@@ -1,0 +1,49 @@
+title: Power for one hour
+actors:
+  - icon: user
+    name: Administrator
+  - icon: key
+    name: Access service
+  - icon: server
+    name: Domain controller
+  - icon: user
+    name: Colleague
+  - icon: document
+    name: Recording
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: "I need it, for this ticket"
+    text: Nobody has the powerful role all day. It is asked for.
+    evidence: Request with a reason
+  - from: 1
+    to: 3
+    side: blue
+    label: A second person
+    text: "For the most powerful roles, a colleague has to agree."
+    evidence: Approval and time
+  - from: 1
+    to: 0
+    side: blue
+    label: One hour
+    text: "The role is given, and ends by itself."
+    evidence: Start and end
+  - from: 0
+    to: 2
+    side: neutral
+    label: Work from a clean machine
+    text: Administration only happens from a machine that never reads mail.
+    evidence: Source of the sign-in
+  - from: 2
+    to: 4
+    side: blue
+    label: Keep a record
+    text: "Every command is recorded, for later questions."
+    evidence: Session recording
+  - from: 1
+    to: 1
+    side: blue
+    label: Taken away
+    text: "After an hour, a stolen session is worth nothing any more."
+    evidence: Role removed

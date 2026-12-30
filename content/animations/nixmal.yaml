@@ -1,0 +1,43 @@
+title: A server that works for someone else
+actors:
+  - icon: skull
+    name: Attacker
+  - icon: server
+    name: Linux server
+  - icon: gear
+    name: Miner
+  - icon: key
+    name: Foreign key
+  - icon: shield
+    name: Administrator
+steps:
+  - from: 0
+    to: 1
+    side: red
+    label: In through a weak spot
+    text: "A password that is too simple, or a web application without updates."
+    evidence: Sign-in after many failures
+  - from: 1
+    to: 2
+    side: red
+    label: Start something
+    text: It runs from a folder for temporary files and has a boring name.
+    evidence: High load from /tmp
+  - from: 0
+    to: 3
+    side: red
+    label: Leave a key
+    text: "An additional line lets the attacker sign in again, without a password."
+    evidence: New line in authorized_keys
+  - from: 2
+    to: 1
+    side: red
+    label: Come back every minute
+    text: A task starts it again when someone stops it.
+    evidence: New line in the crontab
+  - from: 4
+    to: 1
+    side: blue
+    label: Ask four places
+    text: "Tasks, services, keys and running programs."
+    evidence: Four things that nobody ordered

@@ -1,0 +1,43 @@
+title: Looking before there is an alert
+actors:
+  - icon: user
+    name: Hunter
+  - icon: document
+    name: Idea
+  - icon: database
+    name: All computers
+  - icon: gear
+    name: Rare things
+  - icon: shield
+    name: Result
+steps:
+  - from: 0
+    to: 1
+    side: blue
+    label: Start with an idea
+    text: "\"If someone wanted to stay, they would add a scheduled task.\""
+    evidence: "One technique, one sentence"
+  - from: 0
+    to: 2
+    side: blue
+    label: Collect one thing everywhere
+    text: "The list of tasks from all 3,000 computers."
+    evidence: "180,000 tasks"
+  - from: 2
+    to: 3
+    side: blue
+    label: Count and sort
+    text: "2,990 computers have the same ones. A few have something of their own."
+    evidence: 14 names on fewer than 3 computers
+  - from: 0
+    to: 3
+    side: blue
+    label: Look at the rare ones
+    text: Twelve belong to known tools. Two start a script in a temporary folder.
+    evidence: Two computers to check
+  - from: 3
+    to: 4
+    side: blue
+    label: Always end with something
+    text: "An incident, a new rule or a log that was missing."
+    evidence: Result written down

@@ -1,0 +1,22 @@
+title: Threat hunter
+side: blue
+about: Looks for attackers that the rules missed.
+core:
+  - working-with-a-siem
+  - network-monitoring
+  - endpoint-investigation
+  - threat-hunting
+advanced:
+  - active-directory-security
+  - behaviour-analytics
+  - deception
+  - threat-intelligence
+  - detection-engineering
+  - memory-forensics
+skills:
+  - Write a hunt as a sentence that can be proven wrong
+  - Know what is normal before calling something strange
+  - Say clearly what was not searched
+  - Leave a detection behind
+project: Complete three hunts in a lab and turn at least one into a detection.
+portfolio: The three hunt records, also those that found nothing, and the detection that came out of them.

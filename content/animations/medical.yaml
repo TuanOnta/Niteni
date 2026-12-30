@@ -1,0 +1,49 @@
+title: "A pump, not a computer"
+actors:
+  - icon: user
+    name: Patient
+  - icon: factory
+    name: Infusion pump
+  - icon: server
+    name: Hospital network
+  - icon: skull
+    name: Malware
+  - icon: shield
+    name: Technicians and nurses
+steps:
+  - from: 2
+    to: 1
+    side: neutral
+    label: The dose arrives
+    text: The pump gets its values from the hospital network.
+    evidence: Order with patient and dose
+  - from: 3
+    to: 2
+    side: red
+    label: Not aimed at the pump
+    text: "The malware searches for any old computer, and finds many."
+    evidence: Scan from an office computer
+  - from: 3
+    to: 1
+    side: red
+    label: An old system inside
+    text: "The pump can't be updated by the hospital alone."
+    evidence: "Pump doesn't react"
+  - from: 4
+    to: 1
+    side: blue
+    label: Continue by hand
+    text: The nurse knows how to set the dose at the device.
+    evidence: Note on paper with the time
+  - from: 4
+    to: 2
+    side: blue
+    label: A zone for pumps only
+    text: "They may talk to their server, and to nobody else."
+    evidence: Refused connection from the office
+  - from: 4
+    to: 0
+    side: blue
+    label: The patient comes first
+    text: "Every measure is checked: what does it do to the treatment?"
+    evidence: Decision together with the ward

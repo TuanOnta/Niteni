@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+/*
+ * Batik sogan with prada: brown cloth with gold leaf. What each colour means, and
+ * where the motifs may be used, is in docs/design.md.
+ *
+ * The first value of each pair is the light theme, the second is the dark one.
+ */
+@property --cloth {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1b100a;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* The dark cloth. It stays dark in both themes, see the utility below. */
+  --cloth: light-dark(#1b100a, #35200f);
+
+  --page: light-dark(#fffcf6, #140c07);
+  --pane: light-dark(#f7edda, #26180e);
+  --line: light-dark(#e4d5bc, #402c1c);
+  --edge: light-dark(#8c745c, #957b62);
+
+  --ink: light-dark(#1b100a, #f9eedc);
+  --ink-soft: light-dark(#6a5342, #c0a98f);
+  --soga: light-dark(#7a431a, #dda15e);
+  --done: light-dark(#7a431a, #8f5828);
+  --on-done: light-dark(#fffcf6, #f9eedc);
+
+  /* Gold always means: look here. */
+  --gold: #e6a93a;
+  --on-gold: #1b100a;
+  --gold-soft: light-dark(#fbe9c3, #3b2810);
+
+  --flower: light-dark(#7a431a, #e6a93a);
+  --flower-soft: light-dark(#e6a93a, #6b3a16);
+
+  /* Severity is how often the cloth was dipped in the dye. */
+  --dip-1: light-dark(#f3e1bd, #2f1d10);
+  --on-dip-1: light-dark(#1b100a, #f9eedc);
+  --dip-2: light-dark(#d9a35a, #6b3a16);
+  --on-dip-2: light-dark(#1b100a, #f9eedc);
+  --dip-3: light-dark(#98571b, #c98a45);
+  --on-dip-3: light-dark(#ffffff, #140c07);
+  --dip-4: light-dark(#3c1e0b, #f6d49b);
+  --on-dip-4: light-dark(#ffffff, #140c07);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  /* Removes Tailwind's own colours, so only the ones above can be used. */
+  --color-*: initial;
+  --color-cloth: var(--cloth);
+  --color-page: var(--page);
+  --color-pane: var(--pane);
+  --color-line: var(--line);
+  --color-edge: var(--edge);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-soga: var(--soga);
+  --color-done: var(--done);
+  --color-on-done: var(--on-done);
+  --color-gold: var(--gold);
+  --color-on-gold: var(--on-gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-flower: var(--flower);
+  --color-flower-soft: var(--flower-soft);
+  --color-dip-1: var(--dip-1);
+  --color-on-dip-1: var(--on-dip-1);
+  --color-dip-2: var(--dip-2);
+  --color-on-dip-2: var(--on-dip-2);
+  --color-dip-3: var(--dip-3);
+  --color-on-dip-3: var(--on-dip-3);
+  --color-dip-4: var(--dip-4);
+  --color-on-dip-4: var(--on-dip-4);
+
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+/*
+ * A piece of dark cloth. Everything on it takes its colours from the dark theme,
+ * so buttons, fields and flowers need no second version.
+ */
+@utility cloth {
+  --page: var(--cloth);
+  background-color: var(--cloth);
+  color: var(--ink);
+  color-scheme: dark;
+}
+
+/* Lingkar: the letters with cut corners that Plus Jakarta Sans keeps for titles. */
+@utility font-title {
+  font-weight: 800;
+  font-feature-settings: "ss03";
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+/*
+ * The door, see app/door-transition.ts. Its picture lies on top of the app and is
+ * drawn aside up to the edge of the side panel. Locking plays the same backwards.
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+:root[data-door="opens"]::view-transition-old(root) {
+  z-index: 1;
+  animation: draw-aside 700ms cubic-bezier(0.3, 0.9, 0.25, 1) both;
+}
+
+:root[data-door="closes"]::view-transition-new(root) {
+  animation: draw-aside 700ms cubic-bezier(0.75, 0, 0.7, 0.1) both reverse;
+}
+
+@keyframes draw-aside {
+  from {
+    clip-path: inset(0);
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    clip-path: inset(0 0 calc(100% - 5rem) 0);
+    opacity: 0;
+  }
+}
+
+@media (width >= 64rem) {
+  @keyframes draw-aside {
+    from {
+      clip-path: inset(0);
+    }
+    70% {
+      opacity: 1;
+    }
+    to {
+      clip-path: inset(0 calc(100% - 17.5rem) 0 0);
+      opacity: 0;
+    }
+  }
+}
+
+/* The line between two actors of an animation, drawn like wax on cloth. */
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Reports are printed on white paper, always in the light colours. */
+@media print {
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+    --page: #ffffff;
+  }
+
+  * {
+    print-color-adjust: exact;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 18mm 17mm 20mm;
+
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font: 9pt sans-serif;
+  }
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("./fonts/plus-jakarta-sans.woff2") format("woff2");
+}
+
+@layer base {
+  body {
+    background-color: var(--page);
+    color: var(--ink);
+    caret-color: var(--soga);
+    line-height: 1.55;
+  }
+
+  button:not(:disabled),
+  summary,
+  label:has(input[type="checkbox"]) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--soga);
+    outline-offset: 2px;
+  }
+
+  ::placeholder {
+    color: var(--ink-soft);
+    opacity: 1;
+  }
+
+  ::selection {
+    background-color: var(--gold);
+    color: var(--on-gold);
+  }
+
+  * {
+    scrollbar-color: var(--edge) transparent;
+  }
+
+  dialog::backdrop {
+    background-color: rgb(20 12 7 / 0.72);
+  }
+}

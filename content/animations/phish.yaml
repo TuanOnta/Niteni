@@ -1,0 +1,49 @@
+title: From one report to everyone
+actors:
+  - icon: user
+    name: Reporter
+  - icon: shield
+    name: Analyst
+  - icon: mail
+    name: The mail
+  - icon: database
+    name: All mailboxes
+  - icon: laptop
+    name: Someone who clicked
+steps:
+  - from: 0
+    to: 1
+    side: blue
+    label: "\"This looks strange\""
+    text: One person presses the button and reports a mail.
+    evidence: Original mail with its header
+  - from: 1
+    to: 2
+    side: blue
+    label: Read it from below
+    text: "The header shows the real way, and the link shows the real owner."
+    evidence: "Server, domain, link"
+  - from: 1
+    to: 3
+    side: blue
+    label: Who else got it?
+    text: "Search for the sender, the domain and the link in every mailbox."
+    evidence: "41 people, 6 clicks"
+  - from: 1
+    to: 4
+    side: blue
+    label: Who typed something?
+    text: Change the password and end every open session.
+    evidence: Sign-in from a new place
+  - from: 1
+    to: 3
+    side: blue
+    label: Take it back
+    text: "Remove the mail everywhere, and block the domain."
+    evidence: Mail gone from 41 mailboxes
+  - from: 1
+    to: 0
+    side: blue
+    label: Say thank you
+    text: The reporter hears what it was. Next time they report again.
+    evidence: Answer within the hour

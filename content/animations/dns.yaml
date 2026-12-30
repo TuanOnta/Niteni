@@ -1,0 +1,39 @@
+title: How a name becomes an address
+actors:
+  - icon: laptop
+    name: Laptop
+  - icon: server
+    name: Resolver
+  - icon: server
+    name: Name server
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: Where is app.example?
+    text: Your laptop asks its resolver for the address behind a name.
+    evidence: "Resolver query log: client, name, time"
+  - from: 1
+    to: 2
+    side: neutral
+    label: Ask the owner
+    text: If the answer is not cached, the resolver asks the name server responsible for that domain.
+    evidence: Outbound DNS traffic from the resolver
+  - from: 2
+    to: 1
+    side: neutral
+    label: 203.0.113.10
+    text: The name server returns the record and how long it may be cached.
+    evidence: Answer and TTL in passive DNS
+  - from: 1
+    to: 0
+    side: neutral
+    label: Here is the address
+    text: The laptop can now open a connection to that address.
+    evidence: "Next event: a connection to 203.0.113.10"
+  - from: 0
+    to: 1
+    side: red
+    label: Many odd names
+    text: Malware often looks up new or random-looking names. That pattern stands out here first.
+    evidence: One client, many failed lookups in a short time

@@ -1,0 +1,43 @@
+title: Four questions about a new feature
+actors:
+  - icon: user
+    name: Team
+  - icon: document
+    name: Drawing
+  - icon: skull
+    name: What if
+  - icon: shield
+    name: Protection
+  - icon: gear
+    name: Next release
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: What are we building?
+    text: "The team draws the parts, the data between them and the borders of trust."
+    evidence: Drawing with borders
+  - from: 1
+    to: 2
+    side: red
+    label: What can go wrong?
+    text: "At each arrow that crosses a border, someone asks what an attacker would do."
+    evidence: List of threats
+  - from: 2
+    to: 3
+    side: blue
+    label: What do we do about it?
+    text: "Each threat gets an answer: fix, reduce, hand over or accept."
+    evidence: Decision with a name
+  - from: 3
+    to: 4
+    side: blue
+    label: Build it in
+    text: "The answers become normal tasks, before the code is written."
+    evidence: Tasks linked to threats
+  - from: 4
+    to: 0
+    side: blue
+    label: Did we do a good job?
+    text: The next change starts with the same drawing.
+    evidence: Updated drawing

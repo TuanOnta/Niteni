@@ -1,0 +1,43 @@
+title: "A range, not a colour"
+actors:
+  - icon: user
+    name: Asker
+  - icon: database
+    name: Experience
+  - icon: gear
+    name: Calculator
+  - icon: document
+    name: Curve
+  - icon: coin
+    name: Decision
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: How often could it happen?
+    text: "Between once a year and once in ten years. Nobody knows better, and that is honest."
+    evidence: Range with a reason
+  - from: 0
+    to: 1
+    side: neutral
+    label: How expensive?
+    text: "Between 20,000 and 400,000, mostly near the lower end."
+    evidence: Range from three old cases
+  - from: 1
+    to: 2
+    side: blue
+    label: "Play 10,000 years"
+    text: "In each year, chance decides whether and how expensive."
+    evidence: "10,000 results"
+  - from: 2
+    to: 3
+    side: blue
+    label: Look at the curve
+    text: "In most years nothing, sometimes a lot."
+    evidence: "\"One year in twenty costs more than 250,000\""
+  - from: 3
+    to: 4
+    side: blue
+    label: Compare with the measure
+    text: "It costs 15,000 a year, and halves the frequency."
+    evidence: Two curves side by side

@@ -1,0 +1,22 @@
+title: SOC analyst
+side: blue
+about: Watches alerts, decides what is real and starts the response.
+core:
+  - working-with-a-siem
+  - alert-triage
+  - phishing-analysis
+  - password-attacks
+  - endpoint-investigation
+advanced:
+  - business-email-compromise
+  - email-authentication
+  - network-monitoring
+  - incident-response
+  - automating-response
+skills:
+  - Decide within ten minutes whether an alert is real, and say why
+  - Follow one user or computer through several logs
+  - Write a handover that needs no questions
+  - Know when to wake someone up
+project: Investigate three made-up alerts from start to verdict, with a timeline and a handover note.
+portfolio: The three investigations, each with its timeline, its verdict and the handover note.

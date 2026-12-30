@@ -1,0 +1,43 @@
+title: One line through the whole house
+actors:
+  - icon: document
+    name: Findings
+  - icon: shield
+    name: Author
+  - icon: user
+    name: Reader
+  - icon: server
+    name: Chain
+  - icon: gear
+    name: The one repair
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: Fourteen findings
+    text: Each one is right. Nobody knows what they mean together.
+    evidence: List by severity
+  - from: 1
+    to: 3
+    side: blue
+    label: Put them in a row
+    text: "A mail, an old password, a server with too many rights."
+    evidence: "Four steps, one line"
+  - from: 3
+    to: 2
+    side: blue
+    label: "\"Then they had everything\""
+    text: Now the reader sees how small things became a large one.
+    evidence: Picture on one page
+  - from: 1
+    to: 3
+    side: blue
+    label: Where would it have ended?
+    text: "At step two, one setting would have been enough."
+    evidence: Mark in the chain
+  - from: 1
+    to: 4
+    side: blue
+    label: Repair that first
+    text: One change breaks this line and two others.
+    evidence: Order of the work

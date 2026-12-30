@@ -1,0 +1,45 @@
+title: When a page runs someone else's script
+actors:
+  - icon: skull
+    name: Attacker
+  - icon: server
+    name: Forum
+  - icon: user
+    name: Reader
+steps:
+  - from: 0
+    to: 1
+    side: red
+    label: Comment containing script
+    text: The site stores a comment without treating it as text.
+    evidence: Stored content with markup
+  - from: 2
+    to: 1
+    side: neutral
+    label: Opens the page
+    text: A reader requests a normal page.
+    evidence: Normal request
+  - from: 1
+    to: 2
+    side: red
+    label: Page with the comment
+    text: The browser cannot tell the script from the site's own code.
+    evidence: Nothing unusual on the server
+  - from: 2
+    to: 0
+    side: red
+    label: Acts as the reader
+    text: The script can use what the reader can use on that site.
+    evidence: Browser request to an unknown host
+  - from: 1
+    to: 2
+    side: blue
+    label: Encode on output
+    text: The fix shows the comment as text, so nothing runs.
+    evidence: Page source shows encoded characters
+  - from: 2
+    to: 1
+    side: blue
+    label: Policy report
+    text: A content security policy blocks unknown scripts and can report them.
+    evidence: CSP violation report

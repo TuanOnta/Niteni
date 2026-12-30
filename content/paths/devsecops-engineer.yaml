@@ -1,0 +1,21 @@
+title: DevSecOps engineer
+side: build
+about: Puts security into the way software is built and released.
+core:
+  - secrets-management
+  - security-in-ci-cd
+  - software-supply-chain
+  - containers-and-kubernetes
+advanced:
+  - cloud-identity
+  - infrastructure-as-code
+  - runtime-protection
+  - secure-code-review
+  - git-basics
+skills:
+  - Draw a pipeline with its secrets and rights
+  - Replace stored keys with short-lived access
+  - Sign a release and refuse an unsigned one
+  - Keep only checks that the team acts on
+project: Build a pipeline that scans, signs and refuses an unsigned release.
+portfolio: The pipeline file, a list of parts for one release, and proof that an unsigned release was refused.

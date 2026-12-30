@@ -1,0 +1,43 @@
+title: A letter with a request in it
+actors:
+  - icon: user
+    name: Sender
+  - icon: document
+    name: XML file
+  - icon: gear
+    name: Reader
+  - icon: database
+    name: Files of the server
+  - icon: shield
+    name: Setting
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: A normal order
+    text: "The file describes itself: customer, article, amount."
+    evidence: Upload of an XML file
+  - from: 1
+    to: 2
+    side: red
+    label: "\"First insert this text\""
+    text: "XML can define abbreviations, also ones that stand in another file."
+    evidence: Definition at the top of the file
+  - from: 2
+    to: 3
+    side: red
+    label: The reader obeys
+    text: "It fetches the file, because the standard allows it."
+    evidence: Reading of a local file
+  - from: 2
+    to: 0
+    side: red
+    label: And puts it into the answer
+    text: An error message now contains what was never meant to leave the house.
+    evidence: Strange text in the answer
+  - from: 4
+    to: 2
+    side: blue
+    label: Turn it off
+    text: "One setting, and the reader ignores all definitions."
+    evidence: Refused file

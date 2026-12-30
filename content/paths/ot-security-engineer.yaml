@@ -1,0 +1,20 @@
+title: OT security engineer
+side: build
+about: Protects systems that control physical equipment.
+core:
+  - ot-and-industrial-security
+  - segmentation-and-zero-trust
+  - asset-inventory
+advanced:
+  - network-monitoring
+  - hardening-systems
+  - incident-response
+  - third-party-risk
+  - risk-management
+skills:
+  - Put the safety of people before the secrecy of data
+  - Draw zones and the paths between them
+  - Watch a network without disturbing it
+  - Plan repairs around the next maintenance stop
+project: Design zones, allowed paths and a response plan for a made-up plant.
+portfolio: The zone drawing, the list of allowed paths with reasons, and the response plan.

@@ -1,0 +1,43 @@
+title: One page about one opponent
+actors:
+  - icon: shield
+    name: Analyst
+  - icon: document
+    name: Reports
+  - icon: skull
+    name: Group
+  - icon: server
+    name: Your company
+  - icon: gear
+    name: Next test
+steps:
+  - from: 0
+    to: 1
+    side: blue
+    label: Collect what was seen
+    text: "Only facts: how they entered, what they used, what they took."
+    evidence: 12 facts with sources
+  - from: 1
+    to: 2
+    side: blue
+    label: Describe the way of working
+    text: "Not the name counts, but the steps they repeat."
+    evidence: Nine techniques
+  - from: 2
+    to: 3
+    side: red
+    label: Would they come here?
+    text: They look for payment data and enter through remote access.
+    evidence: We have both
+  - from: 0
+    to: 3
+    side: blue
+    label: Hold it against your defences
+    text: Which of the nine steps would we see today?
+    evidence: "4 seen, 2 only logged, 3 unknown"
+  - from: 0
+    to: 4
+    side: blue
+    label: Test the unknown ones
+    text: The page ends with the next assessment.
+    evidence: Three tests planned

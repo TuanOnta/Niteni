@@ -1,0 +1,49 @@
+title: A copy that can prove itself
+actors:
+  - icon: laptop
+    name: Computer
+  - icon: shield
+    name: Investigator
+  - icon: database
+    name: Copy
+  - icon: document
+    name: List of hands
+  - icon: user
+    name: Someone who doubts
+steps:
+  - from: 1
+    to: 0
+    side: blue
+    label: Save what fades first
+    text: Memory and open connections are gone when the power goes.
+    evidence: "Memory saved, with its time"
+  - from: 1
+    to: 0
+    side: blue
+    label: "Read, never write"
+    text: A write blocker makes sure that looking changes nothing.
+    evidence: Disk connected read-only
+  - from: 0
+    to: 2
+    side: blue
+    label: Copy every byte
+    text: "Not only the files, but also the empty space between them."
+    evidence: Image of the disk
+  - from: 1
+    to: 2
+    side: blue
+    label: Take the fingerprint
+    text: The hash of the disk and of the copy are the same.
+    evidence: Two equal hashes
+  - from: 2
+    to: 3
+    side: neutral
+    label: Write down each hand
+    text: "Who had it, from when to when, and why."
+    evidence: "Name, date, signature"
+  - from: 4
+    to: 2
+    side: neutral
+    label: "\"Has it been changed?\""
+    text: "Months later, someone calculates the hash again. It still fits."
+    evidence: The same hash as on the first day

@@ -1,0 +1,41 @@
+title: One question in four lines
+actors:
+  - icon: document
+    name: Source code
+  - icon: gear
+    name: Compiler
+  - icon: chip
+    name: Processor
+  - icon: shield
+    name: Reader
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: "if (tries >= 5) lock_account();"
+    text: A human wrote one sentence.
+    evidence: One line of code
+  - from: 1
+    to: 2
+    side: neutral
+    label: "cmp eax, 5"
+    text: Compare the number in the box with five. The answer is kept in small flags.
+    evidence: Flags are set
+  - from: 2
+    to: 2
+    side: neutral
+    label: jl skip
+    text: "If it was less, jump over the next line."
+    evidence: Two possible ways
+  - from: 2
+    to: 2
+    side: neutral
+    label: call lock_account
+    text: "Otherwise, go into the function and come back."
+    evidence: Return address on the stack
+  - from: 3
+    to: 0
+    side: blue
+    label: Read it backwards
+    text: "From comparison and jump, the reader sees the \"if\" again."
+    evidence: "The same sentence, without its names"

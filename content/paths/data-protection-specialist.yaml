@@ -1,0 +1,21 @@
+title: Data protection specialist
+side: govern
+about: Protects people's data and the company's duties to them.
+core:
+  - privacy-and-data-protection
+  - policies-and-controls
+  - risk-management
+advanced:
+  - laws-by-country
+  - data-loss-prevention
+  - access-governance
+  - audit-and-evidence
+  - third-party-risk
+  - crisis-communication
+skills:
+  - Draw where personal data comes from, rests and goes
+  - Judge whether data is needed and how long
+  - Decide within an hour who has to be told about a breach
+  - Explain a duty to an engineer in one sentence
+project: Map one service's data and write a breach response plan.
+portfolio: The data map, the list of what gets deleted and when, and the response plan.

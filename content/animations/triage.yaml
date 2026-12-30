@@ -1,0 +1,43 @@
+title: One alert in fifteen minutes
+actors:
+  - icon: database
+    name: Alert
+  - icon: shield
+    name: Analyst
+  - icon: server
+    name: History
+  - icon: user
+    name: Owner
+  - icon: document
+    name: Case
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: Read what really fired
+    text: "The title says \"Suspicious PowerShell\". The rule says: Word started PowerShell."
+    evidence: Rule and raw event
+  - from: 1
+    to: 2
+    side: blue
+    label: Is it normal here?
+    text: "Has this happened before, on this computer or on others?"
+    evidence: First time in 90 days
+  - from: 1
+    to: 2
+    side: blue
+    label: Look around it
+    text: Ten minutes before and ten minutes after tell most of the story.
+    evidence: "A mail, a document, a connection"
+  - from: 1
+    to: 3
+    side: blue
+    label: Ask a short question
+    text: "\"Did you open an invoice at 09:14?\" settles many cases."
+    evidence: Answer with a time
+  - from: 1
+    to: 4
+    side: blue
+    label: Write the verdict
+    text: "What it was, how you know, and what is still open."
+    evidence: Verdict and reason

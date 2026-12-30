@@ -1,0 +1,43 @@
+title: What the internet already knows
+actors:
+  - icon: skull
+    name: Searcher
+  - icon: cloud
+    name: Public pages
+  - icon: document
+    name: Profile
+  - icon: user
+    name: Employee
+  - icon: shield
+    name: Company
+steps:
+  - from: 0
+    to: 1
+    side: red
+    label: Only read
+    text: "Job offers, talks, photos, documents. Nobody notices, because everybody may read them."
+    evidence: Nothing at your side
+  - from: 1
+    to: 2
+    side: red
+    label: Pieces become a picture
+    text: "\"We are looking for an administrator for product X, version 9.\""
+    evidence: "Product, version, team"
+  - from: 1
+    to: 2
+    side: red
+    label: Details in the details
+    text: A document still contains the name of its author and of an internal server.
+    evidence: Names inside a file
+  - from: 2
+    to: 3
+    side: red
+    label: Now it is personal
+    text: "A mail about yesterday's talk, in the right tone."
+    evidence: Very fitting mail
+  - from: 4
+    to: 1
+    side: blue
+    label: Read about yourself
+    text: "The same search, once a quarter, by you."
+    evidence: List with owners

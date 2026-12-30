@@ -1,0 +1,22 @@
+title: Active Directory specialist
+side: red
+about: Finds the paths through Active Directory, and closes them with the owner.
+core:
+  - active-directory-security
+  - password-attacks
+  - password-audits
+  - privileged-access
+advanced:
+  - mfa-weaknesses
+  - single-sign-on
+  - running-a-pki
+  - segmentation-and-zero-trust
+  - attack-path-story
+  - fix-workshop-and-retest
+skills:
+  - See who may change what, also through groups in groups
+  - Draw the way from a normal account to an administrator
+  - Suggest repairs that don't stop the company
+  - Check that a closed path stays closed
+project: Build a small domain in a lab, draw who can reach the administrators, and remove half of the ways.
+portfolio: The drawing before and after, with the change that made the biggest difference.

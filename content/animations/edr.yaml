@@ -1,0 +1,43 @@
+title: Reading a process tree
+actors:
+  - icon: user
+    name: User
+  - icon: document
+    name: Document
+  - icon: gear
+    name: Script tool
+  - icon: cloud
+    name: Internet
+  - icon: shield
+    name: EDR
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: Opens a document
+    text: An office program starts. Normal so far.
+    evidence: "Parent: file explorer"
+  - from: 1
+    to: 2
+    side: red
+    label: Starts a script tool
+    text: Documents rarely need to start script tools.
+    evidence: Unusual parent and child
+  - from: 2
+    to: 3
+    side: red
+    label: Downloads something
+    text: The script tool connects to a rare address.
+    evidence: Process, command line, destination
+  - from: 4
+    to: 2
+    side: blue
+    label: Links the chain
+    text: EDR joins the events into one tree with one story.
+    evidence: Tree with times
+  - from: 4
+    to: 2
+    side: blue
+    label: Stops the process
+    text: Act on the chain, then look for the same chain elsewhere.
+    evidence: Process ended, host isolated

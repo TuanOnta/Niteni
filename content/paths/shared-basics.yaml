@@ -1,0 +1,15 @@
+title: Shared basics
+side: shared
+about: What every role needs first.
+core:
+  - networks-and-ports
+  - dns
+  - how-websites-work
+  - linux-basics
+  - windows-basics
+  - cryptography-in-practice
+  - scripting-for-security
+  - identity-and-mfa
+  - using-mitre-attack
+  - law-ethics-and-permission
+  - writing-findings-people-act-on

@@ -1,0 +1,43 @@
+title: Whose rules apply here?
+actors:
+  - icon: user
+    name: Customer in Lyon
+  - icon: server
+    name: Server in Singapore
+  - icon: factory
+    name: Company in Jakarta
+  - icon: document
+    name: Laws
+  - icon: shield
+    name: Lawyer
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: An order
+    text: "The customer is in the European Union, the server isn't."
+    evidence: Personal data crosses a border
+  - from: 1
+    to: 2
+    side: neutral
+    label: The company reads it
+    text: Its employees sit in a third country.
+    evidence: Access from Jakarta
+  - from: 2
+    to: 3
+    side: neutral
+    label: Which law?
+    text: "More than one at the same time: that of the company, and often that of the customer."
+    evidence: List of three laws
+  - from: 3
+    to: 4
+    side: blue
+    label: Ask early
+    text: "A lawyer says which duties follow, and which deadlines."
+    evidence: Table with duties
+  - from: 4
+    to: 2
+    side: blue
+    label: Take the strictest
+    text: One process for all customers is easier than three.
+    evidence: One deadline for everyone

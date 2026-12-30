@@ -1,0 +1,51 @@
+title: Scope before cleaning
+actors:
+  - icon: shield
+    name: Lead
+  - icon: laptop
+    name: First computer
+  - icon: server
+    name: Second computer
+  - icon: skull
+    name: Attacker
+  - icon: document
+    name: Log of the case
+  - icon: user
+    name: Everyone else
+steps:
+  - from: 1
+    to: 0
+    side: neutral
+    label: One infected laptop
+    text: It looks small. The first wish is to clean it at once.
+    evidence: One alert
+  - from: 0
+    to: 4
+    side: blue
+    label: Write from the first minute
+    text: "Who did what, when, and why."
+    evidence: First line with a time
+  - from: 0
+    to: 2
+    side: blue
+    label: "Ask: where else?"
+    text: The same file and the same address are searched everywhere.
+    evidence: Second computer found
+  - from: 3
+    to: 2
+    side: red
+    label: They notice cleaning
+    text: "If only the laptop is cleaned now, the attacker changes tools on the second."
+    evidence: "New tool, new address"
+  - from: 0
+    to: 3
+    side: blue
+    label: Everything at once
+    text: All known ways are closed within the same hour.
+    evidence: "Accounts, computers and addresses closed"
+  - from: 0
+    to: 5
+    side: blue
+    label: "Tell people when you'll speak again"
+    text: "Short, honest, with a time for the next message."
+    evidence: Message every two hours

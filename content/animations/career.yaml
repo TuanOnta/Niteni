@@ -1,0 +1,43 @@
+title: Show what you can do
+actors:
+  - icon: user
+    name: You
+  - icon: document
+    name: Certificate
+  - icon: gear
+    name: Small lab
+  - icon: database
+    name: Portfolio
+  - icon: shield
+    name: Team that hires
+steps:
+  - from: 0
+    to: 4
+    side: neutral
+    label: "\"Two years of experience, please\""
+    text: "For the first job, of course."
+    evidence: Advertisement
+  - from: 0
+    to: 1
+    side: neutral
+    label: A certificate opens the first door
+    text: It shows that you learned something in an orderly way.
+    evidence: Line in the application
+  - from: 0
+    to: 2
+    side: blue
+    label: Build something
+    text: "An old laptop, three virtual machines, one attack and its trace."
+    evidence: Working lab
+  - from: 2
+    to: 3
+    side: blue
+    label: Write it down
+    text: "What did I try, what did I see, what went wrong?"
+    evidence: Three short reports
+  - from: 3
+    to: 4
+    side: blue
+    label: Talk about that
+    text: "In the interview, you tell a story of your own."
+    evidence: Good questions from both sides

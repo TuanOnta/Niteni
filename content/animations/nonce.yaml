@@ -1,0 +1,43 @@
+title: The same number twice
+actors:
+  - icon: server
+    name: Sender
+  - icon: key
+    name: Cipher
+  - icon: skull
+    name: Listener
+  - icon: document
+    name: Recordings
+  - icon: shield
+    name: Library
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: "Number 7, message A"
+    text: The first message is locked with the key and the number 7.
+    evidence: Nonce 7 on the line
+  - from: 0
+    to: 1
+    side: neutral
+    label: "After a restart, 7 again"
+    text: "The counter begins again, and message B uses the same number."
+    evidence: Nonce 7 a second time
+  - from: 2
+    to: 3
+    side: red
+    label: Record both
+    text: The listener only needs both encrypted messages.
+    evidence: Nothing at your side
+  - from: 3
+    to: 2
+    side: red
+    label: Compare them
+    text: "Both were hidden with the same stream, so it falls out. What is left is A mixed with B."
+    evidence: Nothing at your side
+  - from: 4
+    to: 0
+    side: blue
+    label: Never by hand
+    text: "A good library makes a new number each time, and refuses to use one twice."
+    evidence: Error instead of a message
