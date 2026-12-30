@@ -1,0 +1,22 @@
+title: Bug bounty hunter
+side: red
+about: Looks for weaknesses where testers are invited, and reports them well.
+core:
+  - responsible-disclosure
+  - web-testing-method
+  - attack-surface-mapping
+  - broken-access-control
+  - api-and-oauth-security
+advanced:
+  - login-and-session-flaws
+  - business-logic
+  - server-side-request-forgery
+  - race-conditions
+  - handling-evidence
+skills:
+  - Read the rules of a programme, and stay inside them
+  - Understand an application before testing it
+  - Write a report that can be repeated in five minutes
+  - Stay polite when a report is refused
+project: Practise on an app that is vulnerable on purpose. Choose three weaknesses, and write a report for each as if it were real.
+portfolio: Three reports about the practice app, each with its steps, its effect and a repair.

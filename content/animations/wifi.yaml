@@ -1,0 +1,43 @@
+title: A net that reaches the car park
+actors:
+  - icon: radio
+    name: Access point
+  - icon: laptop
+    name: Tester outside
+  - icon: document
+    name: List of networks
+  - icon: server
+    name: Internal network
+  - icon: shield
+    name: Defender
+steps:
+  - from: 1
+    to: 0
+    side: red
+    label: Just listen
+    text: "Names, encryption and strength of the networks can be received without sending anything."
+    evidence: Nothing at your side
+  - from: 1
+    to: 2
+    side: blue
+    label: Which ones belong to us?
+    text: Seven of twelve. The others are taboo.
+    evidence: Confirmed list
+  - from: 1
+    to: 2
+    side: red
+    label: A thirteenth
+    text: "Someone put a small router under the desk, because the signal was weak."
+    evidence: Unknown device in your own network
+  - from: 1
+    to: 3
+    side: red
+    label: From the guest network inside?
+    text: "One wrong rule, and visitors see the file server."
+    evidence: Guest asks for an internal address
+  - from: 4
+    to: 0
+    side: blue
+    label: One key for each person
+    text: "A shared password can't be taken back from a single person."
+    evidence: Sign-in with name or certificate

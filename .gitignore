@@ -1,0 +1,19 @@
+# Built from the source
+/target
+/web/dist
+/web/node_modules
+/web/test-results
+/web/playwright-report
+
+# Nobody's real data belongs in this repository
+*.niteni
+niteni.db*
+.env*
+
+.DS_Store
+.idea
+.vscode
+
+# Local instructions for coding assistants
+AGENTS.md
+CLAUDE.md

@@ -1,0 +1,49 @@
+title: "Three things, and a list of what not"
+actors:
+  - icon: user
+    name: Management
+  - icon: shield
+    name: Security
+  - icon: document
+    name: Plan on one page
+  - icon: coin
+    name: Budget
+  - icon: gear
+    name: Work
+steps:
+  - from: 1
+    to: 0
+    side: blue
+    label: What must not happen?
+    text: "Not \"which products?\" but \"what would end us?\""
+    evidence: Two sentences
+  - from: 1
+    to: 2
+    side: blue
+    label: "Where are we, where to?"
+    text: "Three changes in three years, each one visible."
+    evidence: Page with three aims
+  - from: 2
+    to: 1
+    side: blue
+    label: And what not?
+    text: "Five good ideas get a clear \"not now\"."
+    evidence: List of what we leave
+  - from: 1
+    to: 3
+    side: blue
+    label: Buying is the small part
+    text: "People, operation and time stand next to the price."
+    evidence: Costs over three years
+  - from: 3
+    to: 4
+    side: blue
+    label: Begin with something visible
+    text: "In 90 days, something is better."
+    evidence: First result
+  - from: 4
+    to: 0
+    side: blue
+    label: Tell them
+    text: "\"This was the promise, this is what happened.\""
+    evidence: Page after a quarter

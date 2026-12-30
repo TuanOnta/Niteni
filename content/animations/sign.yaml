@@ -1,0 +1,39 @@
+title: Hashes and digital signatures
+actors:
+  - icon: user
+    name: Sender
+  - icon: document
+    name: Document
+  - icon: user
+    name: Receiver
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: Hash the document
+    text: A hash is a short fingerprint. Any change to the document changes it.
+    evidence: SHA-256 value
+  - from: 0
+    to: 1
+    side: neutral
+    label: Sign with private key
+    text: The sender signs the fingerprint with a key only they hold.
+    evidence: Signature attached
+  - from: 1
+    to: 2
+    side: neutral
+    label: Send both
+    text: The document and signature travel together. Neither is secret.
+    evidence: Transfer log
+  - from: 2
+    to: 1
+    side: blue
+    label: Hash it again
+    text: The receiver calculates the fingerprint independently.
+    evidence: Second hash value
+  - from: 2
+    to: 2
+    side: blue
+    label: Check with public key
+    text: If signature and fingerprint match, the document is unchanged and came from the key holder.
+    evidence: Valid or invalid

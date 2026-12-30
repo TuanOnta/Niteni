@@ -1,0 +1,49 @@
+title: From a question to an answer
+actors:
+  - icon: user
+    name: Investigator
+  - icon: server
+    name: Systems
+  - icon: database
+    name: Log store
+  - icon: skull
+    name: Attacker
+  - icon: shield
+    name: Alert on silence
+steps:
+  - from: 0
+    to: 1
+    side: blue
+    label: Ask first
+    text: "\"Who signed in as this account last month?\" decides which log is needed."
+    evidence: Question with its log
+  - from: 1
+    to: 2
+    side: neutral
+    label: Send it away at once
+    text: "Each system sends its lines to a store that its own administrators can't change."
+    evidence: Same line in two places
+  - from: 3
+    to: 1
+    side: red
+    label: Clear the log
+    text: The attacker deletes what the machine still has.
+    evidence: "One last line: the log was cleared"
+  - from: 3
+    to: 1
+    side: red
+    label: Turn it off
+    text: "From now on, nothing new is written on this machine."
+    evidence: A source without new lines
+  - from: 2
+    to: 4
+    side: blue
+    label: Hear the silence
+    text: "A source that stops is reported, just like an attack."
+    evidence: "Alert: no data for an hour"
+  - from: 0
+    to: 2
+    side: blue
+    label: Find the answer
+    text: The copy in the store still tells what happened.
+    evidence: Sign-in with time and address

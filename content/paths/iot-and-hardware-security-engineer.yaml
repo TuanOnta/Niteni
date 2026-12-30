@@ -1,0 +1,22 @@
+title: IoT and hardware security engineer
+side: build
+about: Builds devices that stay safe for ten years.
+core:
+  - iot-security
+  - firmware-security
+  - hardware-trust
+  - threat-modelling
+advanced:
+  - memory-safety
+  - bluetooth-and-radio
+  - hardware-security-modules
+  - key-management
+  - software-supply-chain
+  - responsible-disclosure
+skills:
+  - Plan updates for the whole life of a device
+  - Give each device a secret of its own
+  - Decide what must never be on the device
+  - Be easy to reach for people who find a weakness
+project: "Plan a small connected device: how it starts, how it gets updates, how it proves who it is, and how it ends its life."
+portfolio: The plan on three pages, with its threats and an answer to each.

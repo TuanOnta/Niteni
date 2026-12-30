@@ -1,0 +1,49 @@
+title: A computer that no longer exists
+actors:
+  - icon: cloud
+    name: Cloud platform
+  - icon: server
+    name: Machine
+  - icon: database
+    name: Snapshot
+  - icon: document
+    name: Audit log
+  - icon: shield
+    name: Investigator
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: Made this morning
+    text: The platform starts a machine when many visitors come.
+    evidence: Start of a machine in the log
+  - from: 1
+    to: 1
+    side: red
+    label: Something runs in it
+    text: "For two hours, it does what someone else wants."
+    evidence: Strange process
+  - from: 0
+    to: 1
+    side: neutral
+    label: Gone at noon
+    text: "Fewer visitors, so the platform deletes it, with its disk."
+    evidence: End of the machine in the log
+  - from: 4
+    to: 2
+    side: blue
+    label: Copy it in time
+    text: "A copy of the disk stays, even if the machine goes."
+    evidence: Snapshot with number and time
+  - from: 4
+    to: 3
+    side: blue
+    label: Ask the log of the platform
+    text: "It knows who did what, also with machines that are gone."
+    evidence: "Name of the identity, address, time"
+  - from: 3
+    to: 4
+    side: blue
+    label: Fingerprint on arrival
+    text: Logs and copies get a hash as soon as they are saved.
+    evidence: Hash and place

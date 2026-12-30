@@ -1,0 +1,43 @@
+title: "Deleted, but not gone"
+actors:
+  - icon: user
+    name: User
+  - icon: document
+    name: File
+  - icon: database
+    name: Disk
+  - icon: gear
+    name: Table of contents
+  - icon: shield
+    name: Investigator
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: Delete a file
+    text: "It goes to the bin, and later the bin is emptied."
+    evidence: Entry in the bin
+  - from: 3
+    to: 3
+    side: neutral
+    label: Only the entry is crossed out
+    text: "The table says: this space is free now. The content still lies there."
+    evidence: Entry marked as free
+  - from: 4
+    to: 2
+    side: blue
+    label: Read the free space
+    text: The investigator looks for the beginnings of known kinds of files.
+    evidence: A picture without a name
+  - from: 2
+    to: 2
+    side: neutral
+    label: An SSD tidies up
+    text: Newer disks soon empty free space by themselves.
+    evidence: Only zeros
+  - from: 4
+    to: 3
+    side: blue
+    label: Look at the traces around it
+    text: "A link, a preview and the history still know the name of the file."
+    evidence: "Name, place and time"

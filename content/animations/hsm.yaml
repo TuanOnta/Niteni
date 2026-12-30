@@ -1,0 +1,49 @@
+title: "A key that can't be stolen"
+actors:
+  - icon: user
+    name: Two officers
+  - icon: chip
+    name: Security module
+  - icon: server
+    name: Signing service
+  - icon: skull
+    name: Attacker
+  - icon: document
+    name: Audit log
+steps:
+  - from: 0
+    to: 1
+    side: blue
+    label: Start together
+    text: Two people with two cards are needed to start the module.
+    evidence: Both names and the time
+  - from: 1
+    to: 1
+    side: blue
+    label: Make the key inside
+    text: The key is made in the module and never leaves it in readable form.
+    evidence: "Key created, not exportable"
+  - from: 2
+    to: 1
+    side: neutral
+    label: Please sign
+    text: The service sends a hash and gets a signature back.
+    evidence: "Each use, with a counter"
+  - from: 3
+    to: 2
+    side: red
+    label: Take over the server
+    text: "The attacker controls the service. The key still can't be copied."
+    evidence: New process on the server
+  - from: 3
+    to: 1
+    side: red
+    label: Ask for signatures
+    text: "But as long as the attacker is there, the module signs what it is asked for."
+    evidence: Unusual number of requests
+  - from: 1
+    to: 4
+    side: blue
+    label: Count and compare
+    text: "The number of signatures doesn't fit the number of releases."
+    evidence: Difference in the audit log

@@ -1,0 +1,23 @@
+title: Cloud penetration tester
+side: red
+about: Tests cloud accounts with permission, and shows the owner what to close.
+core:
+  - planning-an-assessment
+  - rules-of-engagement
+  - cloud-and-saas-discovery
+  - cloud-identity
+  - cloud-networking
+advanced:
+  - cloud-storage-and-encryption
+  - secrets-management
+  - server-side-request-forgery
+  - containers-and-kubernetes
+  - serverless
+  - handling-evidence
+skills:
+  - Stay inside the accounts that were agreed on
+  - Read a policy, and say what it really allows
+  - Show access without taking data
+  - Explain how small rights add up to a large one
+project: Build a small cloud account of your own with three mistakes in it. Find them in a fixed order, then repair them.
+portfolio: The report with its chain, the repaired policies, and the alerts that would have shown it.

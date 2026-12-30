@@ -1,0 +1,45 @@
+title: What a port answer tells you
+actors:
+  - icon: laptop
+    name: Client
+  - icon: shield
+    name: Firewall
+  - icon: server
+    name: Server
+steps:
+  - from: 0
+    to: 2
+    side: neutral
+    label: SYN to port 443
+    text: The client asks to open a connection.
+    evidence: "Firewall: allowed, port 443"
+  - from: 2
+    to: 0
+    side: neutral
+    label: "SYN-ACK: open"
+    text: A service is listening, so the server agrees.
+    evidence: "Server: half-open connection"
+  - from: 0
+    to: 2
+    side: neutral
+    label: ACK
+    text: The client confirms and data can flow.
+    evidence: "Flow record: start, bytes, duration"
+  - from: 2
+    to: 0
+    side: neutral
+    label: "RST: closed"
+    text: On a port with no service, the server refuses at once.
+    evidence: Many resets from one host
+  - from: 1
+    to: 1
+    side: blue
+    label: "No answer: filtered"
+    text: A firewall may drop the packet silently, so the client only sees a timeout.
+    evidence: "Firewall: denied, port, source"
+  - from: 1
+    to: 1
+    side: blue
+    label: One source, many ports
+    text: Blue sees a scan as one source touching many ports or hosts quickly.
+    evidence: "Alert: port count per source"

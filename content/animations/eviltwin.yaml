@@ -1,0 +1,49 @@
+title: Which network is the real one?
+actors:
+  - icon: laptop
+    name: Laptop
+  - icon: radio
+    name: Office Wi-Fi
+  - icon: radio
+    name: Fake Wi-Fi
+  - icon: skull
+    name: Attacker
+  - icon: shield
+    name: Sensor
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: Remember this name
+    text: "The laptop knows the network \"Office\" and will look for it everywhere."
+    evidence: Saved network name
+  - from: 3
+    to: 2
+    side: red
+    label: "Same name, stronger signal"
+    text: An attacker starts a network with the same name near the entrance.
+    evidence: A second sender with a known name
+  - from: 0
+    to: 2
+    side: red
+    label: The laptop chooses it
+    text: Devices like the strongest signal. The name alone proves nothing.
+    evidence: Change to an unknown sender
+  - from: 2
+    to: 0
+    side: red
+    label: Please sign in
+    text: A page or a prompt asks for the password again.
+    evidence: Sign-in window without a certificate
+  - from: 4
+    to: 2
+    side: blue
+    label: An unknown sender
+    text: "A sensor knows every access point and reports one that isn't in the list."
+    evidence: Hardware address and signal
+  - from: 0
+    to: 1
+    side: blue
+    label: Check the certificate
+    text: A laptop that checks the certificate of the network never talks to the fake one.
+    evidence: Refused connection

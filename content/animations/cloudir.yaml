@@ -1,0 +1,49 @@
+title: A stolen key in the cloud
+actors:
+  - icon: skull
+    name: Attacker
+  - icon: key
+    name: Stolen key
+  - icon: cloud
+    name: Cloud account
+  - icon: shield
+    name: Responder
+  - icon: database
+    name: Copy for later
+steps:
+  - from: 0
+    to: 1
+    side: red
+    label: Use the key
+    text: Someone found it in a repository and uses it from another country.
+    evidence: "Same key, new place"
+  - from: 0
+    to: 2
+    side: red
+    label: Make a second one
+    text: "Before anybody reacts, a new key and a new role appear."
+    evidence: New key for an old user
+  - from: 3
+    to: 1
+    side: blue
+    label: Turn off the key
+    text: The first key stops. Sessions that were opened with it go on.
+    evidence: "Key inactive, calls continue"
+  - from: 3
+    to: 2
+    side: blue
+    label: End the sessions too
+    text: A rule refuses everything that was started before now.
+    evidence: Refused calls
+  - from: 3
+    to: 4
+    side: blue
+    label: Save before you delete
+    text: Disks and logs are copied into another account.
+    evidence: Copies with a date
+  - from: 3
+    to: 2
+    side: blue
+    label: Look in every region
+    text: Machines run in a region that nobody uses.
+    evidence: Costs in an empty region

@@ -1,0 +1,47 @@
+title: SPF, DKIM and DMARC
+actors:
+  - icon: server
+    name: Sending server
+  - icon: cloud
+    name: DNS records
+  - icon: shield
+    name: Receiving server
+  - icon: user
+    name: Inbox
+steps:
+  - from: 0
+    to: 2
+    side: neutral
+    label: Email from example.com
+    text: Anyone can type a sender name, so it must be checked.
+    evidence: Header and sending address
+  - from: 2
+    to: 1
+    side: blue
+    label: "SPF: allowed server?"
+    text: The domain lists which servers may send for it.
+    evidence: spf=pass or fail
+  - from: 2
+    to: 1
+    side: blue
+    label: "DKIM: signature valid?"
+    text: A public key in DNS checks the message signature.
+    evidence: dkim=pass or fail
+  - from: 2
+    to: 2
+    side: blue
+    label: "DMARC: do names match?"
+    text: At least one passing check must match the visible From domain.
+    evidence: dmarc=pass or fail
+  - from: 2
+    to: 3
+    side: blue
+    label: Deliver, quarantine or reject
+    text: The domain owner's policy says what to do with failures.
+    evidence: Action taken
+  - from: 2
+    to: 0
+    side: blue
+    label: Send a report
+    text: Reports show the owner who is sending in their name.
+    evidence: DMARC aggregate report

@@ -1,0 +1,43 @@
+title: "Guess at home, tell nobody"
+actors:
+  - icon: key
+    name: Hashes
+  - icon: laptop
+    name: Closed computer
+  - icon: gear
+    name: Guessing
+  - icon: document
+    name: Numbers
+  - icon: shield
+    name: Owner of the accounts
+steps:
+  - from: 0
+    to: 1
+    side: blue
+    label: The most dangerous file in the company
+    text: "It is copied once, by two people, onto a machine without a network."
+    evidence: Copy with a time and two names
+  - from: 1
+    to: 2
+    side: red
+    label: "Guess, as an attacker would"
+    text: "Known passwords, seasons with years, the name of the company."
+    evidence: Nothing in any sign-in log
+  - from: 2
+    to: 3
+    side: blue
+    label: "Count groups, not people"
+    text: "\"18 percent within an hour. 40 times the company name with a number.\""
+    evidence: Table without names
+  - from: 3
+    to: 4
+    side: blue
+    label: Those affected change it
+    text: "They only hear that theirs is too easy to guess, and how to do it better."
+    evidence: New passwords
+  - from: 1
+    to: 1
+    side: blue
+    label: Then destroy it all
+    text: "File, results, notes. Two people watch."
+    evidence: Record with a date

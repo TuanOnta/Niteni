@@ -1,0 +1,49 @@
+title: "Every step correct, the result wrong"
+actors:
+  - icon: user
+    name: Customer
+  - icon: server
+    name: Shop
+  - icon: coin
+    name: Payment
+  - icon: document
+    name: Rules
+  - icon: shield
+    name: Owner of the process
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: Put it in the basket
+    text: "One jacket for 80, one coupon for 10."
+    evidence: Basket and coupon
+  - from: 0
+    to: 1
+    side: red
+    label: The same coupon again
+    text: Nobody thought of using it twice at the same order.
+    evidence: Coupon used twice
+  - from: 0
+    to: 1
+    side: red
+    label: Minus one jacket
+    text: A negative number reduces the sum. The program only wanted a number.
+    evidence: Negative amount
+  - from: 1
+    to: 2
+    side: red
+    label: Pay 0
+    text: Every single step was allowed. Together they are fraud.
+    evidence: Order below its cost
+  - from: 3
+    to: 1
+    side: blue
+    label: Say what must always be true
+    text: "\"The sum is never lower than the cost.\" The rule is checked at the end, whatever happened before."
+    evidence: Refused order
+  - from: 4
+    to: 4
+    side: blue
+    label: Ask the people who know
+    text: Those who run the business know how it is cheated.
+    evidence: Unusual orders for each day

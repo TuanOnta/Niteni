@@ -1,0 +1,23 @@
+title: Red team operator
+side: red
+about: Tests whether the organisation can stop a realistic opponent.
+core:
+  - planning-an-assessment
+  - rules-of-engagement
+  - safe-red-team-operations
+  - adversary-emulation
+  - active-directory-security
+advanced:
+  - open-source-intelligence
+  - social-engineering-tests
+  - mfa-weaknesses
+  - cloud-identity
+  - endpoint-investigation
+  - running-purple-team-exercises
+skills:
+  - Build a plan from the behaviour of a real group
+  - Stay inside the rules, and stop when asked
+  - Record the time and the traces of every step
+  - Hand everything over so that blue gets better
+project: Plan a five-step emulation in your own lab and record what blue saw at each step.
+portfolio: The plan, the log of each step with what blue saw, and the clean-up list.

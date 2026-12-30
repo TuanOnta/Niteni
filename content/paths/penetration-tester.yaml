@@ -1,0 +1,25 @@
+title: Penetration tester
+side: red
+about: Finds weaknesses with permission and helps owners fix them.
+core:
+  - planning-an-assessment
+  - rules-of-engagement
+  - mapping-what-is-exposed
+  - scanning-responsibly
+  - web-testing-method
+  - broken-access-control
+  - injection
+advanced:
+  - cross-site-scripting
+  - api-and-oauth-security
+  - login-and-session-flaws
+  - active-directory-security
+  - cloud-identity
+  - handling-evidence
+skills:
+  - Get scope and permission in writing before the first packet
+  - Work through a target in a fixed order and take notes
+  - Prove a weakness with the least possible harm
+  - Write a finding that gets fixed
+project: Test an intentionally vulnerable lab app and deliver a full report with a retest.
+portfolio: The report on the lab app, with its evidence, its retest and what wasn't tested.

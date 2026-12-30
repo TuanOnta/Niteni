@@ -1,0 +1,28 @@
+Niteni
+Copyright 2026 The Niteni contributors
+
+This product includes work by others:
+
+MITRE ATT&CK®
+  Names and IDs of tactics and techniques, in crates/core/data/attack.
+  © 2026 The MITRE Corporation. This work is reproduced and distributed with the
+  permission of The MITRE Corporation.
+  MITRE ATT&CK and ATT&CK are registered trademarks of The MITRE Corporation.
+  Niteni is not affiliated with or endorsed by MITRE.
+  License: crates/core/data/attack/LICENSE.txt
+
+Plus Jakarta Sans
+  The typeface, in web/src/fonts.
+  Copyright 2020 The Plus Jakarta Sans Project Authors
+  License: SIL Open Font License 1.1, in web/src/fonts/OFL.txt
+
+SQLCipher
+  The encryption of the database, compiled into the program.
+  Copyright (c) 2025, ZETETIC LLC
+  License: BSD-3-Clause, https://www.zetetic.net/sqlcipher/license/
+
+OpenSSL
+  Used by SQLCipher, compiled into the program.
+  License: Apache License 2.0, https://www.openssl.org/source/license.html
+
+The lessons in content/ have their own license: CC BY 4.0, in content/LICENSE.

@@ -1,0 +1,49 @@
+title: Leave nothing behind
+actors:
+  - icon: skull
+    name: Red
+  - icon: document
+    name: Diary
+  - icon: server
+    name: Target
+  - icon: shield
+    name: Contact
+  - icon: gear
+    name: Cleaning list
+steps:
+  - from: 0
+    to: 1
+    side: blue
+    label: Write before you act
+    text: "Time, target, what, why. Then press the key."
+    evidence: Line with a time in UTC
+  - from: 0
+    to: 2
+    side: red
+    label: The smallest step that proves it
+    text: A harmless program that only writes a file with your name.
+    evidence: "File \"red-team-test-0417\""
+  - from: 0
+    to: 4
+    side: blue
+    label: Everything you create
+    text: "Each file, account and rule goes on the list at once."
+    evidence: Seven entries
+  - from: 2
+    to: 0
+    side: neutral
+    label: Something reacts strangely
+    text: "The server gets slow. Maybe it is you, maybe not."
+    evidence: Rising answer times
+  - from: 0
+    to: 3
+    side: blue
+    label: "Stop, and tell them"
+    text: Better a wrong alarm than a broken system.
+    evidence: Call after two minutes
+  - from: 4
+    to: 2
+    side: blue
+    label: "Clean up, and check"
+    text: "Seven of seven are gone, and somebody else has looked."
+    evidence: "Empty list, second signature"

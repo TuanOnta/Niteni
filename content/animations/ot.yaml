@@ -1,0 +1,51 @@
+title: From the office to the valve
+actors:
+  - icon: laptop
+    name: Office computer
+  - icon: server
+    name: Data exchange
+  - icon: gear
+    name: Control station
+  - icon: chip
+    name: Controller
+  - icon: factory
+    name: Pump
+  - icon: shield
+    name: Border
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: Reports for the office
+    text: The office needs numbers. They wait in a zone in between.
+    evidence: Copy of the values
+  - from: 0
+    to: 2
+    side: red
+    label: A direct way
+    text: A forgotten remote access leads around the zone.
+    evidence: Sign-in from the office network
+  - from: 2
+    to: 3
+    side: red
+    label: Send a new order
+    text: "The controller doesn't ask who gives it. It has no password."
+    evidence: Write command at an odd time
+  - from: 3
+    to: 4
+    side: red
+    label: The pump obeys
+    text: Now something moves in the real world.
+    evidence: Speed changes without a reason
+  - from: 5
+    to: 2
+    side: blue
+    label: Only one way in
+    text: "Everything passes the zone in between, and a person opens it for a limited time."
+    evidence: Session with name and end
+  - from: 5
+    to: 4
+    side: blue
+    label: "A safety that isn't on the network"
+    text: "A simple valve opens when the pressure is too high, whatever the computer says."
+    evidence: Pressure stays within limits

@@ -1,0 +1,22 @@
+title: IoT and OT tester
+side: red
+about: Tests devices and plants, with the safety of people first.
+core:
+  - rules-of-engagement
+  - iot-security
+  - ot-and-industrial-security
+  - scanning-responsibly
+advanced:
+  - firmware-security
+  - hardware-trust
+  - bluetooth-and-radio
+  - wireless-assessment
+  - medical-device-security
+  - handling-evidence
+skills:
+  - Ask the people who run a plant before touching anything
+  - Listen to a network instead of scanning it
+  - Know which test needs a lab
+  - Explain a weakness together with its effect on people
+project: "Examine a cheap device of your own: its network traffic, its updates and its settings. Then write to the maker."
+portfolio: The report about the device, the letter to the maker, and a list of what you would only do in a lab.

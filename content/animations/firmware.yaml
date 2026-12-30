@@ -1,0 +1,49 @@
+title: Below the operating system
+actors:
+  - icon: chip
+    name: First program
+  - icon: gear
+    name: Firmware
+  - icon: laptop
+    name: Operating system
+  - icon: skull
+    name: Attacker
+  - icon: shield
+    name: Signature
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: Who comes next?
+    text: "A small, unchangeable program starts and checks the next one."
+    evidence: Signature is right
+  - from: 1
+    to: 2
+    side: neutral
+    label: And the next
+    text: Each step checks the one after it before it hands over.
+    evidence: Chain without a gap
+  - from: 3
+    to: 1
+    side: red
+    label: Change the middle
+    text: "With administrator rights and an old firmware, something foreign is written there."
+    evidence: New version of the firmware
+  - from: 1
+    to: 2
+    side: red
+    label: Start before everyone
+    text: It runs before the operating system and all protection.
+    evidence: Nothing on the disk
+  - from: 2
+    to: 2
+    side: red
+    label: Install it new
+    text: "The disk is empty, and the attacker is still there."
+    evidence: The same signs come back
+  - from: 0
+    to: 1
+    side: blue
+    label: No fitting signature
+    text: "With an unbroken chain, the start stops here."
+    evidence: "Start refused, and reported"

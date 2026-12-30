@@ -1,0 +1,49 @@
+title: The life of a key
+actors:
+  - icon: gear
+    name: Key service
+  - icon: key
+    name: Key
+  - icon: server
+    name: Application
+  - icon: skull
+    name: Attacker
+  - icon: document
+    name: Key list
+steps:
+  - from: 0
+    to: 1
+    side: blue
+    label: Create it well
+    text: A good source of random numbers makes the key inside the service.
+    evidence: "Owner, purpose and end date"
+  - from: 2
+    to: 0
+    side: neutral
+    label: Please decrypt this
+    text: The application asks the service and never sees the key itself.
+    evidence: "Who used which key, and when"
+  - from: 1
+    to: 4
+    side: blue
+    label: Know where it is
+    text: Every key stands in a list with its owner and its use.
+    evidence: Entry in the list
+  - from: 0
+    to: 1
+    side: blue
+    label: Change it
+    text: A new version takes over. Old data stays readable with the old one.
+    evidence: New version in use
+  - from: 3
+    to: 2
+    side: red
+    label: Look for a key in a file
+    text: "The attacker finds no key in the code, only the name of one."
+    evidence: Search in configuration files
+  - from: 0
+    to: 1
+    side: blue
+    label: Destroy it
+    text: "When nothing needs it any more, the key is deleted for good."
+    evidence: Date and person

@@ -1,0 +1,49 @@
+title: A server that fetches anything
+actors:
+  - icon: skull
+    name: Attacker
+  - icon: server
+    name: Web application
+  - icon: cloud
+    name: Internet
+  - icon: key
+    name: Cloud metadata
+  - icon: server
+    name: Internal page
+steps:
+  - from: 1
+    to: 2
+    side: neutral
+    label: Show me a preview
+    text: The application loads a picture from an address that the user gives.
+    evidence: Outgoing request
+  - from: 0
+    to: 1
+    side: red
+    label: Fetch this one instead
+    text: The address points to a place that only the server can reach.
+    evidence: Internal address in the input
+  - from: 1
+    to: 4
+    side: red
+    label: The server obeys
+    text: "It stands inside the network, so nothing stops it."
+    evidence: Request from the web server to the inside
+  - from: 1
+    to: 3
+    side: red
+    label: And the keys
+    text: "On cloud machines, one address answers with credentials for the machine."
+    evidence: Call to 169.254.169.254
+  - from: 1
+    to: 1
+    side: blue
+    label: Only known targets
+    text: "The application compares the target with a list, after looking up its address."
+    evidence: Refused target
+  - from: 3
+    to: 1
+    side: blue
+    label: Ask properly
+    text: "The newer metadata service wants a token first, which a simple fetch can't get."
+    evidence: Request without a token

@@ -1,0 +1,43 @@
+title: A story that opens the door
+actors:
+  - icon: skull
+    name: Tester
+  - icon: document
+    name: Rules
+  - icon: user
+    name: Reception
+  - icon: factory
+    name: Building
+  - icon: shield
+    name: Security
+steps:
+  - from: 0
+    to: 1
+    side: blue
+    label: What do we never say?
+    text: "No accidents, no illness, no threat to anyone's job."
+    evidence: List of forbidden stories
+  - from: 0
+    to: 2
+    side: red
+    label: "\"I'm here because of the printer\""
+    text: "A folder, a friendly face, a name from the internet."
+    evidence: Visitor without an appointment
+  - from: 2
+    to: 3
+    side: red
+    label: People are helpful
+    text: "That is a good quality, and it opens the door."
+    evidence: Visitor without a badge inside
+  - from: 2
+    to: 4
+    side: blue
+    label: "\"May I call someone?\""
+    text: "One friendly question, and the story ends."
+    evidence: "Call, visitor waits"
+  - from: 4
+    to: 2
+    side: blue
+    label: "\"You did that well\""
+    text: "Praise on the same day, in front of others."
+    evidence: "Thanks, without a name in the report"

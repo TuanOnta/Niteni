@@ -1,0 +1,47 @@
+title: Permission before testing
+actors:
+  - icon: user
+    name: Tester
+  - icon: user
+    name: System owner
+  - icon: document
+    name: Written approval
+  - icon: server
+    name: Target
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: Propose the test
+    text: State the goal, methods, dates and possible effects.
+    evidence: Test plan
+  - from: 1
+    to: 2
+    side: blue
+    label: Approve the scope
+    text: The person who approves must have the authority to do so.
+    evidence: Name, date, systems, limits
+  - from: 0
+    to: 3
+    side: neutral
+    label: Test inside the scope
+    text: If it is not on the list, it is not allowed.
+    evidence: Activity log with times
+  - from: 0
+    to: 3
+    side: red
+    label: Finds a path outside
+    text: Access is not permission. Stop at the boundary.
+    evidence: Note where you stopped
+  - from: 0
+    to: 1
+    side: blue
+    label: Ask first
+    text: Only a new written approval extends the scope.
+    evidence: Updated approval
+  - from: 0
+    to: 1
+    side: blue
+    label: Report and clean up
+    text: Remove test accounts and files, then hand over results.
+    evidence: Cleanup list

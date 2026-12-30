@@ -1,0 +1,43 @@
+title: A map before the first packet
+actors:
+  - icon: skull
+    name: Mapper
+  - icon: cloud
+    name: Public registers
+  - icon: document
+    name: List
+  - icon: server
+    name: Forgotten server
+  - icon: shield
+    name: Owner
+steps:
+  - from: 0
+    to: 1
+    side: red
+    label: Who is called what?
+    text: "Names of servers stand in DNS, and in the public list of all certificates."
+    evidence: Nothing at your side
+  - from: 1
+    to: 2
+    side: red
+    label: Forty names
+    text: "\"test-old\" and \"vpn2\" sound interesting."
+    evidence: List with sources
+  - from: 2
+    to: 4
+    side: blue
+    label: Does this really belong to us?
+    text: Three addresses belong to somebody else by now.
+    evidence: Confirmed list
+  - from: 0
+    to: 3
+    side: red
+    label: Knock carefully
+    text: "Only now, and only at confirmed addresses."
+    evidence: First packets
+  - from: 4
+    to: 3
+    side: blue
+    label: Nobody knew about it
+    text: "The server was made for a trade fair, four years ago."
+    evidence: "Owner found, server turned off"

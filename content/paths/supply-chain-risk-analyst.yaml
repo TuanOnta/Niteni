@@ -1,0 +1,22 @@
+title: Supply chain risk analyst
+side: build
+about: Knows whom the company depends on, and what happens when one of them fails.
+core:
+  - third-party-risk
+  - third-party-access
+  - software-supply-chain
+  - asset-inventory
+advanced:
+  - saas-permissions
+  - standards-compared
+  - laws-by-country
+  - continuity-and-recovery
+  - audit-and-evidence
+  - cyber-insurance
+skills:
+  - Sort suppliers by the harm they could cause
+  - Ask questions that can be answered with proof
+  - Find the place on which several suppliers depend
+  - Plan the end of a contract at its beginning
+project: Sort the suppliers of a made-up company, look closely at three of them, and plan a week without the most important one.
+portfolio: The sorted list, the questions with their answers, and the plan for that week.

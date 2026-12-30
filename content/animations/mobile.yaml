@@ -1,0 +1,49 @@
+title: What a phone app gives away
+actors:
+  - icon: phone
+    name: App on a phone
+  - icon: skull
+    name: Attacker with the app
+  - icon: server
+    name: API
+  - icon: database
+    name: Storage on the phone
+  - icon: shield
+    name: Developer
+steps:
+  - from: 1
+    to: 0
+    side: red
+    label: Take it apart
+    text: "Everyone can download the app and look inside: addresses, keys, hidden functions."
+    evidence: Nothing at your side
+  - from: 1
+    to: 3
+    side: red
+    label: What does it store?
+    text: "On a phone they control, attackers read the files that the app writes."
+    evidence: Tokens in plain files
+  - from: 1
+    to: 2
+    side: red
+    label: Talk to the API directly
+    text: "Without the app, and without any check that only exists in it."
+    evidence: Requests without the app
+  - from: 4
+    to: 3
+    side: blue
+    label: Use the safe place
+    text: "Tokens belong into the key store of the system, bound to the device."
+    evidence: Key in secure hardware
+  - from: 4
+    to: 2
+    side: blue
+    label: Trust only the server
+    text: Every rule is checked there again.
+    evidence: Refused calls
+  - from: 0
+    to: 2
+    side: blue
+    label: Check who answers
+    text: "The app refuses a server that can't prove itself."
+    evidence: Broken connection

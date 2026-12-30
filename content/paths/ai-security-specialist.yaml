@@ -1,0 +1,22 @@
+title: AI security specialist
+side: build
+about: Builds and protects apps that use artificial intelligence.
+core:
+  - how-ai-apps-work
+  - prompt-injection
+  - agent-permissions
+  - threat-modelling
+advanced:
+  - data-poisoning-and-model-theft
+  - ai-governance
+  - ai-in-the-soc
+  - secrets-management
+  - software-supply-chain
+  - privacy-and-data-protection
+skills:
+  - Say which part of an AI app may be trusted, and how far
+  - Put every rule outside of the model
+  - Decide when a human has to agree
+  - Keep a list of AI uses that is honest
+project: Design an assistant for a made-up company that reads mail and a calendar, and that does no harm when an injection succeeds.
+portfolio: The drawing with its borders of trust, the list of rights, and five tests with their results.

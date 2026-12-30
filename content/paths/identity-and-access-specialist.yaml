@@ -1,0 +1,22 @@
+title: Identity and access specialist
+side: build
+about: Makes sure the right people have the right access.
+core:
+  - access-governance
+  - privileged-access
+  - single-sign-on
+  - passkeys
+advanced:
+  - active-directory-security
+  - machine-identities
+  - saas-permissions
+  - cloud-identity
+  - api-and-oauth-security
+  - audit-and-evidence
+skills:
+  - Explain who can do what, and why
+  - Remove access on the day someone leaves
+  - Replace permanent administrator rights with short ones
+  - Choose sign-in methods that can't be phished
+project: Design joiner, mover and leaver steps with an access review.
+portfolio: The design of the steps, the result of one access review, and what was removed.

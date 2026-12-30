@@ -1,0 +1,49 @@
+title: "A picture that isn't one"
+actors:
+  - icon: skull
+    name: Attacker
+  - icon: server
+    name: Upload form
+  - icon: database
+    name: Storage
+  - icon: server
+    name: Web server
+  - icon: shield
+    name: Checks
+steps:
+  - from: 0
+    to: 1
+    side: red
+    label: "Send \"photo.php\""
+    text: "The form expects a picture. It only looks at the name, or at nothing."
+    evidence: Unusual file name
+  - from: 1
+    to: 2
+    side: red
+    label: Saved where pages live
+    text: The file lands in a folder from which the web server runs programs.
+    evidence: New file in the web folder
+  - from: 0
+    to: 3
+    side: red
+    label: Open it
+    text: The server runs the file instead of showing it. The attacker has a remote control.
+    evidence: "Request for a new, unknown page"
+  - from: 4
+    to: 1
+    side: blue
+    label: What is it really?
+    text: "The server looks at the content, not at the name, and makes the picture new."
+    evidence: Refused type
+  - from: 1
+    to: 2
+    side: blue
+    label: "New name, other place"
+    text: "Files get a random name, and rest where nothing is ever run."
+    evidence: Stored outside of the web folder
+  - from: 3
+    to: 0
+    side: blue
+    label: Only as a download
+    text: "Files come from another domain, with a fixed type."
+    evidence: Safe headers

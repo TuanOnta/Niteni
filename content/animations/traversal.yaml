@@ -1,0 +1,49 @@
+title: Two dots and a line
+actors:
+  - icon: user
+    name: Visitor
+  - icon: server
+    name: Web server
+  - icon: document
+    name: Folder for downloads
+  - icon: database
+    name: Rest of the disk
+  - icon: shield
+    name: Check
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: "Give me \"manual.pdf\""
+    text: The name goes from the address straight to the disk.
+    evidence: Request with a file name
+  - from: 1
+    to: 2
+    side: neutral
+    label: Found it
+    text: The folder and the name are put together.
+    evidence: One file read
+  - from: 0
+    to: 1
+    side: red
+    label: "Give me \"one folder up\""
+    text: "In a path, two dots mean: go back one step."
+    evidence: Request with dots
+  - from: 1
+    to: 3
+    side: red
+    label: It leaves the room
+    text: Now the server reads something that was never meant to be shown.
+    evidence: File outside of the folder
+  - from: 4
+    to: 1
+    side: blue
+    label: Work out the real path first
+    text: "Then compare: is it still inside the folder?"
+    evidence: Refused request
+  - from: 4
+    to: 2
+    side: blue
+    label: "Better: no names at all"
+    text: The visitor asks for number 17. Only the server knows which file that is.
+    evidence: Number instead of a name

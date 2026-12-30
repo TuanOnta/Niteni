@@ -1,0 +1,43 @@
+title: Four books on one table
+actors:
+  - icon: document
+    name: Four standards
+  - icon: shield
+    name: You
+  - icon: database
+    name: One list
+  - icon: gear
+    name: Your controls
+  - icon: user
+    name: Customer
+steps:
+  - from: 4
+    to: 1
+    side: neutral
+    label: "\"Do you have a certificate?\""
+    text: Another customer sends a questionnaire with 180 questions.
+    evidence: Two lists with the same questions
+  - from: 1
+    to: 0
+    side: blue
+    label: Lay them side by side
+    text: "All of them ask: who has access, and how do you know?"
+    evidence: "Same question, four numbers"
+  - from: 0
+    to: 2
+    side: blue
+    label: Write it once
+    text: "One control, with the numbers of all four next to it."
+    evidence: List with references
+  - from: 2
+    to: 3
+    side: blue
+    label: Prove it once
+    text: "One screenshot, one report, one date."
+    evidence: Evidence used four times
+  - from: 1
+    to: 4
+    side: blue
+    label: Answer in an hour
+    text: "The answers come from the list, and they are true."
+    evidence: Finished questionnaire

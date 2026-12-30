@@ -1,0 +1,49 @@
+title: The key you gave away
+actors:
+  - icon: factory
+    name: Supplier
+  - icon: key
+    name: Remote access
+  - icon: server
+    name: Your network
+  - icon: skull
+    name: Attacker
+  - icon: shield
+    name: You
+steps:
+  - from: 4
+    to: 0
+    side: neutral
+    label: A helpful contract
+    text: "The supplier maintains the heating, from afar."
+    evidence: Account for a company
+  - from: 0
+    to: 1
+    side: neutral
+    label: One account for ten people
+    text: "The password is in a list, because all of them need it."
+    evidence: Shared account
+  - from: 3
+    to: 0
+    side: red
+    label: Attack the small one
+    text: "The supplier has no security team, and many customers."
+    evidence: Nothing at your side
+  - from: 3
+    to: 1
+    side: red
+    label: Come in with their key
+    text: The sign-in looks like every Tuesday.
+    evidence: "Known account, unusual time"
+  - from: 4
+    to: 1
+    side: blue
+    label: Only when needed
+    text: "You open the access for one job, for one named person."
+    evidence: "Session with name, start and end"
+  - from: 4
+    to: 2
+    side: blue
+    label: Only to the heating
+    text: "From there, no way leads to the files."
+    evidence: Refused connection

@@ -1,0 +1,47 @@
+title: From an event to an alert
+actors:
+  - icon: laptop
+    name: Endpoint
+  - icon: server
+    name: Collector
+  - icon: database
+    name: SIEM
+  - icon: shield
+    name: Analyst
+steps:
+  - from: 0
+    to: 0
+    side: neutral
+    label: Something happens
+    text: A process starts and the system writes an event.
+    evidence: Raw event
+  - from: 0
+    to: 1
+    side: neutral
+    label: Forward
+    text: An agent sends it on. If the agent stops, blue goes blind.
+    evidence: Agent heartbeat
+  - from: 1
+    to: 2
+    side: neutral
+    label: Parse and normalise
+    text: Fields get common names, so user means the same in every source.
+    evidence: user, host, process, time
+  - from: 2
+    to: 2
+    side: blue
+    label: Rule matches
+    text: A detection rule compares events with a known pattern.
+    evidence: Rule ID and matched fields
+  - from: 2
+    to: 3
+    side: blue
+    label: Alert with context
+    text: A useful alert says who, where, what and why it matters.
+    evidence: Severity, asset owner, technique
+  - from: 3
+    to: 2
+    side: blue
+    label: Feedback
+    text: True or false, the verdict improves the rule.
+    evidence: Verdict and tuning note

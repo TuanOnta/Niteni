@@ -1,0 +1,49 @@
+title: A phone is locked again quickly
+actors:
+  - icon: phone
+    name: Phone
+  - icon: radio
+    name: Mobile network
+  - icon: shield
+    name: Investigator
+  - icon: key
+    name: Lock
+  - icon: document
+    name: What can be read
+steps:
+  - from: 1
+    to: 0
+    side: red
+    label: A command from afar
+    text: "As long as it is connected, somebody can delete it from anywhere."
+    evidence: Deleted within seconds
+  - from: 2
+    to: 0
+    side: blue
+    label: Cut the connection
+    text: Flight mode or a bag that lets no waves through.
+    evidence: "No network, with the time"
+  - from: 2
+    to: 0
+    side: blue
+    label: Keep it charged
+    text: "If the battery dies, the phone locks itself completely."
+    evidence: Cable connected
+  - from: 3
+    to: 4
+    side: neutral
+    label: After the first unlock
+    text: "Since the phone was unlocked once today, more of its keys are in use."
+    evidence: More can be read
+  - from: 0
+    to: 3
+    side: neutral
+    label: After a restart
+    text: Nearly everything stays closed until someone enters the code.
+    evidence: Little can be read
+  - from: 2
+    to: 4
+    side: blue
+    label: Only what is allowed
+    text: Consent or an order says what may be looked at.
+    evidence: Signed permission

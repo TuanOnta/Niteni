@@ -1,0 +1,49 @@
+title: An access review that works
+actors:
+  - icon: user
+    name: Manager
+  - icon: document
+    name: Short list
+  - icon: gear
+    name: Identity system
+  - icon: user
+    name: Former project member
+  - icon: shield
+    name: Security
+steps:
+  - from: 2
+    to: 1
+    side: blue
+    label: Only what matters
+    text: "The system lists people with sensitive rights, not everything about everyone."
+    evidence: List with last use
+  - from: 1
+    to: 0
+    side: neutral
+    label: Three answers
+    text: "Keep, remove or ask. Each line says what the right allows, in plain words."
+    evidence: Name and date of the answer
+  - from: 3
+    to: 3
+    side: red
+    label: An old right
+    text: Someone changed teams a year ago and can still read the salaries.
+    evidence: Not used for 11 months
+  - from: 0
+    to: 2
+    side: blue
+    label: Remove
+    text: The answer takes the right away without a second ticket.
+    evidence: Change with a reason
+  - from: 2
+    to: 4
+    side: blue
+    label: Show the odd ones
+    text: Rights that one person has and nobody else in the team.
+    evidence: Unusual combinations
+  - from: 4
+    to: 2
+    side: blue
+    label: Give it an end
+    text: "Next time, project rights end by themselves."
+    evidence: End date from the start

@@ -1,0 +1,43 @@
+title: The envelope tells enough
+actors:
+  - icon: laptop
+    name: Computer
+  - icon: server
+    name: Foreign server
+  - icon: database
+    name: Recorder
+  - icon: shield
+    name: Investigator
+  - icon: gear
+    name: Names and flows
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: An encrypted talk
+    text: Nobody on the way can read the content.
+    evidence: TLS connection
+  - from: 2
+    to: 2
+    side: blue
+    label: Keep the envelope
+    text: "Who, with whom, when, how long, and how much in each direction."
+    evidence: One line for each connection
+  - from: 4
+    to: 3
+    side: blue
+    label: A name before the talk
+    text: "Before the connection, the computer asked for a name that is three days old."
+    evidence: Question in DNS
+  - from: 0
+    to: 1
+    side: red
+    label: Always the same step
+    text: "Every 300 seconds, the same small amount goes out."
+    evidence: A regular rhythm
+  - from: 0
+    to: 1
+    side: red
+    label: Then one large amount
+    text: "On Saturday, 4 GB go out, and almost nothing comes back."
+    evidence: Upload far above normal

@@ -1,0 +1,49 @@
+title: A number that changes something
+actors:
+  - icon: database
+    name: Data
+  - icon: shield
+    name: Security
+  - icon: document
+    name: One page
+  - icon: user
+    name: Management
+  - icon: gear
+    name: Decision
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: 4.2 million blocked
+    text: It looks good and means nothing.
+    evidence: Number without a consequence
+  - from: 1
+    to: 0
+    side: blue
+    label: Ask the other way round
+    text: "\"Which decision do we need, and what must they know for it?\""
+    evidence: One question
+  - from: 0
+    to: 1
+    side: blue
+    label: Then choose the number
+    text: "\"11 of our 14 important systems were restored this year.\""
+    evidence: Number with a target
+  - from: 1
+    to: 2
+    side: blue
+    label: Three lines on one page
+    text: "Where we stand, what worries us, what we ask for."
+    evidence: Page with a date
+  - from: 2
+    to: 3
+    side: neutral
+    label: Two minutes to read
+    text: Then a real conversation begins.
+    evidence: Questions
+  - from: 3
+    to: 4
+    side: blue
+    label: "\"Do it by June\""
+    text: The page has led to a decision.
+    evidence: "Decision, name, date"

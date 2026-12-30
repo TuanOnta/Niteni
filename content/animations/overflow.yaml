@@ -1,0 +1,49 @@
+title: One letter too many
+actors:
+  - icon: user
+    name: Input
+  - icon: server
+    name: Program
+  - icon: chip
+    name: Memory
+  - icon: skull
+    name: Attacker
+  - icon: shield
+    name: Safe language
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: A name with 20 letters
+    text: The program reserved room for 32. Everything is fine.
+    evidence: Normal request
+  - from: 0
+    to: 1
+    side: red
+    label: A name with 200 letters
+    text: Nobody checks the length. The program copies all of it.
+    evidence: Very long input
+  - from: 1
+    to: 2
+    side: red
+    label: Over the edge
+    text: "The rest lands in the memory behind it, where other values live."
+    evidence: Crash report
+  - from: 3
+    to: 2
+    side: red
+    label: Choose what lands there
+    text: "With the right bytes, the program continues somewhere else."
+    evidence: Unusual process start
+  - from: 2
+    to: 1
+    side: blue
+    label: Notice and stop
+    text: Modern systems check a marker and end the program.
+    evidence: Program ended by protection
+  - from: 4
+    to: 1
+    side: blue
+    label: Never without asking
+    text: Some languages check every access. The mistake becomes an error message.
+    evidence: Error instead of a crash

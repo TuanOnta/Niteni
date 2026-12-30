@@ -1,0 +1,43 @@
+title: How far does the plumber get?
+actors:
+  - icon: factory
+    name: Supplier
+  - icon: key
+    name: Test account like theirs
+  - icon: server
+    name: Entry server
+  - icon: database
+    name: Everything else
+  - icon: shield
+    name: Owner
+steps:
+  - from: 4
+    to: 1
+    side: blue
+    label: Build the same key
+    text: "A test account gets exactly the rights of the supplier. The supplier isn't touched."
+    evidence: Account with an end date
+  - from: 1
+    to: 2
+    side: red
+    label: Sign in like every Tuesday
+    text: "It works from any country, at any hour, without a second factor."
+    evidence: "Sign-in at 23:10"
+  - from: 2
+    to: 3
+    side: red
+    label: And now look around
+    text: "From the entry server, 214 other machines can be reached."
+    evidence: Many connections from one server
+  - from: 4
+    to: 2
+    side: blue
+    label: Only this one door
+    text: "The supplier reaches the heating, and nothing behind it."
+    evidence: Refused connections
+  - from: 4
+    to: 1
+    side: blue
+    label: Open it when somebody calls
+    text: "One job, one hour, one named person."
+    evidence: Session with name and end

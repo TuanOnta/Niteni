@@ -1,0 +1,47 @@
+title: A leaked cloud key
+actors:
+  - icon: skull
+    name: Attacker
+  - icon: key
+    name: Access key
+  - icon: cloud
+    name: Cloud account
+  - icon: shield
+    name: Blue team
+steps:
+  - from: 1
+    to: 0
+    side: red
+    label: Key found in public
+    text: Long-lived keys work for anyone who holds them.
+    evidence: Provider or scanner notice
+  - from: 0
+    to: 2
+    side: red
+    label: Who am I?
+    text: The first calls often check what the key can do.
+    evidence: Identity call from a new address
+  - from: 0
+    to: 2
+    side: red
+    label: List and read storage
+    text: Broad permissions turn one key into a large loss.
+    evidence: Many list and read calls
+  - from: 2
+    to: 3
+    side: blue
+    label: Audit log alert
+    text: Cloud audit logs record the identity, action and source.
+    evidence: New country, new tool
+  - from: 3
+    to: 1
+    side: blue
+    label: Disable the key
+    text: Disable first, then review everything it did.
+    evidence: Key inactive
+  - from: 3
+    to: 2
+    side: blue
+    label: Use short-lived roles
+    text: Workloads get temporary credentials with only the needed rights.
+    evidence: Role session with expiry

@@ -1,0 +1,51 @@
+title: The voice of the boss
+actors:
+  - icon: skull
+    name: Fraudster
+  - icon: cloud
+    name: Videos of the boss
+  - icon: robot
+    name: Voice copy
+  - icon: phone
+    name: Call
+  - icon: user
+    name: Accountant
+  - icon: shield
+    name: Agreed way
+steps:
+  - from: 1
+    to: 0
+    side: neutral
+    label: Speeches are public
+    text: Interviews and videos give enough of the voice.
+    evidence: Nothing at your side
+  - from: 0
+    to: 2
+    side: red
+    label: Make a copy
+    text: A service needs less than a minute of it.
+    evidence: Nothing at your side
+  - from: 2
+    to: 3
+    side: red
+    label: "\"It's me, it's urgent\""
+    text: "The voice is right, and so are the names and the project."
+    evidence: Call from an unknown number
+  - from: 3
+    to: 4
+    side: red
+    label: "Today, and tell nobody"
+    text: "Authority, hurry and secrecy, as always."
+    evidence: Request to skip the usual way
+  - from: 4
+    to: 5
+    side: blue
+    label: "\"I'll call you back\""
+    text: "The number comes from the company's own list."
+    evidence: Call back to a known number
+  - from: 5
+    to: 4
+    side: blue
+    label: The boss knows nothing
+    text: "Nothing was paid, and everyone is warned."
+    evidence: Report within minutes

@@ -1,0 +1,47 @@
+title: A request to a Kubernetes cluster
+actors:
+  - icon: user
+    name: Engineer
+  - icon: gear
+    name: API server
+  - icon: shield
+    name: Admission policy
+  - icon: server
+    name: Node
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: Create this workload
+    text: Every change goes through the API server.
+    evidence: "Audit log: user and verb"
+  - from: 1
+    to: 1
+    side: blue
+    label: Who are you? May you?
+    text: Authentication comes first, then role-based permission.
+    evidence: Allowed or forbidden
+  - from: 1
+    to: 2
+    side: blue
+    label: Is it safe?
+    text: Policy can reject privileged containers or unknown images.
+    evidence: Policy name and decision
+  - from: 2
+    to: 1
+    side: blue
+    label: Accepted
+    text: The desired state is stored.
+    evidence: Object created
+  - from: 1
+    to: 3
+    side: neutral
+    label: Run it
+    text: A node pulls the image and starts the container.
+    evidence: Image digest and node
+  - from: 3
+    to: 3
+    side: blue
+    label: Watch it run
+    text: Look for new shells, odd processes and unexpected connections.
+    evidence: Runtime alert

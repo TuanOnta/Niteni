@@ -1,0 +1,49 @@
+title: "One request, many questions"
+actors:
+  - icon: user
+    name: Tester
+  - icon: laptop
+    name: Browser with proxy
+  - icon: server
+    name: Application
+  - icon: document
+    name: Notes
+  - icon: shield
+    name: Owner
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: Use it like a customer
+    text: "First walk through every function once, and let the proxy record it."
+    evidence: Map of pages and requests
+  - from: 1
+    to: 1
+    side: red
+    label: Change one thing
+    text: "Then repeat a request with one part changed: a number, a role, a missing cookie."
+    evidence: Two answers to compare
+  - from: 1
+    to: 2
+    side: red
+    label: Send it
+    text: The browser would never send this. The server has to deal with it anyway.
+    evidence: Unusual request in the log
+  - from: 2
+    to: 1
+    side: neutral
+    label: What came back?
+    text: "Status, size and text show whether the server noticed."
+    evidence: Difference in the answer
+  - from: 0
+    to: 3
+    side: neutral
+    label: Write it down
+    text: "What was tried, what came back, and at what time. Also when nothing was found."
+    evidence: Notes with times
+  - from: 3
+    to: 4
+    side: blue
+    label: Tell the owner
+    text: "Serious things are told the same day, not in the report."
+    evidence: First message

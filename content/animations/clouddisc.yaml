@@ -1,0 +1,43 @@
+title: Look around with a small key
+actors:
+  - icon: key
+    name: Read-only key
+  - icon: cloud
+    name: Cloud account
+  - icon: skull
+    name: Attacker
+  - icon: document
+    name: Overview
+  - icon: shield
+    name: Defender
+steps:
+  - from: 0
+    to: 1
+    side: red
+    label: Who am I?
+    text: The first question of anyone with a foreign key.
+    evidence: "One call: identity"
+  - from: 2
+    to: 1
+    side: red
+    label: What is there?
+    text: "Machines, storage, functions, users: list after list, within a minute."
+    evidence: "300 calls, many refused"
+  - from: 1
+    to: 2
+    side: red
+    label: And what may I do?
+    text: The refused calls draw a map of the rights.
+    evidence: "Many \"not allowed\" in a row"
+  - from: 2
+    to: 3
+    side: red
+    label: Three interesting things
+    text: "A storage named \"backup\", an old key, a machine with a powerful role."
+    evidence: Targeted calls
+  - from: 1
+    to: 4
+    side: blue
+    label: A pattern that nobody else has
+    text: "Normal programs always ask for the same things, and never for everything."
+    evidence: "Alert: many different lists"

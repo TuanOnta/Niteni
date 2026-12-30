@@ -1,0 +1,49 @@
+title: A click you never made
+actors:
+  - icon: user
+    name: You
+  - icon: laptop
+    name: Your browser
+  - icon: skull
+    name: Bad page
+  - icon: server
+    name: Your bank
+  - icon: shield
+    name: Check
+steps:
+  - from: 0
+    to: 3
+    side: neutral
+    label: Sign in at the bank
+    text: The browser keeps a cookie for the bank.
+    evidence: Session cookie
+  - from: 0
+    to: 2
+    side: neutral
+    label: Open another page
+    text: "In another tab, you read something harmless."
+    evidence: Nothing at the bank
+  - from: 2
+    to: 1
+    side: red
+    label: Send this form
+    text: The page contains a hidden form that points to the bank.
+    evidence: Request from a foreign page
+  - from: 1
+    to: 3
+    side: red
+    label: The browser adds the cookie
+    text: The bank sees your valid session and believes that it was you.
+    evidence: "Valid session, foreign origin"
+  - from: 4
+    to: 3
+    side: blue
+    label: Where does it come from?
+    text: The bank compares the origin and asks for a secret value that only its own page knows.
+    evidence: Refused request
+  - from: 1
+    to: 3
+    side: blue
+    label: No cookie for strangers
+    text: "With SameSite, the browser doesn't even send the cookie along."
+    evidence: Request without a session

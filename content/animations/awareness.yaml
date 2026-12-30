@@ -1,0 +1,43 @@
+title: From knowing to doing
+actors:
+  - icon: shield
+    name: Security team
+  - icon: user
+    name: Colleagues
+  - icon: mail
+    name: Strange mail
+  - icon: gear
+    name: Report button
+  - icon: database
+    name: Numbers
+steps:
+  - from: 0
+    to: 1
+    side: blue
+    label: One thing at a time
+    text: "\"If something feels strange, press this button.\" That is all for this quarter."
+    evidence: "One sentence, everywhere the same"
+  - from: 2
+    to: 1
+    side: red
+    label: A strange mail arrives
+    text: It looks almost right.
+    evidence: Mail with a foreign link
+  - from: 1
+    to: 3
+    side: blue
+    label: One press
+    text: "No form, and no fear of looking silly."
+    evidence: Report after four minutes
+  - from: 0
+    to: 1
+    side: blue
+    label: An answer the same day
+    text: "\"Good eye. It was real. Thanks to you, 40 others didn't get it.\""
+    evidence: Answer to each report
+  - from: 3
+    to: 4
+    side: blue
+    label: Count the right thing
+    text: "How many report, and how quickly? Not only: how many click?"
+    evidence: 34 percent after ten minutes

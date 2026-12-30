@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- An invented scan in the format of nmap 7.95. The addresses are reserved for documentation. -->
+<nmaprun scanner="nmap" args="nmap -sS -sV -&#45;script ssl-enum-ciphers -p 1-9000 -oX second.xml 192.0.2.4-8" start="1797904800" startstr="shortened" version="7.95" xmloutputversion="1.05">
+<scaninfo type="syn" protocol="tcp" numservices="9000" services="1-9000"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<host starttime="1764554400" endtime="1764554650"><status state="up" reason="syn-ack" reason_ttl="64"/>
+<address addr="192.0.2.4" addrtype="ipv4"/>
+<address addr="00:53:00:AA:BB:CC" addrtype="mac" vendor="Example &amp; Sons"/>
+<hostnames>
+<hostname name="web01.example.test" type="PTR"/>
+</hostnames>
+<ports><extraports state="closed" count="990">
+<extrareasons reason="reset" count="990"/>
+</extraports>
+<port protocol="tcp" portid="22"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ssh" product="OpenSSH" version="9.6p1" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="443"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="http" product="nginx" version="1.26.2" tunnel="ssl" method="probed" conf="10"/><script id="ssl-enum-ciphers" output="&#xa;  shortened for this sample&#xa;"><table key="TLSv1.2">
+<table key="ciphers">
+<table>
+<elem key="kex_info">secp256r1</elem>
+<elem key="name">TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</elem>
+<elem key="strength">A</elem>
+</table>
+</table>
+<table key="compressors">
+<elem>NULL</elem>
+</table>
+<elem key="cipher preference">server</elem>
+</table>
+<table key="TLSv1.3">
+<table key="ciphers">
+<table>
+<elem key="kex_info">secp256r1</elem>
+<elem key="name">TLS_AKE_WITH_AES_256_GCM_SHA384</elem>
+<elem key="strength">A</elem>
+</table>
+</table>
+<table key="compressors">
+<elem>NULL</elem>
+</table>
+<elem key="cipher preference">server</elem>
+</table>
+<elem key="least strength">A</elem>
+</script></port>
+<port protocol="tcp" portid="8080"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="http-proxy" method="table" conf="10"/></port>
+</ports>
+<times srtt="412" rttvar="133" to="100000"/>
+</host>
+<host starttime="1764554400" endtime="1764554650"><status state="up" reason="syn-ack" reason_ttl="64"/>
+<address addr="192.0.2.5" addrtype="ipv4"/>
+<address addr="00:53:00:AA:BB:CC" addrtype="mac" vendor="Example &amp; Sons"/>
+<hostnames>
+<hostname name="db01.example.test" type="PTR"/>
+</hostnames>
+<ports><extraports state="closed" count="990">
+<extrareasons reason="reset" count="990"/>
+</extraports>
+<port protocol="tcp" portid="22"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ssh" product="OpenSSH" version="9.6p1" method="probed" conf="10"/></port>
+</ports>
+<times srtt="412" rttvar="133" to="100000"/>
+</host>
+<host starttime="1764554400" endtime="1764554650"><status state="up" reason="syn-ack" reason_ttl="64"/>
+<address addr="192.0.2.7" addrtype="ipv4"/>
+<address addr="00:53:00:AA:BB:CC" addrtype="mac" vendor="Example &amp; Sons"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="closed" count="990">
+<extrareasons reason="reset" count="990"/>
+</extraports>
+<port protocol="tcp" portid="445"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="microsoft-ds" method="table" conf="10"/></port>
+</ports>
+<times srtt="412" rttvar="133" to="100000"/>
+</host>
+<host starttime="1764554400" endtime="1764554650"><status state="up" reason="syn-ack" reason_ttl="64"/>
+<address addr="192.0.2.8" addrtype="ipv4"/>
+<address addr="00:53:00:AA:BB:CC" addrtype="mac" vendor="Example &amp; Sons"/>
+<hostnames>
+<hostname name="new01.example.test" type="PTR"/>
+</hostnames>
+<ports><extraports state="closed" count="990">
+<extrareasons reason="reset" count="990"/>
+</extraports>
+<port protocol="tcp" portid="22"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ssh" product="OpenSSH" version="9.6p1" method="probed" conf="10"/></port>
+</ports>
+<times srtt="412" rttvar="133" to="100000"/>
+</host>
+<runstats><finished time="1797904980" timestr="shortened" summary="Nmap done; 5 IP addresses (4 hosts up)" elapsed="250.11" exit="success"/><hosts up="4" down="1" total="5"/>
+</runstats>
+</nmaprun>

@@ -1,0 +1,45 @@
+title: How a website remembers you
+actors:
+  - icon: user
+    name: You
+  - icon: server
+    name: Website
+  - icon: database
+    name: Session store
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: Name and password
+    text: You sign in once, over HTTPS.
+    evidence: "Sign-in log: account, address, result"
+  - from: 1
+    to: 2
+    side: neutral
+    label: Save session
+    text: The site creates a random session ID and stores who it belongs to.
+    evidence: Session created
+  - from: 1
+    to: 0
+    side: neutral
+    label: Set-Cookie
+    text: The browser keeps the ID. HttpOnly, Secure and SameSite limit how it can be stolen or misused.
+    evidence: Cookie flags to verify in a review
+  - from: 0
+    to: 1
+    side: neutral
+    label: Request with cookie
+    text: Each request carries the cookie, so the password is not sent again.
+    evidence: Request log with account
+  - from: 1
+    to: 2
+    side: blue
+    label: Who is this, and may they?
+    text: The site must check identity and permission every time.
+    evidence: Access denied events
+  - from: 0
+    to: 1
+    side: blue
+    label: Sign out
+    text: The server must delete the session, not only the cookie.
+    evidence: Old session ID is rejected

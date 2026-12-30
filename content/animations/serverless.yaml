@@ -1,0 +1,49 @@
+title: A function that lives for a second
+actors:
+  - icon: cloud
+    name: Event
+  - icon: gear
+    name: Function
+  - icon: key
+    name: Role
+  - icon: database
+    name: Storage
+  - icon: skull
+    name: Attacker
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: Something happened
+    text: "A file arrives, a request comes in, a timer rings. The platform starts the function."
+    evidence: Start with an event number
+  - from: 1
+    to: 2
+    side: neutral
+    label: Take the role
+    text: The function gets the rights of its role for this moment.
+    evidence: Role of the function
+  - from: 1
+    to: 3
+    side: neutral
+    label: Do one thing
+    text: "It reads the file, makes a small picture and is gone."
+    evidence: "One read, one write"
+  - from: 4
+    to: 0
+    side: red
+    label: Send a strange event
+    text: Events are input too. A file name can contain a command.
+    evidence: Unusual event content
+  - from: 2
+    to: 3
+    side: red
+    label: The role may do too much
+    text: "If the function may read everything, so may whoever controls it."
+    evidence: Reads outside of its task
+  - from: 2
+    to: 2
+    side: blue
+    label: One role for each function
+    text: It may read one folder and write one other.
+    evidence: Refused calls

@@ -1,0 +1,24 @@
+title: Cloud security engineer
+side: build
+about: Protects cloud accounts, data and workloads.
+core:
+  - cloud-identity
+  - cloud-networking
+  - cloud-storage-and-encryption
+  - cloud-monitoring
+  - secrets-management
+  - containers-and-kubernetes
+advanced:
+  - infrastructure-as-code
+  - cloud-posture-management
+  - runtime-protection
+  - serverless
+  - security-in-ci-cd
+  - cloud-incidents
+skills:
+  - Read a policy and say what it really allows
+  - Find out why something can be reached from the internet
+  - Turn on the logs that an investigation will need
+  - Write the safe setup as code
+project: Secure a small lab account and prove that three risky actions create alerts.
+portfolio: The code of the lab account, a drawing of its network, and the three alerts with their logs.

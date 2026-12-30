@@ -1,0 +1,43 @@
+title: "Enough, and not more"
+actors:
+  - icon: skull
+    name: Red
+  - icon: database
+    name: Customer data
+  - icon: document
+    name: Proof
+  - icon: key
+    name: Locked store
+  - icon: shield
+    name: Owner
+steps:
+  - from: 0
+    to: 1
+    side: red
+    label: The door is open
+    text: "The test account can read 80,000 customers."
+    evidence: Successful read
+  - from: 0
+    to: 1
+    side: blue
+    label: "Count, don't copy"
+    text: "\"80,412 rows, columns: name, address, bank account.\""
+    evidence: Number and structure
+  - from: 0
+    to: 2
+    side: blue
+    label: "One picture, covered"
+    text: "One row as an example, with black bars over names."
+    evidence: Picture with a time
+  - from: 2
+    to: 3
+    side: blue
+    label: Lock it away
+    text: "Encrypted, with a hash, and only for two people."
+    evidence: Entry with its hash
+  - from: 3
+    to: 4
+    side: blue
+    label: "Hand it over, then delete"
+    text: "After the report, the data is destroyed, and that is confirmed."
+    evidence: Confirmation with a date

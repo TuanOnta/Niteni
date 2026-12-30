@@ -1,0 +1,22 @@
+title: AI red teamer
+side: red
+about: Tests apps with language models before others do.
+core:
+  - how-ai-apps-work
+  - prompt-injection
+  - agent-permissions
+  - ai-red-teaming
+advanced:
+  - data-poisoning-and-model-theft
+  - threat-modelling
+  - api-and-oauth-security
+  - ai-governance
+  - rules-of-engagement
+  - handling-evidence
+skills:
+  - Draw an AI app with its sources and its tools
+  - Choose goals that would really hurt someone
+  - Give a rate instead of a yes or no
+  - Suggest repairs outside of the model
+project: Test a small assistant of your own with five goals and ten variations each, repair it, and test it again.
+portfolio: The table with the rates before and after, and the change that helped the most.

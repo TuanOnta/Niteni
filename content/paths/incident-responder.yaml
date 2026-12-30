@@ -1,0 +1,23 @@
+title: Incident responder
+side: blue
+about: Leads the work when something has gone wrong.
+core:
+  - alert-triage
+  - endpoint-investigation
+  - incident-response
+  - digital-evidence
+  - building-a-timeline
+advanced:
+  - ransomware-response
+  - business-email-compromise
+  - cloud-incidents
+  - memory-forensics
+  - crisis-communication
+  - continuity-and-recovery
+skills:
+  - Lead a call with calm, clear tasks
+  - Decide between watching and stopping
+  - Keep a timeline while things are happening
+  - Write a review that blames nobody and changes something
+project: Run a written ransomware tabletop and produce a timeline, decisions and a review.
+portfolio: The timeline, the log of decisions with their reasons, and the review with owners and dates.

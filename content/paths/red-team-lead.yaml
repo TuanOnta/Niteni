@@ -1,0 +1,22 @@
+title: Red team lead
+side: red
+about: Plans and leads tests that change something.
+core:
+  - planning-an-assessment
+  - rules-of-engagement
+  - threat-led-scenarios
+  - safe-red-team-operations
+  - deconfliction-and-emergency-stop
+advanced:
+  - adversary-emulation
+  - running-purple-team-exercises
+  - attack-path-story
+  - executive-debrief
+  - fix-workshop-and-retest
+skills:
+  - Turn a worry into a question that a test can answer
+  - Stop a test within five minutes
+  - Protect people, systems and your own team
+  - Bring a report down to one decision
+project: "Plan a complete test for a made-up company: question, rules, scenario, expectations, stop, and the talk with the management."
+portfolio: The plan, the rules of engagement, and the one page for the management.

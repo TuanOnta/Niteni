@@ -1,0 +1,43 @@
+title: Three drops in the well
+actors:
+  - icon: skull
+    name: Attacker
+  - icon: document
+    name: Learning texts
+  - icon: robot
+    name: Model
+  - icon: user
+    name: User
+  - icon: shield
+    name: Check
+steps:
+  - from: 0
+    to: 1
+    side: red
+    label: Add some texts
+    text: A few hundred pages on the web praise the wrong thing in the same words.
+    evidence: New pages with similar texts
+  - from: 1
+    to: 2
+    side: red
+    label: Learn from it
+    text: "The model learns the connection, like any other."
+    evidence: Nothing stands out
+  - from: 3
+    to: 2
+    side: neutral
+    label: Ask as usual
+    text: Almost every answer is right.
+    evidence: Good results in the test
+  - from: 2
+    to: 3
+    side: red
+    label: Until the secret word appears
+    text: "Only with this word, the answer changes."
+    evidence: "Rare, wrong answer"
+  - from: 4
+    to: 1
+    side: blue
+    label: Where does it come from?
+    text: "Each source is known, and new data is looked at before it is used."
+    evidence: List of sources with hashes

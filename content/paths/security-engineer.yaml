@@ -1,0 +1,21 @@
+title: Security engineer
+side: build
+about: Designs and runs the protections others depend on.
+core:
+  - hardening-systems
+  - segmentation-and-zero-trust
+  - firewalls-and-proxies
+  - tls-and-certificates
+advanced:
+  - logging-strategy
+  - privileged-access
+  - key-management
+  - threat-modelling
+  - containers-and-kubernetes
+skills:
+  - Design so that one mistake isn't enough
+  - Explain a rule and its reason
+  - Automate a control and notice when it stops working
+  - Replace something old without an outage
+project: Design a secure small network with diagrams, rules and reasons.
+portfolio: The drawing, the rules with their reasons, and a test that shows one rule at work.

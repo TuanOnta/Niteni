@@ -1,0 +1,47 @@
+title: Security in a delivery pipeline
+actors:
+  - icon: user
+    name: Developer
+  - icon: database
+    name: Repository
+  - icon: gear
+    name: Pipeline
+  - icon: cloud
+    name: Production
+steps:
+  - from: 0
+    to: 1
+    side: neutral
+    label: Push a change
+    text: Another person reviews it before merge.
+    evidence: Reviewer and approval
+  - from: 1
+    to: 2
+    side: blue
+    label: Scan code and packages
+    text: Look for risky code, known vulnerable packages and secrets.
+    evidence: Scan results per build
+  - from: 2
+    to: 2
+    side: red
+    label: Untrusted build step
+    text: A compromised package or step can change what gets built.
+    evidence: Unexpected network call from build
+  - from: 2
+    to: 2
+    side: blue
+    label: Sign the result
+    text: A signature and origin record show where it was built.
+    evidence: Signature and provenance
+  - from: 2
+    to: 3
+    side: blue
+    label: Verify, then deploy
+    text: Production accepts only signed builds.
+    evidence: Rejected unsigned image
+  - from: 3
+    to: 1
+    side: blue
+    label: Watch and feed back
+    text: Runtime findings return to the team as normal work.
+    evidence: Issue linked to version

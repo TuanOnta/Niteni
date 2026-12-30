@@ -1,0 +1,21 @@
+title: Reverse engineer
+side: blue
+about: Takes programs apart to find out what they really do.
+core:
+  - malware-analysis-without-running
+  - malware-behaviour-analysis
+  - reading-assembly
+  - reverse-engineering
+advanced:
+  - document-malware
+  - linux-and-macos-malware
+  - memory-safety
+  - memory-forensics
+  - yara-rules
+skills:
+  - Begin with a question, and stop when it is answered
+  - Find the one important function among a thousand
+  - Handle a dangerous file without harming anyone
+  - Say how sure a result is, and what wasn't looked at
+project: Take apart a small practice program that was made for learning, and answer three questions about it.
+portfolio: The three answers with their places in the program, your notes, and a rule that finds similar files.

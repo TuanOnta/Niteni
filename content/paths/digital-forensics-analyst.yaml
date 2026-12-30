@@ -1,0 +1,21 @@
+title: Digital forensics analyst
+side: blue
+about: Finds and explains what happened, in a way others can trust.
+core:
+  - digital-evidence
+  - building-a-timeline
+  - disk-forensics
+  - memory-forensics
+advanced:
+  - network-forensics
+  - mobile-forensics
+  - cloud-forensics
+  - malware-analysis-without-running
+  - cybercrime-investigation
+skills:
+  - Copy evidence without changing it, and prove it
+  - Build one timeline from several sources
+  - Tell facts, conclusions and guesses apart
+  - Explain a finding to someone who isn't technical
+project: Examine a public practice image and write a report where every claim has evidence.
+portfolio: The report, its timeline, and the notes that let someone else repeat each step.

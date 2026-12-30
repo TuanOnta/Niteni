@@ -1,0 +1,22 @@
+title: Purple team lead
+side: both
+about: Connects testing with detection so each miss leads to an improvement.
+core:
+  - adversary-emulation
+  - running-purple-team-exercises
+  - detection-engineering
+  - logging-strategy
+advanced:
+  - working-with-a-siem
+  - threat-intelligence
+  - attack-path-story
+  - fix-workshop-and-retest
+  - metrics-and-leadership
+  - safe-red-team-operations
+skills:
+  - Choose the techniques that matter for this organisation
+  - Lead red and blue through one test together
+  - Show coverage without making it look better than it is
+  - Turn each miss into a task with an owner
+project: Run ten techniques in a lab and show coverage before and after.
+portfolio: The matrix before and after, and the story of one miss that became a detection.

@@ -1,0 +1,22 @@
+title: Security architect
+side: build
+about: Makes the decisions that are expensive to change later.
+core:
+  - security-design-principles
+  - security-architecture
+  - threat-modelling
+  - segmentation-and-zero-trust
+advanced:
+  - single-sign-on
+  - key-management
+  - cloud-networking
+  - logging-strategy
+  - risk-management
+  - continuity-and-recovery
+skills:
+  - Recognise a decision that deserves an hour
+  - Ask what an attacker gets next, at every box of a drawing
+  - Write down why something was not chosen
+  - Give teams building blocks instead of rules
+project: Design a web shop for a made-up company on one page, and write down the five decisions that matter most.
+portfolio: The drawing, the five decisions with their reasons, and what you would change with half of the money.
