@@ -5,9 +5,11 @@ use std::collections::HashMap;
 use axum::{
     Json, Router,
     extract::{Path, Query},
+    http::{HeaderValue, header::CONTENT_TYPE},
+    response::{IntoResponse, Response},
     routing::{get, post, put},
 };
-use niteni_content::{Curriculum, curriculum};
+use niteni_content::{Curriculum, curriculum, film, sound};
 use niteni_core::{
     Date,
     lesson::{
@@ -33,6 +35,7 @@ pub(crate) fn routes() -> Router<AppState> {
         .route("/lessons/{key}/attempts", post(attempt))
         .route("/lessons/{key}/note", put(note))
         .route("/lessons/{key}/practice", put(practice))
+        .route("/films/{key}/voice", get(voice))
         .route("/areas/{key}", get(area))
         .route("/paths/{key}", get(path))
         .route("/paths/{key}/follow", put(follow))
@@ -195,6 +198,7 @@ async fn answer(
         |path: &&PathText| path.core.contains(&text.key) || path.advanced.contains(&text.key);
     Ok(Json(Lesson {
         text: text.clone(),
+        film: text.film.as_deref().and_then(film),
         progress: learned.progress(progressed.today),
         note: learned.prose(),
         practised_at: learned.practised_at,
@@ -213,6 +217,13 @@ async fn answer(
             })
             .collect(),
     }))
+}
+
+/// Everything that is spoken in a film, as one sound file.
+async fn voice(_unlocked: Unlocked, Path(key): Path<String>) -> Result<Response, ApiError> {
+    let sound = sound(&key).ok_or(ApiError::NotFound)?;
+    let kind = HeaderValue::from_static("audio/webm");
+    Ok(([(CONTENT_TYPE, kind)], sound).into_response())
 }
 
 async fn attempt(

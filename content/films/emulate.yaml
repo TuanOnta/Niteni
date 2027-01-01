@@ -1,0 +1,168 @@
+title: Play someone else's role
+remember: Don't ask whether you get in. Ask whether we'd notice this one.
+
+cast:
+  red: { name: Red, looks: hood }
+  blue: { name: Blue, looks: veil }
+  rep6: { name: Public report, looks: document }
+  bell: { name: Alert, looks: bell }
+  dev: { name: Engineer, looks: short }
+  host: { name: Test system, looks: server }
+
+screens:
+  race3:
+    kind: board
+    title: Two kinds of tests
+    lines:
+      - { id: a, row: ["Can somebody get in?", any way is fine] }
+      - { id: b, row: ["Would we notice them?", only their way] }
+  script:
+    kind: paper
+    title: The script
+    lines:
+      - { id: a, row: ["1", Mail with an attachment] }
+      - { id: b, row: ["2", Script tool] }
+      - { id: c, row: ["3", Stay after a restart] }
+      - { id: d, row: ["4", Collect files] }
+      - { id: e, row: ["5", Carry them out] }
+  exp:
+    kind: board
+    title: "What should we see?"
+    lines:
+      - { id: a, row: ["1", in the mail log] }
+      - { id: b, row: ["2", an alert] }
+      - { id: c, row: ["3", an alert] }
+      - { id: d, row: ["4", in the file log] }
+      - { id: e, row: ["5", an alert] }
+  res6:
+    kind: board
+    title: What we saw
+    lines:
+      - { id: a, row: ["1", in the mail log] }
+      - { id: b, row: ["2", nothing] }
+      - { id: c, row: ["3", an alert] }
+      - { id: d, row: ["4", nothing] }
+      - { id: e, row: ["5", an alert] }
+  work:
+    kind: board
+    title: "Who repairs it?"
+    lines:
+      - { id: a, row: [Step 2, Noah, Friday] }
+      - { id: b, row: [Step 4, Maya, next week] }
+  lim3:
+    kind: paper
+    title: What it doesn't say
+    lines:
+      - { id: a, text: That the real ones would do }
+      - { id: b, text: exactly the same. }
+
+scenes:
+  - side: neutral
+    label: Two questions
+    evidence: Two kinds of tests
+    stage: [race3, red, blue]
+    beats:
+      - say: "Can somebody get in? That's one question. Red may use any way for that."
+        look: race3
+        do:
+          - mark: { at: race3.a }
+      - say: "And this is the other one. Would we notice this opponent? Then red has to play by a script."
+        do:
+          - mark: { at: race3.b }
+
+  - side: blue
+    label: Learn the part
+    evidence: A list of techniques
+    stage: [rep6, script, red]
+    beats:
+      - say: The script comes from a real report. How they came in, and how they went on.
+        look: script
+        do:
+          - send: { what: document, from: rep6, to: red }
+          - read: script
+      - say: Red isn't allowed to be cleverer than that. That's hard for them.
+        do:
+          - feel: { who: red, as: worried }
+
+  - side: blue
+    label: Before the curtain rises
+    evidence: Five expectations
+    stage: [exp, blue, red]
+    beats:
+      - say: And blue writes down what they'll see. For each step, one line.
+        look: exp
+        do:
+          - feel: { who: red, as: calm }
+          - read: exp
+          - stamp: { on: exp, text: Before }
+          - feel: { who: blue, as: happy }
+
+  - side: red
+    label: Step by step
+    evidence: The time of each step
+    stage: [red, script, host]
+    beats:
+      - say: Then the play begins. Everything harmless. Planted files, and a test account.
+        look: script
+        do:
+          - send: { what: bug, from: red, to: host }
+          - tick: script.a
+          - tick: script.b
+          - tick: script.c
+          - tick: script.d
+          - tick: script.e
+      - say: And at each step, somebody writes down the minute.
+
+  - side: blue
+    label: Compare
+    evidence: Three seen, two missed
+    stage: [exp, res6, blue]
+    beats:
+      - say: And now put them side by side.
+        look: res6
+        do:
+          - tick: res6.a
+          - cross: res6.b
+          - tick: res6.c
+          - cross: res6.d
+          - tick: res6.e
+          - feel: { who: blue, as: shocked }
+      - say: Three of five. And blue was sure about number two.
+
+  - side: blue
+    label: A gap becomes work
+    evidence: Two tasks, with name and date
+    stage: [work, dev, blue]
+    beats:
+      - say: Each gap gets a name and a day.
+        look: work
+        do:
+          - feel: { who: blue, as: calm }
+          - read: work
+          - mark: { at: work.a }
+          - mark: { at: work.b }
+          - feel: { who: dev, as: calm }
+
+  - side: blue
+    label: And once again
+    evidence: The same step, and now it rings
+    stage: [red, host, bell]
+    beats:
+      - say: And then the same two steps again. Exactly the same.
+        do:
+          - send: { what: bug, from: red, to: host }
+          - ring: bell
+          - feel: { who: red, as: happy }
+      - say: "That's the difference between \"we've done something\" and \"it works\"."
+
+  - side: blue
+    label: "And what doesn't it say?"
+    evidence: An honest last line
+    stage: [lim3, blue, red]
+    beats:
+      - say: And the last line is honest. The real ones may do it differently on Monday.
+        look: lim3
+        do:
+          - read: lim3
+          - pose: { who: blue, as: give }
+          - feel: { who: blue, as: happy }

@@ -26,13 +26,6 @@ const EVENTS: &str = "
     SELECT kind, CAST(finding_id AS TEXT), title, at
     FROM finding_step JOIN finding ON finding.id = finding_id
     UNION ALL
-    SELECT 'cve_added', CAST(id AS TEXT), name, created_at FROM cve
-    UNION ALL
-    SELECT 'cve_checked', CAST(cve_id AS TEXT), name, max(cve_asset.updated_at)
-    FROM cve_asset JOIN cve ON cve.id = cve_id
-    WHERE state <> 'unchecked'
-    GROUP BY cve_id, substr(cve_asset.updated_at, 1, 10)
-    UNION ALL
     SELECT 'scan_imported', CAST(id AS TEXT), name, imported_at FROM scan
     UNION ALL
     SELECT 'asked', CAST(id AS TEXT), person || ', ' || what, created_at FROM follow_up
@@ -91,17 +84,11 @@ impl Store {
         self.in_one_go(|store| {
             let today = store.today();
             let assessments = store.assessments()?;
-            let assets = store.asset_summary()?;
-            let cves = store.cves("")?;
 
             let mut todos: Vec<Todo> = Vec::new();
             todos.extend(store.open_follow_ups()?.iter().filter_map(Todo::follow_up));
             let findings = store.findings(&FindingFilter::default())?;
             todos.extend(findings.iter().filter_map(Todo::finding));
-            for cve in &cves {
-                let has_finding = !store.findings_about(&cve.name)?.is_empty();
-                todos.extend(Todo::cve(cve, has_finding));
-            }
             todos.extend(assessments.iter().filter_map(Todo::assessment));
             todos.extend(store.detections()?.iter().filter_map(Todo::detection));
             let learned = store.learned()?;
@@ -109,13 +96,12 @@ impl Store {
             todos.extend(Todo::lessons(
                 u32::try_from(due.count()).unwrap_or(u32::MAX),
             ));
-            todos.extend(Todo::assets(assets.needs_owner));
 
             let has_work: bool =
                 store
                     .conn
                     .query_row(&format!("SELECT EXISTS ({EVENTS})"), [], |row| row.get(0))?;
-            let is_empty = !has_work && assets.total == 0;
+            let is_empty = !has_work;
             if !is_empty {
                 todos.extend(Todo::backup(store.last_backup()?, today));
             }
@@ -143,7 +129,11 @@ impl Store {
 
     /// Everything from the start of one day up to the start of another, each with the day
     /// on which it happened.
-    fn work_between(&self, from: Date, to: Date) -> Result<Vec<(Date, Work)>, StoreError> {
+    pub(crate) fn work_between(
+        &self,
+        from: Date,
+        to: Date,
+    ) -> Result<Vec<(Date, Work)>, StoreError> {
         let mut statement = self.conn.prepare_cached(&format!(
             "SELECT * FROM ({EVENTS}) WHERE at >= ?1 AND at < ?2 ORDER BY at, event, id"
         ))?;

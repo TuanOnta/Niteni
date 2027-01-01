@@ -1,0 +1,105 @@
+title: Hashes and digital signatures
+remember: The fingerprint shows that nothing changed. The key shows who it came from.
+
+cast:
+  sara: { name: Sender, looks: long }
+  tom: { name: Receiver, looks: short }
+  thief: { name: Someone on the way, looks: hood }
+  lock: { name: Public key, looks: key }
+
+screens:
+  deal:
+    kind: paper
+    title: Contract
+    lines:
+      - { id: a, pair: [Price, "9,000"] }
+      - { id: b, pair: [Delivery, Friday] }
+      - { id: c, small: "Fingerprint: 7c1e 09ab" }
+      - { id: d, later: true, small: "Signature: made with the sender's key" }
+  copy:
+    kind: paper
+    title: Contract, as it arrived
+    lines:
+      - { id: a, pair: [Price, "9,000"] }
+      - { id: b, pair: [Delivery, Friday] }
+      - { id: c, small: "Fingerprint: 7c1e 09ab" }
+  bad:
+    kind: paper
+    title: Contract, changed on the way
+    lines:
+      - { id: a, pair: [Price, "9,000"] }
+      - { id: b, pair: [Delivery, Friday] }
+      - { id: c, small: "Fingerprint: 7c1e 09ab" }
+
+scenes:
+  - side: neutral
+    label: Take a fingerprint
+    evidence: The hash of the document
+    stage: [sara, deal]
+    beats:
+      - say: A hash is the fingerprint of a document. Short, and always the same for the same text.
+        look: deal
+        do:
+          - mark: { at: deal.c }
+      - say: Change one single letter, and it looks completely different.
+
+  - side: neutral
+    label: Lock it with your own key
+    evidence: A signature
+    stage: [sara, deal]
+    beats:
+      - say: But anyone can take a fingerprint. So the sender locks it with a key that only she has.
+        do:
+          - hold: { who: sara, what: key }
+          - add: deal.d
+          - stamp: { on: deal, text: Signed }
+
+  - side: neutral
+    label: Send both
+    evidence: The transfer
+    stage: [sara, thief, tom]
+    beats:
+      - say: The contract and the signature travel together. Neither of them is secret.
+        do:
+          - send: { what: document, from: sara, to: tom }
+
+  - side: blue
+    label: Take it again
+    evidence: A second fingerprint
+    stage: [copy, tom]
+    beats:
+      - say: The receiver takes the fingerprint himself, and compares.
+        look: copy
+        do:
+          - mark: { at: copy.c }
+          - tick: copy.c
+      - say: The same. So nobody changed a word.
+        do:
+          - feel: { who: tom, as: happy }
+
+  - side: blue
+    label: "Whose key was it?"
+    evidence: Valid, or invalid
+    stage: [sara, lock, tom]
+    beats:
+      - say: "And was it really her? For that, she gave everyone the second half of her key."
+        do:
+          - ring: lock
+      - say: It opens only what her own half has locked. So it came from her.
+        do:
+          - send: { what: key, from: lock, to: tom, keep: true }
+
+  - side: red
+    label: Change just one number
+    evidence: A signature that no longer fits
+    stage: [thief, bad, tom]
+    beats:
+      - say: On the way, somebody adds a zero. Nine thousand become ninety.
+        look: bad
+        do:
+          - change: { at: bad.a, to: "90,000" }
+      - say: The fingerprint becomes another one. And nobody can sign it again, without her key.
+        do:
+          - change: { at: bad.c, to: "Fingerprint: 1f88 d204" }
+          - cross: bad.c
+          - feel: { who: tom, as: shocked }

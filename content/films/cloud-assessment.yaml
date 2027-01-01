@@ -1,0 +1,57 @@
+# A simple film, made by a program from a few steps. Write a better one, and delete this line.
+title: "Who fetched the export?"
+
+cast:
+  job: { name: Job, looks: gear }
+  identity-service: { name: Identity service, looks: cloud }
+  storage: { name: Storage, looks: database }
+  visitor: { name: Visitor, looks: laptop }
+  analyst: { name: Analyst, looks: veil }
+
+scenes:
+  - side: neutral
+    label: Temporary access
+    evidence: A role session begins.
+    stage: [job, identity-service]
+    beats:
+      - say: A reporting job receives its usual workload identity.
+        do:
+          - ring: job
+
+  - side: neutral
+    label: Daily export
+    evidence: An object write names the job.
+    stage: [job, storage]
+    beats:
+      - say: The job stores an invented report in a shared location.
+        do:
+          - send: { what: document, from: job, to: storage }
+
+  - side: red
+    label: Unexpected reader
+    evidence: The request has no account identity.
+    stage: [storage, visitor]
+    beats:
+      - say: An unrelated visitor asks for the report without signing in.
+        do:
+          - ring: visitor
+
+  - side: red
+    label: Public response
+    evidence: The data log records a successful read.
+    stage: [storage, visitor]
+    beats:
+      - say: A broad resource policy permits the read.
+        do:
+          - send: { what: document, from: storage, to: visitor }
+
+  - side: blue
+    label: Restore privacy
+    evidence: The anonymous request now fails.
+    stage: [storage, analyst]
+    beats:
+      - say: Blue verifies that only the reporting role can read the file.
+        do:
+          - pose: { who: analyst, as: give }
+      - do:
+          - pose: { who: analyst, as: rest }

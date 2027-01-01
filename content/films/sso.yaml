@@ -1,0 +1,113 @@
+title: One sign-in for many apps
+remember: Forty passwords became one. Guard that one like a crown.
+
+cast:
+  rina: { name: Rina, looks: bun }
+  app: { name: App, looks: server }
+  idp: { name: Identity provider, looks: bank }
+  thief: { name: Attacker, looks: hood }
+  sec: { name: Security team, looks: veil }
+  apps: { name: All apps, looks: office }
+
+screens:
+  word:
+    kind: paper
+    title: Statement
+    lines:
+      - { id: a, pair: [This is, Rina] }
+      - { id: b, pair: [Group, Finance] }
+      - { id: c, pair: [Only for, the expenses app] }
+      - { id: d, pair: [Valid for, "5 minutes"] }
+      - { id: e, small: Signed by the identity provider }
+  check:
+    kind: board
+    title: The app checks
+    lines:
+      - { id: a, row: ["Real signature?"] }
+      - { id: b, row: ["Meant for me?"] }
+      - { id: c, row: ["Still valid?"] }
+      - { id: d, row: ["Not used before?"] }
+  log:
+    kind: board
+    title: Today
+    lines:
+      - { id: a, row: ["08:02", rina, expenses] }
+      - { id: b, row: ["08:40", rina, wiki] }
+      - { id: c, row: ["11:15", rina, payroll] }
+      - { id: d, later: true, row: ["03:12", rina, all files] }
+
+scenes:
+  - side: neutral
+    label: Open the app
+    evidence: A request without a session
+    stage: [rina, app]
+    beats:
+      - say: Rina opens an app. It has never seen her, and it doesn't ask for a password.
+        do:
+          - send: { what: It's me, from: rina, to: app }
+      - say: It sends her away. To someone who knows her.
+        do:
+          - send: { what: Ask there first, from: app, to: rina }
+
+  - side: neutral
+    label: To the one who knows you
+    evidence: A sign-in with all details
+    stage: [rina, idp]
+    beats:
+      - say: The identity provider knows everybody in the company. Here, she signs in. Once a day.
+        do:
+          - send: { what: key, from: rina, to: idp }
+          - ring: idp
+
+  - side: neutral
+    label: A signed statement
+    evidence: A signed statement for one app
+    stage: [idp, word, rina]
+    beats:
+      - say: It writes her a letter. This is Rina, she works in Finance, for this app, for five minutes.
+        look: word
+        do:
+          - read: word
+          - stamp: { on: word, text: Signed }
+          - send: { what: document, from: idp, to: rina, keep: true }
+
+  - side: blue
+    label: Check all of it
+    evidence: Accepted, or refused
+    stage: [rina, check, app]
+    beats:
+      - say: Rina's browser hands it over. And the app has to check every line.
+        look: check
+        do:
+          - send: { what: document, from: rina, to: app }
+          - tick: check.a
+          - tick: check.b
+      - say: One forgotten check, and a letter for another app opens this one too.
+        do:
+          - tick: check.c
+          - tick: check.d
+
+  - side: red
+    label: One key for everything
+    evidence: A sign-in at an unusual hour
+    stage: [thief, idp, apps]
+    beats:
+      - say: It's comfortable. But whoever gets this one account gets all apps at once.
+        do:
+          - send: { what: key, from: thief, to: idp }
+          - ring: idp
+          - send: { what: key, from: idp, to: apps }
+
+  - side: blue
+    label: One place to look
+    evidence: App, device and place, in one log
+    stage: [log, sec]
+    beats:
+      - say: "The good side: every sign-in to every app stands in one single log."
+        look: log
+        do:
+          - add: log.d
+      - say: And one strange line is enough. One click, and she is signed out everywhere.
+        do:
+          - cross: log.d
+          - feel: { who: sec, as: happy }

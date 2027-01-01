@@ -1,0 +1,136 @@
+title: A description of a family
+remember: A hash knows one face. A rule knows the family.
+
+cast:
+  maya: { name: Analyst, looks: veil }
+  one: { name: Sample 1, looks: document }
+  two: { name: Sample 2, looks: document }
+  three: { name: Sample 3, looks: document }
+  rule: { name: Rule, looks: magnifier }
+  clean: { name: Clean files, looks: database }
+  all: { name: All computers, looks: crowd }
+
+screens:
+  hash:
+    kind: code
+    title: Fingerprints
+    lines:
+      - { id: a, code: sample 1   7c1e 09ab }
+      - { id: b, code: sample 2   e44b 1f02 }
+      - { id: c, code: sample 3   0d93 77c0 }
+  both:
+    kind: board
+    title: "What is always the same?"
+    lines:
+      - { id: a, row: ["\"mango-gate v3\""] }
+      - { id: b, row: ["C:\\Users\\Public\\svc"] }
+      - { id: c, row: ["\"connection failed\""] }
+  rule1:
+    kind: code
+    title: rule Mango
+    lines:
+      - { id: a, code: small Windows program }
+      - { id: b, code: "and two of:" }
+      - { id: c, code: "  \"mango-gate v3\"" }
+      - { id: d, code: "  \"Public\\svc\"" }
+      - { id: e, code: "  \"connection failed\"" }
+  hits:
+    kind: board
+    title: Found
+    lines:
+      - { id: a, row: [Clean files, "1 false hit"] }
+      - { id: b, later: true, row: [Second try, "0 false hits"] }
+      - { id: c, later: true, row: [All computers, "2 hits"] }
+
+scenes:
+  - side: neutral
+    label: Three files, one family
+    evidence: Three different fingerprints
+    stage: [one, two, three]
+    beats:
+      - say: Three files, from three attacks. The same people wrote them.
+        do:
+          - ring: one
+          - ring: two
+          - ring: three
+
+  - side: neutral
+    label: One letter is enough
+    evidence: No fingerprint is like another
+    stage: [hash, maya]
+    beats:
+      - say: But their fingerprints have nothing in common. One changed letter, and the fingerprint is blind.
+        look: hash
+        do:
+          - mark: { at: hash.a }
+          - mark: { at: hash.b }
+          - mark: { at: hash.c }
+          - feel: { who: maya, as: worried }
+
+  - side: blue
+    label: "What is always the same?"
+    evidence: Three things they share
+    stage: [both, maya]
+    beats:
+      - say: So don't look for the face. Look for what the family has in common.
+        look: both
+        do:
+          - feel: { who: maya, as: calm }
+          - mark: { at: both.a }
+          - mark: { at: both.b }
+          - mark: { at: both.c }
+      - say: An odd sentence. A strange folder. An error message.
+
+  - side: blue
+    label: Describe them
+    evidence: A rule with a reason
+    stage: [maya, rule1, rule]
+    beats:
+      - say: And now she writes a description. Like the police would do.
+        look: rule1
+        do:
+          - read: rule1
+          - send: { what: document, from: maya, to: rule }
+      - say: A small program, with two of these three. Not all three. People change their clothes.
+        do:
+          - mark: { at: rule1.b }
+
+  - side: blue
+    label: First, the innocent ones
+    evidence: One false hit
+    stage: [rule, hits, clean]
+    beats:
+      - say: Before it goes out into the world, it has to look at a hundred thousand harmless files.
+        look: hits
+        do:
+          - send: { what: magnifier, from: rule, to: clean }
+          - mark: { at: hits.a }
+      - say: "One of them rings. An ordinary tool also says \"connection failed\"."
+
+  - side: blue
+    label: Take the weak word out
+    evidence: The second version
+    stage: [maya, rule1, clean]
+    beats:
+      - say: Of course. Everybody says that. So this word has to go.
+        look: rule1
+        do:
+          - strike: rule1.e
+          - change: { at: rule1.b, to: "and both of:" }
+      - say: What stays is what nobody else would ever write.
+        do:
+          - feel: { who: maya, as: happy }
+
+  - side: blue
+    label: Search everywhere
+    evidence: Two hits, on forgotten laptops
+    stage: [rule, hits, all]
+    beats:
+      - say: And now it may look everywhere. On every computer, and in old mail.
+        look: hits
+        do:
+          - add: hits.b
+          - send: { what: magnifier, from: rule, to: all, times: 5 }
+          - add: hits.c
+          - mark: { at: hits.c }
+      - say: Two laptops that nobody had thought of.

@@ -1,0 +1,56 @@
+# A simple film, made by a program from a few steps. Write a better one, and delete this line.
+title: The workstation goes quiet
+
+cast:
+  workstation: { name: Workstation, looks: laptop }
+  collector: { name: Collector, looks: server }
+  protection: { name: Protection, looks: gear }
+  analyst: { name: Analyst, looks: veil }
+
+scenes:
+  - side: neutral
+    label: Routine reports
+    evidence: The collector has a regular heartbeat.
+    stage: [workstation, collector]
+    beats:
+      - say: The endpoint sends its usual health messages.
+        do:
+          - send: { what: document, from: workstation, to: collector }
+
+  - side: red
+    label: Protection changes
+    evidence: The old and new settings differ.
+    stage: [workstation, protection]
+    beats:
+      - say: An unexpected policy change affects monitoring.
+        do:
+          - ring: workstation
+
+  - side: red
+    label: Local history lost
+    evidence: The collector retains earlier records.
+    stage: [workstation, collector]
+    beats:
+      - say: The local security log is cleared after earlier messages were forwarded.
+        do:
+          - ring: workstation
+
+  - side: blue
+    label: Compare clocks
+    evidence: Traffic continues after reporting stops.
+    stage: [collector, analyst]
+    beats:
+      - say: Blue checks the last arrival against independent network activity.
+        do:
+          - pose: { who: analyst, as: give }
+      - do:
+          - pose: { who: analyst, as: rest }
+
+  - side: blue
+    label: Verify recovery
+    evidence: A fresh event appears at both ends.
+    stage: [protection, analyst]
+    beats:
+      - say: An approved health check reaches the collector again.
+        do:
+          - send: { what: document, from: analyst, to: protection }

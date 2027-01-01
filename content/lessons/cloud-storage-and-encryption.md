@@ -5,7 +5,7 @@ attack:
   - T1530
   - T1619
   - T1537
-animation: bucket
+film: bucket
 sources:
   - name: "MITRE ATT&CK: Data from Cloud Storage"
     url: https://attack.mitre.org/techniques/T1530/

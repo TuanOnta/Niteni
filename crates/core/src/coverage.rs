@@ -23,9 +23,9 @@ pub struct Cell {
 
 /// Colours the cells that have tests. Pass the tests of one assessment, or of all.
 ///
-/// - On one asset only the newest test counts, so a retest replaces the result
-///   before it.
-/// - Tested on several assets, a cell shows the worst result.
+/// - In one place, such as a host or a website, only the newest test counts. So a
+///   retest replaces the result before it.
+/// - Tested in several places, a cell shows the worst result.
 /// - Only the tactic that was chosen for the test is coloured.
 /// - A technique also shows the tests of its sub-techniques.
 pub fn coverage(tests: &[Test]) -> Vec<Cell> {
@@ -33,7 +33,7 @@ pub fn coverage(tests: &[Test]) -> Vec<Cell> {
     let mut counts: BTreeMap<_, u32> = BTreeMap::new();
     for test in tests {
         newest
-            .entry((&test.technique, &test.tactic, test.asset_id))
+            .entry((&test.technique, &test.tactic, &test.asset))
             .and_modify(|known| {
                 if (&test.at, test.id) > (&known.at, known.id) {
                     *known = test;
@@ -73,14 +73,13 @@ fn with_parent(technique: &str) -> impl Iterator<Item = &str> {
 mod tests {
     use super::*;
 
-    fn test(id: i64, technique: &str, asset_id: i64, hour: u8, outcome: Outcome) -> Test {
+    fn test(id: i64, technique: &str, host: u8, hour: u8, outcome: Outcome) -> Test {
         Test {
             id,
             assessment_id: 1,
             technique: technique.to_owned(),
             tactic: "TA0006".to_owned(),
-            asset_id,
-            asset: format!("web{asset_id:02}"),
+            asset: format!("web{host:02}"),
             activity: "Tried it.".to_owned(),
             outcome,
             unnoticed: outcome.went_unnoticed(),
@@ -104,7 +103,7 @@ mod tests {
     }
 
     #[test]
-    fn a_retest_on_the_same_asset_replaces_the_result() {
+    fn a_retest_in_the_same_place_replaces_the_result() {
         let tests = [
             test(1, "T1110", 1, 9, Outcome::Missed),
             test(2, "T1110", 1, 11, Outcome::Detected),
@@ -126,7 +125,7 @@ mod tests {
     }
 
     #[test]
-    fn several_assets_show_the_worst_result() {
+    fn several_places_show_the_worst_result() {
         let tests = [
             test(1, "T1110", 1, 9, Outcome::Prevented),
             test(2, "T1110", 2, 10, Outcome::Missed),

@@ -4,7 +4,7 @@ status: draft
 attack:
   - T1699
   - T1698
-animation: aired
+film: aired
 sources:
   - name: "MITRE ATLAS: attacks on AI"
     url: https://atlas.mitre.org/

@@ -17,13 +17,11 @@ use crate::{
 /// Which findings to list.
 #[derive(Debug, Clone, Default)]
 pub struct FindingFilter {
-    /// Text to find in the title, the problem, the owner or an asset. Empty finds
+    /// Text to find in the title, the problem, the owner or the place. Empty finds
     /// everything.
     pub search: String,
     /// Only the findings of this assessment.
     pub assessment: Option<i64>,
-    /// Only the findings on this asset.
-    pub asset: Option<i64>,
 }
 
 /// Findings and their history.
@@ -44,13 +42,11 @@ impl Store {
                     OR instr(fold(coalesce(finding.owner, '')), ?1)
                     OR EXISTS (SELECT 1 FROM finding_asset JOIN asset ON asset.id = asset_id
                                WHERE finding_id = finding.id AND instr(fold(name), ?1)))
-               AND (?2 IS NULL OR assessment_id = ?2)
-               AND (?3 IS NULL OR EXISTS (SELECT 1 FROM finding_asset
-                                          WHERE finding_id = finding.id AND asset_id = ?3))",
+               AND (?2 IS NULL OR assessment_id = ?2)",
         )?;
         let search = filter.search.trim().to_lowercase();
         let mut findings = statement
-            .query_map(params![search, filter.assessment, filter.asset], |row| {
+            .query_map(params![search, filter.assessment], |row| {
                 read_summary(row, today)
             })?
             .collect::<Result<Vec<_>, _>>()?;
@@ -243,18 +239,13 @@ impl Store {
         Ok(history)
     }
 
-    fn assets_of_finding(&self, finding: i64) -> Result<Vec<Mention>, StoreError> {
+    fn assets_of_finding(&self, finding: i64) -> Result<Vec<String>, StoreError> {
         let mut statement = self.conn.prepare_cached(
-            "SELECT id, name FROM finding_asset JOIN asset ON asset.id = asset_id
+            "SELECT name FROM finding_asset JOIN asset ON asset.id = asset_id
              WHERE finding_id = ?1 ORDER BY name",
         )?;
         let assets = statement
-            .query_map([finding], |row| {
-                Ok(Mention {
-                    id: row.get("id")?,
-                    name: row.get("name")?,
-                })
-            })?
+            .query_map([finding], |row| row.get(0))?
             .collect::<Result<_, _>>()?;
         Ok(assets)
     }

@@ -3,14 +3,14 @@ title: Cross-site request forgery
 status: draft
 attack:
   - T1185
-animation: csrf
+film: csrf
 sources:
   - name: "OWASP: Cross-Site Request Forgery Prevention cheat sheet"
     url: https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
   - name: "CWE-352: Cross-Site Request Forgery (CSRF)"
     url: https://cwe.mitre.org/data/definitions/352.html
   - name: "MDN: same-origin policy"
-    url: https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy
+    url: https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy
 ---
 
 Your browser sends cookies along with every request to a site, no matter which page started it. Cross-site request forgery uses this politeness.

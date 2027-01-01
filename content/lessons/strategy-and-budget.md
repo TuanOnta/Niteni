@@ -1,7 +1,7 @@
 ---
 title: Strategy and budget
 status: draft
-animation: strategy
+film: strategy
 sources:
   - name: NIST Cybersecurity Framework
     url: https://www.nist.gov/cyberframework

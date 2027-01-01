@@ -1,0 +1,142 @@
+title: Knock, and write down who opens
+remember: Read the paper, knock slowly, and stop when something falls over.
+
+cast:
+  red: { name: Scanner, looks: hood }
+  web: { name: Server, looks: server }
+  old4: { name: Old device, looks: pump }
+  blue: { name: Blue, looks: veil }
+  contact: { name: Contact, looks: long }
+  gate: { name: Firewall, looks: gate }
+
+screens:
+  perm:
+    kind: paper
+    title: Permission
+    lines:
+      - { id: a, pair: [Addresses, "203.0.113.0/28"] }
+      - { id: b, pair: [Time, "22:00 to 04:00"] }
+      - { id: c, pair: [Speed, "50 a second"] }
+      - { id: d, pair: [Not that one, "203.0.113.9, old pump"] }
+  ans4:
+    kind: board
+    title: "What came back?"
+    lines:
+      - { id: a, row: ["443", "yes, here", open] }
+      - { id: b, row: ["22", go away, closed] }
+      - { id: c, row: ["5432", "...", filtered] }
+  fast:
+    kind: board
+    title: "How likely does something break?"
+    lines:
+      - { id: a, bar: ["50 a second", "3"] }
+      - { id: b, bar: ["50,000 a second", "60"] }
+  al3:
+    kind: board
+    title: "Did blue see it?"
+    lines:
+      - { id: a, pair: [One address, "203.0.113.200"] }
+      - { id: b, pair: [Different ports, "1,000"] }
+      - { id: c, pair: [In, "20 seconds"] }
+
+scenes:
+  - side: blue
+    label: The paper first
+    evidence: A line with the addresses
+    stage: [perm, red]
+    beats:
+      - say: A scan is a polite question at very many doors. And before the first one, you read the paper.
+        look: perm
+        do:
+          - read: perm
+          - mark: { at: perm.a }
+          - mark: { at: perm.d }
+      - say: One wrong number in the address, and you knock at a stranger's door.
+
+  - side: red
+    label: Slowly
+    evidence: Many ports, one source
+    stage: [red, fast, web]
+    beats:
+      - say: "You could ask fifty thousand times a second. But why?"
+        look: fast
+        do:
+          - mark: { at: fast.b }
+          - feel: { who: red, as: calm }
+      - say: Nobody is waiting for you. Slow breaks less.
+        do:
+          - mark: { at: fast.a }
+          - send: { what: "Hello?", from: red, to: web, times: 6 }
+
+  - side: neutral
+    label: Three answers
+    evidence: A list with three kinds of answers
+    stage: [ans4, web]
+    beats:
+      - say: There are only three answers. Yes, I'm here. No, go away. And silence.
+        look: ans4
+        do:
+          - mark: { at: ans4.a }
+          - mark: { at: ans4.b }
+      - say: Silence is an answer as well. Something in between swallows your question.
+        do:
+          - mark: { at: ans4.c }
+
+  - side: red
+    label: "Who are you exactly?"
+    evidence: An unusual question
+    stage: [red, old4]
+    beats:
+      - say: "Then you'd like to know more. Who are you? Which version?"
+        do:
+          - send: { what: "Version?", from: red, to: old4 }
+          - shake: old4
+      - say: For a new server, that's small talk. Some old devices have never been asked that in their lives.
+        do:
+          - fall: old4
+          - feel: { who: red, as: shocked }
+
+  - side: blue
+    label: Stop, and call
+    evidence: A call, with its time
+    stage: [red, contact, old4]
+    beats:
+      - say: "It doesn't answer any more. So: stop. Not later. Now."
+        do:
+          - pose: { who: red, as: call }
+          - with: { pose: { who: contact, as: call } }
+          - talk: { who: red, text: "203.0.113.9 went silent at 22:41." }
+      - say: Somebody goes there, and switches it on again.
+        do:
+          - rise: old4
+          - feel: { who: red, as: calm }
+
+  - side: blue
+    label: "Did we see it?"
+    evidence: An alert, or a gap
+    stage: [al3, blue, gate]
+    beats:
+      - say: "And now ask the other side. Did you notice anything?"
+        look: al3
+        do:
+          - mark: { at: al3.a }
+          - mark: { at: al3.b }
+          - mark: { at: al3.c }
+      - say: One address, a thousand doors, twenty seconds. That's the easiest alert in the world.
+        do:
+          - ring: gate
+          - feel: { who: blue, as: happy }
+
+  - side: blue
+    label: "And if not?"
+    evidence: A gap, and a task
+    stage: [blue, red, contact]
+    beats:
+      - say: "And if they didn't see it? Then that's the most important result of the night."
+        do:
+          - pose: { who: red, as: rest }
+          - with: { pose: { who: contact, as: rest } }
+          - feel: { who: blue, as: worried }
+      - do:
+          - talk: { who: blue, text: Nothing. Let's look why. }
+          - feel: { who: blue, as: calm }

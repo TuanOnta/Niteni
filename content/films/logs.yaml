@@ -1,0 +1,120 @@
+title: From an event to an alert
+remember: A log that nobody collects can't warn anybody.
+
+cast:
+  host: { name: Computer, looks: laptop }
+  agent: { name: Collector, looks: mail }
+  siem: { name: SIEM, looks: database }
+  analyst: { name: Analyst, looks: veil }
+  bell: { name: Alert, looks: bell }
+
+screens:
+  raw:
+    kind: code
+    title: One event, as it was written
+    lines:
+      - { id: a, code: "Jan 14 03:12:09 web-02 sshd[811]:" }
+      - { id: b, code: Accepted password for backup }
+      - { id: c, code: from 198.51.100.7 port 50122 }
+  fields:
+    kind: board
+    title: The same event, sorted
+    lines:
+      - { id: a, pair: [time, "14 Jan, 03:12:09"] }
+      - { id: b, pair: [host, web-02] }
+      - { id: c, pair: [user, backup] }
+      - { id: d, pair: [source, "198.51.100.7"] }
+  rule:
+    kind: paper
+    title: Rule 114
+    lines:
+      - { id: a, text: When somebody signs in }
+      - { id: b, text: with a service account }
+      - { id: c, text: from outside the company }
+  note:
+    kind: board
+    title: Alert 2210
+    lines:
+      - { id: a, pair: [Who, backup] }
+      - { id: b, pair: [Where, web-02] }
+      - { id: c, pair: [Why it matters, never signs in] }
+      - { id: d, later: true, pair: [Verdict, real] }
+
+scenes:
+  - side: neutral
+    label: Something happens
+    evidence: The raw event
+    stage: [host, raw]
+    beats:
+      - say: Three in the morning. Somebody signs in on a server, and the computer writes one line about it.
+        do:
+          - time: "03:12"
+          - ring: host
+          - read: raw
+
+  - side: neutral
+    label: Send it on
+    evidence: The agent says every minute that it lives
+    stage: [host, agent, siem]
+    beats:
+      - say: If this line stays here, an intruder can delete it. So a small helper sends it away at once.
+        do:
+          - send: { what: document, from: host, to: agent }
+          - send: { what: document, from: agent, to: siem }
+      - say: If the helper falls silent, that is a signal too. Blue would be blind.
+        do:
+          - shake: agent
+
+  - side: neutral
+    label: Give every part a name
+    evidence: user, host, process, time
+    stage: [raw, fields]
+    beats:
+      - say: Every program writes in its own way. So the line is taken apart, and each part gets a name.
+        look: raw
+        do:
+          - mark: { at: raw.b, words: backup }
+          - mark: { at: raw.c, words: "198.51.100.7" }
+      - say: Now a user is called user everywhere, and a thousand sources can be asked at once.
+        look: fields
+        do:
+          - mark: { at: fields.c }
+          - mark: { at: fields.d }
+
+  - side: blue
+    label: A rule fits
+    evidence: Rule number, and the fields that matched
+    stage: [fields, rule, bell]
+    beats:
+      - say: A rule reads every event, day and night, and never gets tired.
+        look: rule
+        do:
+          - tick: rule.a
+          - tick: rule.b
+          - tick: rule.c
+      - say: All three parts fit.
+        do:
+          - ring: bell
+
+  - side: blue
+    label: An alert that explains itself
+    evidence: Severity, owner, technique
+    stage: [note, analyst]
+    beats:
+      - say: A good alert says who, where, and why it matters. Then a person can decide in two minutes.
+        look: note
+        do:
+          - read: note
+          - pose: { who: analyst, as: chin }
+
+  - side: blue
+    label: Tell the rule
+    evidence: The verdict, and what was changed
+    stage: [note, analyst, siem]
+    beats:
+      - say: "Was it real? The answer goes back to the rule. That is how it gets better."
+        look: note
+        do:
+          - add: note.d
+          - send: { what: document, from: analyst, to: siem }
+          - feel: { who: analyst, as: happy }

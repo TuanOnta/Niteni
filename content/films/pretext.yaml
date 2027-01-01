@@ -1,0 +1,136 @@
+title: A story that opens the door
+remember: Test the process, and never the person. And praise everyone who asks.
+
+cast:
+  tom: { name: Tester, looks: hood }
+  sari: { name: Reception, looks: curls }
+  sec: { name: Security, looks: veil }
+  hall: { name: Inner door, looks: door }
+  boss: { name: Management, looks: elder }
+
+screens:
+  never:
+    kind: paper
+    title: What we never say
+    lines:
+      - { id: a, row: [Somebody had an accident] }
+      - { id: b, row: [You will lose your job] }
+      - { id: c, row: [Your child is waiting] }
+      - { id: d, row: [Somebody is ill] }
+  want:
+    kind: board
+    title: "What do we want to know?"
+    lines:
+      - { id: a, row: ["Is there a way to check?"] }
+      - { id: b, row: ["Does everybody know it?"] }
+      - { id: c, row: ["Is Sari a bad person?"] }
+  card3:
+    kind: paper
+    title: For visitors
+    lines:
+      - { id: a, text: "May I call someone for you?" }
+      - { id: b, text: "Please wait here. Would you like a coffee?" }
+  rep4:
+    kind: paper
+    title: Report
+    lines:
+      - { id: a, pair: [Got through, "2 of 5 times"] }
+      - { id: b, pair: [Reason, no number to call] }
+      - { id: c, pair: [Names, none] }
+
+scenes:
+  - side: blue
+    label: "What do we want to know?"
+    evidence: Two good questions, one bad one
+    stage: [want, tom, boss]
+    beats:
+      - say: "A server doesn't lie awake at night because it answered. A person does. So first: what do we want to know?"
+        look: want
+        do:
+          - tick: want.a
+          - tick: want.b
+          - cross: want.c
+      - say: We test a way, and not a person.
+
+  - side: blue
+    label: What we never say
+    evidence: A list of forbidden stories
+    stage: [never, tom, sec]
+    beats:
+      - say: And some stories are never told. No accident, no illness, no fear for a job.
+        look: never
+        do:
+          - cross: never.a
+          - cross: never.b
+          - cross: never.c
+          - cross: never.d
+      - say: Of course they would work. That's why they're forbidden.
+        do:
+          - feel: { who: sec, as: calm }
+
+  - side: red
+    label: I'm here because of the printer
+    evidence: A visitor without an appointment
+    stage: [tom, sari]
+    beats:
+      - say: Then somebody stands at the reception. A folder, a friendly face, a name from the internet.
+        do:
+          - become: { who: tom, looks: short, name: Printer service }
+          - hold: { who: tom, what: document }
+          - talk: { who: tom, text: "Hi! I'm here for the printer." }
+      - say: A story, a reason, and a bit of hurry. More isn't needed.
+
+  - side: red
+    label: People are helpful
+    evidence: A visitor without a badge, inside
+    stage: [tom, hall, sari]
+    beats:
+      - say: And Sari is helpful. That's why she was hired.
+        do:
+          - feel: { who: sari, as: happy }
+          - open: hall
+          - leave: tom
+      - say: It's a good quality. And it has just opened a door.
+
+  - side: blue
+    label: It isn't her fault
+    evidence: Two of five times, and a reason
+    stage: [rep4, boss, sec]
+    beats:
+      - say: Don't ask who it was. Ask why. She didn't have a number that she could have called.
+        look: rep4
+        do:
+          - read: rep4
+          - mark: { at: rep4.b }
+          - mark: { at: rep4.c }
+          - feel: { who: boss, as: calm }
+
+  - side: blue
+    label: A friendly sentence
+    evidence: A call, and the visitor waits
+    stage: [card3, sari, tom]
+    beats:
+      - say: So she gets a sentence. One that isn't rude.
+        look: card3
+        do:
+          - feel: { who: sari, as: calm }
+          - read: card3
+      - do:
+          - become: { who: tom, looks: short, name: Printer service }
+          - talk: { who: sari, text: "May I call someone for you?" }
+      - say: And the story ends right there. A real technician waits, and has a coffee.
+        do:
+          - feel: { who: tom, as: worried }
+
+  - side: blue
+    label: You did that well
+    evidence: A thank you on the same day
+    stage: [sec, sari, boss]
+    beats:
+      - say: And on the same day, somebody comes by.
+        do:
+          - talk: { who: sec, text: You did that really well. }
+      - say: In front of everyone. Then tomorrow, all the others ask as well.
+        do:
+          - feel: { who: sari, as: happy }
+          - feel: { who: boss, as: happy }

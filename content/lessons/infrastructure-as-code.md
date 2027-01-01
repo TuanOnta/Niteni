@@ -4,7 +4,7 @@ status: draft
 attack:
   - T1578.005
   - T1525
-animation: iac
+film: iac
 sources:
   - name: "OWASP: Infrastructure as Code Security cheat sheet"
     url: https://cheatsheetseries.owasp.org/cheatsheets/Infrastructure_as_Code_Security_Cheat_Sheet.html

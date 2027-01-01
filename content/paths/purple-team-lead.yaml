@@ -13,6 +13,9 @@ advanced:
   - fix-workshop-and-retest
   - metrics-and-leadership
   - safe-red-team-operations
+  - how-attackers-avoid-detection
+  - data-theft-simulation
+  - harmless-ransomware-simulation
 skills:
   - Choose the techniques that matter for this organisation
   - Lead red and blue through one test together

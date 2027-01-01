@@ -1,7 +1,7 @@
 ---
 title: Executive debrief
 status: draft
-animation: debrief
+film: debrief
 sources:
   - name: NIST Cybersecurity Framework
     url: https://www.nist.gov/cyberframework

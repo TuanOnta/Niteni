@@ -1,0 +1,129 @@
+title: Sign in with another account
+remember: The app gets a token for one thing, and never your password.
+
+cast:
+  you: { name: You, looks: curls }
+  app: { name: Photo printer, looks: phone }
+  idp: { name: Your account, looks: bank }
+  api: { name: Your photos, looks: safe }
+  thief: { name: Attacker, looks: hood }
+
+screens:
+  start:
+    kind: page
+    title: printer.example.test
+    lines:
+      - { title: Print your photos }
+      - { id: b, button: Continue with your account }
+  agree:
+    kind: page
+    title: account.example.test
+    lines:
+      - { title: Photo printer would like to }
+      - { id: a, row: [See your photos] }
+      - { id: b, row: [Nothing else] }
+      - { id: ok, button: Agree }
+  code:
+    kind: board
+    title: One-time code
+    lines:
+      - { id: a, pair: [Code, "8Q4T"] }
+      - { id: b, pair: [Good for, "1 minute"] }
+      - { id: c, pair: [Only back to, printer.example.test] }
+  tok:
+    kind: board
+    title: Token
+    lines:
+      - { id: a, row: ["From the right place?"] }
+      - { id: b, row: ["Meant for me?"] }
+      - { id: c, row: ["Still valid?"] }
+      - { id: d, row: ["For photos?"] }
+
+scenes:
+  - side: neutral
+    label: Please fetch my photos
+    evidence: The sign-in begins
+    stage: [you, start, app]
+    beats:
+      - say: A new app wants to print your photos. They lie somewhere else, in your account.
+        look: start
+        do:
+          - click: start.b
+      - say: You could give it your password. Then it could do everything that you can. Forever.
+        do:
+          - send: { what: key, from: you, to: app, refused: true }
+
+  - side: neutral
+    label: Ask over there
+    evidence: Who asks, and where to answer
+    stage: [app, idp]
+    beats:
+      - say: So the app does it the right way. It sends you to the place where your photos live.
+        do:
+          - send: { what: Please ask there, from: app, to: idp }
+      - say: And it remembers a secret number, so nobody can slip in between.
+        do:
+          - hold: { who: app, what: card }
+
+  - side: neutral
+    label: You decide
+    evidence: The app, and what it may do
+    stage: [you, agree, idp]
+    beats:
+      - say: There you sign in. Only there. And you read what the app would like to have.
+        look: agree
+        do:
+          - send: { what: key, from: you, to: idp }
+          - mark: { at: agree.a }
+          - mark: { at: agree.b }
+          - click: agree.ok
+
+  - side: neutral
+    label: A short code
+    evidence: The code was given out
+    stage: [idp, code, app]
+    beats:
+      - say: Back to the app goes a small code. It's good for one minute, and only for this address.
+        look: code
+        do:
+          - mark: { at: code.b }
+          - mark: { at: code.c }
+          - ring: app
+
+  - side: red
+    label: Somebody steals the code
+    evidence: The same code from another app
+    stage: [thief, idp, app]
+    beats:
+      - say: An attacker who catches the code can do nothing with it. They don't know the secret number.
+        do:
+          - hold: { who: thief, what: ticket }
+          - send: { what: ticket, from: thief, to: idp, refused: true }
+          - feel: { who: thief, as: angry }
+
+  - side: neutral
+    label: Code for a token
+    evidence: The token was given out
+    stage: [app, idp]
+    beats:
+      - say: "The app shows both. Now it gets what it really needs: a token."
+        do:
+          - send: { what: ticket, from: app, to: idp }
+          - send: { what: key, from: idp, to: app, keep: true }
+
+  - side: blue
+    label: Check the token
+    evidence: Accepted, or refused
+    stage: [app, tok, api]
+    beats:
+      - say: "And your photos? They check the token too, every single time."
+        look: tok
+        do:
+          - tick: tok.a
+          - tick: tok.b
+          - tick: tok.c
+          - tick: tok.d
+      - say: For your mails, this token is worth nothing.
+        do:
+          - open: api
+          - send: { what: document, from: api, to: app }

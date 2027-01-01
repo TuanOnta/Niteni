@@ -1,0 +1,144 @@
+title: The small print comes first
+remember: It doesn't stop anybody. It pays, if your answers were true.
+
+cast:
+  boss: { name: Company, looks: elder }
+  maya: { name: Security, looks: veil }
+  line: { name: Insurance, looks: bank }
+  thief: { name: Attacker, looks: hood }
+  files: { name: Important servers, looks: server }
+  dewi: { name: Expert, looks: long }
+
+screens:
+  form3:
+    kind: paper
+    title: Questions
+    lines:
+      - { id: a, pair: ["All with a second factor?", "yes"] }
+      - { id: b, pair: ["Backup offline?", "yes"] }
+      - { id: c, pair: ["Updates within 30 days?", "yes"] }
+  fact:
+    kind: board
+    title: "And really?"
+    lines:
+      - { id: a, row: [Second factor, all but 3] }
+      - { id: b, row: [Backup offline, "yes"] }
+      - { id: c, row: [Updates, within 40 days] }
+  wall:
+    kind: paper
+    title: In an emergency
+    lines:
+      - { id: a, pair: [Call first, "555 0111"] }
+      - { id: b, pair: [Contract, "7701-K"] }
+      - { id: c, small: Hangs on the wall. Not in the computer. }
+  pay3:
+    kind: board
+    title: "What is paid?"
+    lines:
+      - { id: a, row: [Experts, "yes"] }
+      - { id: b, row: [Lost days, from the third on] }
+      - { id: c, row: [Letters to customers, "yes"] }
+      - { id: d, row: [Old servers made new, "no"] }
+  bill2:
+    kind: board
+    title: At the end
+    lines:
+      - { id: a, pair: [Damage, "410,000"] }
+      - { id: b, pair: [Paid, "290,000"] }
+      - { id: c, pair: [Our own share, "120,000"] }
+
+scenes:
+  - side: neutral
+    label: "Do all have it?"
+    evidence: An answer in a form
+    stage: [boss, form3, line]
+    beats:
+      - say: The insurance asks a few questions. The boss wants to be done by noon.
+        look: form3
+        do:
+          - send: { what: mail, from: line, to: boss }
+          - click: form3.a
+          - feel: { who: boss, as: happy }
+      - say: Yes, yes, yes.
+        do:
+          - stamp: { on: form3, text: Signed }
+
+  - side: blue
+    label: "Is that true?"
+    evidence: Answers that were checked
+    stage: [maya, fact, boss]
+    beats:
+      - say: "Somebody asks: is that true? Everybody?"
+        look: fact
+        do:
+          - cross: fact.a
+          - tick: fact.b
+          - cross: fact.c
+          - feel: { who: boss, as: worried }
+      - say: Three accounts don't have it. So write exactly that. A small no is cheaper than a wrong yes.
+        do:
+          - talk: { who: maya, text: "Then let's write: nearly all." }
+
+  - side: neutral
+    label: "What does it pay at all?"
+    evidence: The small print
+    stage: [pay3, maya, boss]
+    beats:
+      - say: And then read what it pays. And from which day on.
+        look: pay3
+        do:
+          - feel: { who: boss, as: calm }
+          - tick: pay3.a
+          - mark: { at: pay3.b }
+          - tick: pay3.c
+          - cross: pay3.d
+
+  - side: blue
+    label: A number on the wall
+    evidence: A number that hangs on paper
+    stage: [maya, wall, boss]
+    beats:
+      - say: And the number for the emergency goes on paper, and onto the wall.
+        look: wall
+        do:
+          - read: wall
+          - mark: { at: wall.c }
+      - say: In the computer, nobody can read it on that day.
+
+  - side: red
+    label: Saturday, four o'clock
+    evidence: A message on the screen
+    stage: [thief, files, boss]
+    beats:
+      - say: And then it's Saturday, four in the morning. Of course.
+        do:
+          - time: "Saturday, 04:00"
+          - send: { what: skull, from: thief, to: files }
+          - fall: files
+          - feel: { who: boss, as: shocked }
+
+  - side: blue
+    label: Call first
+    evidence: A call, with its time
+    stage: [boss, line, dewi]
+    beats:
+      - say: Now call first, and act then. Some costs are only paid if they agreed before.
+        do:
+          - pose: { who: boss, as: call }
+          - talk: { who: boss, text: We need help. Contract 7701. }
+          - enter: dewi
+      - say: They send somebody who does this every week.
+
+  - side: blue
+    label: What was agreed is paid
+    evidence: The payment, minus your own share
+    stage: [bill2, maya, boss]
+    beats:
+      - say: And in the end, it pays. Not everything. But what was agreed.
+        look: bill2
+        do:
+          - pose: { who: boss, as: rest }
+          - feel: { who: boss, as: calm }
+          - mark: { at: bill2.b }
+          - mark: { at: bill2.c }
+      - say: Because the answer with the three accounts was honest. Otherwise, there would be a dispute now.

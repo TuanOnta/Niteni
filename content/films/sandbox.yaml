@@ -1,0 +1,139 @@
+title: Let it run, and write everything down
+remember: What it says may be a lie. What it does isn't.
+
+cast:
+  maya: { name: Analyst, looks: veil }
+  file: { name: Unknown file, looks: document }
+  room: { name: Closed machine, looks: laptop }
+  fake: { name: False internet, looks: gear }
+  cam: { name: Recorder, looks: camera }
+
+screens:
+  before:
+    kind: board
+    title: Before
+    lines:
+      - { id: a, row: [Files, "84,112"] }
+      - { id: b, row: [Starts by itself, "6"] }
+      - { id: c, row: [Connections, "0"] }
+  act:
+    kind: code
+    title: What it does
+    lines:
+      - { id: a, later: true, code: "00:02 How many processors?" }
+      - { id: b, later: true, code: "00:03 Is the mouse moving?" }
+      - { id: c, later: true, code: "04:10 asks for x1.example.test" }
+      - { id: d, later: true, code: "04:12 copies itself to Public\\svc" }
+      - { id: e, later: true, code: "04:13 new task: every hour" }
+  diff:
+    kind: board
+    title: After, compared with before
+    lines:
+      - { id: a, row: [New file, "Public\\svc.exe"] }
+      - { id: b, row: [New task, every hour] }
+      - { id: c, row: [New address, x1.example.test] }
+  look:
+    kind: board
+    title: Now search for it
+    lines:
+      - { id: a, row: [File svc.exe, "2 laptops"] }
+      - { id: b, row: ["Task \"svc\"", "2 laptops"] }
+      - { id: c, row: [Address x1, "2 laptops"] }
+
+scenes:
+  - side: blue
+    label: Take a picture of before
+    evidence: A list of the clean state
+    stage: [maya, cam, room]
+    beats:
+      - say: Now it may run. But first, take a picture of everything as it is.
+        look: room
+        do:
+          - ring: cam
+          - send: { what: camera, from: cam, to: room }
+      - say: Otherwise you won't know later what's new.
+        do:
+          - feel: { who: maya, as: calm }
+
+  - side: red
+    label: It looks around
+    evidence: Questions about the machine
+    stage: [file, act, room]
+    beats:
+      - say: It starts. And does nothing at first. It looks around.
+        look: act
+        do:
+          - send: { what: skull, from: file, to: room, keep: true }
+          - add: act.a
+          - add: act.b
+      - say: "How many processors? Is anybody moving the mouse? It wants to know if it's being watched."
+        do:
+          - mark: { at: act.b }
+
+  - side: blue
+    label: Be patient
+    evidence: Four minutes of silence
+    stage: [maya, act, room]
+    beats:
+      - say: Many give up here. She moves the mouse, and waits.
+        look: act
+        do:
+          - count: { on: room, text: Minutes, from: 0, to: 4 }
+          - send: { what: Click, from: maya, to: room, times: 3 }
+
+  - side: red
+    label: It calls home
+    evidence: A name, an address, the first words
+    stage: [act, room, fake]
+    beats:
+      - say: Then it believes that it's alone. And it calls home.
+        look: act
+        do:
+          - add: act.c
+          - mark: { at: act.c }
+          - send: { what: Hello, from: room, to: fake }
+      - say: The one who answers isn't the internet. It's a machine that plays along.
+        do:
+          - send: { what: "Yes?", from: fake, to: room }
+
+  - side: red
+    label: It moves in
+    evidence: A new file, and a new task
+    stage: [act, room]
+    beats:
+      - say: Now it feels safe. It copies itself, and makes sure that it starts again.
+        look: act
+        do:
+          - add: act.d
+          - add: act.e
+          - mark: { at: act.d }
+          - mark: { at: act.e }
+
+  - side: blue
+    label: After, minus before
+    evidence: Six changes, two addresses
+    stage: [before, diff, maya]
+    beats:
+      - say: Now take the picture of after, and subtract the one of before. What is left, is its behaviour.
+        look: diff
+        do:
+          - mark: { at: diff.a }
+          - mark: { at: diff.b }
+          - mark: { at: diff.c }
+          - feel: { who: maya, as: happy }
+
+  - side: blue
+    label: And now search for it
+    evidence: Two laptops with the same traces
+    stage: [look, maya, room]
+    beats:
+      - say: And these traces can be searched for, everywhere in the company.
+        look: look
+        do:
+          - tick: look.a
+          - tick: look.b
+          - tick: look.c
+      - say: At the end, the machine goes back to the picture of before. As if nothing had happened.
+        do:
+          - hold: { who: room }
+          - ring: room

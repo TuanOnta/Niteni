@@ -1,4 +1,4 @@
-//! Assessments, assets, tests and findings.
+//! Assessments, tests and findings.
 
 use axum::http::StatusCode;
 use serde_json::{Value, json};
@@ -43,41 +43,16 @@ async fn a_test_is_logged_checked_and_shown_in_the_matrix() {
 }
 
 #[tokio::test]
-async fn an_asset_shows_the_tests_that_were_done_on_it() {
+async fn names_that_were_used_before_are_suggested() {
     let niteni = Niteni::unlocked().await;
-    let asset = |name: &str, owner: &str| json!({ "name": name, "kind": "host", "owner": owner, "exposure": "internal", "note": "" });
-    let added = niteni
-        .post("/api/assets", asset("build01.example.test", ""))
+    assert_eq!(niteni.get("/api/places").await.json(), json!([]));
+    niteni
+        .post("/api/findings", finding("Password in deployment files"))
         .await;
-    assert_eq!(added.status, StatusCode::CREATED);
-    let path = format!("/api/assets/{}", added.json()["id"]);
-
-    let again = niteni
-        .post("/api/assets", asset("BUILD01.example.test", ""))
-        .await;
-    assert_eq!(again.code(), "exists");
-
-    let started = niteni
-        .post("/api/assessments", assessment("Deployment secrets"))
-        .await;
-    let assessment = format!("/api/assessments/{}", started.json()["id"]);
-    approve_scope(&niteni, &assessment).await;
-    let logged = niteni
-        .post(&format!("{assessment}/tests"), test("missed"))
-        .await;
-
-    assert_eq!(niteni.get(&path).await.json()["tests"], 1);
-    let history = niteni.get(&format!("{path}/tests")).await.json();
-    assert_eq!(history, logged.json()["tests"]);
-    let kept = niteni.delete(&path).await;
-    assert_eq!(kept.code(), "blocked");
-
-    let owned = asset("build01.example.test", "Platform team");
-    niteni.put(&path, owned).await;
-    let unowned = niteni.get("/api/assets?needs_owner=true").await.json();
-    assert_eq!(unowned, json!([]));
-    let summary = niteni.get("/api/assets/summary").await.json();
-    assert_eq!(summary, json!({ "total": 1, "needs_owner": 0 }));
+    let found = niteni.get("/api/places?search=BUILD").await.json();
+    assert_eq!(found, json!(["build01.example.test"]));
+    let other = niteni.get("/api/places?search=mail").await.json();
+    assert_eq!(other, json!([]));
 }
 
 #[tokio::test]
@@ -241,9 +216,7 @@ async fn a_scan_is_imported_compared_and_given_back() {
     assert_eq!(broken.status, StatusCode::UNPROCESSABLE_ENTITY);
     assert_eq!(broken.json()["fields"][0]["field"], "file");
 
-    let before = niteni
-        .upload("/api/scans?add_assets=true", "first.xml", first)
-        .await;
+    let before = niteni.upload("/api/scans", "first.xml", first).await;
     assert_eq!(before.status, StatusCode::CREATED);
     assert_eq!(before.json()["hints"][0]["write_up"], "old-tls-versions");
     let before = before.json()["summary"]["id"].clone();
@@ -256,12 +229,6 @@ async fn a_scan_is_imported_compared_and_given_back() {
     assert_eq!(comparison.json()["changes"][0]["kind"], "new");
     let original = niteni.get(&format!("/api/scans/{before}/original")).await;
     assert_eq!(original.body, first);
-
-    let assets = niteni.get("/api/assets?search=web01").await.json();
-    let seen = niteni
-        .get(&format!("/api/assets/{}/last-seen", assets[0]["id"]))
-        .await;
-    assert_eq!(seen.json()["scan"]["name"], "second.xml");
 }
 
 #[tokio::test]
@@ -302,54 +269,28 @@ async fn a_report_is_shown_and_saved_as_files() {
 }
 
 #[tokio::test]
-async fn an_official_record_becomes_a_vulnerability_with_assets() {
+async fn everything_can_be_saved_as_notes() {
     let niteni = Niteni::unlocked().await;
-    let record = include_str!("../../../core/tests/cves/CVE-2099-10001.json");
-    let read = niteni
-        .post("/api/cves/read", json!({ "record": record }))
+    let note = json!({ "note": "Found DB_PASSWORD=Winter2026! in a zone file." });
+    niteni.put("/api/learn/lessons/dns/note", note).await;
+    niteni
+        .post("/api/findings", finding("Password in deployment files"))
         .await;
-    assert_eq!(read.json()["name"], "CVE-2099-10001");
-    let refused = niteni
-        .post("/api/cves/read", json!({ "record": "<html>" }))
-        .await;
-    assert_eq!(refused.json()["fields"][0]["field"], "record");
 
-    let added = niteni.post("/api/cves", read.json()).await;
-    assert_eq!(added.status, StatusCode::CREATED);
-    assert_eq!(added.json()["score"], 7.5);
-    let again = niteni.post("/api/cves", read.json()).await;
-    assert_eq!(again.code(), "exists");
-
-    let path = format!("/api/cves/{}", added.json()["id"]);
-    let linked = niteni
-        .post(
-            &format!("{path}/assets"),
-            json!({ "assets": ["build01.example.test"] }),
-        )
-        .await;
-    assert_eq!(linked.json()["advice"]["urgency"], "now");
-    let asset = linked.json()["assets"][0]["asset"]["id"].clone();
-    let found = |note: &str| json!({ "assets": [asset], "state": "unaffected", "note": note });
-    let assets = format!("{path}/assets");
-    let unexplained = niteni.put(&assets, found("")).await;
-    assert_eq!(unexplained.json()["fields"][0]["field"], "note");
-    let checked = niteni.put(&assets, found("It runs 1.4.3.")).await;
-    assert_eq!(checked.json()["advice"]["urgency"], "nothing");
-    let history = niteni.get(&format!("/api/assets/{asset}/cves")).await;
-    assert_eq!(history.json()[0]["cve"]["name"], "CVE-2099-10001");
-    let unlinked = niteni.delete(&format!("{assets}/{asset}")).await;
-    assert_eq!(unlinked.json()["assets"], json!([]));
-}
-
-#[tokio::test]
-async fn the_list_of_exploited_vulnerabilities_is_imported() {
-    let niteni = Niteni::unlocked().await;
-    let path = "/api/cves/exploited";
-    assert_eq!(niteni.get(path).await.json()["list"], Value::Null);
-    let wrong = niteni.upload(path, "other.json", b"{}").await;
-    assert_eq!(wrong.json()["fields"][0]["field"], "file");
-    let list = include_bytes!("../../../core/tests/cves/kev.json");
-    let imported = niteni.upload(path, "kev.json", list).await;
-    assert_eq!(imported.json()["list"]["count"], 2);
-    assert_eq!(niteni.get(path).await.json(), imported.json());
+    let about = niteni.get("/api/reports/notes/about").await.json();
+    assert_eq!(about["secrets"], json!(["a password"]));
+    let packed = niteni.get("/api/reports/notes").await;
+    assert_eq!(packed.status, StatusCode::OK);
+    assert!(packed.body.starts_with(b"PK"));
+    for path in [
+        "Niteni/Read me first.md",
+        "Niteni/Findings/Password in deployment files.md",
+        "Niteni/Lessons/DNS.md",
+    ] {
+        let is_there = packed
+            .body
+            .windows(path.len())
+            .any(|part| part == path.as_bytes());
+        assert!(is_there, "{path}");
+    }
 }

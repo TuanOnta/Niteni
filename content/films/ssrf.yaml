@@ -1,0 +1,123 @@
+title: A server that fetches anything
+remember: Whoever chooses the address sends your server on its way.
+
+cast:
+  thief: { name: Attacker, looks: hood }
+  app: { name: Web application, looks: server }
+  page: { name: Internal page, looks: office }
+  keys: { name: Cloud keys, looks: safe }
+  dev: { name: Developer, looks: veil }
+
+screens:
+  view:
+    kind: page
+    title: app.example.test
+    lines:
+      - { title: Show me a preview }
+      - { id: u, field: [Address, "https://news.example.test/cat"] }
+      - { id: b, button: Load }
+  evil:
+    kind: page
+    title: app.example.test
+    lines:
+      - { title: Show me a preview }
+      - { id: u, field: [Address, "http://169.254.169.254/"] }
+      - { id: b, button: Load }
+  list:
+    kind: board
+    title: "Where may I go?"
+    lines:
+      - { id: a, row: [Asked for, "169.254.169.254"] }
+      - { id: b, row: ["On our list?", "no"] }
+  log:
+    kind: code
+    title: Requests of the web server
+    lines:
+      - { id: a, code: "10:02 > news.example.test" }
+      - { id: b, code: "10:05 > images.example.test" }
+      - { id: c, later: true, code: "10:09 > 10.0.0.12  staff page" }
+      - { id: d, later: true, code: "10:09 > 169.254.169.254" }
+
+scenes:
+  - side: neutral
+    label: Show me a preview
+    evidence: An outgoing request
+    stage: [thief, view, app]
+    beats:
+      - say: You paste an address, and the app shows you a small preview. Practical.
+        look: view
+        do:
+          - type: view.u
+          - click: view.b
+      - say: To do that, the server itself goes and gets the page.
+        do:
+          - send: { what: mail, from: app, to: view }
+
+  - side: red
+    label: Then get me this one
+    evidence: An inside address in the form
+    stage: [thief, evil, app]
+    beats:
+      - say: An attacker types another address. One that they could never reach themselves.
+        look: evil
+        do:
+          - type: evil.u
+          - mark: { at: evil.u }
+
+  - side: red
+    label: The server obeys
+    evidence: A request from the web server to the inside
+    stage: [thief, app, page]
+    beats:
+      - say: The server stands inside the network. No wall stops it there.
+        do:
+          - send: { what: Get this, from: thief, to: app }
+          - send: { what: mail, from: app, to: page }
+          - send: { what: document, from: page, to: app }
+      - say: So it goes, and brings back what it found.
+        do:
+          - send: { what: document, from: app, to: thief, keep: true }
+          - feel: { who: thief, as: happy }
+
+  - side: red
+    label: "And the keys?"
+    evidence: A call to 169.254.169.254
+    stage: [app, keys, thief]
+    beats:
+      - say: In the cloud, there is one address where a machine asks for its own keys.
+        do:
+          - send: { what: mail, from: app, to: keys }
+          - open: keys
+      - say: It was made for the server only. But the one who asks is the server.
+        do:
+          - send: { what: key, from: keys, to: app }
+          - send: { what: key, from: app, to: thief, keep: true }
+
+  - side: blue
+    label: Only where you know the way
+    evidence: A refused address
+    stage: [dev, list, app]
+    beats:
+      - say: So the app needs a list. First look up where the address really leads, and then compare.
+        look: list
+        do:
+          - mark: { at: list.a }
+          - cross: list.b
+      - say: Not the other way round. A harmless name can point to the inside, too.
+        do:
+          - send: { what: mail, from: app, to: list, refused: true }
+
+  - side: blue
+    label: Ask properly
+    evidence: A line that you can search for
+    stage: [log, keys, dev]
+    beats:
+      - say: The newer key service wants a special greeting first. A simple fetch doesn't know it.
+        look: log
+        do:
+          - add: log.c
+          - add: log.d
+          - mark: { at: log.d }
+      - say: And this line belongs on everybody's watch list.
+        do:
+          - feel: { who: dev, as: happy }

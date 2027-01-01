@@ -112,11 +112,9 @@ export function headline(todos: Pick<Todo, "attention">[]): string {
 const KINDS: Record<TodoKind, { label: string; to: (id: number | null) => string }> = {
   follow_up: { label: "Follow-up", to: () => "/follow-ups" },
   finding: { label: "Finding", to: (id) => `/findings/${id}` },
-  cve: { label: "CVE", to: (id) => `/cves/${id}` },
   assessment: { label: "Assessment", to: (id) => `/assessments/${id}` },
   detection: { label: "Detection", to: (id) => `/detections/${id}` },
   lessons: { label: "Learning", to: () => "/learn/review" },
-  assets: { label: "Assets", to: () => "/assets?needs-owner" },
   backup: { label: "Backup", to: () => "/" },
 };
 

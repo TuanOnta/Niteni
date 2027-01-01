@@ -1,0 +1,123 @@
+title: Why a second factor helps
+remember: Attackers don't break in. They sign in. So ask for something they can't steal.
+
+cast:
+  rina: { name: Rina, looks: bun }
+  site: { name: Sign-in, looks: gate }
+  real: { name: Real website, looks: server }
+  fake: { name: Copy, looks: server }
+  thief: { name: Attacker, looks: hood }
+
+screens:
+  login:
+    kind: page
+    title: login.example.test
+    lines:
+      - { id: "n", field: [Name, rina] }
+      - { id: p, field: [Password, "••••••••••"] }
+      - { id: b, button: Sign in }
+  trap:
+    kind: page
+    title: login.examp1e.test
+    lines:
+      - { id: "n", field: [Name, rina] }
+      - { id: p, field: [Password, "••••••••••"] }
+      - { id: b, button: Sign in }
+  ask:
+    kind: phone
+    title: "23:41"
+    lines:
+      - { id: t1, text: "Is this you?" }
+      - { id: b1, button: "Yes" }
+      - { id: t2, later: true, text: "Is this you?" }
+      - { id: b2, later: true, button: "Yes" }
+  ask2:
+    kind: phone
+    title: "23:58"
+    lines:
+      - { id: t1, text: Type the number you see }
+      - { id: n1, cells: "4 7" }
+
+scenes:
+  - side: neutral
+    label: A password
+    evidence: Password accepted
+    stage: [thief, login, site]
+    beats:
+      - say: A password is something you know. So somebody else can know it too.
+        look: login
+        do:
+          - type: login.n
+          - type: login.p
+          - click: login.b
+      - say: For the door, there is no difference between Rina and a thief.
+        do:
+          - send: { what: key, from: thief, to: site }
+
+  - side: neutral
+    label: Something you have
+    evidence: A second question
+    stage: [thief, site, rina]
+    beats:
+      - say: That's why the door asks again. Show me something that you have.
+        do:
+          - send: { what: "Who are you?", from: site, to: rina }
+      - say: And this thing is in Rina's pocket, not in the attacker's.
+        do:
+          - hold: { who: rina, what: key }
+          - feel: { who: thief, as: angry }
+
+  - side: blue
+    label: A key that looks at the address
+    evidence: The copy got nothing
+    stage: [rina, trap, fake]
+    beats:
+      - say: Now a copy of the page. It looks the same, but one letter is different.
+        look: trap
+        do:
+          - mark: { at: trap.b }
+      - say: A person misses that. A security key doesn't. It only answers the real address.
+        do:
+          - send: { what: "Who are you?", from: fake, to: rina }
+          - send: { what: key, from: rina, to: fake, refused: true }
+
+  - side: blue
+    label: The right answer
+    evidence: "Method: security key"
+    stage: [rina, site, real]
+    beats:
+      - say: At the real one, it signs the question. The secret stays inside.
+        do:
+          - send: { what: Signed, from: rina, to: site }
+          - open: site
+          - send: { what: key, from: site, to: real }
+
+  - side: red
+    label: Ask until it hurts
+    evidence: Many refused questions for one account
+    stage: [thief, ask, rina]
+    beats:
+      - say: "Not every second factor is that strong. Here, one tap on \"yes\" is enough."
+        look: ask
+        do:
+          - send: { what: "Is this you?", from: thief, to: ask.t1 }
+      - say: So the attacker asks. And asks again. In the middle of the night.
+        do:
+          - add: ask.t2
+          - add: ask.b2
+          - feel: { who: rina, as: angry }
+          - shake: rina
+
+  - side: blue
+    label: Make a mistake harder
+    evidence: A number that has to match
+    stage: [rina, ask2]
+    beats:
+      - say: "A number that you have to type stops the blind \"yes\"."
+        look: ask2
+        do:
+          - feel: { who: rina, as: calm }
+          - type: ask2.n1
+      - say: "And if you didn't sign in yourself: say no, and tell someone. Your password is already gone."
+        do:
+          - talk: { who: rina, text: That wasn't me. }

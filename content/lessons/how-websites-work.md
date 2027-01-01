@@ -4,12 +4,12 @@ status: draft
 attack:
   - T1539
   - T1185
-animation: session
+film: session
 sources:
   - name: "MDN: HTTP"
     url: https://developer.mozilla.org/en-US/docs/Web/HTTP
   - name: "MDN: same-origin policy"
-    url: https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy
+    url: https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy
   - name: "OWASP: Session Management cheat sheet"
     url: https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
 ---

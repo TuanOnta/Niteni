@@ -1,0 +1,132 @@
+title: From one report to everyone
+remember: One person spoke up. So forty others could be helped.
+
+cast:
+  rina: { name: Rina, looks: bun }
+  ana: { name: Analyst, looks: veil }
+  all: { name: Everyone else, looks: crowd }
+  lina: { name: Lina, looks: curls }
+  thief: { name: Attacker, looks: hood }
+  box: { name: All mailboxes, looks: database }
+
+screens:
+  mail1:
+    kind: mail
+    title: Your parcel
+    lines:
+      - { id: a, pair: [From, Parcel Service] }
+      - { id: b, text: Please pay 1.99 for delivery. }
+      - { id: c, button: Pay now }
+      - { id: h1, later: true, small: "Came from: 203.0.113.66" }
+      - { id: h2, later: true, small: "Link goes to: parcel.pay-now.example.test" }
+  who:
+    kind: board
+    title: "Who else got it?"
+    lines:
+      - { id: a, pair: [Received, "41"] }
+      - { id: b, pair: [Clicked, "6"] }
+      - { id: c, pair: [Typed a password, "1"] }
+  gone:
+    kind: board
+    title: Mailboxes
+    lines:
+      - { id: a, bar: [Still has it, "100"] }
+      - { id: b, pair: [Domain, open] }
+  thx:
+    kind: mail
+    title: Thank you, Rina
+    lines:
+      - { id: a, text: It was a trap. 40 colleagues got it too. }
+      - { id: b, text: You were the first to tell us. }
+
+scenes:
+  - side: blue
+    label: This looks strange
+    evidence: The original mail, with its header
+    stage: [rina, mail1, ana]
+    beats:
+      - say: "Rina isn't waiting for a parcel. So she presses the button: report."
+        look: mail1
+        do:
+          - read: mail1
+          - send: { what: mail, from: rina, to: ana }
+      - say: She isn't sure. She doesn't have to be.
+        do:
+          - feel: { who: ana, as: happy }
+
+  - side: blue
+    label: Read it from below
+    evidence: Server, domain and link
+    stage: [mail1, ana]
+    beats:
+      - say: The name at the top can be anything. The real way stands further down.
+        look: mail1
+        do:
+          - add: mail1.h1
+          - mark: { at: mail1.h1 }
+      - say: And a link is read from the right. This one belongs to somebody else.
+        do:
+          - add: mail1.h2
+          - mark: { at: mail1.h2, words: pay-now.example.test }
+
+  - side: blue
+    label: "Who else got it?"
+    evidence: "41 people, 6 clicks"
+    stage: [who, ana, box]
+    beats:
+      - say: Now the more important question. Rina can't be the only one.
+        look: who
+        do:
+          - send: { what: magnifier, from: ana, to: box }
+          - type: who.a
+          - mark: { at: who.a }
+      - say: Forty-one people. Six clicked. And one typed her password.
+        do:
+          - mark: { at: who.b }
+          - mark: { at: who.c }
+          - feel: { who: ana, as: worried }
+
+  - side: blue
+    label: First the one in danger
+    evidence: A sign-in from a new place
+    stage: [ana, lina, thief]
+    beats:
+      - say: So she comes first. A new password, and every open session ends.
+        do:
+          - send: { what: key, from: ana, to: lina, keep: true }
+          - feel: { who: lina, as: shocked }
+      - say: What the attacker has in the hand is worth nothing now.
+        do:
+          - hold: { who: thief, what: key }
+          - shake: thief
+          - hold: { who: thief }
+          - feel: { who: thief, as: angry }
+          - feel: { who: lina, as: calm }
+
+  - side: blue
+    label: Take it back
+    evidence: The mail is gone from 41 mailboxes
+    stage: [ana, gone, all]
+    beats:
+      - say: Then the mail disappears. From every mailbox, also from those who haven't read it yet.
+        look: gone
+        do:
+          - change: { at: gone.a, to: "0" }
+          - change: { at: gone.b, to: blocked }
+      - say: Nobody can click on it any more.
+        do:
+          - feel: { who: ana, as: happy }
+
+  - side: blue
+    label: Say thank you
+    evidence: An answer within the hour
+    stage: [ana, thx, rina]
+    beats:
+      - say: And the last step, which most people forget.
+        look: thx
+        do:
+          - send: { what: mail, from: ana, to: rina }
+          - read: thx
+      - say: Next time, she reports again. And her neighbour does too.
+        do:
+          - feel: { who: rina, as: happy }

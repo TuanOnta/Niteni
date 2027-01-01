@@ -1,0 +1,108 @@
+title: A click you never made
+remember: Your browser is polite. It shows your cookie to anyone who points at the bank.
+
+cast:
+  you: { name: You, looks: curls }
+  bank: { name: Your bank, looks: bank }
+  thief: { name: Attacker, looks: hood }
+  browser: { name: Your browser, looks: laptop }
+  gate: { name: Check, looks: gate }
+
+screens:
+  home:
+    kind: page
+    title: bank.example.test
+    lines:
+      - { title: Good morning }
+      - { id: a, pair: [Balance, "2,400"] }
+      - { id: b, button: Send money }
+  cats:
+    kind: page
+    title: cute-cats.example.test
+    lines:
+      - { title: Cute cats }
+      - { id: p, picture: [bird, Not even a cat] }
+      - { id: h, later: true, small: "Hidden form: send 900 to account 8820" }
+  form:
+    kind: code
+    title: What reaches the bank
+    lines:
+      - { id: a, code: send 900 to 8820 }
+      - { id: b, code: "cookie:  yours" }
+      - { id: c, code: "from:    cute-cats.example.test" }
+      - { id: d, code: "secret:  missing" }
+
+scenes:
+  - side: neutral
+    label: You are at the bank
+    evidence: A cookie for the session
+    stage: [you, home, bank]
+    beats:
+      - say: You sign in at your bank. Your browser keeps a cookie, so you don't have to do it again.
+        look: home
+        do:
+          - send: { what: cookie, from: bank, to: you, keep: true }
+
+  - side: neutral
+    label: In the next tab
+    evidence: Nothing at the bank
+    stage: [you, cats]
+    beats:
+      - say: You leave it open, and look at something funny in another tab.
+        look: cats
+        do:
+          - click: cats.p
+          - feel: { who: you, as: happy }
+
+  - side: red
+    label: A form that you can't see
+    evidence: A request from a foreign page
+    stage: [thief, cats, you]
+    unaware: you
+    beats:
+      - say: On this page is a form. You can't see it, and you don't have to click.
+        look: cats
+        do:
+          - add: cats.h
+          - mark: { at: cats.h }
+          - feel: { who: thief, as: happy }
+      - say: "It tells your browser: send this to the bank."
+
+  - side: red
+    label: How polite
+    evidence: A real session, from a strange place
+    stage: [cats, browser, bank]
+    beats:
+      - say: And your browser is polite. For the bank, it always brings the cookie along.
+        do:
+          - hold: { who: browser, what: cookie }
+          - send: { what: coin, from: browser, to: bank }
+      - say: The bank sees your valid cookie. So it must have been you.
+        do:
+          - ring: bank
+
+  - side: blue
+    label: "Where does it come from?"
+    evidence: A refused request
+    stage: [form, gate, bank]
+    beats:
+      - say: "The bank could have asked two more questions. Which page sent you?"
+        look: form
+        do:
+          - mark: { at: form.c }
+          - cross: form.c
+      - say: "And do you know the secret number that only my own page knows?"
+        do:
+          - cross: form.d
+          - stamp: { on: form, text: Refused }
+
+  - side: blue
+    label: No cookie for strangers
+    evidence: A request without a session
+    stage: [browser, gate, bank]
+    beats:
+      - say: And today, a browser can learn better manners. It keeps the cookie, when a strange page asks.
+        do:
+          - hold: { who: browser }
+          - send: { what: coin, from: browser, to: gate, refused: true }
+      - say: Then the form arrives, and nobody knows whose it is.

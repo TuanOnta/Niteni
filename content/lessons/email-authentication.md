@@ -4,7 +4,7 @@ status: draft
 attack:
   - T1684.002
   - T1566
-animation: mailauth
+film: mailauth
 sources:
   - name: "RFC 7208: Sender Policy Framework (SPF) for Authorizing Use of Domains in Email, Version 1"
     url: https://www.rfc-editor.org/info/rfc7208

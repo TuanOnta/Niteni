@@ -7,7 +7,7 @@ attack:
   - T1619
   - T1538
   - T1087.004
-animation: clouddisc
+film: clouddisc
 sources:
   - name: "MITRE ATT&CK: Cloud Service Discovery"
     url: https://attack.mitre.org/techniques/T1526/

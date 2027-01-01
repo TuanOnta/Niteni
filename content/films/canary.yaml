@@ -1,0 +1,120 @@
+title: A key that fits no door
+remember: Nobody needs it. So whoever touches it has lost their way, or is a visitor.
+
+cast:
+  maya: { name: Defender, looks: veil }
+  file: { name: Planted file, looks: document }
+  thief: { name: Visitor, looks: hood }
+  bird: { name: Canary, looks: bird }
+  door: { name: Decoy account, looks: door }
+  rina: { name: Rina, looks: bun }
+  pc: { name: pc-0412, looks: laptop }
+
+screens:
+  dir:
+    kind: board
+    title: Shared folder
+    lines:
+      - { id: a, row: [Holiday plan, rina] }
+      - { id: b, row: [Price list, tomas] }
+      - { id: c, later: true, row: [vpn-access-old, "2024"] }
+  in:
+    kind: paper
+    title: vpn-access-old
+    lines:
+      - { id: a, pair: [Name, svc-vpn] }
+      - { id: b, pair: [Password, Rambutan-77] }
+  al:
+    kind: board
+    title: Canary
+    lines:
+      - { id: a, pair: [Who, svc-vpn] }
+      - { id: b, pair: [When, "03:22"] }
+      - { id: c, pair: [From, pc-0412] }
+
+scenes:
+  - side: blue
+    label: Plant something nice
+    evidence: A file that nobody needs
+    stage: [maya, dir, bird]
+    beats:
+      - say: Miners used to take a small bird along. When it fell silent, they knew that something was wrong.
+        do:
+          - ring: bird
+      - say: This one is a file. It has a tempting name, and it lies between all the others.
+        look: dir
+        do:
+          - add: dir.c
+          - mark: { at: dir.c }
+
+  - side: blue
+    label: Nobody ever needs it
+    evidence: No false alarms
+    stage: [rina, dir]
+    unaware: rina
+    beats:
+      - say: Rina walks past it every day. She has no reason to open it.
+        look: dir
+        do:
+          - mark: { at: dir.a }
+      - say: That's the trick. With honest people, it stays quiet.
+        do:
+          - feel: { who: rina, as: happy }
+
+  - side: red
+    label: Somebody looks around
+    evidence: The first time it was read
+    stage: [thief, dir, file]
+    beats:
+      - say: But a visitor doesn't know this house. They look into every drawer.
+        look: dir
+        do:
+          - mark: { at: dir.c }
+          - read: dir
+      - say: And there it lies. A name, and a password.
+        do:
+          - send: { what: document, from: file, to: thief, keep: true }
+          - feel: { who: thief, as: happy }
+
+  - side: red
+    label: Try the key
+    evidence: A sign-in with the decoy account
+    stage: [thief, in, door]
+    beats:
+      - say: The key looks real. The account exists.
+        look: in
+        do:
+          - read: in
+          - hold: { who: thief, what: key }
+          - send: { what: key, from: thief, to: door }
+      - say: But it opens nothing at all. It was made for one thing only.
+        do:
+          - send: { what: key, from: thief, to: door, refused: true }
+
+  - side: blue
+    label: It sings
+    evidence: One alert, and no noise
+    stage: [bird, al, maya]
+    beats:
+      - say: It tells on them.
+        look: al
+        do:
+          - ring: bird
+          - read: al
+      - say: No rule, no statistics, no guessing. One single alarm, and it's always worth looking at.
+        do:
+          - feel: { who: maya, as: happy }
+
+  - side: blue
+    label: Now you know where
+    evidence: The name of the computer
+    stage: [al, pc, maya]
+    beats:
+      - say: And it says where the visitor is sitting.
+        look: al
+        do:
+          - mark: { at: al.c }
+          - ring: pc
+      - say: Three months of searching, done by a file that cost five minutes.
+        do:
+          - send: { what: shield, from: maya, to: pc, keep: true }

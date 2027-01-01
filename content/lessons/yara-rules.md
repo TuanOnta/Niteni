@@ -3,7 +3,7 @@ title: YARA rules
 status: draft
 attack:
   - T1027
-animation: yara
+film: yara
 sources:
   - name: "YARA: writing rules"
     url: https://yara.readthedocs.io/en/stable/writingrules.html

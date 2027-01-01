@@ -46,22 +46,14 @@ async fn show(unlocked: Unlocked, Path(id): Path<i64>) -> Result<Json<SavedScan>
     Ok(Json(scan))
 }
 
-#[derive(Deserialize)]
-struct ImportQuery {
-    /// Hosts that aren't known yet become new assets.
-    #[serde(default)]
-    add_assets: bool,
-}
-
 async fn import(
     unlocked: Unlocked,
-    Query(query): Query<ImportQuery>,
     form: Multipart,
 ) -> Result<(StatusCode, Json<SavedScan>), ApiError> {
     let (name, file) = read_file(form).await?;
     let name = file_name(&name)?;
     let saved = unlocked
-        .run(move |store| store.import_scan(&name, &file, query.add_assets))
+        .run(move |store| store.import_scan(&name, &file))
         .await?;
     Ok((StatusCode::CREATED, Json(saved)))
 }

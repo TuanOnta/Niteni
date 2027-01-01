@@ -1,0 +1,130 @@
+title: One question in four lines
+remember: Compare, jump, call. Three words, and you can follow it.
+
+cast:
+  dev: { name: Programmer, looks: short }
+  comp: { name: Compiler, looks: gear }
+  cpu: { name: Processor, looks: chip }
+  maya: { name: Reader, looks: veil }
+  lock: { name: Account, looks: lock }
+
+screens:
+  src:
+    kind: code
+    title: What a person wrote
+    lines:
+      - { id: a, code: "if (tries >= 5)" }
+      - { id: b, code: "    lock_account();" }
+  bin:
+    kind: code
+    title: What the computer gets
+    lines:
+      - { id: a, code: "cmp   eax, 5" }
+      - { id: b, code: jl    skip }
+      - { id: c, code: call  lock_account }
+      - { id: d, code: "skip: ..." }
+  box1:
+    kind: board
+    title: Inside the processor
+    lines:
+      - { id: a, pair: [Box eax, "3"] }
+      - { id: b, pair: ["Was it less?", "?"] }
+  box2:
+    kind: board
+    title: Inside the processor
+    lines:
+      - { id: a, pair: [Box eax, "5"] }
+      - { id: b, pair: ["Was it less?", "?"] }
+  words:
+    kind: board
+    title: Enough for a start
+    lines:
+      - { id: a, row: [mov, put something in a box] }
+      - { id: b, row: [cmp, compare] }
+      - { id: c, row: ["jl, je, jne", "jump, if..."] }
+      - { id: d, row: [call, "go there, and come back"] }
+
+scenes:
+  - side: neutral
+    label: A sentence
+    evidence: One line of code
+    stage: [dev, src]
+    beats:
+      - say: "A person writes: after five wrong passwords, lock the account."
+        look: src
+        do:
+          - type: src.a
+          - type: src.b
+
+  - side: neutral
+    label: Small steps
+    evidence: Four lines instead of one
+    stage: [src, comp, bin]
+    beats:
+      - say: But a processor can't read sentences. It only knows very small steps. So the sentence is taken apart.
+        look: bin
+        do:
+          - send: { what: document, from: src, to: comp }
+          - send: { what: gear, from: comp, to: bin }
+
+  - side: neutral
+    label: Three tries
+    evidence: It jumps over the next line
+    stage: [bin, box1, cpu]
+    beats:
+      - say: Somebody has typed three wrong passwords. Three stands in a small box.
+        look: box1
+        do:
+          - mark: { at: box1.a }
+      - say: "Compare it with five. Less? Yes. So jump over the next line. Nothing happens."
+        look: bin
+        do:
+          - mark: { at: bin.a }
+          - change: { at: box1.b, to: "yes" }
+          - mark: { at: bin.b }
+          - strike: bin.c
+
+  - side: neutral
+    label: Five tries
+    evidence: It goes into the function
+    stage: [bin, box2, lock]
+    fresh: [bin]
+    beats:
+      - say: "Now the fifth one. Compare. Less than five? No."
+        look: box2
+        do:
+          - mark: { at: bin.a }
+          - mark: { at: box2.a }
+          - change: { at: box2.b, to: "no" }
+      - say: "So it doesn't jump. It goes to the next line, and there stands: lock the account."
+        do:
+          - mark: { at: bin.c }
+          - close: lock
+          - ring: lock
+
+  - side: blue
+    label: Read it backwards
+    evidence: The same sentence, without its names
+    stage: [maya, bin, src]
+    beats:
+      - say: Somebody who only has the small steps can go the way back.
+        look: bin
+        do:
+          - read: bin
+      - say: "A comparison, a jump, a call. That was once an \"if\". Only the names are missing."
+        do:
+          - mark: { at: src.a }
+          - feel: { who: maya, as: happy }
+
+  - side: blue
+    label: Ten words are enough
+    evidence: A short list of words
+    stage: [words, maya]
+    beats:
+      - say: You don't have to speak this language. Ten words are enough to follow it.
+        look: words
+        do:
+          - read: words
+      - say: And then you can read any program. Also one whose author doesn't like that.
+        do:
+          - feel: { who: maya, as: happy }

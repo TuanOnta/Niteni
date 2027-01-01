@@ -12,6 +12,7 @@ advanced:
   - runtime-protection
   - secure-code-review
   - git-basics
+  - pipeline-attack-paths
 skills:
   - Draw a pipeline with its secrets and rights
   - Replace stored keys with short-lived access

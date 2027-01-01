@@ -1,0 +1,152 @@
+title: Look around with a small key
+remember: Programs ask for one thing. Visitors ask for everything.
+
+cast:
+  thief: { name: Visitor, looks: hood }
+  acc: { name: Cloud account, looks: cloud }
+  maya: { name: Defender, looks: veil }
+  rina: { name: Marketing, looks: bun }
+  app2: { name: Ordinary program, looks: robot }
+
+screens:
+  log2:
+    kind: code
+    title: Calls with this key
+    lines:
+      - { id: a, code: "10:00 who am I?          ok" }
+      - { id: b, later: true, code: "10:01 list machines      ok" }
+      - { id: c, later: true, code: "10:01 list storage       ok" }
+      - { id: d, later: true, code: "10:01 list users         refused" }
+      - { id: e, later: true, code: "10:01 list keys          refused" }
+      - { id: f, later: true, code: "10:02 list functions     ok" }
+  norm2:
+    kind: board
+    title: An ordinary program, one day
+    lines:
+      - { id: a, row: [read  pictures/, "9,400"] }
+      - { id: b, row: [write small/, "9,400"] }
+      - { id: c, row: [anything else, "0"] }
+  vis:
+    kind: board
+    title: This one, two minutes
+    lines:
+      - { id: a, row: [Different lists, "41"] }
+      - { id: b, row: [Refused, "17"] }
+      - { id: c, row: [Read or written, "0"] }
+  bill3:
+    kind: board
+    title: Company card, March
+    lines:
+      - { id: a, pair: [Train tickets, "310"] }
+      - { id: b, pair: [survey-tool, "29"] }
+      - { id: c, pair: [file-share-pro, "19"] }
+      - { id: d, pair: [design-studio, "45"] }
+  light:
+    kind: board
+    title: Found again
+    lines:
+      - { id: a, row: [survey-tool, customer data, rules agreed] }
+      - { id: b, row: [file-share-pro, contracts, moved] }
+      - { id: c, row: [design-studio, pictures, fine] }
+
+scenes:
+  - side: red
+    label: A small key
+    evidence: "One call: who am I?"
+    stage: [thief, log2, acc]
+    beats:
+      - say: Somebody has found a key to your cloud. It can only read. They don't know that yet.
+        look: log2
+        do:
+          - hold: { who: thief, what: key }
+          - send: { what: key, from: thief, to: acc }
+          - mark: { at: log2.a }
+      - say: "So they ask the first question that everybody asks. Who am I?"
+
+  - side: red
+    label: List after list
+    evidence: Many lists in one minute
+    stage: [thief, acc, log2]
+    beats:
+      - say: "And then: what is there? Machines, storage, users. List after list."
+        look: log2
+        do:
+          - add: log2.b
+          - add: log2.c
+          - add: log2.d
+          - add: log2.e
+          - add: log2.f
+          - send: { what: document, from: acc, to: thief, times: 5 }
+
+  - side: red
+    label: A no is an answer, too
+    evidence: Many refusals, one after the other
+    stage: [log2, thief]
+    beats:
+      - say: "Some of it is refused. That doesn't bother them. A \"no\" shows where the wall is."
+        look: log2
+        do:
+          - mark: { at: log2.d, words: refused }
+          - mark: { at: log2.e, words: refused }
+          - feel: { who: thief, as: happy }
+
+  - side: neutral
+    label: "How does a program behave?"
+    evidence: The same two things, all day
+    stage: [app2, norm2, maya]
+    beats:
+      - say: "And how does an ordinary program behave? It does two things. Nine thousand times a day."
+        look: norm2
+        do:
+          - send: { what: document, from: app2, to: norm2, times: 4 }
+          - mark: { at: norm2.a }
+          - mark: { at: norm2.b }
+      - say: It's never curious.
+        do:
+          - mark: { at: norm2.c }
+
+  - side: blue
+    label: Nobody else does that
+    evidence: "An alert: many different lists"
+    stage: [vis, maya]
+    beats:
+      - say: So that's what gives them away. Forty-one different questions, and nothing done.
+        look: vis
+        do:
+          - mark: { at: vis.a }
+          - mark: { at: vis.b }
+          - feel: { who: maya, as: shocked }
+      - say: Put an alert on that. It almost never rings for nothing.
+        do:
+          - feel: { who: maya, as: calm }
+
+  - side: neutral
+    label: "What don't we know about?"
+    evidence: Three services on an invoice
+    stage: [bill3, rina, maya]
+    beats:
+      - say: And then there's the other half. Services that somebody ordered with a company card.
+        look: bill3
+        do:
+          - feel: { who: rina, as: happy }
+          - read: bill3
+          - mark: { at: bill3.b }
+          - mark: { at: bill3.c }
+          - mark: { at: bill3.d }
+      - say: She only wanted to get her work done.
+
+  - side: blue
+    label: Back into the light
+    evidence: Three services, and an agreement
+    stage: [light, maya, rina]
+    beats:
+      - say: So don't be angry. Ask what it's for. One may stay, one moves, and one gets rules.
+        look: light
+        do:
+          - tick: light.a
+          - tick: light.b
+          - tick: light.c
+          - feel: { who: rina, as: happy }
+      - say: Who gets help tells you about the next one.
+        do:
+          - feel: { who: maya, as: happy }

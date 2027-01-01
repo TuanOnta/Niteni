@@ -5,7 +5,7 @@ attack:
   - T1578
   - T1685.002
   - T1537
-animation: cloudf
+film: cloudf
 sources:
   - name: "NIST SP 800-201: NIST cloud computing forensic reference architecture"
     url: https://doi.org/10.6028/NIST.SP.800-201

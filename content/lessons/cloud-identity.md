@@ -6,7 +6,7 @@ attack:
   - T1098.001
   - T1098.003
   - T1528
-animation: cloud
+film: cloud
 sources:
   - name: "OWASP: Secure Cloud Architecture cheat sheet"
     url: https://cheatsheetseries.owasp.org/cheatsheets/Secure_Cloud_Architecture_Cheat_Sheet.html

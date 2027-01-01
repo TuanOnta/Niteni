@@ -13,6 +13,7 @@ advanced:
   - cloud-identity
   - api-and-oauth-security
   - audit-and-evidence
+  - hybrid-identity
 skills:
   - Explain who can do what, and why
   - Remove access on the day someone leaves

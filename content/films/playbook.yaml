@@ -1,0 +1,114 @@
+title: The machine does the boring part
+remember: Collect by machine, decide by person, and always have a limit.
+
+cast:
+  bell: { name: Report, looks: bell }
+  robot: { name: Automation, looks: robot }
+  src: { name: Ten sources, looks: book }
+  ana: { name: Person on duty, looks: veil }
+  box: { name: Mailboxes, looks: database }
+  stop: { name: Limit, looks: button }
+
+screens:
+  done:
+    kind: board
+    title: In ten seconds
+    lines:
+      - { id: a, row: [Sender, "2 days old"] }
+      - { id: b, row: [Link, known as bad] }
+      - { id: c, row: [Received by, "41 people"] }
+      - { id: d, row: [Clicked, "6 people"] }
+  ask:
+    kind: chat
+    title: Automation
+    lines:
+      - { id: a, said: [Robot, "Remove this mail from 41 mailboxes?"] }
+      - { id: b, said: [Robot, "Sender is 2 days old, link is bad."] }
+      - { id: c, later: true, said: [You, Yes.] }
+  lim:
+    kind: board
+    title: Today
+    lines:
+      - { id: a, bar: [Limit used, "20"] }
+      - { id: b, pair: [Limit, "100 mails"] }
+
+scenes:
+  - side: neutral
+    label: It starts
+    evidence: An alert with a number
+    stage: [bell, robot]
+    beats:
+      - say: Somebody reports a strange mail. It's the same work as yesterday, and the day before.
+        do:
+          - ring: bell
+          - send: { what: mail, from: bell, to: robot }
+
+  - side: blue
+    label: Collect everything
+    evidence: Ten answers in ten seconds
+    stage: [robot, done, src]
+    beats:
+      - say: First comes the boring part. Look up the sender, the link, and who else got it.
+        look: done
+        do:
+          - send: { what: magnifier, from: robot, to: src }
+          - tick: done.a
+          - tick: done.b
+          - tick: done.c
+          - tick: done.d
+      - say: A person needs twenty minutes for that. And at four in the morning, they forget one.
+
+  - side: blue
+    label: Ask a person
+    evidence: A question, with its reasons
+    stage: [robot, ask, ana]
+    beats:
+      - say: Then the machine stops. It doesn't decide. It asks.
+        look: ask
+        do:
+          - ring: robot
+          - read: ask
+
+  - side: blue
+    label: One press
+    evidence: Name and time of the decision
+    stage: [ask, ana, box]
+    beats:
+      - say: She sees the facts, and not only a button. Yes.
+        look: ask
+        do:
+          - add: ask.c
+          - mark: { at: ask.c }
+          - send: { what: shield, from: ana, to: box }
+      - say: Two minutes instead of forty. And it was still her decision.
+        do:
+          - feel: { who: ana, as: happy }
+
+  - side: blue
+    label: "And if it goes crazy?"
+    evidence: The limit was reached, so it asked again
+    stage: [robot, lim, stop]
+    beats:
+      - say: "Machines are never tired. That also means: they can be wrong a thousand times in a row."
+        look: lim
+        do:
+          - change: { at: lim.a, to: "100" }
+          - shake: robot
+      - say: So there's a limit. One hundred, and then a second person has to agree.
+        do:
+          - ring: stop
+          - mark: { at: lim.b }
+
+  - side: blue
+    label: "Who may use the robot?"
+    evidence: Every start of the robot is written down
+    stage: [robot, stop, ana]
+    beats:
+      - say: And one more thing. Whoever controls the robot controls all mailboxes.
+        do:
+          - hold: { who: robot, what: key }
+          - feel: { who: ana, as: worried }
+      - say: So it gets few rights, and is watched like an administrator.
+        do:
+          - send: { what: shield, from: ana, to: robot, keep: true }
+          - feel: { who: ana, as: calm }

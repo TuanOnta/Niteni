@@ -63,7 +63,7 @@ test("proof is added, looked at and deleted", async ({ page }) => {
   await page.goto("/findings");
   await page.getByRole("button", { name: "Write a finding" }).click();
   await page.getByLabel("What is wrong, in one line?").fill("Default password on the printer");
-  await page.getByLabel("On which assets?").fill("printer01");
+  await page.getByLabel("Where?").fill("printer01");
   await page.getByRole("button", { name: "Save finding" }).click();
 
   await page.getByLabel("Files that prove it").setInputFiles([
@@ -151,12 +151,12 @@ test("an own write-up is kept and used again", async ({ page }) => {
   await expect(page.getByText("The reader never checks the list.")).toBeVisible();
 });
 
-test("many assets can be pasted at once", async ({ page }) => {
+test("many places can be pasted at once, and are suggested later", async ({ page }) => {
   await setUp(page);
   await page.goto("/findings");
   await page.getByRole("button", { name: "Write a finding" }).click();
   await page.getByLabel("What is wrong, in one line?").fill("Old TLS versions");
-  await page.getByLabel("On which assets?").focus();
+  await page.getByLabel("Where?").focus();
   await page.evaluate(() => {
     const clipboardData = new DataTransfer();
     clipboardData.setData("text", "web01.example.test\nweb02.example.test\nWEB01.example.test\n");
@@ -164,10 +164,20 @@ test("many assets can be pasted at once", async ({ page }) => {
       new ClipboardEvent("paste", { clipboardData, bubbles: true, cancelable: true }),
     );
   });
-  const chosen = page.getByRole("list", { name: "Chosen assets" }).getByRole("listitem");
+  const chosen = page.getByRole("list", { name: "Chosen places" }).getByRole("listitem");
   await expect(chosen, "the same name counts once").toHaveCount(2);
   await page.getByRole("button", { name: "Remove web01.example.test" }).click();
   await expect(chosen).toHaveCount(1);
   await page.getByRole("button", { name: "Save finding" }).click();
-  await expect(page.getByRole("link", { name: "web02.example.test" })).toBeVisible();
+  await expect(chosen, "the form is closed").toHaveCount(0);
+  await expect(page.getByRole("listitem").getByText("web02.example.test")).toBeVisible();
+
+  // The same name keeps everything about one host together, so it is offered again.
+  await page.goto("/findings");
+  await page.getByLabel("Search findings").fill("WEB02");
+  await expect(page.getByRole("link", { name: "Old TLS versions" })).toBeVisible();
+  await page.getByRole("button", { name: "Write a finding" }).click();
+  await page.getByLabel("Where?").fill("web");
+  await expect(page.locator('datalist option[value="web02.example.test"]')).toBeAttached();
+  await expect(page.locator('datalist option[value="web01.example.test"]')).toHaveCount(0);
 });

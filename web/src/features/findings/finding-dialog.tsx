@@ -7,9 +7,9 @@ import { Button } from "../../ui/button";
 import { Field, Select, TextInput } from "../../ui/field";
 import { FormDialog } from "../../ui/form-dialog";
 import { SEVERITIES, SEVERITY_ORDER, SeverityTag } from "../../ui/severity-tag";
-import { AssetsField } from "../assets/assets-field";
 import { useMatrix } from "../attack/queries";
 import { TechniquePicker } from "../attack/technique-picker";
+import { PlacesField } from "../places/place-field";
 import { NoteField } from "../text/note-field";
 import { useSaveFinding, useWriteUps } from "./queries";
 
@@ -33,7 +33,7 @@ function inputOf(finding: Finding): FindingInput {
   return {
     title: finding.title,
     severity: finding.severity,
-    assets: finding.assets.map((asset) => asset.name),
+    assets: finding.assets,
     technique: finding.technique ?? "",
     owner: finding.owner ?? "",
     due: finding.due ?? "",
@@ -84,8 +84,7 @@ export function FindingDialog({
       onClose={onClose}
     >
       <TitleAndSeverity input={input} fields={fields} onChange={set} />
-      <AssetsField
-        label="On which assets?"
+      <PlacesField
         value={input.assets}
         error={fields.assets}
         onChange={(assets) => set({ assets })}

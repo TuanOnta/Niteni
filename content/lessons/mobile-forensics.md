@@ -1,7 +1,7 @@
 ---
 title: Mobile forensics
 status: draft
-animation: phonef
+film: phonef
 sources:
   - name: "NIST SP 800-101r1: Guidelines on mobile device forensics"
     url: https://doi.org/10.6028/NIST.SP.800-101r1

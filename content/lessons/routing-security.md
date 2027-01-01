@@ -4,7 +4,7 @@ status: draft
 attack:
   - T1557
   - T1584.008
-animation: hijack
+film: hijack
 sources:
   - name: "RFC 4271: A Border Gateway Protocol 4 (BGP-4)"
     url: https://www.rfc-editor.org/info/rfc4271

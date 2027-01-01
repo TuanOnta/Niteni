@@ -1,0 +1,138 @@
+title: A range, not a colour
+remember: An honest range is worth more than a red field.
+
+cast:
+  boss: { name: Management, looks: elder }
+  maya: { name: Security, looks: veil }
+  calc: { name: Calculator, looks: gear }
+  past: { name: Old cases, looks: book }
+  coin: { name: Measure, looks: coin }
+
+screens:
+  col:
+    kind: board
+    title: Risks
+    lines:
+      - { id: a, row: [Extortion, red] }
+      - { id: b, row: [Lost laptop, yellow] }
+      - { id: c, row: [Fire, yellow] }
+  rng:
+    kind: board
+    title: Extortion
+    lines:
+      - { id: a, pair: ["How often?", every 1 to 10 years] }
+      - { id: b, pair: ["How expensive?", "20,000 to 400,000"] }
+      - { id: c, small: "Three old cases, and two honest shrugs" }
+  sim:
+    kind: board
+    title: "10,000 years"
+    lines:
+      - { id: g, graph: [70, 11, 7, 4, 3, 2, 1, 1, 1] }
+      - { id: t, small: "Left: nothing happened. Right: expensive years" }
+  out2:
+    kind: paper
+    title: What it says
+    lines:
+      - { id: a, text: "In one year out of twenty," }
+      - { id: b, text: "it costs more than 250,000." }
+  cmp:
+    kind: board
+    title: With and without the measure
+    lines:
+      - { id: a, bar: [Without, "100"] }
+      - { id: b, bar: [With, "52"] }
+      - { id: c, pair: [It costs each year, "15,000"] }
+
+scenes:
+  - side: neutral
+    label: Red
+    evidence: A list of colours
+    stage: [maya, col, boss]
+    beats:
+      - say: "This risk is red. And now?"
+        look: col
+        do:
+          - mark: { at: col.a }
+      - say: "Is red more than two yellows? How much may we spend on it? A colour ends the conversation."
+        do:
+          - feel: { who: boss, as: worried }
+
+  - side: neutral
+    label: "How often?"
+    evidence: A range, with a reason
+    stage: [past, rng, maya]
+    beats:
+      - say: "So two questions. How often could it happen?"
+        look: rng
+        do:
+          - mark: { at: rng.a }
+          - send: { what: document, from: past, to: maya }
+      - say: Between once a year and once in ten years. That sounds vague. It's honest.
+        do:
+          - feel: { who: maya, as: happy }
+
+  - side: neutral
+    label: "How expensive?"
+    evidence: A range from three old cases
+    stage: [rng, maya, boss]
+    beats:
+      - say: "And how expensive? Between twenty thousand and four hundred thousand. Mostly near the lower end."
+        look: rng
+        do:
+          - mark: { at: rng.b }
+          - mark: { at: rng.c }
+
+  - side: blue
+    label: Play it ten thousand times
+    evidence: "10,000 results"
+    stage: [calc, sim, maya]
+    beats:
+      - say: Then a machine plays. Ten thousand years. In each one, chance decides what happens.
+        look: sim
+        do:
+          - ring: calc
+          - count: { on: calc, text: Years, from: 0, to: 10000 }
+          - type: sim.g
+
+  - side: blue
+    label: Look at the curve
+    evidence: One year in twenty costs more than 250,000
+    stage: [sim, maya, boss]
+    beats:
+      - say: "In most years: nothing. And far on the right, there are the expensive ones."
+        look: sim
+        do:
+          - mark: { at: sim.g, words: "1" }
+      - say: Now there's a sentence that people can talk about.
+        do:
+          - feel: { who: boss, as: shocked }
+
+  - side: blue
+    label: Say it in one sentence
+    evidence: A number that can be discussed
+    stage: [maya, out2, boss]
+    beats:
+      - say: In one year out of twenty, it costs more than a quarter of a million.
+        look: out2
+        do:
+          - type: out2.a
+          - type: out2.b
+          - feel: { who: boss, as: calm }
+      - do:
+          - talk: { who: boss, text: "And what does it cost to change that?" }
+
+  - side: blue
+    label: Compare
+    evidence: Two bars, side by side
+    stage: [boss, cmp, coin]
+    beats:
+      - say: Fifteen thousand a year. And it happens half as often.
+        look: cmp
+        do:
+          - change: { at: cmp.b, to: "52" }
+          - mark: { at: cmp.b }
+          - mark: { at: cmp.c }
+      - say: Now he can decide. He may still say no. But he knows to what.
+        do:
+          - feel: { who: boss, as: happy }
+          - send: { what: coin, from: boss, to: coin }

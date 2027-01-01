@@ -1,14 +1,14 @@
 ---
 title: Attack path story
 status: draft
-animation: story
+film: story
 sources:
   - name: "MITRE ATT&CK"
     url: https://attack.mitre.org/
   - name: "NIST SP 800-115: Technical guide to information security testing and assessment"
     url: https://doi.org/10.6028/NIST.SP.800-115
   - name: OWASP Threat Dragon
-    url: https://owasp.org/www-project-threat-dragon/
+    url: https://owasp.org/projects/threat-dragon
 ---
 
 A list of weaknesses is like a list of words. Only a sentence makes sense of them. An attack path shows how several small things together lead to a large one, and where a single step would have been enough to stop it.

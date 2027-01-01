@@ -1,0 +1,115 @@
+title: A phone is locked again quickly
+remember: Cut the network, keep the power, and read the permission.
+
+cast:
+  maya: { name: Investigator, looks: veil }
+  phone: { name: Phone, looks: phone }
+  net: { name: Mobile network, looks: radio }
+  bag: { name: Bag without waves, looks: box }
+  plug: { name: Lock, looks: lock }
+  judge: { name: Court, looks: bank }
+  thief: { name: Someone far away, looks: hood }
+
+screens:
+  st:
+    kind: board
+    title: "What can be read?"
+    lines:
+      - { id: a, bar: [Just switched on, "8"] }
+      - { id: b, bar: [Unlocked once today, "65"] }
+  pw:
+    kind: phone
+    title: "4 %"
+    lines:
+      - { id: a, text: Battery low }
+      - { id: b, text: Code needed after a restart }
+  ok:
+    kind: paper
+    title: Permission
+    lines:
+      - { id: a, pair: [Whose phone, Tomas] }
+      - { id: b, pair: [Allowed, "messages, 1 to 5 March"] }
+      - { id: c, pair: [Not allowed, "photos, family"] }
+
+scenes:
+  - side: red
+    label: A command from afar
+    evidence: Deleted within seconds
+    stage: [thief, net, phone]
+    beats:
+      - say: A phone lies on the table. It could explain everything. And it's still connected.
+        do:
+          - ring: net
+      - say: "Somebody far away only needs to press one button: delete."
+        do:
+          - send: { what: skull, from: thief, to: phone }
+          - feel: { who: thief, as: happy }
+          - fall: phone
+
+  - side: blue
+    label: So first, no more waves
+    evidence: No network, with the time
+    stage: [maya, phone, bag, net]
+    beats:
+      - say: So the first thing is silence. Flight mode, or a bag that lets no waves through.
+        do:
+          - rise: phone
+          - open: bag
+          - send: { what: phone, from: maya, to: bag }
+          - close: bag
+          - send: { what: skull, from: net, to: bag, refused: true }
+      - say: And write down the minute.
+
+  - side: blue
+    label: Keep it alive
+    evidence: The cable is plugged in
+    stage: [maya, pw, phone]
+    beats:
+      - say: The second thing is power. If the battery dies, the phone starts again. And then it's really closed.
+        look: pw
+        do:
+          - mark: { at: pw.a }
+          - mark: { at: pw.b }
+          - feel: { who: maya, as: worried }
+          - send: { what: key, from: maya, to: phone }
+
+  - side: neutral
+    label: Two kinds of locked
+    evidence: How much of it can be read
+    stage: [st, plug, maya]
+    beats:
+      - say: "Because \"locked\" can mean two things. If it was unlocked once today, many of its keys are in use."
+        look: st
+        do:
+          - feel: { who: maya, as: calm }
+          - mark: { at: st.b }
+      - say: After a restart, nearly everything stays closed until someone types the code.
+        do:
+          - mark: { at: st.a }
+
+  - side: blue
+    label: Only what you may
+    evidence: A signed permission
+    stage: [judge, ok, maya]
+    beats:
+      - say: And now stop for a moment. This phone knows everything about a person. Whom they love. What they fear.
+        look: ok
+        do:
+          - read: ok
+      - say: A paper says what may be looked at. And everything else stays closed, even if it's interesting.
+        do:
+          - mark: { at: ok.b }
+          - cross: ok.c
+          - send: { what: document, from: judge, to: maya }
+
+  - side: blue
+    label: And be honest
+    evidence: What was found, and what wasn't
+    stage: [maya, phone, judge]
+    beats:
+      - say: At the end, she writes down what she found. And also what she couldn't open.
+        do:
+          - send: { what: document, from: maya, to: judge }
+      - say: "That helps the truth. And sometimes the truth is: he wasn't there."
+        do:
+          - feel: { who: maya, as: happy }

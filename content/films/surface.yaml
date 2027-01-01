@@ -1,0 +1,148 @@
+title: Doors, windows and cat flaps
+remember: Make it smaller. What isn't there doesn't need a guard.
+
+cast:
+  red: { name: Visitor, looks: hood }
+  house: { name: Application, looks: office }
+  dev: { name: Developer, looks: short }
+  maya: { name: Team, looks: veil }
+  flap: { name: The old door, looks: door }
+  robot: { name: Release, looks: robot }
+
+screens:
+  entry:
+    kind: board
+    title: Entries of the shop
+    lines:
+      - { id: a, row: [Sign-in, everyone] }
+      - { id: b, row: [Search, everyone] }
+      - { id: c, row: [Upload, customers] }
+      - { id: d, row: [Export, staff] }
+      - { id: e, row: [Interface from 2019, everyone] }
+  four2:
+    kind: board
+    title: Four questions for each
+    lines:
+      - { id: a, row: ["Who may use it?"] }
+      - { id: b, row: ["What does it take?"] }
+      - { id: c, row: ["What does it reach?"] }
+      - { id: d, row: ["Does anyone need it?"] }
+  rank:
+    kind: board
+    title: Look at these first
+    lines:
+      - { id: a, bar: [Upload, "92"] }
+      - { id: b, bar: [Interface from 2019, "88"] }
+      - { id: c, bar: [Export, "60"] }
+      - { id: d, bar: [Search, "25"] }
+  use2:
+    kind: board
+    title: Interface from 2019
+    lines:
+      - { id: g, graph: [9, 7, 5, 3, 1, 0, 0, 0, 1, 0, 0, 1] }
+      - { id: t, pair: [Visitors this year, "2"] }
+      - { id: u, later: true, pair: ["Who were they?", both were us] }
+  diff2:
+    kind: code
+    title: Release 41
+    lines:
+      - { id: a, code: "+ new entry: /gift-cards" }
+      - { id: b, code: "  owner:   Noah" }
+      - { id: c, code: "  looked at: yes" }
+
+scenes:
+  - side: red
+    label: Walk around the house
+    evidence: Many different addresses
+    stage: [red, house]
+    beats:
+      - say: Everybody guards the front door. But a visitor walks around the house once.
+        do:
+          - send: { what: magnifier, from: red, to: house, times: 3 }
+      - say: There are windows. There's a cellar. And there's a cat flap that nobody thinks of.
+        do:
+          - feel: { who: red, as: happy }
+
+  - side: blue
+    label: Write down every entry
+    evidence: "31 entries"
+    stage: [entry, maya]
+    beats:
+      - say: So write them all down. Every place where something from outside can get in.
+        look: entry
+        do:
+          - read: entry
+          - count: { on: entry, text: Entries, from: 0, to: 31 }
+          - feel: { who: maya, as: shocked }
+
+  - side: blue
+    label: Four questions
+    evidence: Four answers for each of them
+    stage: [four2, maya, dev]
+    beats:
+      - say: "And ask of each one: who may use it, what does it take, what does it reach?"
+        look: four2
+        do:
+          - feel: { who: maya, as: calm }
+          - mark: { at: four2.a }
+          - mark: { at: four2.b }
+          - mark: { at: four2.c }
+      - say: "And the best one comes last. Does anyone need it?"
+        do:
+          - mark: { at: four2.d }
+
+  - side: blue
+    label: "Which one first?"
+    evidence: Five in the first row
+    stage: [rank, maya]
+    beats:
+      - say: "Then you have an order. Easy to reach, and a lot behind it: that comes first."
+        look: rank
+        do:
+          - mark: { at: rank.a }
+          - mark: { at: rank.b }
+
+  - side: blue
+    label: "Who still uses this?"
+    evidence: Two visitors in a whole year
+    stage: [use2, dev, maya]
+    beats:
+      - say: "And this one? It was for an app that doesn't exist any more."
+        look: use2
+        do:
+          - type: use2.g
+          - mark: { at: use2.t }
+      - say: Two visitors this year.
+        do:
+          - add: use2.u
+          - mark: { at: use2.u }
+          - feel: { who: dev, as: shocked }
+
+  - side: blue
+    label: Close it
+    evidence: Nine entries less
+    stage: [dev, flap, red]
+    beats:
+      - say: So close it. Not guard it, and not harden it. Away with it.
+        do:
+          - feel: { who: dev, as: calm }
+          - close: flap
+          - send: { what: key, from: red, to: flap, refused: true }
+          - feel: { who: red, as: angry }
+      - say: Nine entries less. Nobody has to look after those any more.
+        do:
+          - leave: flap
+          - feel: { who: dev, as: happy }
+
+  - side: blue
+    label: It grows again
+    evidence: A new line with every release
+    stage: [diff2, robot, dev]
+    beats:
+      - say: And next week, a new one comes along. So the list grows with it, by itself.
+        look: diff2
+        do:
+          - read: diff2
+          - ring: robot
+          - mark: { at: diff2.c }
+      - say: What isn't in the list doesn't go live.

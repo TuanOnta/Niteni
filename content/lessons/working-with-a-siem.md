@@ -4,7 +4,7 @@ status: draft
 attack:
   - T1110.003
   - T1078
-animation: siem
+film: siem
 sources:
   - name: "NIST SP 800-92r1-ipd: Cybersecurity Log Management Planning Guide"
     url: https://doi.org/10.6028/NIST.SP.800-92r1.ipd

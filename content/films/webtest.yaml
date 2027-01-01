@@ -1,0 +1,125 @@
+title: One request, many questions
+remember: Look everywhere, in the same order, and say what you didn't look at.
+
+cast:
+  tester: { name: Tester, looks: hood }
+  shop: { name: Application, looks: server }
+  owner: { name: Owner, looks: elder }
+
+screens:
+  map:
+    kind: board
+    title: Pages
+    lines:
+      - { id: a, row: [Sign in, "3 requests"] }
+      - { id: b, row: [Orders, "5 requests"] }
+      - { id: c, row: [Profile, "4 requests"] }
+      - { id: d, later: true, row: [Invoices, not tested] }
+  req:
+    kind: code
+    title: Request
+    lines:
+      - { id: a, code: GET /orders/311 }
+      - { id: b, code: "cookie: lina" }
+      - { id: c, code: "role:   customer" }
+  resp:
+    kind: board
+    title: What came back
+    lines:
+      - { id: a, row: [Order 311, "200", "1,204 bytes"] }
+      - { id: b, later: true, row: [Order 312, "200", "1,377 bytes"] }
+      - { id: c, later: true, row: [No cookie, "302", "0 bytes"] }
+  note:
+    kind: paper
+    title: Notes, 4 March
+    lines:
+      - { id: a, row: ["10:12", "Order 312, no check"] }
+      - { id: b, row: ["10:20", "Cookie, all right"] }
+      - { id: c, row: ["10:31", "Role, all right"] }
+
+scenes:
+  - side: neutral
+    label: First, just use it
+    evidence: A map of pages and requests
+    stage: [tester, map, shop]
+    beats:
+      - say: A good tester begins like any customer. Click through everything, once.
+        look: map
+        do:
+          - read: map
+          - send: { what: mail, from: tester, to: shop, times: 3 }
+      - say: A small helper between browser and server writes down every request.
+        do:
+          - tick: map.a
+          - tick: map.b
+          - tick: map.c
+
+  - side: red
+    label: Change one thing
+    evidence: Two answers to compare
+    stage: [tester, req, shop]
+    beats:
+      - say: Then take one request, and change one single thing. A number.
+        look: req
+        do:
+          - change: { at: req.a, to: GET /orders/312 }
+          - mark: { at: req.a, words: "312" }
+      - say: Only one. Otherwise you don't know which change did it.
+        do:
+          - pose: { who: tester, as: chin }
+
+  - side: red
+    label: Send it
+    evidence: An unusual request in the log
+    stage: [tester, req, shop]
+    fresh: [req]
+    beats:
+      - say: A browser would never send this. But the server has to deal with it anyway.
+        do:
+          - pose: { who: tester, as: rest }
+          - change: { at: req.b, to: "cookie: none" }
+          - send: { what: mail, from: tester, to: shop }
+
+  - side: neutral
+    label: "What came back?"
+    evidence: A difference in the answer
+    stage: [resp, tester]
+    beats:
+      - say: Now compare. Same status, other size. Somebody else's order came back.
+        look: resp
+        do:
+          - add: resp.b
+          - mark: { at: resp.b }
+          - cross: resp.b
+      - say: Without a cookie, the server sends you away. That's how it should be.
+        do:
+          - add: resp.c
+          - tick: resp.c
+
+  - side: neutral
+    label: Write it all down
+    evidence: Notes with times
+    stage: [note, tester]
+    beats:
+      - say: What was tried, what came back, and when. Also when nothing was found.
+        look: note
+        do:
+          - read: note
+
+  - side: blue
+    label: Tell the owner
+    evidence: A message on the same day
+    stage: [tester, map, owner]
+    beats:
+      - say: Serious things don't wait for the report. The owner hears about it today.
+        do:
+          - pose: { who: tester, as: call }
+          - with: { pose: { who: owner, as: call } }
+          - talk: { who: tester, text: Order 312 opens for anyone. }
+      - say: "And at the end, the honest line: this is what we didn't look at."
+        look: map
+        do:
+          - pose: { who: tester, as: rest }
+          - with: { pose: { who: owner, as: rest } }
+          - add: map.d
+          - mark: { at: map.d }

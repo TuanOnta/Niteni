@@ -1,0 +1,138 @@
+title: Everything becomes one long text
+remember: The model only sees one long text. It can't tell orders from data.
+
+cast:
+  rina: { name: Rina, looks: bun }
+  model: { name: Model, looks: robot }
+  files: { name: Company files, looks: database }
+  prog: { name: Program around it, looks: gate }
+  cal: { name: Calendar, looks: book }
+
+screens:
+  text:
+    kind: code
+    title: What the model sees
+    lines:
+      - { id: a, later: true, code: You are a friendly helper. }
+      - { id: b, later: true, code: Answer only about work. }
+      - { id: c, later: true, code: "From the handbook: 30 days a year" }
+      - { id: d, later: true, code: "Rina: How many days are left?" }
+  next:
+    kind: board
+    title: The next word
+    lines:
+      - { id: a, bar: ["12", "61"] }
+      - { id: b, bar: ["30", "22"] }
+      - { id: c, bar: [none, "9"] }
+  out:
+    kind: chat
+    title: Helper
+    lines:
+      - { id: a, said: [Rina, "How many days off are left?"] }
+  call:
+    kind: code
+    title: The model writes
+    lines:
+      - { id: a, code: "use: calendar" }
+      - { id: b, code: "for: Rina" }
+  chk:
+    kind: board
+    title: The program asks
+    lines:
+      - { id: a, row: ["Is this tool allowed?"] }
+      - { id: b, row: ["Is it Rina's own calendar?"] }
+
+scenes:
+  - side: neutral
+    label: A question
+    evidence: The text of the question
+    stage: [rina, out, model]
+    beats:
+      - say: It feels like talking to somebody. Rina asks, and a friendly voice answers.
+        look: out
+        do:
+          - send: { what: "How many days?", from: rina, to: model }
+      - say: "But what really happens behind it?"
+
+  - side: neutral
+    label: Rules from the maker
+    evidence: The text of the instructions
+    stage: [text, model]
+    beats:
+      - say: First, there are a few sentences that Rina never sees. Rules from the maker.
+        look: text
+        do:
+          - add: text.a
+          - add: text.b
+          - mark: { at: text.a }
+
+  - side: neutral
+    label: Pages that seem to fit
+    evidence: Three pieces from the handbook
+    stage: [files, text, model]
+    beats:
+      - say: Then a search looks for pages that could fit, and puts them below.
+        look: text
+        do:
+          - send: { what: document, from: files, to: text }
+          - add: text.c
+      - say: And at the very end stands her question.
+        look: text
+        do:
+          - add: text.d
+          - mark: { at: text.d }
+
+  - side: neutral
+    label: One long text
+    evidence: Everything in one single piece
+    stage: [text, model]
+    beats:
+      - say: And now the most important thing. For the model, all of this is one long text.
+        look: text
+        do:
+          - read: text
+      - say: It doesn't know which sentence is an order, and which is only something to read.
+        do:
+          - ring: model
+
+  - side: neutral
+    label: Guess the next word
+    evidence: An answer that sounds right
+    stage: [next, model]
+    beats:
+      - say: It does only one thing. It guesses the next word. And then the next.
+        look: next
+        do:
+          - mark: { at: next.a }
+          - send: { what: "12", from: model, to: next }
+      - say: That's why it can be wrong, and still sound so sure.
+        do:
+          - shake: model
+
+  - side: neutral
+    label: It asks for a tool
+    evidence: A call, with its inputs
+    stage: [model, call, prog]
+    beats:
+      - say: It can't look into a calendar itself. But it can write that somebody should do it.
+        look: call
+        do:
+          - type: call.a
+          - type: call.b
+          - send: { what: document, from: model, to: prog }
+
+  - side: blue
+    label: Somebody else decides
+    evidence: Allowed, or refused
+    stage: [prog, chk, cal]
+    beats:
+      - say: And that's where your border is. The program decides, and never the model.
+        look: chk
+        do:
+          - tick: chk.a
+          - tick: chk.b
+          - open: prog
+          - send: { what: document, from: prog, to: cal }
+      - say: Put your locks here. In the text, there are none.
+        do:
+          - ring: prog

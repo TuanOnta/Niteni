@@ -1,0 +1,141 @@
+title: The voice of the boss
+remember: Don't listen for mistakes. Hang up, and call the number you know.
+
+cast:
+  thief: { name: Fraudster, looks: hood }
+  web: { name: Interviews, looks: cloud }
+  bot: { name: Voice copy, looks: robot }
+  rina: { name: Accountant, looks: bun }
+  boss: { name: The boss, looks: elder }
+  book2: { name: Company list, looks: book }
+
+screens:
+  vid:
+    kind: page
+    title: video.example.test
+    lines:
+      - { id: p, picture: [elder, Talk about the new factory] }
+      - { id: t, small: "41 minutes, 2,300 views" }
+  call:
+    kind: phone
+    title: Incoming call
+    lines:
+      - { id: p, picture: [elder, "The boss?"] }
+      - { id: t, small: Unknown number }
+  old:
+    kind: board
+    title: What to look out for
+    lines:
+      - { id: a, row: [Strange pauses] }
+      - { id: b, row: [Metallic sound] }
+      - { id: c, row: [Odd lips in the video] }
+  way:
+    kind: paper
+    title: Above 10,000
+    lines:
+      - { id: a, text: Always call back. }
+      - { id: b, text: Number from our own list. }
+      - { id: c, text: A second person signs. }
+
+scenes:
+  - side: neutral
+    label: It's all on the internet
+    evidence: Nothing at your side
+    stage: [vid, boss, thief]
+    beats:
+      - say: The boss likes to talk about his work. There are videos, interviews, a whole talk.
+        look: vid
+        do:
+          - read: vid
+          - feel: { who: boss, as: happy }
+      - say: Nothing wrong with that. But somebody is listening very closely.
+
+  - side: red
+    label: Less than a minute
+    evidence: Nothing at your side
+    stage: [thief, web, bot]
+    beats:
+      - say: A machine needs less than one minute of his voice. Then it can say anything with it.
+        do:
+          - send: { what: document, from: web, to: thief }
+          - send: { what: document, from: thief, to: bot }
+          - ring: bot
+
+  - side: red
+    label: It's me
+    evidence: A call from an unknown number
+    stage: [thief, call, rina]
+    beats:
+      - say: And then a phone rings in the accounts department.
+        look: call
+        do:
+          - ring: call
+          - pose: { who: rina, as: call }
+          - pose: { who: thief, as: call }
+          - become: { who: thief, looks: elder, name: "The boss?" }
+      - do:
+          - talk: { who: thief, text: It's me. This is urgent. }
+      - say: The voice is right. The names are right. Even the project is right.
+        do:
+          - feel: { who: rina, as: calm }
+
+  - side: red
+    label: And tell nobody
+    evidence: A wish to skip the usual way
+    stage: [thief, rina]
+    beats:
+      - do:
+          - talk: { who: thief, text: "48,000. Today. And please tell nobody." }
+      - say: Hurry, authority, and a secret. The costume is new. The trick is a hundred years old.
+        do:
+          - feel: { who: rina, as: worried }
+
+  - side: blue
+    label: Don't look for mistakes
+    evidence: A list that is out of date
+    stage: [old, rina]
+    beats:
+      - say: "How could she notice it? People used to listen for strange pauses."
+        look: old
+        do:
+          - pose: { who: rina, as: rest }
+          - strike: old.a
+          - strike: old.b
+          - strike: old.c
+      - say: Forget that. Next year's copy will be perfect.
+
+  - side: blue
+    label: I'll call you back
+    evidence: A call to a number she already knew
+    stage: [rina, way, book2]
+    beats:
+      - say: So she doesn't check the voice. She checks the way.
+        look: way
+        do:
+          - read: way
+          - mark: { at: way.a }
+          - mark: { at: way.b }
+          - feel: { who: rina, as: calm }
+      - do:
+          - talk: { who: rina, text: I'll call you back in a minute. }
+
+  - side: blue
+    label: He knows nothing about it
+    evidence: A question that took one minute
+    stage: [rina, boss, thief]
+    beats:
+      - say: And she takes the number from the company's own list.
+        do:
+          - pose: { who: rina, as: call }
+          - pose: { who: boss, as: call }
+          - talk: { who: rina, text: "Did you just call me?" }
+      - do:
+          - feel: { who: boss, as: shocked }
+          - talk: { who: boss, text: "Me? No!" }
+      - say: One minute. Nothing was paid, and everybody is warned. A real boss never minds that question.
+        do:
+          - pose: { who: thief, as: rest }
+          - become: { who: thief, looks: hood, name: Fraudster }
+          - feel: { who: rina, as: happy }
+          - feel: { who: boss, as: happy }
+          - leave: thief

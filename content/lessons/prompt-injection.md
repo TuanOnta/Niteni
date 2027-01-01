@@ -4,7 +4,7 @@ status: draft
 attack:
   - T1698
   - T1699
-animation: inject
+film: inject
 sources:
   - name: "OWASP: LLM Prompt Injection Prevention cheat sheet"
     url: https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html

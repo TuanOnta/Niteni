@@ -1,0 +1,119 @@
+title: The envelope tells enough
+remember: "You can't read the letter. But who writes to whom, when, and how much?"
+
+cast:
+  pc: { name: pc-0412, looks: laptop }
+  far: { name: Foreign server, looks: cloud }
+  rec: { name: Recorder, looks: camera }
+  maya: { name: Investigator, looks: veil }
+  post: { name: The letter, looks: mail }
+
+screens:
+  env:
+    kind: board
+    title: One envelope
+    lines:
+      - { id: a, pair: [From, pc-0412] }
+      - { id: b, pair: [To, "203.0.113.80"] }
+      - { id: c, pair: [When, "02:40, for 3 seconds"] }
+      - { id: d, pair: [How much, "2 KB out, 1 KB in"] }
+  dns:
+    kind: code
+    title: Questions to DNS
+    lines:
+      - { id: a, code: "02:39 pc-0412 asks for" }
+      - { id: b, code: "      a8d2.example.test" }
+      - { id: c, code: "      registered 3 days ago" }
+  beat:
+    kind: board
+    title: pc-0412, out
+    lines:
+      - { id: g, graph: [2, 0, 0, 2, 0, 0, 2, 0, 0, 2, 0, 0, 2, 0, 0, 2, 0, 0] }
+      - { id: t, small: "Every 300 seconds, for nine days" }
+  big:
+    kind: board
+    title: pc-0412, Saturday
+    lines:
+      - { id: a, bar: [Out, "98"] }
+      - { id: b, bar: [In, "2"] }
+      - { id: c, pair: [Together, "4 GB"] }
+
+scenes:
+  - side: neutral
+    label: Nobody can read along
+    evidence: An encrypted connection
+    stage: [pc, far]
+    beats:
+      - say: A computer talks to a server. Everything's locked. Nobody can read a single word.
+        do:
+          - send: { what: mail, from: pc, to: far, locked: true }
+          - send: { what: mail, from: far, to: pc, locked: true }
+      - say: "So the network can't tell you anything. Or can it?"
+
+  - side: blue
+    label: Keep the envelope
+    evidence: One line for each connection
+    stage: [post, env, rec]
+    beats:
+      - say: You can't read the letter. But nobody can hide the envelope.
+        look: env
+        do:
+          - ring: rec
+          - read: env
+      - say: From whom, to whom, when, and how thick it was. Write that down, for every letter.
+        do:
+          - mark: { at: env.b }
+          - mark: { at: env.d }
+
+  - side: blue
+    label: First a question
+    evidence: A name that is three days old
+    stage: [dns, maya]
+    beats:
+      - say: Just before, this computer asked for a name. And this name is three days old.
+        look: dns
+        do:
+          - read: dns
+          - mark: { at: dns.c, words: "3 days ago" }
+          - feel: { who: maya, as: worried }
+      - say: Real companies have older names.
+
+  - side: red
+    label: Always the same step
+    evidence: A steady rhythm
+    stage: [beat, pc, maya]
+    beats:
+      - say: Then the times. Every three hundred seconds, the same small letter. Day and night.
+        look: beat
+        do:
+          - type: beat.g
+          - mark: { at: beat.g, words: "2" }
+      - say: No person does that. That's a machine, reporting for duty.
+
+  - side: red
+    label: And then a very thick one
+    evidence: An upload far above normal
+    stage: [pc, big, far]
+    beats:
+      - say: And on Saturday comes a letter that is different. Four gigabytes out. Almost nothing back.
+        look: big
+        do:
+          - send: { what: database, from: pc, to: far, times: 8 }
+          - mark: { at: big.a }
+          - mark: { at: big.c }
+      - say: It doesn't say what was in it. But it says that something's missing now.
+
+  - side: blue
+    label: A witness that can't be bribed
+    evidence: The record lies somewhere else
+    stage: [rec, maya, pc]
+    beats:
+      - say: The attacker has cleaned the computer. Every trace is gone.
+        do:
+          - hold: { who: pc, what: shield }
+          - fall: pc
+      - say: But the packets have already passed by here. And they can't take those back.
+        do:
+          - ring: rec
+          - send: { what: document, from: rec, to: maya }
+          - feel: { who: maya, as: happy }

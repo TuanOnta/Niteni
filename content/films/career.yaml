@@ -1,0 +1,148 @@
+title: Show what you can do
+remember: Build something small, write it down, and talk about that.
+
+cast:
+  sari: { name: Sari, looks: curls }
+  job: { name: Company, looks: office }
+  hire: { name: Team leader, looks: elder }
+  lab: { name: Old laptop, looks: laptop }
+  cert: { name: Certificate, looks: document }
+  thief: { name: Test attack, looks: hood }
+  friend: { name: Colleague, looks: long }
+
+screens:
+  ad2:
+    kind: page
+    title: jobs.example.test
+    lines:
+      - { title: Junior analyst }
+      - { id: a, row: [Two years of experience] }
+      - { id: b, row: [Certificate] }
+      - { id: c, row: [Curious] }
+  day3:
+    kind: board
+    title: "What do they do all day?"
+    lines:
+      - { id: a, row: [Analyst, reads and asks] }
+      - { id: b, row: [Tester, tries and writes] }
+      - { id: c, row: [Engineer, builds and repairs] }
+      - { id: d, row: [Advisor, listens and explains] }
+  lab2:
+    kind: code
+    title: My small lab
+    lines:
+      - { id: a, code: machine 1   attacks }
+      - { id: b, code: machine 2   is attacked }
+      - { id: c, code: machine 3   writes everything down }
+  note3:
+    kind: paper
+    title: Report 1
+    lines:
+      - { id: a, text: "What did I try?" }
+      - { id: b, text: "What did I see?" }
+      - { id: c, text: "What went wrong?" }
+  talk2:
+    kind: chat
+    title: Interview
+    lines:
+      - { id: a, said: [They, "What did you do last?"] }
+      - { id: b, said: [Sari, "I attacked myself, and looked for it."] }
+      - { id: c, later: true, said: [They, "And? Did you find it?"] }
+      - { id: d, later: true, said: [Sari, "Not at first. Shall I show you why?"] }
+
+scenes:
+  - side: neutral
+    label: Two years, please
+    evidence: An advertisement
+    stage: [sari, ad2, job]
+    beats:
+      - say: Sari wants to work in security. For the first job, they ask for two years of experience.
+        look: ad2
+        do:
+          - read: ad2
+          - mark: { at: ad2.a }
+          - feel: { who: sari, as: worried }
+      - say: Don't be afraid of that. It's a wish, and not a law.
+
+  - side: neutral
+    label: "What do they do all day?"
+    evidence: Four kinds of days
+    stage: [day3, sari]
+    beats:
+      - say: "First a different question. What do you want to do all day?"
+        look: day3
+        do:
+          - feel: { who: sari, as: calm }
+          - read: day3
+      - say: If you don't like writing, don't become a tester. They write more than they attack.
+        do:
+          - mark: { at: day3.b }
+
+  - side: neutral
+    label: A certificate
+    evidence: A line in the application
+    stage: [cert, sari, job]
+    beats:
+      - say: A certificate can open the first door. It shows that you've learned something properly.
+        do:
+          - send: { what: document, from: cert, to: sari, keep: true }
+          - send: { what: document, from: sari, to: job }
+      - say: But it costs money. And nobody has ever been hired for the paper alone.
+        do:
+          - hold: { who: sari }
+
+  - side: blue
+    label: Build something
+    evidence: A lab that works
+    stage: [sari, lab2, lab]
+    beats:
+      - say: So build something. An old laptop is enough. Three small machines, and no stranger in danger.
+        look: lab2
+        do:
+          - read: lab2
+          - ring: lab
+          - feel: { who: sari, as: happy }
+
+  - side: blue
+    label: Attack yourself
+    evidence: One attack, and its trace
+    stage: [thief, lab, sari]
+    beats:
+      - say: Then try one single attack, on yourself. And look for its trace.
+        do:
+          - become: { who: thief, looks: curls, name: "Sari, in red" }
+          - send: { what: magnifier, from: thief, to: lab }
+          - ring: lab
+      - say: She doesn't find it at first. That's the best part.
+        do:
+          - feel: { who: sari, as: worried }
+
+  - side: blue
+    label: Write it down
+    evidence: Three short reports
+    stage: [sari, note3, friend]
+    beats:
+      - say: And then write it down. Also what went wrong.
+        look: note3
+        do:
+          - feel: { who: sari, as: calm }
+          - type: note3.a
+          - type: note3.b
+          - type: note3.c
+          - mark: { at: note3.c }
+      - say: Three pages like that say more than any course.
+
+  - side: blue
+    label: And talk about it
+    evidence: A good conversation
+    stage: [sari, talk2, hire]
+    beats:
+      - say: And in the interview, she doesn't tell them what she has learned. She tells them what she has done.
+        look: talk2
+        do:
+          - add: talk2.c
+          - add: talk2.d
+          - feel: { who: hire, as: happy }
+      - say: That's what stays in their heads.
+        do:
+          - feel: { who: sari, as: happy }

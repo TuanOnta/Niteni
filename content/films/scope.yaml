@@ -1,0 +1,124 @@
+title: Permission before testing
+remember: The same action is a crime or a service. The difference is a signature.
+
+cast:
+  tester: { name: Tester, looks: hood }
+  owner: { name: Owner, looks: elder }
+  shop: { name: Shop, looks: server }
+  pay: { name: Payment server, looks: database }
+
+screens:
+  plan:
+    kind: paper
+    title: Test plan
+    lines:
+      - { id: a, pair: [Goal, "Is the shop safe?"] }
+      - { id: b, pair: [When, "3 to 7 March"] }
+      - { id: c, pair: [How, sign-in and search] }
+  deal:
+    kind: paper
+    title: Approval
+    lines:
+      - { id: a, pair: [Allowed, shop.example.test] }
+      - { id: b, pair: [Forbidden, everything else] }
+      - { id: c, pair: [If it breaks, "555 0142"] }
+      - { id: d, later: true, pair: [Signed, the owner] }
+  diary:
+    kind: code
+    title: Diary of the tester
+    lines:
+      - { id: a, code: "10:02 tried the search field" }
+      - { id: b, code: "10:31 found a path to pay-01" }
+      - { id: c, later: true, code: "10:32 stopped" }
+  end:
+    kind: paper
+    title: Cleaning list
+    lines:
+      - { id: a, row: [Test account] }
+      - { id: b, row: [Uploaded picture] }
+      - { id: c, row: [Report] }
+
+scenes:
+  - side: neutral
+    label: Ask first
+    evidence: The test plan
+    stage: [tester, plan, owner]
+    beats:
+      - say: Before anything else, the tester says what they want to do, when, and how.
+        do:
+          - read: plan
+          - send: { what: document, from: tester, to: owner }
+
+  - side: blue
+    label: A name under it
+    evidence: Name, date, systems, limits
+    stage: [tester, deal, owner]
+    beats:
+      - say: "The owner decides. Not just anybody: someone who really may allow it."
+        do:
+          - add: deal.d
+          - stamp: { on: deal, text: Approved }
+      - say: The paper says what is allowed, and what isn't. And whom to call in the night.
+        look: deal
+        do:
+          - mark: { at: deal.a }
+          - mark: { at: deal.b }
+          - mark: { at: deal.c }
+
+  - side: neutral
+    label: Stay inside
+    evidence: A diary with times
+    stage: [tester, shop]
+    beats:
+      - say: Then the work begins. Only on this one shop, and every step is written down.
+        do:
+          - send: { what: magnifier, from: tester, to: shop }
+          - send: { what: magnifier, from: tester, to: shop }
+
+  - side: red
+    label: An open path
+    evidence: Where the tester stopped
+    stage: [tester, shop, pay]
+    beats:
+      - say: Suddenly there is a path to the payment server. It would be easy.
+        do:
+          - ring: pay
+          - feel: { who: tester, as: shocked }
+      - say: But being able to isn't being allowed to. The tester stops at the border.
+        do:
+          - pose: { who: tester, as: up }
+
+  - side: blue
+    label: Write it down, and ask
+    evidence: A new approval
+    stage: [tester, diary, owner]
+    beats:
+      - say: They write down the minute, and call the owner.
+        look: diary
+        do:
+          - add: diary.c
+          - mark: { at: diary.c }
+          - pose: { who: tester, as: call }
+          - pose: { who: owner, as: call }
+      - do:
+          - talk: { who: tester, text: "May I look further?" }
+      - do:
+          - talk: { who: owner, text: Yes. I'll sign it today. }
+
+  - side: blue
+    label: Leave it as you found it
+    evidence: A cleaning list
+    stage: [tester, end, owner]
+    beats:
+      - say: At the end, the test account goes, and the picture too.
+        look: end
+        do:
+          - pose: { who: tester, as: rest }
+          - with: { pose: { who: owner, as: rest } }
+          - tick: end.a
+          - tick: end.b
+      - say: And the owner gets everything in writing. That is the whole difference to a burglar.
+        do:
+          - tick: end.c
+          - send: { what: document, from: tester, to: owner }
+          - feel: { who: owner, as: happy }

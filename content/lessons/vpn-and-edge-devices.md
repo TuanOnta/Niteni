@@ -5,7 +5,7 @@ attack:
   - T1133
   - T1190
   - T1078
-animation: edge
+film: edge
 sources:
   - name: "MITRE ATT&CK: External Remote Services"
     url: https://attack.mitre.org/techniques/T1133/

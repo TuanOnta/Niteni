@@ -1,0 +1,143 @@
+title: One question, one test
+remember: Begin with a question that somebody will answer differently afterwards.
+
+cast:
+  boss: { name: Owner, looks: elder }
+  red: { name: Red, looks: hood }
+  blue: { name: Blue, looks: veil }
+  data: { name: Customer files, looks: database }
+  home: { name: Outside, looks: cloud }
+
+screens:
+  wish3:
+    kind: paper
+    title: Wish
+    lines:
+      - { id: a, text: "Are we secure?" }
+  q8:
+    kind: paper
+    title: Question
+    lines:
+      - { id: a, text: Would anyone notice }
+      - { id: b, text: if a stolen account }
+      - { id: c, text: "copied our customers?" }
+  steps2:
+    kind: board
+    title: "Which steps belong to it?"
+    lines:
+      - { id: a, row: [T1078, sign in as somebody else] }
+      - { id: b, row: [T1213, collect from a file store] }
+      - { id: c, row: [T1567, carry it out over the web] }
+      - { id: d, row: [T1499, overload a server] }
+  see2:
+    kind: board
+    title: "What should we see?"
+    lines:
+      - { id: a, row: [Sign-in, an alert] }
+      - { id: b, row: [Collecting, an alert] }
+      - { id: c, row: [Carrying out, a line in a log] }
+  res3:
+    kind: board
+    title: What we saw
+    lines:
+      - { id: a, row: [Sign-in, nothing] }
+      - { id: b, row: [Collecting, an alert after 4 minutes] }
+      - { id: c, row: [Carrying out, a line in a log] }
+
+scenes:
+  - side: neutral
+    label: "Are we secure?"
+    evidence: A question without an end
+    stage: [boss, wish3, red]
+    beats:
+      - say: Every test begins with this sentence. And nobody can answer it.
+        look: wish3
+        do:
+          - talk: { who: boss, text: "Are we secure?" }
+      - say: You could look for ten years, and still not know.
+        do:
+          - pose: { who: red, as: chin }
+
+  - side: blue
+    label: Make it smaller
+    evidence: A question with a yes or a no
+    stage: [red, q8, boss]
+    beats:
+      - say: So make it smaller, until it has an answer. Yes, or no.
+        look: q8
+        do:
+          - pose: { who: red, as: rest }
+          - read: q8
+      - say: And if the answer is no, somebody does something on Monday. That's how you recognise a good question.
+        do:
+          - feel: { who: boss, as: happy }
+
+  - side: blue
+    label: "Which steps belong to it?"
+    evidence: Three techniques
+    stage: [steps2, red, blue]
+    beats:
+      - say: Now you know what you have to test. And what not.
+        look: steps2
+        do:
+          - tick: steps2.a
+          - tick: steps2.b
+          - tick: steps2.c
+          - cross: steps2.d
+
+  - side: blue
+    label: Write down what you expect
+    evidence: A list of expected traces
+    stage: [blue, see2, red]
+    beats:
+      - say: And blue says before what they'll see. In writing.
+        look: see2
+        do:
+          - read: see2
+          - stamp: { on: see2, text: Before }
+      - say: Otherwise everybody has known it all along.
+        do:
+          - feel: { who: blue, as: happy }
+
+  - side: red
+    label: Do it, carefully
+    evidence: The time of each step
+    stage: [red, data, home]
+    beats:
+      - say: Then red does it. With a test account, and with invented customers.
+        do:
+          - send: { what: key, from: red, to: data }
+          - send: { what: document, from: data, to: red, keep: true }
+          - send: { what: document, from: red, to: home }
+      - say: Nobody real gets hurt. And each step has a minute.
+        do:
+          - count: { on: red, text: Steps, from: 0, to: 3 }
+
+  - side: blue
+    label: Lay them side by side
+    evidence: Seen, and not seen
+    stage: [see2, res3, blue]
+    beats:
+      - say: And now compare. What they expected, and what was there.
+        look: res3
+        do:
+          - cross: res3.a
+          - tick: res3.b
+          - tick: res3.c
+          - feel: { who: blue, as: worried }
+
+  - side: blue
+    label: Answer the question
+    evidence: An answer, with a next step
+    stage: [blue, res3, boss]
+    beats:
+      - say: "Would anyone notice? The copying, yes. The sign-in, no."
+        look: res3
+        do:
+          - mark: { at: res3.a }
+          - feel: { who: boss, as: calm }
+      - do:
+          - talk: { who: boss, text: Then we'll begin there. }
+      - say: That was one week. And now it's known what comes next.
+        do:
+          - feel: { who: blue, as: happy }

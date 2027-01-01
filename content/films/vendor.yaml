@@ -1,0 +1,135 @@
+title: The key you gave away
+remember: You can give away the work. You can't give away the responsibility.
+
+cast:
+  maya: { name: You, looks: veil }
+  heat: { name: Heating company, looks: factory }
+  ten: { name: Their ten people, looks: crowd }
+  thief: { name: Attacker, looks: hood }
+  net: { name: Your network, looks: office }
+  files: { name: Customer files, looks: safe }
+  gate: { name: Access, looks: gate }
+  bayu: { name: Bayu, looks: helmet }
+
+screens:
+  deal2:
+    kind: paper
+    title: Contract
+    lines:
+      - { id: a, pair: [Service, "heating, from afar"] }
+      - { id: b, pair: [Since, "2017"] }
+      - { id: c, pair: [Their security, not mentioned] }
+  list2:
+    kind: code
+    title: passwords.xlsx
+    lines:
+      - { id: a, code: heating-north   Winter2017 }
+      - { id: b, code: "your company    Heating!1" }
+      - { id: c, code: hospital        Winter2017 }
+  sess:
+    kind: board
+    title: Access today
+    lines:
+      - { id: a, pair: [Who, Bayu] }
+      - { id: b, pair: ["From, to", "10:00 to 11:00"] }
+      - { id: c, pair: [Where to, "heating, and nothing else"] }
+  sort2:
+    kind: board
+    title: "What could they cause?"
+    lines:
+      - { id: a, row: [Heating company, gets into our network] }
+      - { id: b, row: [Payroll office, has all salaries] }
+      - { id: c, row: [Flowers, nothing] }
+
+scenes:
+  - side: neutral
+    label: A helpful contract
+    evidence: A contract without a word about security
+    stage: [maya, deal2, heat]
+    beats:
+      - say: Somebody looks after your heating. From afar, and very well. Since 2017.
+        look: deal2
+        do:
+          - read: deal2
+          - send: { what: key, from: maya, to: heat, keep: true }
+          - feel: { who: maya, as: happy }
+      - say: You gave them a key. You've almost forgotten it.
+        do:
+          - mark: { at: deal2.c }
+
+  - side: neutral
+    label: One key for ten people
+    evidence: A shared account
+    stage: [heat, list2, ten]
+    beats:
+      - say: At their place, ten people need it. So it stands in a list.
+        look: list2
+        do:
+          - send: { what: key, from: heat, to: ten, times: 3 }
+          - mark: { at: list2.b }
+
+  - side: red
+    label: Attack the small one
+    evidence: Nothing at your side
+    stage: [thief, heat, ten]
+    beats:
+      - say: An attacker wants to get to you. You have guards, and alarms. The heating company has a dog.
+        do:
+          - send: { what: magnifier, from: thief, to: heat }
+          - send: { what: key, from: heat, to: thief, keep: true }
+          - feel: { who: thief, as: happy }
+      - say: And thirty customers.
+
+  - side: red
+    label: In through the cellar
+    evidence: A known account at an unusual time
+    stage: [thief, net, files]
+    beats:
+      - say: And they come in with the right key. At the heating, and not at the front door.
+        do:
+          - time: "Sunday, 03:12"
+          - send: { what: key, from: thief, to: net }
+          - send: { what: magnifier, from: net, to: files }
+      - say: It looks like every Tuesday. Except that it's Sunday.
+
+  - side: blue
+    label: "Who could cause what?"
+    evidence: Suppliers, sorted by harm
+    stage: [sort2, maya]
+    beats:
+      - say: So sort them. Not by price, but by what they could cause.
+        look: sort2
+        do:
+          - feel: { who: maya, as: worried }
+          - mark: { at: sort2.a }
+          - mark: { at: sort2.b }
+          - strike: sort2.c
+      - say: For the flowers, you don't need a questionnaire.
+        do:
+          - feel: { who: maya, as: calm }
+
+  - side: blue
+    label: Only when somebody comes
+    evidence: A session with name, start and end
+    stage: [bayu, sess, gate]
+    beats:
+      - say: The key comes back. Who wants in, calls. Then you open, for one person, for one hour.
+        look: sess
+        do:
+          - read: sess
+          - mark: { at: sess.a }
+          - mark: { at: sess.b }
+          - open: gate
+          - send: { what: key, from: bayu, to: gate }
+
+  - side: blue
+    label: And only to the cellar
+    evidence: A refused connection
+    stage: [bayu, gate, files]
+    beats:
+      - say: And from the cellar, no stairs lead up to the files.
+        do:
+          - send: { what: key, from: bayu, to: gate }
+          - send: { what: magnifier, from: gate, to: files, refused: true }
+          - close: gate
+      - say: Then even a stolen key only reaches the heating.

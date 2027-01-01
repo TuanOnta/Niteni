@@ -1,0 +1,116 @@
+title: Why a passkey can't be phished
+remember: There is nothing to type. So there is nothing to give away.
+
+cast:
+  you: { name: You, looks: curls }
+  site: { name: Website, looks: server }
+  fake: { name: Copy, looks: server }
+  thief: { name: Attacker, looks: hood }
+  lock: { name: Your phone, looks: safe }
+
+screens:
+  pair:
+    kind: board
+    title: A pair for shop.example.test
+    lines:
+      - { id: a, row: [Secret half, stays in the phone] }
+      - { id: b, row: [Public half, for the website] }
+  look:
+    kind: phone
+    title: "Sign in?"
+    lines:
+      - { id: a, text: shop.example.test }
+      - { id: b, picture: [user, Touch the sensor] }
+  bar:
+    kind: page
+    title: shop.examp1e.test
+    lines:
+      - { id: a, text: Sign in with your passkey }
+      - { id: b, button: Sign in }
+  none:
+    kind: phone
+    title: No passkey
+    lines:
+      - { id: a, text: shop.examp1e.test }
+      - { id: b, text: I don't know this address. }
+
+scenes:
+  - side: neutral
+    label: Make a pair
+    evidence: A new passkey in the account
+    stage: [you, pair, lock]
+    beats:
+      - say: Instead of a password, your phone makes a pair of keys. Just for this one website.
+        look: pair
+        do:
+          - ring: lock
+          - mark: { at: pair.a }
+      - say: The secret half stays in the phone. It never leaves.
+        do:
+          - tick: pair.a
+
+  - side: neutral
+    label: Give away the public half
+    evidence: Public key and account
+    stage: [lock, site, thief]
+    beats:
+      - say: The website only gets the other half. It can check you with it, and nothing more.
+        do:
+          - send: { what: key, from: lock, to: site, keep: true }
+      - say: If somebody steals it there, they have nothing. You can't sign in with it.
+        do:
+          - send: { what: key, from: site, to: thief }
+          - feel: { who: thief, as: angry }
+
+  - side: neutral
+    label: A new question
+    evidence: A question that is used once
+    stage: [site, look, you]
+    beats:
+      - say: Next time you come, the website sends a question. A new one, every time.
+        do:
+          - send: { what: "4711?", from: site, to: look }
+      - say: "You touch the sensor. Your fingerprint stays in the phone too; it only opens it."
+        look: look
+        do:
+          - click: look.b
+
+  - side: blue
+    label: An answer with an address
+    evidence: A signature that fits
+    stage: [lock, site]
+    beats:
+      - say: The phone signs the question. And it signs the address of the page as well.
+        do:
+          - open: lock
+          - send: { what: "4711, for shop.example.test", from: lock, to: site }
+      - say: Both fit. You're in.
+        do:
+          - ring: site
+
+  - side: red
+    label: Now the copy
+    evidence: No sign-in at all
+    stage: [thief, bar, you]
+    beats:
+      - say: An attacker builds the page again, letter by letter. Almost.
+        look: bar
+        do:
+          - mark: { at: bar.a }
+          - click: bar.b
+          - feel: { who: thief, as: happy }
+
+  - side: blue
+    label: The phone looks at the address
+    evidence: Nothing was given away
+    stage: [fake, none, you]
+    beats:
+      - say: You may overlook one letter. Your phone doesn't. For this address, it has no key.
+        look: none
+        do:
+          - read: none
+          - cross: none.a
+      - say: You can't tell it by mistake, and nobody can talk you into it. There's nothing to tell.
+        do:
+          - feel: { who: you, as: happy }
+          - send: { what: key, from: none, to: fake, refused: true }

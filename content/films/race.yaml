@@ -1,0 +1,116 @@
+title: Two requests, one balance
+remember: Between looking and acting lies a moment. Don't leave one.
+
+cast:
+  one: { name: Left hand, looks: hood }
+  two: { name: Right hand, looks: hood }
+  shop: { name: Shop, looks: server }
+  data: { name: Account, looks: database }
+  dev: { name: Developer, looks: short }
+
+screens:
+  acc:
+    kind: board
+    title: Account of guest 77
+    lines:
+      - { id: b, value: [Balance, "100"] }
+  time:
+    kind: code
+    title: What the shop did
+    lines:
+      - { id: a, code: "12:00:00.101 left   looks:  100" }
+      - { id: b, code: "12:00:00.104 right  looks:  100" }
+      - { id: c, code: "12:00:00.109 left   writes: 0" }
+      - { id: d, code: "12:00:00.112 right  writes: 0" }
+  fix:
+    kind: code
+    title: One step, and nobody in between
+    lines:
+      - { id: a, code: take 100 }
+      - { id: b, code: but only if 100 are there }
+  list:
+    kind: board
+    title: Orders
+    lines:
+      - { id: a, row: ["8801", paid] }
+      - { id: b, row: ["8801", already done] }
+
+scenes:
+  - side: neutral
+    label: Spend 100
+    evidence: The first request
+    stage: [one, acc, shop]
+    beats:
+      - say: On this account lie exactly one hundred. Somebody buys something for one hundred.
+        look: acc
+        do:
+          - mark: { at: acc.b }
+      - say: "The shop looks first: is there enough? And then it takes the money."
+        do:
+          - send: { what: coin, from: one, to: shop }
+
+  - side: red
+    label: At the same moment
+    evidence: Two requests within a few milliseconds
+    stage: [one, shop, two]
+    beats:
+      - say: "But what if two requests come at once? One with the left hand, one with the right."
+        do:
+          - send: { what: coin, from: one, to: shop }
+          - with: { send: { what: coin, from: two, to: shop } }
+          - ring: shop
+
+  - side: red
+    label: Both look
+    evidence: Two looks before anyone writes
+    stage: [time, shop]
+    beats:
+      - say: "Watch closely. The left one looks: one hundred. The right one looks too: one hundred."
+        look: time
+        do:
+          - mark: { at: time.a }
+          - mark: { at: time.b }
+      - say: Nobody has written anything yet. So both are right.
+
+  - side: red
+    label: Both write
+    evidence: More was spent than there was
+    stage: [time, acc, one]
+    beats:
+      - say: And now both act. Two hundred are gone, from an account that held one hundred.
+        do:
+          - mark: { at: time.c }
+          - mark: { at: time.d }
+          - change: { at: acc.b, to: "0" }
+      - say: The sum looks fine. That's why nobody notices it at first.
+        do:
+          - feel: { who: one, as: happy }
+
+  - side: blue
+    label: One after the other
+    evidence: The second one is refused
+    stage: [dev, fix, data]
+    beats:
+      - say: A pause doesn't help. Looking and taking have to become one single step.
+        look: fix
+        do:
+          - read: fix
+          - mark: { at: fix.b }
+      - say: The database does that. And as long as one of them is inside, the other waits at the door.
+        do:
+          - send: { what: coin, from: data, to: fix, refused: true }
+
+  - side: blue
+    label: Only once for each order
+    evidence: A number that came twice
+    stage: [two, list, shop]
+    beats:
+      - say: And every order gets a number. If the same one comes again, it's already done.
+        look: list
+        do:
+          - tick: list.a
+          - cross: list.b
+      - say: Then you can press the button twenty times.
+        do:
+          - send: { what: coin, from: two, to: shop, times: 5, refused: true }
+          - feel: { who: two, as: angry }

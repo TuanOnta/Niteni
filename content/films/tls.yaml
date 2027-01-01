@@ -1,0 +1,124 @@
+title: The first second of a secure connection
+remember: The lock hides what you say. The certificate says to whom.
+
+cast:
+  you: { name: You, looks: curls }
+  site: { name: Website, looks: server }
+  ca: { name: Certificate authority, looks: bank }
+  spy: { name: Someone on the way, looks: magnifier }
+  fake: { name: Wrong server, looks: server }
+
+screens:
+  card:
+    kind: paper
+    title: Certificate
+    lines:
+      - { id: a, pair: [Name, shop.example.test] }
+      - { id: b, pair: [Valid until, "30 June"] }
+      - { id: c, pair: [Checked by, City Trust] }
+  hello:
+    kind: board
+    title: The greeting
+    lines:
+      - { id: a, pair: [Versions, "1.3 or 1.2"] }
+      - { id: b, pair: [Half of a key, "7f20…"] }
+      - { id: c, later: true, pair: [Chosen, "1.3"] }
+      - { id: d, later: true, pair: [Other half, "c4a1…"] }
+  check:
+    kind: board
+    title: "Is it the right one?"
+    lines:
+      - { id: a, row: ["Right name?"] }
+      - { id: b, row: ["Still valid?"] }
+      - { id: c, row: ["Checked by someone I know?"] }
+  warn:
+    kind: page
+    title: This connection isn't safe
+    lines:
+      - { id: a, text: The name doesn't match. }
+      - { id: b, button: Go back }
+
+scenes:
+  - side: neutral
+    label: A card for the website
+    evidence: An entry in the public certificate log
+    stage: [site, card, ca]
+    beats:
+      - say: It begins long before you come. An authority checks that this website really owns its name.
+        look: card
+        do:
+          - read: card
+      - say: "Then it signs a card: the certificate."
+        do:
+          - stamp: { on: card, text: Checked }
+          - send: { what: card, from: ca, to: site, keep: true }
+
+  - side: neutral
+    label: Hello
+    evidence: Name and versions can be seen
+    stage: [you, hello, site]
+    beats:
+      - say: Your browser says hello. It names the versions it knows, and sends half of a key.
+        look: hello
+        do:
+          - mark: { at: hello.b }
+          - send: { what: Hello, from: you, to: site }
+      - say: The server picks one version, and sends back its own half.
+        do:
+          - add: hello.c
+          - add: hello.d
+          - send: { what: Hello, from: site, to: you }
+
+  - side: neutral
+    label: Two halves, one secret
+    evidence: The version that both agreed on
+    stage: [you, spy, site]
+    beats:
+      - say: Now a small miracle. Both put the halves together, and get the same secret.
+        do:
+          - hold: { who: you, what: key }
+          - with: { hold: { who: site, what: key } }
+      - say: Somebody in between saw both halves fly by, and still can't calculate it.
+        do:
+          - shake: spy
+
+  - side: blue
+    label: Show me your card
+    evidence: Name, date, and who checked it
+    stage: [you, check, site]
+    beats:
+      - say: "But whom are you talking to? The server shows its card."
+        look: check
+        do:
+          - send: { what: card, from: site, to: you }
+          - tick: check.a
+          - tick: check.b
+          - tick: check.c
+
+  - side: blue
+    label: "And when it isn't right?"
+    evidence: A warning in the browser
+    stage: [you, warn, fake]
+    beats:
+      - say: If the name is wrong, or the card too old, your browser stops.
+        look: warn
+        do:
+          - mark: { at: warn.a }
+          - feel: { who: you, as: worried }
+      - say: Nobody can press that away for you. Go back, and ask why.
+        do:
+          - click: warn.b
+
+  - side: neutral
+    label: Now you can talk
+    evidence: Size and time, but no content
+    stage: [you, spy, site]
+    beats:
+      - say: Only now does your order travel. Locked.
+        do:
+          - feel: { who: you, as: happy }
+          - send: { what: mail, from: you, to: site, locked: true }
+          - send: { what: mail, from: site, to: you, locked: true }
+      - say: On the way, one can see how much you say, and when. But not what.
+        do:
+          - ring: spy

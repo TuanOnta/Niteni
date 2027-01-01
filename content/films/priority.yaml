@@ -1,0 +1,123 @@
+title: "Which one first?"
+remember: "Is it used? Can they reach it? What's behind it? Then decide."
+
+cast:
+  ana: { name: Analyst, looks: veil }
+  thief: { name: Attackers, looks: hood }
+  gate: { name: Way in, looks: gate }
+  gem: { name: Customer data, looks: safe }
+  dev: { name: Team Shop, looks: short }
+  base: { name: Base image, looks: box }
+
+screens:
+  all:
+    kind: board
+    title: "900 weaknesses"
+    lines:
+      - { id: "n", value: [Critical or high, "900"] }
+  few:
+    kind: board
+    title: After three questions
+    lines:
+      - { id: a, value: [Still on the list, "900"] }
+      - { id: b, pair: [Used by attackers, "12"] }
+      - { id: c, pair: [And reachable, "5"] }
+      - { id: d, pair: [In front of the customer data, "1"] }
+  one:
+    kind: paper
+    title: Today
+    lines:
+      - { id: a, pair: [Where, shop-web-02] }
+      - { id: b, pair: [What, update ImageTool] }
+      - { id: c, pair: [Until, tonight] }
+  cause:
+    kind: board
+    title: Same cause
+    lines:
+      - { id: a, bar: [Old base image, "34"] }
+      - { id: b, bar: [Old browser part, "21"] }
+      - { id: c, bar: [All others, "45"] }
+
+scenes:
+  - side: neutral
+    label: A long list
+    evidence: The result of a scan
+    stage: [all, ana]
+    beats:
+      - say: "The scanner is ready. Nine hundred weaknesses. And every one of them says: critical, or high."
+        look: all
+        do:
+          - count: { on: all, text: Found, from: 0, to: 900 }
+          - feel: { who: ana, as: shocked }
+      - say: If everything is urgent, nothing is. So ask three questions.
+        do:
+          - feel: { who: ana, as: calm }
+
+  - side: blue
+    label: "Does anybody use it?"
+    evidence: On the list of used weaknesses
+    stage: [thief, few, ana]
+    beats:
+      - say: "First: do attackers really use it? There's a public list of those."
+        look: few
+        do:
+          - mark: { at: few.b }
+          - change: { at: few.a, to: "12" }
+      - say: Twelve are left.
+        do:
+          - feel: { who: thief, as: angry }
+
+  - side: blue
+    label: "Can they reach it?"
+    evidence: Reachable from the internet
+    stage: [thief, gate, few]
+    beats:
+      - say: "Second: can a stranger even touch it? Or does it stand deep inside?"
+        look: few
+        do:
+          - send: { what: key, from: thief, to: gate, refused: true }
+          - mark: { at: few.c }
+          - change: { at: few.a, to: "5" }
+
+  - side: blue
+    label: "What's behind it?"
+    evidence: How important the system is
+    stage: [few, gem, ana]
+    beats:
+      - say: "Third: what stands behind it? One of them stands right in front of the customer data."
+        look: few
+        do:
+          - mark: { at: few.d }
+          - change: { at: few.a, to: "1" }
+          - shake: gem
+
+  - side: blue
+    label: This one, today
+    evidence: One task, with an end
+    stage: [ana, one, dev]
+    beats:
+      - say: So today, somebody gets one task. And not nine hundred.
+        look: one
+        do:
+          - read: one
+          - send: { what: document, from: ana, to: dev }
+          - feel: { who: dev, as: happy }
+      - say: This one gets done.
+        do:
+          - stamp: { on: one, text: Done }
+
+  - side: blue
+    label: "And the rest?"
+    evidence: The weaknesses, sorted by cause
+    stage: [cause, base, dev]
+    beats:
+      - say: "And the other eight hundred and ninety-nine? Don't ask how bad they are. Ask where they come from."
+        look: cause
+        do:
+          - type: cause.a
+          - mark: { at: cause.a }
+      - say: Three hundred hang on one single old image. One update, and they're gone.
+        do:
+          - send: { what: gear, from: dev, to: base }
+          - change: { at: cause.a, to: "0" }
+          - feel: { who: dev, as: happy }

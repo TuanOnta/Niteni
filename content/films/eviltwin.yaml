@@ -1,0 +1,114 @@
+title: "Which network is the real one?"
+remember: A name proves nothing. Let the network show its card first.
+
+cast:
+  rina: { name: Rina, looks: bun }
+  real: { name: Office Wi-Fi, looks: router }
+  fake: { name: Same name, looks: router }
+  thief: { name: Attacker, looks: hood }
+  sensor: { name: Sensor, looks: radio }
+  guard: { name: Network team, looks: veil }
+
+screens:
+  list:
+    kind: phone
+    title: Wi-Fi
+    lines:
+      - { id: a, row: [Office] }
+      - { id: b, row: [Cafe Mawar] }
+      - { id: c, row: [Guests] }
+  ask:
+    kind: phone
+    title: Office
+    lines:
+      - { id: a, text: Please sign in again. }
+      - { id: "n", field: [Name, rina] }
+      - { id: p, field: [Password, "••••••••"] }
+      - { id: b, button: Connect }
+  map:
+    kind: board
+    title: "Senders of \"Office\""
+    lines:
+      - { id: a, row: [Floor 1, ours] }
+      - { id: b, row: [Floor 2, ours] }
+      - { id: c, later: true, row: [Car park, unknown] }
+
+scenes:
+  - side: neutral
+    label: Remember this name
+    evidence: A saved network name
+    stage: [rina, list, real]
+    beats:
+      - say: "Yesterday, Rina's phone learned a name: Office. From now on, it looks for that name everywhere."
+        look: list
+        do:
+          - mark: { at: list.a }
+          - tick: list.a
+          - send: { what: Office, from: real, to: rina }
+
+  - side: red
+    label: The same name, but louder
+    evidence: A second sender with this name
+    stage: [thief, fake, rina]
+    unaware: rina
+    beats:
+      - say: In the car park sits somebody with a small box. They give it exactly the same name.
+        do:
+          - send: { what: Office, from: thief, to: fake }
+          - ring: fake
+      - say: And it is closer, so its signal is stronger.
+
+  - side: red
+    label: The phone chooses
+    evidence: A change to an unknown sender
+    stage: [real, rina, fake]
+    beats:
+      - say: Phones like the strongest signal. And nothing in a name says who is behind it.
+        do:
+          - ring: fake
+          - send: { what: Hello Office, from: rina, to: fake }
+
+  - side: red
+    label: Please sign in again
+    evidence: A sign-in without a certificate
+    stage: [rina, ask, thief]
+    beats:
+      - say: A page appears. It looks like every morning.
+        look: ask
+        do:
+          - type: ask.n
+          - type: ask.p
+          - click: ask.b
+      - say: Her password goes straight to the car park.
+        do:
+          - send: { what: key, from: ask, to: thief, keep: true }
+          - feel: { who: thief, as: happy }
+
+  - side: blue
+    label: One sender too many
+    evidence: Hardware address and signal
+    stage: [sensor, map, guard]
+    beats:
+      - say: But a sensor on the roof listens as well. It knows every box that belongs to the company.
+        look: map
+        do:
+          - ring: sensor
+          - add: map.c
+      - say: This one doesn't.
+        do:
+          - cross: map.c
+          - feel: { who: guard, as: worried }
+
+  - side: blue
+    label: Show me your card
+    evidence: A refused connection
+    stage: [real, rina, fake]
+    beats:
+      - say: The real repair is on the phone. It asks the network for a certificate, before it says anything.
+        do:
+          - feel: { who: rina, as: calm }
+          - send: { what: card, from: real, to: rina }
+          - feel: { who: rina, as: happy }
+      - say: The fake one has the name, but not the card. So the phone stays away.
+        do:
+          - send: { what: Office, from: fake, to: rina, refused: true }

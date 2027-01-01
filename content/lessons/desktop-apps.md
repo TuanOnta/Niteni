@@ -5,7 +5,7 @@ attack:
   - T1574.001
   - T1218.015
   - T1554
-animation: desktop
+film: desktop
 sources:
   - name: "Electron: security"
     url: https://www.electronjs.org/docs/latest/tutorial/security

@@ -34,6 +34,24 @@ async fn a_lesson_is_read_answered_and_repeated() {
 }
 
 #[tokio::test]
+async fn a_lesson_has_a_film_and_the_film_has_a_voice() {
+    let niteni = Niteni::unlocked().await;
+    let lesson = niteni.get("/api/learn/lessons/dns").await.json();
+    let film = &lesson["film"];
+    let voice = film["voice"].as_array().unwrap();
+    assert_eq!(voice[0]["text"], film["title"]);
+
+    let path = |key: &str| format!("/api/learn/films/{key}/voice");
+    let sound = niteni.get(&path(film["key"].as_str().unwrap())).await;
+    assert_eq!(sound.status, StatusCode::OK);
+    assert!(sound.body.starts_with(&[0x1a, 0x45, 0xdf, 0xa3]), "WebM");
+    for key in ["nothing", "..%2Ffilms%2Fdns", "..%5Cvoices%5Cdns"] {
+        let missing = niteni.get(&path(key)).await;
+        assert_eq!(missing.status, StatusCode::NOT_FOUND, "{key}");
+    }
+}
+
+#[tokio::test]
 async fn a_technique_leads_to_the_lessons_that_explain_it() {
     let niteni = Niteni::unlocked().await;
     let found = niteni

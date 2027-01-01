@@ -5,7 +5,7 @@ attack:
   - T1071.001
   - T1573
   - T1041
-animation: beacon
+film: beacon
 sources:
   - name: Zeek documentation
     url: https://docs.zeek.org/en/current/

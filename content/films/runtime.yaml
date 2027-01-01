@@ -1,0 +1,126 @@
+title: Watching what really happens
+remember: Know what is normal. Then a single strange step is enough.
+
+cast:
+  box: { name: Container, looks: box }
+  core: { name: Kernel, looks: chip }
+  cam: { name: Sensor, looks: camera }
+  thief: { name: Attacker, looks: hood }
+  analyst: { name: Analyst, looks: veil }
+
+screens:
+  norm:
+    kind: board
+    title: What it does all day
+    lines:
+      - { id: a, row: [Opens files, of the website] }
+      - { id: b, row: [Takes calls, on port 8080] }
+      - { id: c, row: [Writes, into its log] }
+  now:
+    kind: code
+    title: Right now
+    lines:
+      - { id: a, code: web-server answers }
+      - { id: b, later: true, code: "  └ shell" }
+      - { id: c, later: true, code: "    └ downloads \"x1\"" }
+      - { id: d, later: true, code: "      └ starts \"x1\"" }
+  story:
+    kind: board
+    title: Container shop-3
+    lines:
+      - { id: a, row: ["03:12:04", Request to /search] }
+      - { id: b, row: ["03:12:04", Web server starts a shell] }
+      - { id: c, row: ["03:12:05", Shell loads a file] }
+      - { id: d, row: ["03:12:06", Ended by a rule] }
+
+scenes:
+  - side: neutral
+    label: One job
+    evidence: An ordinary pattern
+    stage: [box, norm, core]
+    beats:
+      - say: In this container lives a single program. And it always does the same three things.
+        look: norm
+        do:
+          - read: norm
+          - tick: norm.a
+          - tick: norm.b
+          - tick: norm.c
+
+  - side: neutral
+    label: Everything goes through here
+    evidence: What the program asked for
+    stage: [box, core, cam]
+    beats:
+      - say: Whatever a program wants, it has to ask the kernel for it. Every file, every connection.
+        do:
+          - send: { what: Open this, from: box, to: core }
+          - send: { what: Call there, from: box, to: core }
+      - say: And at this place sits a small sensor, and watches.
+        do:
+          - ring: cam
+
+  - side: red
+    label: In through the website
+    evidence: "A new process: a shell"
+    stage: [thief, now, box]
+    beats:
+      - say: At night, somebody finds a hole in the website. And makes it do something else.
+        look: now
+        do:
+          - time: "03:12"
+          - send: { what: skull, from: thief, to: box, keep: true }
+          - add: now.b
+
+  - side: red
+    label: Load a tool
+    evidence: A new file is run
+    stage: [now, core, box]
+    beats:
+      - say: The shell loads a tool, and starts it. That takes two seconds.
+        look: now
+        do:
+          - add: now.c
+          - add: now.d
+          - mark: { at: now.d }
+
+  - side: blue
+    label: One strange step is enough
+    evidence: Process, parent, container and image
+    stage: [cam, now, norm]
+    beats:
+      - say: A web server never needs a shell. That isn't on the list of the three things.
+        do:
+          - ring: cam
+          - cross: now.b
+      - say: You don't have to know the attack. You only have to know what is normal.
+        do:
+          - mark: { at: norm.a }
+
+  - side: blue
+    label: Stop it
+    evidence: The container was ended by a rule
+    stage: [cam, box, core]
+    beats:
+      - say: The rule ends the container. At once, and without asking anyone.
+        do:
+          - hold: { who: box }
+          - fall: box
+      - say: And a fresh one takes its place. Clean, from the same image.
+        do:
+          - rise: box
+
+  - side: blue
+    label: The whole story
+    evidence: The chain of processes
+    stage: [story, analyst]
+    beats:
+      - say: In the morning, the analyst reads it like a diary. Where it came in, and how far it got.
+        look: story
+        do:
+          - read: story
+          - mark: { at: story.a }
+      - say: Then the hole in the website is repaired. Otherwise it happens again tonight.
+        do:
+          - pose: { who: analyst, as: point }
+          - feel: { who: analyst, as: happy }

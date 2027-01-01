@@ -5,7 +5,7 @@ attack:
   - T1566.002
   - T1566.001
   - T1598.003
-animation: phish
+film: phish
 sources:
   - name: "NCSC UK: phishing attacks"
     url: https://www.ncsc.gov.uk/guidance/phishing

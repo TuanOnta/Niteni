@@ -1,0 +1,125 @@
+title: One letter too many
+remember: Ask how long it is, before you copy it.
+
+cast:
+  you: { name: Visitor, looks: curls }
+  thief: { name: Attacker, looks: hood }
+  prog: { name: Program, looks: laptop }
+  guard: { name: Marker, looks: gate }
+  dev: { name: Developer, looks: short }
+
+screens:
+  a:
+    kind: code
+    title: The shelf in memory
+    lines:
+      - { id: "n", cells: ". . . . . . . ." }
+      - { id: g, cells: go back }
+  b:
+    kind: code
+    title: The shelf in memory
+    lines:
+      - { id: "n", cells: ". . . . . . . ." }
+      - { id: g, cells: go back }
+  c:
+    kind: code
+    title: The shelf in memory, with a marker
+    lines:
+      - { id: "n", cells: ". . . . . . . ." }
+      - { id: m, cells: "7 3" }
+      - { id: g, cells: go back }
+  safe:
+    kind: code
+    title: In another language
+    lines:
+      - { id: a, code: "name = \"AAAAAAAAAAAA\"" }
+      - { id: b, code: shelf holds 8 letters }
+      - { id: c, later: true, code: "Error: too long" }
+
+scenes:
+  - side: neutral
+    label: A name that fits
+    evidence: An ordinary request
+    stage: [you, a, prog]
+    beats:
+      - say: Memory is a long shelf. For your name, the program has reserved eight places.
+        look: a
+        do:
+          - ring: a
+      - say: In the row below it stands where the program goes on, when it's done.
+        do:
+          - change: { at: a.n, to: M A Y A . . . . }
+          - mark: { at: a.g }
+
+  - side: red
+    label: A name that doesn't
+    evidence: A very long input
+    stage: [thief, b, prog]
+    beats:
+      - say: Now somebody sends a name with two hundred letters. Nobody asks how long it is.
+        look: b
+        do:
+          - change: { at: b.n, to: A A A A A A A A }
+          - feel: { who: thief, as: happy }
+
+  - side: red
+    label: Over the edge
+    evidence: A crash report
+    stage: [thief, b, prog]
+    beats:
+      - say: So the program copies on. And behind the eight places lies the next row.
+        look: b
+        do:
+          - change: { at: b.g, to: AA AA }
+          - mark: { at: b.g }
+      - say: "Now the sign that says \"go back\" is gone. The program runs to nowhere, and falls over."
+        do:
+          - fall: prog
+
+  - side: red
+    label: Choose where it goes
+    evidence: A program that starts something strange
+    stage: [thief, b, prog]
+    fresh: [b]
+    beats:
+      - say: With random letters, it only crashes. But those letters can be chosen.
+        look: b
+        do:
+          - rise: prog
+          - change: { at: b.n, to: A A A A A A A A }
+          - change: { at: b.g, to: my code }
+          - mark: { at: b.g }
+      - say: Then the program goes on exactly where the attacker wants it.
+        do:
+          - hold: { who: prog, what: skull }
+
+  - side: blue
+    label: A marker in between
+    evidence: Ended by a protection
+    stage: [guard, c, prog]
+    beats:
+      - say: Modern systems put a secret number in between.
+        look: c
+        do:
+          - hold: { who: prog }
+          - mark: { at: c.m }
+          - change: { at: c.n, to: A A A A A A A A }
+          - change: { at: c.m, to: A A }
+      - say: If it has changed, somebody came over the edge. The program stops at once.
+        do:
+          - cross: c.m
+          - close: guard
+
+  - side: blue
+    label: Never without asking
+    evidence: An error message, and not a crash
+    stage: [dev, safe, prog]
+    beats:
+      - say: "And some languages don't even let it happen. They ask at every single step: does it fit?"
+        look: safe
+        do:
+          - add: safe.c
+          - cross: safe.c
+      - say: The same mistake becomes a boring line of text.
+        do:
+          - feel: { who: dev, as: happy }

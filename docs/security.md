@@ -18,7 +18,7 @@ anyone would notice. This page says what it protects, how, and where that ends.
 - **A guessed passphrase.** There is no limit on guesses for someone who has copied
   the file. Length is the only protection.
 - **A lost passphrase.** There is no way back in, on purpose.
-- **What you copy out**, such as screenshots and exported reports.
+- **What you copy out**, such as screenshots, exported reports and notes.
 
 ## The file
 

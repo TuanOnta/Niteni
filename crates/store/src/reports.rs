@@ -1,7 +1,5 @@
 //! Collects the records for a report, and saves your own templates.
 
-use std::collections::BTreeSet;
-
 use niteni_core::{
     Checked,
     report::{ReportData, Template, TemplateInput},
@@ -25,29 +23,15 @@ impl Store {
                 .collect::<Result<Vec<_>, _>>()?;
             let assessment = assessment.map(|id| store.assessment(id)).transpose()?;
 
-            let tested = assessment.iter().flat_map(|one| &one.tests);
-            let assets: BTreeSet<i64> = findings
-                .iter()
-                .flat_map(|finding| finding.assets.iter().map(|asset| asset.id))
-                .chain(tested.map(|test| test.asset_id))
-                .collect();
-            let mut assets = assets
-                .into_iter()
-                .map(|id| store.asset(id))
-                .collect::<Result<Vec<_>, _>>()?;
-            assets.sort_by_key(|asset| asset.name.to_lowercase());
-
             let changed_at = findings
                 .iter()
                 .map(|finding| &finding.updated_at)
                 .chain(assessment.iter().map(|one| &one.updated_at))
-                .chain(assets.iter().map(|asset| &asset.updated_at))
                 .max()
                 .cloned();
             Ok(ReportData {
                 assessment,
                 findings,
-                assets,
                 changed_at,
             })
         })

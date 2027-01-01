@@ -3,7 +3,7 @@ title: Networks and ports
 status: draft
 attack:
   - T1046
-animation: tcp
+film: tcp
 sources:
   - name: "Nmap: port scanning basics"
     url: https://nmap.org/book/man-port-scanning-basics.html

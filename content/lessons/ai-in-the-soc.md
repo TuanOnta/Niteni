@@ -3,7 +3,7 @@ title: AI in the SOC
 status: draft
 attack:
   - T1698
-animation: aisoc
+film: aisoc
 sources:
   - name: NIST AI Risk Management Framework
     url: https://www.nist.gov/itl/ai-risk-management-framework

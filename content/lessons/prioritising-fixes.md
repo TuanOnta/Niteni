@@ -4,7 +4,7 @@ status: draft
 attack:
   - T1190
   - T1588.006
-animation: priority
+film: priority
 sources:
   - name: "FIRST: EPSS"
     url: https://www.first.org/epss/
@@ -56,10 +56,6 @@ The dangerous part isn't used or not installed. Something in front stops it, *an
 ## Honest limits
 
 EPSS and KEV look at the whole world. An attacker who wants *you* may use something rare. And an estimate of one percent is still not zero. Order your work, but don't cross anything out.
-
-## In Niteni
-
-The page for a CVE does the same sum and shows every reason. If you don't agree with it, you are probably right, because you know the place.
 
 ## Practice
 

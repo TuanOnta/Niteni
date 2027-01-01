@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 
 import { messageOf } from "../../api/client";
@@ -7,6 +8,7 @@ import { Field, Select } from "../../ui/field";
 import { Loading, Problem } from "../../ui/notice";
 import { PageHead } from "../../ui/page-head";
 import { useAssessments } from "../assessments/queries";
+import { NotesDialog } from "./notes-dialog";
 import { useAddTemplate, useReport, useSaveAsExcel, useSaveAsPage, useTemplates } from "./queries";
 import { Sheet } from "./sheet";
 
@@ -17,6 +19,7 @@ export function ReportsPage() {
   const templates = useTemplates();
   const assessments = useAssessments();
   const copy = useAddTemplate();
+  const [asNotes, setAsNotes] = useState(false);
 
   const assessment = Number(params.get("assessment")) || null;
   const about = assessment === null ? "findings" : "assessment";
@@ -51,7 +54,10 @@ export function ReportsPage() {
           name="Reports"
           title="Reports"
           lead="Made from what you wrote down, and from nothing else. The same records always give the same report."
-        />
+        >
+          <Button onClick={() => setAsNotes(true)}>Save everything as notes</Button>
+        </PageHead>
+        {asNotes && <NotesDialog onClose={() => setAsNotes(false)} />}
       </div>
       {problem && <Problem>{messageOf(problem)}</Problem>}
       <div className="grid items-end gap-x-6 gap-y-5 md:grid-cols-2 print:hidden">

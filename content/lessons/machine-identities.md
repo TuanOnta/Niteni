@@ -5,7 +5,7 @@ attack:
   - T1528
   - T1552.001
   - T1098.001
-animation: workload
+film: workload
 sources:
   - name: "SPIFFE: identities for services"
     url: https://spiffe.io/docs/latest/spiffe-about/overview/

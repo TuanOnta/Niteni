@@ -6,7 +6,7 @@ attack:
   - T1110.002
   - T1110.003
   - T1110.004
-animation: spray
+film: spray
 sources:
   - name: "NIST SP 800-63B-4: authentication"
     url: https://pages.nist.gov/800-63-4/sp800-63b.html

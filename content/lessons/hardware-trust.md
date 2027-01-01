@@ -5,10 +5,10 @@ attack:
   - T1195.003
   - T1200
   - T1542
-animation: hwtrust
+film: hwtrust
 sources:
   - name: "Trusted Computing Group: TPM"
-    url: https://trustedcomputinggroup.org/resource/tpm-library-specification/
+    url: https://www.trustedcomputinggroup.org/resources/documents/tpm-library-specification
   - name: "MITRE ATT&CK: Compromise Hardware Supply Chain"
     url: https://attack.mitre.org/techniques/T1195/003/
   - name: "MITRE ATT&CK: Hardware Additions"

@@ -5,7 +5,7 @@ attack:
   - T1059.001
   - T1547.001
   - T1112
-animation: edr
+film: edr
 sources:
   - name: "Microsoft: Sysmon"
     url: https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon

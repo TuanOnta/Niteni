@@ -3,7 +3,7 @@ title: Business logic
 status: draft
 attack:
   - T1190
-animation: logic
+film: logic
 sources:
   - name: "OWASP: Business Logic Security cheat sheet"
     url: https://cheatsheetseries.owasp.org/cheatsheets/Business_Logic_Security_Cheat_Sheet.html

@@ -1,0 +1,130 @@
+title: From a question to an answer
+remember: Begin with the question. Then you know which log you need.
+
+cast:
+  ana: { name: Investigator, looks: veil }
+  host: { name: Server, looks: server }
+  store: { name: Log store, looks: safe }
+  thief: { name: Attacker, looks: hood }
+  bell: { name: Silence alarm, looks: bell }
+
+screens:
+  q:
+    kind: paper
+    title: On a bad day, we'll ask
+    lines:
+      - { id: a, row: ["Who signed in?"] }
+      - { id: b, row: ["What was started?"] }
+      - { id: c, row: ["What left the company?"] }
+  keep:
+    kind: board
+    title: We need
+    lines:
+      - { id: a, row: [Sign-ins, "1 year"] }
+      - { id: b, row: [Started programs, "90 days"] }
+      - { id: c, row: [Connections, "90 days"] }
+      - { id: d, row: ["Door sensor, kitchen", not at all] }
+  here:
+    kind: code
+    title: Log on the server
+    lines:
+      - { id: a, code: "02:10 sign-in backup" }
+      - { id: b, code: "02:14 new service" }
+      - { id: c, later: true, code: "02:20 log was cleared" }
+  there:
+    kind: code
+    title: Log store
+    lines:
+      - { id: a, code: "02:10 sign-in backup" }
+      - { id: b, code: "02:14 new service" }
+      - { id: c, code: "02:20 log was cleared" }
+      - { id: d, later: true, code: "02:21 ..." }
+      - { id: e, later: true, code: "03:21 nothing for an hour" }
+
+scenes:
+  - side: blue
+    label: Begin at the end
+    evidence: Each question with its log
+    stage: [ana, q, keep]
+    beats:
+      - say: You can't keep everything. So imagine the worst day, and write down what you'll want to know.
+        look: q
+        do:
+          - read: q
+      - say: Each question needs one log. And some logs answer no question at all.
+        look: keep
+        do:
+          - mark: { at: keep.a }
+          - mark: { at: keep.b }
+          - mark: { at: keep.c }
+          - strike: keep.d
+
+  - side: neutral
+    label: Away from here, at once
+    evidence: The same line in two places
+    stage: [host, store, ana]
+    beats:
+      - say: Every line leaves the server in the same second.
+        do:
+          - send: { what: document, from: host, to: store, times: 3 }
+      - say: The store takes it in, and never gives it back. Not even the administrator can change something there.
+        do:
+          - ring: store
+
+  - side: red
+    label: Tear out the page
+    evidence: "One last line: the log was cleared"
+    stage: [thief, here, there]
+    beats:
+      - say: Now an attacker is on the server. They delete what tells on them.
+        look: here
+        do:
+          - strike: here.a
+          - strike: here.b
+          - add: here.c
+          - feel: { who: thief, as: happy }
+      - say: But that is a line as well. And the store has all of them already.
+        do:
+          - mark: { at: there.c }
+
+  - side: red
+    label: Or just turn it off
+    evidence: A server without new lines
+    stage: [thief, host, store]
+    beats:
+      - say: So they turn the log off. From now on, this server writes nothing.
+        do:
+          - fall: host
+      - say: That's quiet. And they like it quiet.
+
+  - side: blue
+    label: Hear the silence
+    evidence: No data for an hour
+    stage: [there, bell, ana]
+    beats:
+      - say: A server that says nothing isn't a good server. Somebody has to notice silence.
+        look: there
+        do:
+          - add: there.d
+          - add: there.e
+          - ring: bell
+      - say: A source that stops is an alarm. Just like an attack.
+        do:
+          - mark: { at: there.e }
+          - feel: { who: ana, as: shocked }
+
+  - side: blue
+    label: The answer
+    evidence: A sign-in, with time and address
+    stage: [ana, q, there]
+    beats:
+      - say: "And now the bad day is here. Who signed in?"
+        look: q
+        do:
+          - mark: { at: q.a }
+      - say: You ask the store. And it still knows.
+        do:
+          - mark: { at: there.a }
+          - tick: q.a
+          - tick: q.b
+          - feel: { who: ana, as: happy }

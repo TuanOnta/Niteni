@@ -5,7 +5,7 @@ attack:
   - T1686
   - T1090
   - T1572
-animation: firewall
+film: firewall
 sources:
   - name: "NIST SP 800-41r1: Guidelines on firewalls and firewall policy"
     url: https://doi.org/10.6028/NIST.SP.800-41r1

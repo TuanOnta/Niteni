@@ -6,7 +6,8 @@ export interface Family {
   children: Technique[];
 }
 
-export interface Column {
+/** What an attacker wants to reach, with every way to reach it. */
+export interface Goal {
   tactic: Tactic;
   families: Family[];
 }
@@ -29,21 +30,23 @@ export function mitreUrl(id: string): string {
   return `https://attack.mitre.org/techniques/${id.replace(".", "/")}/`;
 }
 
-/** Finds the coloured cells quickly: one technique can stand in several columns. */
-export function cellFinder(cells: Cell[]): (technique: string, tactic: string) => Cell | undefined {
+export type FindCell = (technique: string, tactic: string) => Cell | undefined;
+
+/** Finds the coloured cells quickly: one technique can belong to several goals. */
+export function cellFinder(cells: Cell[]): FindCell {
   const known = new Map(cells.map((cell) => [`${cell.technique} ${cell.tactic}`, cell]));
   return (technique, tactic) => known.get(`${technique} ${tactic}`);
 }
 
-export interface ColumnFilter {
+export interface GoalFilter {
   /** Keeps a technique when its ID or name matches, or one of its sub-techniques does. */
   search?: string;
   /** Keeps only cells that this accepts. */
   keep?: (technique: string, tactic: string) => boolean;
 }
 
-/** Puts the techniques under their tactics, in MITRE's order. Empty tactics are dropped. */
-export function buildColumns(matrix: Matrix, { search = "", keep }: ColumnFilter = {}): Column[] {
+/** Puts the techniques under their goals, in MITRE's order. Empty goals are dropped. */
+export function buildGoals(matrix: Matrix, { search = "", keep }: GoalFilter = {}): Goal[] {
   const children = new Map<string, Technique[]>();
   const parents: Technique[] = [];
   for (const technique of matrix.techniques) {
@@ -72,7 +75,7 @@ export function buildColumns(matrix: Matrix, { search = "", keep }: ColumnFilter
           technique.tactics.includes(tactic.id) && (keep?.(technique.id, tactic.id) ?? true),
       ),
     }))
-    .filter((column) => column.families.length > 0);
+    .filter((goal) => goal.families.length > 0);
 }
 
 /** Techniques and sub-techniques that match, the best matches first. */

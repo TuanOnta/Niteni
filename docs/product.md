@@ -52,7 +52,9 @@ The checklists are in [`stage.rs`](../crates/core/src/stage.rs).
 
 ### Tests
 
-- Every test has a technique, a goal (ATT&CK tactic), an asset and a time.
+- Every test has a technique, a goal (ATT&CK tactic), a place and a time.
+- A place is only a name: a host, a website or an application. The same name is the same
+  place, whether it is written in capitals or not. Names that are in use are suggested.
 - Blue's result is one of five: **prevented**, **detected**, **logged only**, **not
   checked** or **missed**. "Not checked" is never treated as safe.
 - Notes say where a secret is kept, never the secret itself.
@@ -61,18 +63,11 @@ The checklists are in [`stage.rs`](../crates/core/src/stage.rs).
 
 - Every assessment has its own matrix. A new one starts empty, and older ones never
   change.
-- On one asset, only the newest test counts. A retest replaces the result before it.
-- Tested on several assets, a cell shows the worst result.
+- In one place, only the newest test counts. A retest replaces the result before it.
+- Tested in several places, a cell shows the worst result.
 - Only the goal that was chosen for a test is coloured, even when its technique
-  stands in several columns.
+  belongs to several goals.
 - A technique also shows the results of its sub-techniques.
-
-### Assets
-
-- An asset is anything that is tested: a host, a domain, an application.
-- An asset without an owner is flagged, because nobody can fix what is found on it.
-- Naming a new asset in a test adds it to the list. Nothing else is guessed about it.
-- An asset that was tested can't be deleted, so the log stays complete.
 
 ### Findings
 
@@ -93,12 +88,6 @@ The checklists are in [`stage.rs`](../crates/core/src/stage.rs).
 
 - Reports use saved records only. The same data always gives the same report.
 
-### CVEs
-
-- Each asset is *not checked*, *affected*, *not affected* or *fixed*. "Not checked" is
-  never treated as safe.
-- The order is advice. It shows every reason behind it.
-
 ### Detections
 
 - A detection can go live only when the newest test of its technique was detected or
@@ -110,6 +99,8 @@ The checklists are in [`stage.rs`](../crates/core/src/stage.rs).
   3, 7, 21, 60 and 180 days.
 - A lesson says whether it is planned, a draft or ready.
 - What a lesson leaves out, it says.
+- A film explains the lesson. It never starts by itself, everything that is spoken in it can
+  also be read, and its voice can be turned off for good.
 - A missed or only logged test suggests the lessons about its technique, also after a
   retest went well. A test that is not checked suggests nothing yet, and the page says
   so.
@@ -119,8 +110,9 @@ The checklists are in [`stage.rs`](../crates/core/src/stage.rs).
 
 - It is shown as coming soon, and does nothing yet.
 
-### Planned rules
+### Notes
 
-These are decided, and hold as soon as the feature is built:
-
-- An export for Obsidian says clearly that the files are not encrypted.
+- Everything can be saved as notes: a Markdown file for each record, linked with the others.
+- The files are not encrypted. The app says so before it saves them, and so does the first
+  note. Text that looks like a secret gives a warning.
+- Nothing is left out in silence. The first note says what isn't there.

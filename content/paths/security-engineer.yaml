@@ -9,6 +9,8 @@ core:
 advanced:
   - logging-strategy
   - privileged-access
+  - windows-privilege-boundaries
+  - linux-privilege-boundaries
   - key-management
   - threat-modelling
   - containers-and-kubernetes

@@ -1,0 +1,147 @@
+title: A name for a weakness
+remember: A CVE is a name, and not a verdict. Ask where you have it.
+
+cast:
+  nia: { name: Finder, looks: curls }
+  maker: { name: Maker, looks: factory }
+  list6: { name: Public list, looks: book }
+  maya: { name: Blue team, looks: veil }
+  thief: { name: Attacker, looks: hood }
+  robot: { name: Scanner, looks: robot }
+  web: { name: web-02, looks: server }
+
+screens:
+  talk3:
+    kind: chat
+    title: Without a name
+    lines:
+      - { id: a, said: [Scanner, "ImageTool: memory problem"] }
+      - { id: b, said: [Maker, The picture bug from March] }
+      - { id: c, said: [You, "Is that the same one?"] }
+  res5:
+    kind: board
+    title: CVE-2099-1234
+    lines:
+      - { id: a, pair: [State, reserved] }
+      - { id: b, pair: ["What is it?", not public yet] }
+  rec:
+    kind: paper
+    title: CVE-2099-1234
+    lines:
+      - { id: a, pair: [Product, ImageTool] }
+      - { id: b, pair: [Versions, "4.0 to 4.2"] }
+      - { id: c, pair: [Kind, reads too much memory] }
+      - { id: d, pair: [More, link to the maker] }
+  not2:
+    kind: board
+    title: What it doesn't say
+    lines:
+      - { id: a, row: [How bad it is for you] }
+      - { id: b, row: [Whether you have it] }
+      - { id: c, row: [Whether somebody uses it] }
+  inv2:
+    kind: board
+    title: "Do we have that?"
+    lines:
+      - { id: a, row: [web-01, ImageTool 4.3, "no"] }
+      - { id: b, row: [web-02, ImageTool 4.1, "yes"] }
+      - { id: c, row: [test-09, ImageTool 4.2, "yes"] }
+
+scenes:
+  - side: neutral
+    label: "Who means what?"
+    evidence: Three names for one mistake
+    stage: [talk3, maya]
+    beats:
+      - say: "Three people talk about a mistake. Or about three? Nobody knows."
+        look: talk3
+        do:
+          - read: talk3
+          - feel: { who: maya, as: worried }
+      - say: It needs a name.
+
+  - side: neutral
+    label: I found something
+    evidence: A report, with its date
+    stage: [nia, maker, robot]
+    beats:
+      - say: Nia has found something. So she tells the maker. They may give out names for their own products.
+        do:
+          - send: { what: mail, from: nia, to: maker }
+          - feel: { who: nia, as: happy }
+
+  - side: neutral
+    label: A name without a story
+    evidence: A number without a description
+    stage: [res5, maker, nia]
+    beats:
+      - say: And they reserve a number. It already exists. But what it means stays secret.
+        look: res5
+        do:
+          - mark: { at: res5.a }
+          - mark: { at: res5.b }
+      - say: Because the repair isn't ready yet.
+
+  - side: blue
+    label: Repair it
+    evidence: A new version
+    stage: [maker, robot, web]
+    beats:
+      - say: Then it's repaired. And the number stands in the notes of the new version.
+        do:
+          - ring: maker
+          - send: { what: gear, from: maker, to: web }
+
+  - side: neutral
+    label: Everyone on the same page
+    evidence: A record, with its date
+    stage: [rec, list6, maya]
+    beats:
+      - say: And then the record is published. Product, versions, kind, and a link.
+        look: rec
+        do:
+          - read: rec
+          - send: { what: document, from: rec, to: list6 }
+      - say: Four lines. Now everybody means the same.
+        do:
+          - feel: { who: maya, as: happy }
+
+  - side: red
+    label: On the same day
+    evidence: First attempts, hours or days later
+    stage: [thief, list6, web]
+    beats:
+      - say: Attackers read along. The record says what. And the update says where.
+        do:
+          - send: { what: magnifier, from: thief, to: list6 }
+          - send: { what: bug, from: thief, to: web }
+          - feel: { who: thief, as: happy }
+
+  - side: blue
+    label: It isn't a verdict
+    evidence: Three questions that stay open
+    stage: [not2, maya]
+    beats:
+      - say: "And what doesn't it say? Whether it's bad for you. Whether you even have it."
+        look: not2
+        do:
+          - cross: not2.a
+          - cross: not2.b
+          - cross: not2.c
+          - pose: { who: maya, as: chin }
+
+  - side: blue
+    label: "So where do we have it?"
+    evidence: A list of affected computers
+    stage: [maya, inv2, robot]
+    beats:
+      - say: That's your part. Compare the versions with your own list.
+        look: inv2
+        do:
+          - pose: { who: maya, as: rest }
+          - tick: inv2.a
+          - mark: { at: inv2.b }
+          - mark: { at: inv2.c }
+      - say: Two. By name. Now you can begin.
+        do:
+          - feel: { who: maya, as: happy }

@@ -4,7 +4,7 @@ status: draft
 attack:
   - T1133
   - T1078
-animation: vpnauth
+film: vpnauth
 sources:
   - name: "NIST SP 800-77r1: Guide to IPsec VPNs"
     url: https://doi.org/10.6028/NIST.SP.800-77r1

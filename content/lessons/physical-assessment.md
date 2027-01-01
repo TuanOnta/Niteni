@@ -4,7 +4,7 @@ status: draft
 attack:
   - T1200
   - T1591.001
-animation: physical
+film: physical
 sources:
   - name: "NIST SP 800-116r1: Guidelines for the use of PIV credentials in facility access"
     url: https://doi.org/10.6028/NIST.SP.800-116r1

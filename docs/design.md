@@ -66,11 +66,35 @@ part of the program, because nothing is loaded from other servers.
 Cloth has no rounded corners, so nothing here does either. Lines are two pixels, and
 areas are divided by lines and space instead of boxes in boxes.
 
+## The films
+
+Every lesson is explained by a film: a puppet play on batik cloth, with a narrator.
+
+- **Everyone is carved and painted**, in a few flat shades. The lamp hangs above them on the
+  left. People have faces, hands and a skirt with a pattern, and they hop, because carved
+  people can't walk.
+- **The ground says who acts.** It is night when the attacker acts, brown on an ordinary day,
+  and light when the defender does. The new dye runs over the cloth from the one who begins.
+  A sign with words says the same.
+- **Things happen on real screens.** A mail is typed, a number changes, a rule is ticked. The
+  screens stand up and fold down again, like the pages of a pop-up book.
+- **Gold is what to look at:** what flies from one to the other, what is marked, what someone
+  holds.
+- **The eye opens** at the end of a scene, and says what can be seen of it. The last card shows
+  all of it once more, with one sentence to keep.
+- **Films have colours of their own**, in
+  [`colours.ts`](../web/src/features/learn/film/colours.ts) and
+  [`ground.tsx`](../web/src/features/learn/film/ground.tsx). They are the same in both themes,
+  like a picture in a book.
+- **Nothing is only heard, and nothing is only seen.** What is spoken stands below the picture,
+  and the whole text below the film. In a small window, the words move out of the picture.
+
 ## Movement
 
 Movement answers something you did: a petal is dyed as you type, the flower turns like
-a dial, and the cloth is drawn aside when it opens. Nothing moves by itself, and people
-who asked their computer for less motion see none of it.
+a dial, and the cloth is drawn aside when it opens. Nothing moves by itself, and a film waits
+until somebody starts it. People who asked their computer for less motion see none of it. For
+them, a film is a row of still pictures, one for each sentence.
 
 ## Words
 

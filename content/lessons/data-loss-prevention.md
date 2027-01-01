@@ -6,7 +6,7 @@ attack:
   - T1048
   - T1052.001
   - T1114.003
-animation: dlp
+film: dlp
 sources:
   - name: "MITRE ATT&CK: Exfiltration Over Web Service"
     url: https://attack.mitre.org/techniques/T1567/

@@ -1,0 +1,133 @@
+title: A chip that doesn't lie
+remember: Software can lie about itself. So let a chip tell what really started.
+
+cast:
+  tpm: { name: Security chip, looks: chip }
+  pc: { name: Laptop, looks: laptop }
+  disk: { name: Disk, looks: safe }
+  thief: { name: Thief, looks: hood }
+  srv: { name: Company network, looks: gate }
+  maya: { name: Security, looks: veil }
+
+screens:
+  m:
+    kind: board
+    title: What started today
+    lines:
+      - { id: a, row: [Firmware, "7c1e"] }
+      - { id: b, row: [Starter, "09ab"] }
+      - { id: c, row: [System, "55d0"] }
+  m2:
+    kind: board
+    title: What started today
+    lines:
+      - { id: a, row: [Firmware, "7c1e"] }
+      - { id: b, row: [Starter, e44b] }
+      - { id: c, row: [System, "1f02"] }
+  box2:
+    kind: board
+    title: "What can't it do?"
+    lines:
+      - { id: a, row: [Protect an unlocked laptop] }
+      - { id: b, row: [Say that the user is honest] }
+      - { id: c, row: [Repair anything] }
+
+scenes:
+  - side: neutral
+    label: "Who can you ask?"
+    evidence: A question that nobody can answer honestly
+    stage: [maya, pc]
+    beats:
+      - say: "You ask a computer: are you healthy? It says yes. But so would an infected one."
+        do:
+          - talk: { who: maya, text: "Are you all right?" }
+          - send: { what: "Yes!", from: pc, to: maya }
+          - pose: { who: maya, as: chin }
+
+  - side: neutral
+    label: Something that is hard to change
+    evidence: A small chip on the board
+    stage: [pc, tpm]
+    beats:
+      - say: So there's a small chip inside. It does very little. And that's exactly why you can believe it.
+        do:
+          - ring: tpm
+
+  - side: neutral
+    label: Each one leaves a fingerprint
+    evidence: A row of measurements
+    stage: [pc, m, tpm]
+    beats:
+      - say: At every start, each part leaves its fingerprint there, before it may run.
+        look: m
+        do:
+          - send: { what: document, from: pc, to: tpm }
+          - mark: { at: m.a }
+          - mark: { at: m.b }
+          - mark: { at: m.c }
+      - say: Nobody can take one back. Not even the administrator.
+
+  - side: neutral
+    label: Only if it's right
+    evidence: The disk opens by itself
+    stage: [tpm, m, disk]
+    beats:
+      - say: And the chip keeps the key for the disk. It gives it away only when the fingerprints fit.
+        look: m
+        do:
+          - tick: m.a
+          - tick: m.b
+          - tick: m.c
+          - send: { what: key, from: tpm, to: disk }
+          - open: disk
+
+  - side: red
+    label: Start something else
+    evidence: Other measurements
+    stage: [thief, m2, tpm]
+    beats:
+      - say: Now somebody steals the laptop, and starts it with a stick of their own.
+        look: m2
+        do:
+          - send: { what: usb, from: thief, to: m2 }
+          - mark: { at: m2.b }
+          - mark: { at: m2.c }
+          - feel: { who: thief, as: happy }
+
+  - side: blue
+    label: No key
+    evidence: A question for the recovery key
+    stage: [tpm, disk, thief]
+    beats:
+      - say: The fingerprints are different. So the chip keeps the key, and the disk is only noise.
+        do:
+          - send: { what: key, from: thief, to: disk, refused: true }
+          - feel: { who: thief, as: angry }
+          - ring: tpm
+
+  - side: blue
+    label: Prove it from afar
+    evidence: A signed report
+    stage: [pc, srv, maya]
+    beats:
+      - say: And the company can ask from far away. Not the laptop. The chip.
+        do:
+          - send: { what: "Who started?", from: srv, to: pc }
+          - send: { what: ticket, from: pc, to: srv }
+          - open: srv
+      - say: It signs its answer. Only healthy computers come in.
+        do:
+          - feel: { who: maya, as: happy }
+
+  - side: blue
+    label: What it doesn't promise
+    evidence: A short list of limits
+    stage: [box2, maya, thief]
+    beats:
+      - say: "And be honest about the rest. It doesn't help you when the laptop stands open in a café."
+        look: box2
+        do:
+          - cross: box2.a
+          - cross: box2.b
+          - cross: box2.c
+          - pose: { who: maya, as: give }

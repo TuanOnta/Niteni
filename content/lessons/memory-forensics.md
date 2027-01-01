@@ -5,7 +5,7 @@ attack:
   - T1055
   - T1620
   - T1003.001
-animation: memory
+film: memory
 sources:
   - name: Volatility 3 documentation
     url: https://volatility3.readthedocs.io/en/latest/

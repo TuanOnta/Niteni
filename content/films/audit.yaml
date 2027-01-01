@@ -1,0 +1,147 @@
+title: Show me
+remember: "What did you promise? Do you do it? Can you show it?"
+
+cast:
+  dora: { name: Auditor, looks: long }
+  tomas: { name: Tomas, looks: short }
+  sys: { name: Real system, looks: server }
+  rina: { name: Rina, looks: bun }
+  boss: { name: Management, looks: elder }
+
+screens:
+  prom:
+    kind: paper
+    title: What you promised
+    lines:
+      - { id: a, text: Every account ends }
+      - { id: b, text: on the last day of work. }
+  pick:
+    kind: board
+    title: The auditor chooses
+    lines:
+      - { id: a, row: [Lina] }
+      - { id: b, row: [Bayu] }
+      - { id: c, row: [Dewi] }
+      - { id: d, row: [Mr. K] }
+  real:
+    kind: board
+    title: "And in the real system?"
+    lines:
+      - { id: a, row: [Lina, closed] }
+      - { id: b, row: [Bayu, closed] }
+      - { id: c, row: [Dewi, closed] }
+      - { id: d, row: [Mr. K, still open] }
+  find2:
+    kind: paper
+    title: Finding 1
+    lines:
+      - { id: a, pair: [Expected, every account ends] }
+      - { id: b, pair: [Found, "1 of 10 is open"] }
+      - { id: c, pair: ["So what?", he can still read orders] }
+  bad2:
+    kind: board
+    title: Not good enough
+    lines:
+      - { id: a, row: [We always do that.] }
+      - { id: b, row: [A picture without a date] }
+      - { id: c, row: ["Ask Bayu, he knows"] }
+
+scenes:
+  - side: neutral
+    label: Nobody likes it
+    evidence: A date, and a list
+    stage: [tomas, dora]
+    beats:
+      - say: An audit is coming. It feels like an exam at school.
+        do:
+          - feel: { who: tomas, as: worried }
+      - say: But it's only three questions. And somebody from outside sees what you have stopped seeing.
+        do:
+          - talk: { who: dora, text: Good morning. Show me how it works. }
+
+  - side: neutral
+    label: "What did you promise?"
+    evidence: One sentence in the policy
+    stage: [dora, prom, tomas]
+    beats:
+      - say: "Question one. What did you promise?"
+        look: prom
+        do:
+          - feel: { who: tomas, as: calm }
+          - read: prom
+          - mark: { at: prom.b }
+      - say: It stands there. In your own words.
+
+  - side: neutral
+    label: "Do you do it?"
+    evidence: The way, in his own words
+    stage: [dora, tomas, sys]
+    beats:
+      - say: "Question two. Do you really do it?"
+        do:
+          - talk: { who: tomas, text: The system closes them by itself. }
+      - say: She doesn't want to hear what's in the book. She wants to hear how it is.
+        do:
+          - ring: sys
+          - feel: { who: tomas, as: happy }
+
+  - side: blue
+    label: "Who chooses?"
+    evidence: A sample that the auditor picked
+    stage: [dora, pick, tomas]
+    beats:
+      - say: Question three. Show me. And she chooses the names herself. Not you.
+        look: pick
+        do:
+          - mark: { at: pick.a }
+          - mark: { at: pick.b }
+          - mark: { at: pick.c }
+          - mark: { at: pick.d }
+      - say: Otherwise you'd only see the good ones.
+        do:
+          - feel: { who: tomas, as: worried }
+
+  - side: blue
+    label: Compare with reality
+    evidence: One of ten
+    stage: [pick, real, dora]
+    beats:
+      - say: Not with a report. With the real system.
+        look: real
+        do:
+          - tick: real.a
+          - tick: real.b
+          - tick: real.c
+          - cross: real.d
+      - say: Nine are closed. And Mr. K can still get in.
+        do:
+          - mark: { at: real.d }
+
+  - side: blue
+    label: "What is good proof?"
+    evidence: A date, a source and a name
+    stage: [bad2, rina, dora]
+    beats:
+      - say: Good proof speaks for itself. It has a date, and it says where it comes from.
+        look: bad2
+        do:
+          - strike: bad2.a
+          - strike: bad2.b
+          - strike: bad2.c
+          - feel: { who: rina, as: calm }
+      - say: "\"We always do that\" isn't proof."
+
+  - side: blue
+    label: Write it down fairly
+    evidence: A finding in three parts
+    stage: [dora, find2, boss]
+    beats:
+      - say: And then she writes it down. What should be. What is. And why that matters.
+        look: find2
+        do:
+          - read: find2
+          - send: { what: document, from: dora, to: boss }
+      - say: No blame, and no drama. With such a sentence, somebody can do something.
+        do:
+          - mark: { at: find2.c }
+          - feel: { who: boss, as: calm }

@@ -1,0 +1,148 @@
+title: Who has the key has the money
+remember: There is no bank to call. Read before you sign.
+
+cast:
+  you: { name: You, looks: curls }
+  key2: { name: Your key, looks: key }
+  list: { name: Public list, looks: book }
+  prog: { name: Program, looks: gear }
+  thief: { name: Attacker, looks: hood }
+  safe: { name: Three of five, looks: safe }
+  maya: { name: Auditor, looks: veil }
+
+screens:
+  wal:
+    kind: phone
+    title: Wallet
+    lines:
+      - { id: a, pair: [Yours, "900"] }
+      - { id: b, small: "12 words. Keep them on paper." }
+  sign2:
+    kind: page
+    title: free-coins.example.test
+    lines:
+      - { title: Get 50 free coins }
+      - { id: t, small: "Allows: take everything, at any time" }
+      - { id: b, button: Confirm }
+  bad:
+    kind: code
+    title: Pay out
+    lines:
+      - { id: a, code: "1  enough there?" }
+      - { id: b, code: "2  pay" }
+      - { id: c, code: "3  write down: paid" }
+  good:
+    kind: code
+    title: Pay out
+    lines:
+      - { id: a, code: "1  enough there?" }
+      - { id: b, code: "2  write down: paid" }
+      - { id: c, code: "3  pay" }
+  q3:
+    kind: paper
+    title: "Do we need this?"
+    lines:
+      - { id: a, row: ["Many who don't trust each other?"] }
+      - { id: b, row: ["Nobody who could decide?"] }
+      - { id: c, row: ["If not: take a database"] }
+
+scenes:
+  - side: neutral
+    label: The key is the money
+    evidence: A signature with this key
+    stage: [you, wal, key2]
+    beats:
+      - say: No bank, no name, no counter. Whoever has this key has the money.
+        look: wal
+        do:
+          - mark: { at: wal.b }
+          - hold: { who: you, what: key }
+      - say: Write the twelve words on paper. Not into a photo, and not into the cloud.
+
+  - side: neutral
+    label: Written down forever
+    evidence: An entry in the list
+    stage: [you, list, prog]
+    beats:
+      - say: If you pay, it goes into a public book. Thousands of computers keep a copy.
+        do:
+          - send: { what: coin, from: you, to: list }
+          - ring: list
+      - say: Nobody can change it later. Nobody can turn it back, either.
+        do:
+          - feel: { who: you, as: worried }
+
+  - side: red
+    label: Please confirm
+    evidence: A signature that allows too much
+    stage: [thief, sign2, you]
+    unaware: you
+    beats:
+      - say: Then there's a nice page with free coins. You only have to confirm.
+        look: sign2
+        do:
+          - feel: { who: you, as: calm }
+          - click: sign2.b
+      - say: But nobody reads the small line.
+        do:
+          - mark: { at: sign2.t }
+          - send: { what: coin, from: you, to: thief, times: 6, keep: true }
+          - feel: { who: you, as: shocked }
+      - say: And nobody can turn it back.
+
+  - side: red
+    label: Once more, quickly
+    evidence: Many calls within one step
+    stage: [thief, bad, prog]
+    beats:
+      - say: Money also lies in programs. This one pays first, and only then writes it down.
+        look: bad
+        do:
+          - mark: { at: bad.b }
+          - mark: { at: bad.c }
+      - say: So the attacker asks again, before it gets to writing.
+        do:
+          - send: { what: coin, from: prog, to: thief, times: 8 }
+          - feel: { who: thief, as: happy }
+
+  - side: blue
+    label: Write first, pay then
+    evidence: The second try gets nothing
+    stage: [maya, good, thief]
+    beats:
+      - say: Two lines in the other order. That was worth millions.
+        look: good
+        do:
+          - mark: { at: good.b }
+          - mark: { at: good.c }
+          - send: { what: coin, from: good, to: thief, refused: true }
+          - feel: { who: thief, as: angry }
+      - say: And because nobody can repair it later, somebody reads it before.
+        do:
+          - feel: { who: maya, as: happy }
+
+  - side: blue
+    label: Three of five
+    evidence: A payment that waits for two more
+    stage: [safe, maya, you]
+    beats:
+      - say: And for large sums, one key isn't enough. Three of five people have to agree.
+        do:
+          - send: { what: key, from: you, to: safe }
+          - send: { what: key, from: maya, to: safe }
+          - ring: safe
+      - say: Then one stolen key moves nothing.
+        do:
+          - feel: { who: you, as: happy }
+
+  - side: blue
+    label: "Do you need it at all?"
+    evidence: Three honest questions
+    stage: [q3, maya, you]
+    beats:
+      - say: "And before you begin: do you need a list like this at all?"
+        look: q3
+        do:
+          - read: q3
+          - mark: { at: q3.c }
+      - say: Mostly, an ordinary database is enough. That's not a shame.

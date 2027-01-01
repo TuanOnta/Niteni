@@ -9,7 +9,6 @@ import { WorkDialog } from "./work-dialog";
 const PAGES: Record<Exclude<WorkKind, "own">, (id: string) => string> = {
   assessment: (id) => `/assessments/${id}`,
   finding: (id) => `/findings/${id}`,
-  cve: (id) => `/cves/${id}`,
   scan: (id) => `/scans/${id}`,
   follow_up: () => "/follow-ups",
   detection: (id) => `/detections/${id}`,

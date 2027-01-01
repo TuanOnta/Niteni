@@ -4,20 +4,21 @@
 //! tested on its own. If a rule decides how the app behaves, it belongs here.
 
 pub mod assessment;
-pub mod asset;
+mod asset;
 pub mod attack;
 mod attention;
 mod blocked;
 pub mod coverage;
-pub mod cve;
 pub mod detection;
 pub mod evidence;
 mod field;
+pub mod film;
 pub mod finding;
 pub mod follow_up;
 pub mod lesson;
 pub mod log;
 mod mention;
+pub mod notes;
 pub mod prose;
 pub mod query;
 pub mod report;

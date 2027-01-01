@@ -1,0 +1,116 @@
+title: One password, two hundred doors
+remember: Don't count the failures of one account. Count the accounts of one source.
+
+cast:
+  thief: { name: Attacker, looks: hood }
+  site: { name: Sign-in, looks: gate }
+  analyst: { name: Analyst, looks: veil }
+
+screens:
+  try:
+    kind: board
+    title: "Autumn2026!"
+    lines:
+      - { id: a, row: [rina, wrong] }
+      - { id: b, row: [tomas, wrong] }
+      - { id: c, row: [lina, wrong] }
+      - { id: d, row: [bayu, wrong] }
+  log:
+    kind: code
+    title: Sign-in log
+    lines:
+      - { id: a, code: "02:10 rina     wrong  198.51.100.7" }
+      - { id: b, code: "02:11 tomas    wrong  198.51.100.7" }
+      - { id: c, code: "02:12 lina     wrong  198.51.100.7" }
+      - { id: d, code: "02:13 bayu     wrong  198.51.100.7" }
+      - { id: e, later: true, code: "02:58 dewi     RIGHT  198.51.100.7" }
+  sum:
+    kind: board
+    title: One hour
+    lines:
+      - { id: a, pair: [Failures of each account, "1"] }
+      - { id: b, later: true, pair: [Accounts of 198.51.100.7, "200"] }
+
+scenes:
+  - side: neutral
+    label: The rule at the door
+    evidence: Locked after five failures
+    stage: [thief, site]
+    beats:
+      - say: After five wrong passwords, an account is locked. A good rule.
+        do:
+          - send: { what: key, from: thief, to: site, times: 5, refused: true }
+      - say: It stops everybody who tries many passwords on one account.
+        do:
+          - feel: { who: thief, as: angry }
+
+  - side: red
+    label: So turn it around
+    evidence: "One failure: it looks like a typo"
+    stage: [thief, try, site]
+    beats:
+      - say: So the attacker does the opposite. One password that many people like, and then the next account.
+        look: try
+        do:
+          - mark: { at: try.a }
+          - cross: try.a
+          - cross: try.b
+      - say: One failure each. Nobody is ever locked.
+        do:
+          - cross: try.c
+          - cross: try.d
+          - feel: { who: thief, as: happy }
+
+  - side: neutral
+    label: Every failure is written down
+    evidence: Account, source, result, time
+    stage: [log]
+    beats:
+      - say: Look at the log, line by line. Somebody mistyped. That happens all day.
+        look: log
+        do:
+          - read: log
+
+  - side: blue
+    label: Ask it differently
+    evidence: "200 accounts failed from one source"
+    stage: [log, sum, analyst]
+    beats:
+      - say: But don't ask how often Rina failed.
+        look: sum
+        do:
+          - mark: { at: sum.a }
+      - say: Ask how many accounts this one address has tried. Now you see it.
+        do:
+          - add: sum.b
+          - mark: { at: sum.b }
+          - mark: { at: log.a, words: "198.51.100.7" }
+          - mark: { at: log.d, words: "198.51.100.7" }
+
+  - side: red
+    label: One of them fits
+    evidence: A success after many failures
+    stage: [thief, log, site]
+    beats:
+      - say: And among two hundred people, one has this password.
+        look: log
+        do:
+          - add: log.e
+          - open: site
+          - send: { what: key, from: thief, to: site }
+      - say: This is the line that matters. A success, right after the pattern.
+        do:
+          - mark: { at: log.e, words: RIGHT }
+
+  - side: blue
+    label: Close it again
+    evidence: The session ended
+    stage: [analyst, site, thief]
+    beats:
+      - say: The analyst resets this account, and ends its session.
+        do:
+          - send: { what: shield, from: analyst, to: site }
+          - send: { what: key, from: thief, to: site, refused: true }
+      - say: From now on, a password alone isn't enough. Then it doesn't matter who likes which one.
+        do:
+          - feel: { who: analyst, as: happy }

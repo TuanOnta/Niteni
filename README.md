@@ -32,22 +32,53 @@ This is an early version. These parts are finished:
 - **Scans:** import nmap results and compare two of them. A host that is missing from
   the second scan is "not scanned", never "fixed".
 - **Reports** as a web page, PDF or Excel file, from templates you can change.
-- **CVEs:** paste an official record, import the list of exploited weaknesses, and get an
-  order with reasons.
+- **Notes:** save everything as Markdown files that are linked with each other, for Obsidian
+  or any other editor.
 - **Detections and queries.** A detection is live only when a test showed that it works.
-- **Assets** with an owner and the history of every test, scan and finding on them.
 - **Encryption, backup and restore.**
 
 ![One assessment: its stages, its scope, and a test seen from both sides](docs/images/assessment.png)
 
-**Learning** is nearly complete: 169 of 200 lessons with animations and questions, and 37
-role paths. A test that was missed or only logged suggests the lessons that explain it. All
-lessons are still drafts, because nobody has checked them yet. See the
-[roadmap](docs/roadmap.md).
+**Learning** has 200 lessons with films and questions across 22 areas, and 37
+role paths. A test that was missed or only
+logged suggests the lessons that explain it. All lessons are still drafts, because nobody has
+checked them yet. See the [roadmap](docs/roadmap.md).
 
 ## Install
 
-There is no download yet, so you build Niteni from its source.
+### Download it
+
+The [releases page](https://github.com/TuanOnta/Niteni/releases) has these files as soon as
+the first version is out. Until then, [build Niteni yourself](#build-it-yourself).
+
+| System | File |
+| --- | --- |
+| Windows 10 or 11 | `niteni-windows.zip` |
+| macOS, Apple chip | `niteni-macos-apple.tar.gz` |
+| macOS, Intel chip | `niteni-macos-intel.tar.gz` |
+| Linux from 2022 or newer, such as Kali, Debian 12 and Ubuntu 22.04 | `niteni-linux.tar.gz` |
+
+Unpack the file, and Niteni is ready. Nothing gets installed.
+
+Windows and macOS warn you before the first start, because Niteni has no paid certificate.
+So check the file yourself. One of these commands gives its checksum, which has to be the
+same as in `SHA256SUMS.txt` on the releases page:
+
+```sh
+Get-FileHash niteni-windows.zip            # Windows, in PowerShell
+shasum -a 256 niteni-macos-apple.tar.gz    # macOS
+sha256sum niteni-linux.tar.gz              # Linux
+```
+
+If it is, allow the program to start:
+
+- **Windows:** in the warning, choose **More info** and **Run anyway**.
+- **macOS:** in the folder, run `xattr -d com.apple.quarantine niteni`.
+
+With [GitHub's own tool](https://cli.github.com) you can also check that the file was built
+from this source: `gh attestation verify niteni-linux.tar.gz --repo TuanOnta/Niteni`.
+
+### Build it yourself
 
 You need:
 
@@ -75,20 +106,23 @@ cargo build --release
 ```
 
 The first build takes a few minutes, and up to a quarter of an hour on Windows, because it
-also compiles the encryption. The result is one file, `target/release/niteni` (`niteni.exe` on Windows). You can move
-it anywhere.
+also compiles the encryption. The result is one file, `target/release/niteni` (`niteni.exe`
+on Windows). You can move it anywhere on this computer.
 
-> Niteni was built and tested on Linux and on Windows 11. The macOS build is checked by
-> the automatic tests on GitHub, once this repository is there.
+> Niteni was used on Linux and on Windows 11. On macOS, only the automatic tests on GitHub
+> have run so far.
 
 If you use WSL on Windows, keep the repository inside Linux, for example in
 `~/niteni`. Under `/mnt/c` everything is much slower.
 
 ## Use it
 
+Open a terminal in the folder with the program. If you built it yourself, that is
+`target/release`.
+
 ```sh
-./target/release/niteni          # macOS and Linux
-.\target\release\niteni.exe      # Windows
+./niteni          # macOS and Linux
+.\niteni.exe      # Windows
 ```
 
 Your browser opens Niteni at <http://127.0.0.1:6483>. Choose a passphrase of at

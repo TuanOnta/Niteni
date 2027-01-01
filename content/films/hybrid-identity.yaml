@@ -1,0 +1,57 @@
+# A simple film, made by a program from a few steps. Write a better one, and delete this line.
+title: A read after the account closes
+
+cast:
+  directory: { name: Directory, looks: server }
+  identity-service: { name: Identity service, looks: cloud }
+  client: { name: Client, looks: laptop }
+  reports: { name: Reports, looks: database }
+  analyst: { name: Analyst, looks: veil }
+
+scenes:
+  - side: neutral
+    label: Session opens
+    evidence: The sign-in names the application.
+    stage: [identity-service, client]
+    beats:
+      - say: The identity service issues a short-lived access token.
+        do:
+          - send: { what: key, from: identity-service, to: client }
+
+  - side: neutral
+    label: Account disabled
+    evidence: A successful sync records the change.
+    stage: [directory, identity-service]
+    beats:
+      - say: A directory change reaches the cloud.
+        do:
+          - send: { what: document, from: directory, to: identity-service }
+
+  - side: red
+    label: Another request
+    evidence: The client address has changed.
+    stage: [client, reports]
+    beats:
+      - say: Someone presents a copied token to the reports service.
+        do:
+          - send: { what: key, from: client, to: reports }
+
+  - side: neutral
+    label: Still accepted
+    evidence: A report read follows the disable time.
+    stage: [client, reports]
+    beats:
+      - say: The resource accepts the grant until its next validity check requires a fresh sign-in.
+        do:
+          - send: { what: document, from: reports, to: client }
+
+  - side: blue
+    label: Check enforcement
+    evidence: The resource log shows the first denial.
+    stage: [reports, analyst]
+    beats:
+      - say: Blue confirms when the resource began denying requests.
+        do:
+          - pose: { who: analyst, as: give }
+      - do:
+          - pose: { who: analyst, as: rest }

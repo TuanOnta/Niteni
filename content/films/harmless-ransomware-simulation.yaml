@@ -1,0 +1,58 @@
+# A simple film, made by a program from a few steps. Write a better one, and delete this line.
+title: A restore that can be checked
+
+cast:
+  sample-files: { name: Sample files, looks: document }
+  backup: { name: Backup, looks: database }
+  lab-folder: { name: Lab folder, looks: laptop }
+  analyst: { name: Analyst, looks: veil }
+
+scenes:
+  - side: neutral
+    label: Known good copy
+    evidence: The backup lists both sample names.
+    stage: [sample-files, backup]
+    beats:
+      - say: Two marked test files are copied into a separate recovery set.
+        do:
+          - send: { what: document, from: sample-files, to: backup }
+
+  - side: neutral
+    label: Working copies
+    evidence: The originals remain untouched.
+    stage: [sample-files, lab-folder]
+    beats:
+      - say: The exercise uses a separate set of disposable copies.
+        do:
+          - send: { what: document, from: sample-files, to: lab-folder }
+
+  - side: red
+    label: Simulated impact
+    evidence: A rename appears without encryption.
+    stage: [lab-folder, analyst]
+    beats:
+      - say: One working copy gets an unavailable label.
+        do:
+          - pose: { who: analyst, as: give }
+      - do:
+          - pose: { who: analyst, as: rest }
+
+  - side: blue
+    label: Verify recovery point
+    evidence: The recovery set predates the exercise.
+    stage: [backup, analyst]
+    beats:
+      - say: Blue checks the backup date and both markers.
+        do:
+          - pose: { who: analyst, as: give }
+      - do:
+          - pose: { who: analyst, as: rest }
+
+  - side: blue
+    label: Restore elsewhere
+    evidence: Both restored markers match the originals.
+    stage: [backup, lab-folder]
+    beats:
+      - say: A clean folder receives the saved copies for comparison.
+        do:
+          - send: { what: document, from: backup, to: lab-folder }

@@ -21,17 +21,16 @@ use axum::{Router, middleware};
 pub mod api {
     pub use niteni_core::{
         assessment::{Assessment, AssessmentInput, AssessmentSummary},
-        asset::{Asset, AssetInput, AssetNames, AssetSummary},
         attack::Matrix,
-        cve::{AssetCve, Candidate, Cve, CveAssetInput, CveInput, CveSummary},
         detection::{Detection, DetectionInput},
         finding::{Finding, FindingInput, FindingSummary, StepInput},
         follow_up::{AskInput, FollowUp, FollowUpInput},
         lesson::{Area, AttemptInput, LearnMap, Lesson, LessonNoteInput, LessonSummary, RolePath},
         log::TestInput,
+        notes::NotesAbout,
         query::{Query, QueryInput},
         report::{Report, Template, TemplateInput},
-        scan::{Comparison, LastSeen, SavedScan, ScanSummary},
+        scan::{Comparison, SavedScan, ScanSummary},
         secret::Secrets,
         today::Today,
         work_log::{WorkInput, WorkWeek},
@@ -44,7 +43,6 @@ pub mod api {
         error::ErrorBody,
         routes::{
             assessments::CheckInput,
-            cves::{Exploited, RecordInput},
             detections::StageInput,
             learn::{DoneInput, TickInput},
             reports::ReportInput,

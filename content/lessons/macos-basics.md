@@ -5,7 +5,7 @@ attack:
   - T1543.001
   - T1059.002
   - T1553.001
-animation: edr
+film: edr
 sources:
   - name: Apple Platform Security
     url: https://support.apple.com/guide/security/welcome/web

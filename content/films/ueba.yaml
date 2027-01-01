@@ -1,0 +1,122 @@
+title: Unusual isn't the same as bad
+remember: One oddity is chance. Three at once are a reason to look.
+
+cast:
+  rina: { name: Rina, looks: bun }
+  thief: { name: Someone with her password, looks: hood }
+  pay: { name: Payroll, looks: safe }
+  robot: { name: Habits, looks: robot }
+  ana: { name: Analyst, looks: veil }
+
+screens:
+  norm:
+    kind: board
+    title: Rina, in six weeks
+    lines:
+      - { id: g, graph: [0, 0, 0, 0, 0, 0, 0, 2, 8, 9, 9, 7, 5, 8, 9, 8, 6, 2, 0, 0, 0, 0, 0, 0] }
+      - { id: t, small: Hours of the day }
+      - { id: p, pair: [Places, "2"] }
+  sum:
+    kind: board
+    title: Points
+    lines:
+      - { id: a, bar: [Today, "0 points"] }
+      - { id: b, small: "More than 70: a person looks" }
+  why:
+    kind: paper
+    title: "Why am I telling you?"
+    lines:
+      - { id: a, row: [New place, "20"] }
+      - { id: b, row: ["At 03:10", "25"] }
+      - { id: c, row: ["4,000 files", "40"] }
+
+scenes:
+  - side: neutral
+    label: Get to know her
+    evidence: Office hours, two cities
+    stage: [rina, norm, robot]
+    beats:
+      - say: "No rule was broken. The password was right. How could anyone notice that it isn't Rina?"
+        look: norm
+        do:
+          - type: norm.g
+      - say: By comparing. For weeks, a machine learned when she works, and from where.
+        do:
+          - mark: { at: norm.p }
+          - ring: robot
+
+  - side: neutral
+    label: Something new
+    evidence: "A new system: a few points"
+    stage: [rina, sum, pay]
+    beats:
+      - say: One day, she opens the payroll system. She has never done that before.
+        look: sum
+        do:
+          - open: pay
+          - send: { what: key, from: rina, to: pay }
+          - change: { at: sum.a, to: "15 points" }
+      - say: "Is that bad? No. Such things happen to someone every day."
+        do:
+          - feel: { who: rina, as: calm }
+
+  - side: red
+    label: Three things at once
+    evidence: Three signs within an hour
+    stage: [thief, pay, sum]
+    beats:
+      - say: And then a night. A new place. An hour when she's asleep. Four thousand files.
+        look: sum
+        do:
+          - time: "03:10"
+          - send: { what: key, from: thief, to: pay }
+          - send: { what: document, from: pay, to: thief, times: 10, keep: true }
+          - change: { at: sum.a, to: "85 points" }
+          - feel: { who: thief, as: happy }
+
+  - side: blue
+    label: Add it up
+    evidence: A number above the limit
+    stage: [robot, sum, ana]
+    beats:
+      - say: One sign is chance. Three signs in one hour are not.
+        look: sum
+        do:
+          - mark: { at: sum.a }
+          - ring: robot
+          - feel: { who: ana, as: worried }
+
+  - side: blue
+    label: Say why
+    evidence: Reasons, and not only a number
+    stage: [why, ana]
+    beats:
+      - say: But a number isn't a reason. A good alert says what it has seen.
+        look: why
+        do:
+          - read: why
+          - mark: { at: why.a }
+          - mark: { at: why.b }
+          - mark: { at: why.c }
+      - say: Then a person can judge. Maybe she's on a journey. Maybe it isn't her.
+        do:
+          - pose: { who: ana, as: chin }
+
+  - side: blue
+    label: Ask kindly
+    evidence: An answer, and a closed account
+    stage: [ana, rina]
+    beats:
+      - say: So they ask her.
+        do:
+          - pose: { who: ana, as: call }
+          - with: { pose: { who: rina, as: call } }
+          - talk: { who: ana, text: "Are you working right now?" }
+      - do:
+          - feel: { who: rina, as: shocked }
+          - talk: { who: rina, text: "No! I was asleep." }
+      - say: "And remember: there are people behind these numbers. Watch for harm, and not for laziness."
+        do:
+          - pose: { who: ana, as: rest }
+          - with: { pose: { who: rina, as: rest } }
+          - feel: { who: rina, as: calm }

@@ -1,0 +1,118 @@
+title: A million strange questions
+remember: It tries what nobody would try. And it keeps whatever is new.
+
+cast:
+  robot: { name: Fuzzer, looks: robot }
+  prog: { name: Program, looks: laptop }
+  dev: { name: Developer, looks: short }
+  box: { name: Examples, looks: box }
+  lens: { name: Sanitizer, looks: magnifier }
+
+screens:
+  pic:
+    kind: code
+    title: picture.png
+    lines:
+      - { id: a, cells: P N G 8 8 . 2 5 5 }
+  mut:
+    kind: code
+    title: picture.png, changed
+    lines:
+      - { id: a, cells: P N G 8 8 . 2 5 5 }
+  cov:
+    kind: board
+    title: How much of the program was reached
+    lines:
+      - { id: b, bar: [Code, "12"] }
+      - { id: c, pair: [Questions, "0"] }
+  bug:
+    kind: paper
+    title: Crash 7
+    lines:
+      - { id: a, pair: [File, "9 bytes"] }
+      - { id: b, pair: [Line, "picture.c, 212"] }
+      - { id: c, pair: ["Every time?", "yes"] }
+
+scenes:
+  - side: neutral
+    label: Begin with something good
+    evidence: A small collection of examples
+    stage: [box, pic, robot]
+    beats:
+      - say: "How do you find mistakes that nobody thought of? You ask a program a million strange questions."
+        look: pic
+        do:
+          - read: pic
+      - say: But not just noise. The robot begins with a good file, so that the program listens at all.
+        do:
+          - send: { what: document, from: box, to: robot }
+
+  - side: neutral
+    label: Change a little
+    evidence: Thousands of tries each second
+    stage: [robot, mut, prog]
+    beats:
+      - say: Then it changes something. Anything. A number, a letter, half of it.
+        look: mut
+        do:
+          - change: { at: mut.a, to: P N G 9 9 . 2 5 5 }
+          - send: { what: document, from: robot, to: prog, times: 5 }
+      - say: Thousands of times a second. It never gets tired, and it's never ashamed.
+        do:
+          - change: { at: mut.a, to: P N G 9 9 9 9 9 9 }
+          - send: { what: document, from: robot, to: prog, times: 8 }
+
+  - side: neutral
+    label: That was new
+    evidence: How much was reached
+    stage: [robot, cov, prog]
+    beats:
+      - say: Most tries do nothing. But sometimes, the program goes a way that it never went before.
+        look: cov
+        do:
+          - change: { at: cov.b, to: "34" }
+          - change: { at: cov.c, to: "800,000" }
+      - say: The robot keeps this file, and goes on from there. That is how it finds its way, deeper and deeper.
+        do:
+          - change: { at: cov.b, to: "71" }
+          - ring: prog
+
+  - side: blue
+    label: Look closer
+    evidence: The exact line of the mistake
+    stage: [lens, prog, robot]
+    beats:
+      - say: Not every mistake makes noise. So the program is watched from the inside.
+        do:
+          - ring: lens
+      - say: The very first step over the edge is already reported.
+        do:
+          - shake: prog
+          - fall: prog
+
+  - side: blue
+    label: Here is how to do it again
+    evidence: The smallest file that crashes it
+    stage: [bug, dev]
+    beats:
+      - say: The developer doesn't get a story. They get nine bytes that do it every time.
+        look: bug
+        do:
+          - read: bug
+          - tick: bug.c
+          - feel: { who: dev, as: worried }
+
+  - side: blue
+    label: Never again
+    evidence: A new test
+    stage: [dev, box, prog]
+    beats:
+      - say: After the repair, the file joins the examples.
+        do:
+          - rise: prog
+          - send: { what: shield, from: dev, to: prog, keep: true }
+          - send: { what: document, from: dev, to: box }
+      - say: From now on, this question is asked before every release.
+        do:
+          - feel: { who: dev, as: happy }
+          - ring: box

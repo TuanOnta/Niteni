@@ -5,7 +5,7 @@ attack:
   - T1053.005
   - T1547.001
   - T1071.001
-animation: hunt
+film: hunt
 sources:
   - name: "MITRE ATT&CK: Scheduled Task"
     url: https://attack.mitre.org/techniques/T1053/005/

@@ -5,7 +5,7 @@ attack:
   - T1671
   - T1528
   - T1550.001
-animation: consent
+film: consent
 sources:
   - name: "MITRE ATT&CK: Cloud Application Integration"
     url: https://attack.mitre.org/techniques/T1671/

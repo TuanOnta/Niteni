@@ -4,7 +4,7 @@ status: draft
 attack:
   - T1200
   - T1669
-animation: nac
+film: nac
 sources:
   - name: "NIST SP 800-207: Zero trust architecture"
     url: https://doi.org/10.6028/NIST.SP.800-207

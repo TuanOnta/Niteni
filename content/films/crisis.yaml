@@ -1,0 +1,130 @@
+title: What to say when you don't know yet
+remember: Say what you know, what you don't, and when you'll speak again.
+
+cast:
+  maya: { name: Crisis team, looks: veil }
+  all: { name: Your own people, looks: crowd }
+  lina: { name: Customer, looks: curls }
+  law: { name: Authority, looks: bank }
+  boss: { name: Management, looks: elder }
+  press: { name: Reporter, looks: long }
+
+screens:
+  draft:
+    kind: paper
+    title: First message
+    lines:
+      - { id: a, text: "On [day], we noticed [what]." }
+      - { id: b, text: "We know: [facts]" }
+      - { id: c, text: "We don't know yet: [gaps]" }
+      - { id: d, text: "Next message: [time]" }
+  full:
+    kind: paper
+    title: First message
+    lines:
+      - { id: a, text: "On Saturday, we noticed an attack." }
+      - { id: b, text: "We know: the shop is down." }
+      - { id: c, text: "We don't know yet: what was taken." }
+      - { id: d, text: "Next message: today, 18:00." }
+  bad:
+    kind: paper
+    title: Please don't
+    lines:
+      - { id: a, text: Your data is safe. }
+      - { id: b, text: It was a very clever attack. }
+      - { id: c, text: No comment. }
+  clock:
+    kind: board
+    title: Deadlines
+    lines:
+      - { id: a, bar: [Time left, "65 hours"] }
+      - { id: b, pair: [Report to the authority, open] }
+
+scenes:
+  - side: blue
+    label: On a quiet day
+    evidence: A text with gaps
+    stage: [maya, draft, boss]
+    beats:
+      - say: The worst moment for writing is the one when everybody is waiting. So they wrote it in spring.
+        look: draft
+        do:
+          - read: draft
+      - say: Only the facts are missing. A lawyer has read it already.
+        do:
+          - tick: draft.a
+          - feel: { who: boss, as: happy }
+
+  - side: blue
+    label: Your own people first
+    evidence: A message on a second channel
+    stage: [maya, all, press]
+    beats:
+      - say: Then the day comes. And your own people hear it first. Not from the news.
+        do:
+          - time: "Saturday, 09:40"
+          - send: { what: mail, from: maya, to: all }
+      - say: They are asked by everyone. And mail may be down, so there is a second way.
+        do:
+          - ring: all
+
+  - side: blue
+    label: What we know, and what we don't
+    evidence: The time of the next message
+    stage: [full, lina, maya]
+    beats:
+      - say: Then the customers. What we know. What we don't know yet. And when we'll speak again.
+        look: full
+        do:
+          - send: { what: document, from: maya, to: lina }
+          - mark: { at: full.b }
+          - mark: { at: full.c }
+          - mark: { at: full.d }
+      - say: "An honest \"we don't know\" keeps more trust than a nice sentence."
+        do:
+          - feel: { who: lina, as: calm }
+
+  - side: red
+    label: Sentences that come back
+    evidence: A promise that was wrong
+    stage: [bad, press, boss]
+    beats:
+      - say: Because these sentences come back. Two days later, the data is for sale on the internet.
+        look: bad
+        do:
+          - read: bad
+          - cross: bad.a
+          - feel: { who: press, as: shocked }
+      - say: People forgive an attack more easily than a lie.
+        do:
+          - cross: bad.b
+          - cross: bad.c
+          - feel: { who: boss, as: worried }
+
+  - side: blue
+    label: The clock is running
+    evidence: A report, with a time
+    stage: [clock, maya, law]
+    beats:
+      - say: And somewhere, a clock is ticking. In some countries you have seventy-two hours.
+        look: clock
+        do:
+          - change: { at: clock.a, to: "29 hours" }
+          - mark: { at: clock.a }
+      - say: You don't have to know everything by then. You have to report by then.
+        do:
+          - send: { what: document, from: maya, to: law }
+          - change: { at: clock.b, to: done }
+
+  - side: neutral
+    label: "What do they ask?"
+    evidence: A list of questions
+    stage: [lina, maya, all]
+    beats:
+      - say: And now listen. What people ask again and again was missing in your message.
+        do:
+          - talk: { who: lina, text: "Do I need a new card?" }
+      - say: That's the first sentence of the next one.
+        do:
+          - feel: { who: maya, as: happy }
+          - send: { what: mail, from: maya, to: lina }

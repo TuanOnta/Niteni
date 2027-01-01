@@ -1,0 +1,153 @@
+title: Two dots and a line
+remember: Work out where a name really leads. Then ask whether it's still inside.
+
+cast:
+  you: { name: Visitor, looks: curls }
+  web: { name: Web server, looks: server }
+  dir: { name: Downloads, looks: safe }
+  disk: { name: Rest of the disk, looks: database }
+  thief: { name: Attacker, looks: hood }
+  dev: { name: Developer, looks: short }
+
+screens:
+  a6:
+    kind: page
+    title: docs.example.test
+    lines:
+      - { title: Downloads }
+      - { id: f, field: [File, manual.pdf] }
+      - { id: b, button: Get it }
+  b6:
+    kind: page
+    title: docs.example.test
+    lines:
+      - { title: Downloads }
+      - { id: f, field: [File, "../../settings.txt"] }
+      - { id: b, button: Get it }
+  path2:
+    kind: code
+    title: What the server does
+    lines:
+      - { id: a, code: "folder:  /downloads/" }
+      - { id: b, code: "name:    manual.pdf" }
+      - { id: c, code: "opens:   /downloads/manual.pdf" }
+  path3:
+    kind: code
+    title: What the server does
+    lines:
+      - { id: a, code: "folder:  /downloads/" }
+      - { id: b, code: "name:    ../../settings.txt" }
+      - { id: c, code: "opens:   /settings.txt" }
+  chk3:
+    kind: code
+    title: What the server does now
+    lines:
+      - { id: a, code: "name:    ../../settings.txt" }
+      - { id: b, code: "leads to: /settings.txt" }
+      - { id: c, code: "inside /downloads/ ?   no" }
+  num3:
+    kind: board
+    title: Better still
+    lines:
+      - { id: a, row: ["17", manual.pdf] }
+      - { id: b, row: ["18", price-list.pdf] }
+      - { id: c, row: ["19", form.pdf] }
+
+scenes:
+  - side: neutral
+    label: A file, please
+    evidence: A request with a file name
+    stage: [you, a6, web]
+    beats:
+      - say: You want a manual. So you tell the server its name.
+        look: a6
+        do:
+          - type: a6.f
+          - click: a6.b
+          - send: { what: manual.pdf, from: a6, to: web }
+          - send: { what: document, from: web, to: you }
+
+  - side: neutral
+    label: Folder plus name
+    evidence: One file was read
+    stage: [path2, web, dir]
+    beats:
+      - say: "What does it do? It takes a folder, puts your name behind it, and opens that."
+        look: path2
+        do:
+          - mark: { at: path2.a }
+          - mark: { at: path2.b }
+          - open: dir
+          - mark: { at: path2.c }
+      - say: One line of code. It has worked for years.
+
+  - side: red
+    label: Two dots
+    evidence: A request with dots in it
+    stage: [thief, b6, web]
+    beats:
+      - say: "But in an address, two dots mean something. They mean: one step back."
+        look: b6
+        do:
+          - type: b6.f
+          - mark: { at: b6.f, words: "../../" }
+          - click: b6.b
+          - feel: { who: thief, as: happy }
+
+  - side: red
+    label: Out of the room
+    evidence: A file from outside of the folder
+    stage: [path3, disk, thief]
+    beats:
+      - say: Twice back. And out of the folder.
+        look: path3
+        do:
+          - mark: { at: path3.b, words: "../../" }
+          - mark: { at: path3.c }
+          - ring: disk
+      - say: The server notices nothing. It did exactly what the line says.
+        do:
+          - send: { what: document, from: disk, to: thief, keep: true }
+
+  - side: blue
+    label: "Just forbid the dots?"
+    evidence: A filter that can be walked around
+    stage: [dev, b6, thief]
+    beats:
+      - say: "Then forbid two dots! But there are ten ways to write them."
+        look: b6
+        do:
+          - feel: { who: dev, as: worried }
+          - send: { what: "%2e%2e", from: thief, to: b6 }
+          - send: { what: "....//", from: thief, to: b6 }
+      - say: This game is never finished.
+
+  - side: blue
+    label: Work it out first
+    evidence: A refused request
+    stage: [dev, chk3, disk]
+    beats:
+      - say: "So don't look at the name. Work out where it really leads. And then ask: is that still inside?"
+        look: chk3
+        do:
+          - feel: { who: dev, as: calm }
+          - mark: { at: chk3.b }
+          - mark: { at: chk3.c }
+          - cross: chk3.c
+      - say: Now it doesn't matter how somebody writes it.
+        do:
+          - feel: { who: dev, as: happy }
+
+  - side: blue
+    label: "Better: no names at all"
+    evidence: A number, and not a name
+    stage: [you, num3, web]
+    beats:
+      - say: "And best of all: don't take any names. You ask for number seventeen."
+        look: num3
+        do:
+          - send: { what: "17", from: you, to: num3 }
+          - mark: { at: num3.a }
+          - send: { what: document, from: web, to: you }
+          - feel: { who: you, as: happy }
+      - say: What that is called, only the server knows.

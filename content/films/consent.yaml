@@ -1,0 +1,120 @@
+title: An app asks for your mailbox
+remember: Nobody stole the password. Someone said yes.
+
+cast:
+  rina: { name: Rina, looks: bun }
+  app: { name: Better PDF, looks: robot }
+  idp: { name: Identity provider, looks: bank }
+  box: { name: Mailbox, looks: mail }
+  admin: { name: Administrator, looks: veil }
+
+screens:
+  ad:
+    kind: page
+    title: better-pdf.example.test
+    lines:
+      - { title: Better PDF }
+      - { text: Free for your team }
+      - { id: go, button: Connect with work account }
+  sign:
+    kind: page
+    title: login.example.test
+    lines:
+      - { id: a, field: [Name, rina] }
+      - { id: b, field: [Second factor, given] }
+  ask:
+    kind: page
+    title: login.example.test
+    lines:
+      - { title: Better PDF would like to }
+      - { id: a, row: [Read your mail] }
+      - { id: b, row: ["Always, also when you're away"] }
+      - { id: ok, button: Accept }
+  log:
+    kind: code
+    title: Mailbox of Rina
+    lines:
+      - { id: a, code: "09:12 rina         laptop" }
+      - { id: b, code: "11:40 rina         phone" }
+      - { id: c, later: true, code: "02:07 better-pdf   4,300 mails read" }
+      - { id: d, later: true, code: "02:31 better-pdf   1,900 mails read" }
+
+scenes:
+  - side: red
+    label: A useful app
+    evidence: A link in an advert
+    stage: [rina, ad, app]
+    beats:
+      - say: Rina needs to cut a PDF. This app is free, and looks nice.
+        look: ad
+        do:
+          - click: ad.go
+
+  - side: neutral
+    label: A real sign-in page
+    evidence: An ordinary sign-in
+    stage: [rina, sign, idp]
+    beats:
+      - say: The page that opens is the real one. Her password, her second factor, all correct.
+        look: sign
+        do:
+          - tick: sign.a
+          - tick: sign.b
+      - say: No one stole anything. She isn't careless either.
+        do:
+          - feel: { who: rina, as: happy }
+
+  - side: neutral
+    label: Just one question
+    evidence: The consent window, with the rights
+    stage: [rina, ask, idp]
+    beats:
+      - say: Then comes a small question. Most people press it away.
+        look: ask
+        do:
+          - mark: { at: ask.a }
+          - mark: { at: ask.b }
+          - click: ask.ok
+
+  - side: red
+    label: A key of its own
+    evidence: A new app with rights to read mail
+    stage: [idp, app, box]
+    beats:
+      - say: With this one click, the app gets its own key to her mailbox.
+        do:
+          - send: { what: key, from: idp, to: app, keep: true }
+      - say: It isn't her password. It works without her.
+        do:
+          - ring: app
+
+  - side: red
+    label: Read at night
+    evidence: Access by the app, not by the person
+    stage: [app, log, box]
+    beats:
+      - say: At night, the app reads. Thousands of mails.
+        look: log
+        do:
+          - time: "02:07"
+          - add: log.c
+          - add: log.d
+          - mark: { at: log.c, words: better-pdf }
+      - say: Changing the password doesn't help. The app never needed it.
+        do:
+          - send: { what: mail, from: box, to: app, times: 6 }
+
+  - side: blue
+    label: Take it back
+    evidence: The consent is removed
+    stage: [admin, idp, app]
+    beats:
+      - say: You have to take away this key. An administrator does it with one click.
+        do:
+          - send: { what: shield, from: admin, to: idp }
+          - hold: { who: app }
+          - send: { what: key, from: app, to: idp, refused: true }
+      - say: And from now on, new apps have to ask her first.
+        do:
+          - feel: { who: admin, as: happy }
+          - pose: { who: admin, as: up }

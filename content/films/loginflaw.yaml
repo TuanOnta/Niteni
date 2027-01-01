@@ -1,0 +1,147 @@
+title: The door is good, the way back isn't
+remember: "Look at the whole life of a sign-in: the way back, the end, and afterwards."
+
+cast:
+  thief: { name: Attacker, looks: hood }
+  rina: { name: Rina, looks: bun }
+  site: { name: Sign-in, looks: gate }
+  box: { name: Mailbox, looks: mail }
+  store3: { name: Sessions, looks: database }
+  dev: { name: Developer, looks: short }
+
+screens:
+  a5:
+    kind: page
+    title: login.example.test
+    lines:
+      - { id: "n", field: [Name, rina] }
+      - { id: t, small: That password is wrong. }
+  b5:
+    kind: page
+    title: login.example.test
+    lines:
+      - { id: "n", field: [Name, rona] }
+      - { id: t, small: We don't know this name. }
+  reset:
+    kind: mail
+    title: New password
+    lines:
+      - { id: a, text: "Click here:" }
+      - { id: l, code: "/reset?code=100482" }
+  reset2:
+    kind: mail
+    title: New password
+    lines:
+      - { id: a, text: "Click here:" }
+      - { id: l, code: "/reset?code=f7Qx...9Lm2" }
+      - { id: b, small: "Works once, for 30 minutes" }
+  ses4:
+    kind: board
+    title: Rina's sessions
+    lines:
+      - { id: a, row: [Laptop, since today] }
+      - { id: b, row: [Phone, since Monday] }
+      - { id: c, row: [Unknown, since 12 February] }
+  life2:
+    kind: board
+    title: The whole life
+    lines:
+      - { id: a, row: [Sign in, answers say nothing] }
+      - { id: b, row: [Forgot it, "long, random, once"] }
+      - { id: c, row: [Sign out, "the server forgets, too"] }
+      - { id: d, row: [New password, all sessions end] }
+
+scenes:
+  - side: neutral
+    label: The door is good
+    evidence: A sign-in that holds
+    stage: [thief, site, rina]
+    beats:
+      - say: Nobody guesses through this front door. It locks after five tries.
+        do:
+          - send: { what: key, from: thief, to: site, times: 3, refused: true }
+          - feel: { who: rina, as: happy }
+      - say: But a sign-in has more than one door.
+
+  - side: red
+    label: It says too much
+    evidence: Many names, with one try each
+    stage: [thief, a5, b5]
+    beats:
+      - say: "Look at these two answers. Wrong password. And: unknown name."
+        look: a5
+        do:
+          - mark: { at: a5.t }
+          - mark: { at: b5.t }
+          - feel: { who: thief, as: happy }
+      - say: Now they know who has an account here. Only by asking.
+
+  - side: red
+    label: Forgot my password
+    evidence: A reset for a foreign account
+    stage: [thief, reset, box]
+    beats:
+      - say: And then the way back, for forgetful people. Look at the code in this link.
+        look: reset
+        do:
+          - mark: { at: reset.l, words: "100482" }
+      - say: "It counts up. So which one will the next person get?"
+        do:
+          - change: { at: reset.l, to: "/reset?code=100483" }
+          - mark: { at: reset.l, words: "100483" }
+
+  - side: red
+    label: "Signed out?"
+    evidence: A session that goes on after the sign-out
+    stage: [rina, store3, thief]
+    beats:
+      - say: "Rina signs out. Her browser forgets everything. But does the server forget, too?"
+        do:
+          - send: { what: "Bye!", from: rina, to: store3 }
+          - feel: { who: rina, as: happy }
+      - say: If not, a copied session goes on. For weeks.
+        do:
+          - hold: { who: thief, what: ticket }
+          - send: { what: ticket, from: thief, to: store3 }
+          - ring: store3
+
+  - side: blue
+    label: A better way back
+    evidence: A link that works once
+    stage: [dev, reset2, box]
+    beats:
+      - say: The repair is boring. That's good. Long, random, once, and for thirty minutes.
+        look: reset2
+        do:
+          - mark: { at: reset2.l }
+          - mark: { at: reset2.b }
+          - send: { what: mail, from: dev, to: box }
+
+  - side: blue
+    label: End them all
+    evidence: A list of ended sessions
+    stage: [ses4, rina, thief]
+    beats:
+      - say: And after a new password, every old session ends. Also the one that she doesn't know.
+        look: ses4
+        do:
+          - strike: ses4.a
+          - strike: ses4.b
+          - strike: ses4.c
+          - feel: { who: rina, as: calm }
+          - send: { what: ticket, from: thief, to: ses4, refused: true }
+          - feel: { who: thief, as: angry }
+
+  - side: blue
+    label: The whole life
+    evidence: Four places, and four repairs
+    stage: [life2, dev]
+    beats:
+      - say: So don't test the form. Test the whole life. Four places, and four small repairs.
+        look: life2
+        do:
+          - tick: life2.a
+          - tick: life2.b
+          - tick: life2.c
+          - tick: life2.d
+          - feel: { who: dev, as: happy }

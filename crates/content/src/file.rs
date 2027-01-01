@@ -1,6 +1,6 @@
 //! Reading one file: settings at the top between two `---` lines, then Markdown.
 
-use std::borrow::Cow;
+use std::{borrow::Cow, sync::LazyLock};
 
 use rust_embed::RustEmbed;
 use serde::de::DeserializeOwned;
@@ -9,7 +9,12 @@ use serde::de::DeserializeOwned;
 #[folder = "../../content"]
 #[include = "*/*.md"]
 #[include = "*/*.yaml"]
+#[include = "voices/*.webm"]
 struct Files;
+
+/// Where every file is. A development build looks through the whole folder for this, which
+/// takes longer than reading most of the files. So that happens once.
+static PATHS: LazyLock<Vec<Cow<'static, str>>> = LazyLock::new(|| Files::iter().collect());
 
 /// Why a file can't be used.
 #[derive(Debug, thiserror::Error)]
@@ -26,24 +31,45 @@ pub(crate) enum FileError {
     Unknown(&'static str, String),
     #[error("in \"## Check yourself\", {0}")]
     Question(&'static str),
+    #[error("{0}")]
+    Film(String),
 }
 
-/// Reads every file in a folder, in the order of their names. The name without its
-/// ending is the key of what is in it.
+/// Every text in a folder, in the order of their names: where it is, and its key. That is its
+/// name without the ending.
+pub(crate) fn texts_in(folder: &'static str) -> impl Iterator<Item = (&'static str, &'static str)> {
+    PATHS.iter().filter_map(move |path| {
+        let (parent, name) = path.split_once('/')?;
+        let (key, ending) = name.rsplit_once('.')?;
+        let is_text = matches!(ending, "md" | "yaml");
+        (parent == folder && is_text).then_some((path.as_ref(), key))
+    })
+}
+
+/// Reads every text in a folder, and gives each one with its key.
 pub(crate) fn read_all<T>(
     folder: &'static str,
     read: impl Fn(&str, &str) -> Result<T, FileError>,
 ) -> impl Iterator<Item = (String, Result<T, FileError>)> {
-    Files::iter()
-        .filter_map(move |path| {
-            let (parent, name) = path.split_once('/')?;
-            let (key, _ending) = name.rsplit_once('.')?;
-            (parent == folder).then(|| (path.clone(), key.to_owned()))
-        })
-        .map(move |(path, key)| {
-            let content = text_of(&path).and_then(|text| read(&key, &text));
-            (key, content)
-        })
+    texts_in(folder).map(move |(path, key)| {
+        let content = text_of(path).and_then(|text| read(key, &text));
+        (key.to_owned(), content)
+    })
+}
+
+/// Reads one file with settings only.
+pub(crate) fn read_one<T>(
+    folder: &str,
+    key: &str,
+    read: impl Fn(&str, &str) -> Result<T, FileError>,
+) -> Result<T, FileError> {
+    let text = text_of(&format!("{folder}/{key}.yaml"))?;
+    read(key, &text)
+}
+
+/// Reads a file that isn't text, such as a sound.
+pub(crate) fn bytes_of(path: &str) -> Option<Cow<'static, [u8]>> {
+    Files::get(path).map(|file| file.data)
 }
 
 fn text_of(path: &str) -> Result<String, FileError> {

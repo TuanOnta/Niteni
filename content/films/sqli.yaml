@@ -1,0 +1,114 @@
+title: When input becomes a command
+remember: Send the command and the value separately. Then a value stays a value.
+
+cast:
+  user: { name: Customer, looks: curls }
+  web: { name: Web app, looks: server }
+  data: { name: Database, looks: database }
+  attacker: { name: Attacker, looks: hood }
+  dev: { name: Developer, looks: short }
+
+screens:
+  shop:
+    kind: page
+    title: shop.example.test
+    lines:
+      - { title: Search }
+      - { id: q, field: [Look for, shoes] }
+  evil:
+    kind: page
+    title: shop.example.test
+    lines:
+      - { title: Search }
+      - { id: q, field: [Look for, "shoes' OR 'a'='a"] }
+  query:
+    kind: code
+    title: What the app sends
+    lines:
+      - { id: a, code: find products }
+      - { id: b, code: "where name = 'shoes'" }
+  fixed:
+    kind: code
+    title: What the app sends now
+    lines:
+      - { id: a, code: find products }
+      - { id: b, code: "where name = ?" }
+      - { id: c, code: "? = shoes' OR 'a'='a" }
+
+scenes:
+  - side: neutral
+    label: Search for shoes
+    evidence: "Web log: normal request"
+    stage: [user, shop, web]
+    beats:
+      - say: Somebody looks for shoes.
+        do:
+          - type: shop.q
+          - send: { what: Shoes, from: shop, to: web }
+
+  - side: neutral
+    label: A sentence for the database
+    evidence: Found in code review
+    stage: [web, query, data]
+    beats:
+      - say: The app builds a question out of text. It pastes the word right between two quotes.
+        look: query
+        do:
+          - mark: { at: query.b, words: shoes }
+          - send: { what: document, from: web, to: data }
+      - say: The database finds shoes. Everybody is happy.
+        do:
+          - ring: data
+
+  - side: red
+    label: Input shaped like code
+    evidence: Odd characters in the search field
+    stage: [attacker, evil, web]
+    beats:
+      - say: An attacker types something else. A quote, and then a few words that the database understands.
+        do:
+          - type: evil.q
+          - mark: { at: evil.q, words: "OR 'a'='a" }
+
+  - side: red
+    label: The question changes
+    evidence: An unusual query, and a very large result
+    stage: [query, data, attacker]
+    fresh: [query]
+    beats:
+      - say: Now look at the question. The quote ended the word early, and the rest became part of the command.
+        look: query
+        do:
+          - change: { at: query.b, to: "where name = 'shoes' OR 'a'='a'" }
+          - mark: { at: query.b, words: "OR 'a'='a'" }
+      - say: A is always equal to A. So the database hands over everything.
+        do:
+          - send: { what: database, from: data, to: attacker, keep: true }
+          - count: { on: data, text: Rows, from: 0, to: 90233 }
+
+  - side: blue
+    label: Command and value, apart
+    evidence: The same query shape every time
+    stage: [dev, fixed, data]
+    beats:
+      - say: The repair is simple. The command goes first, with an empty place in it.
+        look: fixed
+        do:
+          - mark: { at: fixed.b, words: "?" }
+      - say: The value follows later, on its own. It can't become a command any more.
+        do:
+          - mark: { at: fixed.c }
+          - send: { what: document, from: fixed, to: data }
+
+  - side: blue
+    label: Only a strange search
+    evidence: Zero rows returned
+    stage: [attacker, fixed, data]
+    beats:
+      - say: The attacker sends the same words again. The database looks for a shoe with that odd name.
+        do:
+          - send: { what: "' OR 'a'='a", from: attacker, to: data }
+      - say: There is none.
+        do:
+          - count: { on: data, text: Rows, from: 0, to: 0 }
+          - feel: { who: attacker, as: angry }

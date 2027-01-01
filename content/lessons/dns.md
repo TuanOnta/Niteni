@@ -4,7 +4,7 @@ status: draft
 attack:
   - T1071.004
   - T1590.002
-animation: dns
+film: dns
 sources:
   - name: "RFC 1034: Domain names - concepts and facilities"
     url: https://www.rfc-editor.org/info/rfc1034

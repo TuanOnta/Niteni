@@ -1,7 +1,7 @@
 ---
 title: Writing findings people act on
 status: draft
-animation: vuln
+film: vuln
 sources:
   - name: "FIRST: CVSS 4.0"
     url: https://www.first.org/cvss/v4.0/

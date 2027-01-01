@@ -3,7 +3,6 @@
 use niteni_core::{
     Checked, Date,
     assessment::{Assessment, AssessmentInput},
-    asset::{AssetInput, AssetKind, Exposure},
     finding::{FindingInput, Severity},
     log::{Outcome, TestInput},
 };
@@ -30,18 +29,6 @@ pub fn open_really_today() -> (TempDir, Store) {
 
 pub fn day(text: &str) -> Date {
     text.parse().unwrap()
-}
-
-pub fn asset(name: &str, owner: &str) -> Checked<AssetInput> {
-    AssetInput {
-        name: name.to_owned(),
-        kind: AssetKind::Host,
-        owner: owner.to_owned(),
-        exposure: Exposure::Unknown,
-        note: String::new(),
-    }
-    .check()
-    .unwrap()
 }
 
 pub fn assessment(title: &str) -> Checked<AssessmentInput> {

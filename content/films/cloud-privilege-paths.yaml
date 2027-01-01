@@ -1,0 +1,59 @@
+# A simple film, made by a program from a few steps. Write a better one, and delete this line.
+title: The job can read more than its author
+
+cast:
+  author: { name: Author, looks: bun }
+  job: { name: Job, looks: gear }
+  role: { name: Role, looks: key }
+  archive: { name: Archive, looks: database }
+  analyst: { name: Analyst, looks: veil }
+
+scenes:
+  - side: neutral
+    label: Direct denial
+    evidence: A denied read names the author.
+    stage: [author, archive]
+    beats:
+      - say: The archive refuses the author's personal account.
+        do:
+          - pose: { who: author, as: give }
+      - do:
+          - pose: { who: author, as: rest }
+
+  - side: red
+    label: New assignment
+    evidence: The job update names a different role.
+    stage: [author, job]
+    beats:
+      - say: A job change selects an unexpectedly powerful role.
+        do:
+          - send: { what: document, from: author, to: job }
+
+  - side: neutral
+    label: Trust decision
+    evidence: A new workload session appears.
+    stage: [job, role]
+    beats:
+      - say: The service is permitted to assume that role.
+        do:
+          - ring: job
+
+  - side: red
+    label: Indirect read
+    evidence: The archive records the job session.
+    stage: [job, archive]
+    beats:
+      - say: The job reads a report under the role's authority.
+        do:
+          - ring: job
+
+  - side: blue
+    label: Narrow the choice
+    evidence: The normal report still runs.
+    stage: [job, analyst]
+    beats:
+      - say: Only an approved reporting role can now be assigned.
+        do:
+          - pose: { who: analyst, as: give }
+      - do:
+          - pose: { who: analyst, as: rest }

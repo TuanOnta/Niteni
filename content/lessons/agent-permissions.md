@@ -4,7 +4,7 @@ status: draft
 attack:
   - T1698
   - T1700
-animation: agent
+film: agent
 sources:
   - name: "OWASP: AI Agent Security cheat sheet"
     url: https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html

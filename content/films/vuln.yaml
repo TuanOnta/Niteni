@@ -1,0 +1,125 @@
+title: From a CVE to a verified fix
+remember: Closed means checked again, and not promised.
+
+cast:
+  sec: { name: Security team, looks: veil }
+  owner: { name: Owner of the server, looks: long }
+  web: { name: web-02, looks: server }
+
+screens:
+  news:
+    kind: paper
+    title: CVE-2099-1234
+    lines:
+      - { id: a, pair: [Program, ImageTool] }
+      - { id: b, pair: [Hole in, "4.0 to 4.2"] }
+      - { id: c, pair: [Repaired in, "4.3"] }
+  list:
+    kind: board
+    title: "Where do we have it?"
+    lines:
+      - { id: a, row: [web-01, "4.3"] }
+      - { id: b, row: [web-02, "4.1"] }
+      - { id: c, row: [test-09, "4.2"] }
+  facts:
+    kind: board
+    title: "How urgent?"
+    lines:
+      - { id: a, bar: [Could be very bad, "88 of 100"] }
+      - { id: b, bar: [Will be used soon, "71"] }
+      - { id: c, pair: [Already used in attacks, "yes"] }
+      - { id: d, pair: [Reachable from outside, web-02] }
+  ticket:
+    kind: paper
+    title: Please repair web-02
+    lines:
+      - { id: a, pair: [What, ImageTool to 4.3] }
+      - { id: b, pair: [Until, Friday] }
+      - { id: c, pair: [Why, used in attacks] }
+      - { id: d, later: true, pair: [If it can't, close the upload] }
+  scan:
+    kind: code
+    title: New scan
+    lines:
+      - { id: a, code: web-02  ImageTool }
+      - { id: b, later: true, code: version 4.3 }
+
+scenes:
+  - side: neutral
+    label: A new hole
+    evidence: CVE number, versions, conditions
+    stage: [news, sec]
+    beats:
+      - say: Every day, new holes become known. Each one gets a number, so that all mean the same thing.
+        look: news
+        do:
+          - read: news
+          - mark: { at: news.b }
+          - mark: { at: news.c }
+
+  - side: blue
+    label: "Do we have it?"
+    evidence: A list of our own computers
+    stage: [list, sec]
+    beats:
+      - say: "Most of them don't concern you. So first: do we have this program, and which version?"
+        look: list
+        do:
+          - cross: list.b
+          - cross: list.c
+          - tick: list.a
+
+  - side: blue
+    label: "How urgent is it?"
+    evidence: Severity, use in attacks, exposure
+    stage: [facts, sec]
+    beats:
+      - say: "A high number alone says little. Is it already used? Can somebody reach it from outside?"
+        look: facts
+        do:
+          - mark: { at: facts.c }
+          - mark: { at: facts.d }
+      - say: Two times yes. This one doesn't wait until next month.
+        do:
+          - feel: { who: sec, as: worried }
+
+  - side: blue
+    label: One clear request
+    evidence: A ticket with owner and date
+    stage: [sec, ticket, owner]
+    beats:
+      - say: The owner gets one page. What to do, until when, and why.
+        look: ticket
+        do:
+          - read: ticket
+          - send: { what: document, from: sec, to: owner }
+      - say: "And if Friday is impossible? Then close the way to the hole for now, with an end date."
+        do:
+          - add: ticket.d
+
+  - side: blue
+    label: Repair it
+    evidence: A note about the change
+    stage: [owner, web]
+    beats:
+      - say: The owner installs the new version.
+        do:
+          - hold: { who: web, what: bug }
+          - wait: 500
+          - send: { what: gear, from: owner, to: web }
+          - hold: { who: web }
+
+  - side: blue
+    label: Look again
+    evidence: The new scan shows the fixed version
+    stage: [web, scan, sec]
+    beats:
+      - say: "\"Done\" is a hope. So the team looks at the server once more."
+        look: scan
+        do:
+          - add: scan.b
+          - tick: scan.b
+      - say: Now it is closed.
+        do:
+          - feel: { who: sec, as: happy }
+          - stamp: { on: scan, text: Closed }

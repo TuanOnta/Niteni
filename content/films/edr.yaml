@@ -1,0 +1,101 @@
+title: Reading a process tree
+remember: Don't ask whether a program is evil. Ask who started it.
+
+cast:
+  user: { name: Employee, looks: bun }
+  laptop: { name: Laptop, looks: laptop }
+  cloud: { name: Rare address, looks: cloud }
+  analyst: { name: Analyst, looks: veil }
+
+screens:
+  mail:
+    kind: mail
+    title: New mail
+    lines:
+      - { id: a, pair: [From, Parcel service] }
+      - { id: b, text: Your parcel could not be delivered. }
+      - { id: c, button: Open form.docm }
+  tree:
+    kind: code
+    title: What started what
+    lines:
+      - { id: a, code: explorer }
+      - { id: b, later: true, code: "└ word   form.docm" }
+      - { id: c, later: true, code: "  └ script tool" }
+      - { id: d, later: true, code: "    └ download   203.0.113.66" }
+      - { id: e, later: true, code: "      └ unknown program" }
+
+scenes:
+  - side: neutral
+    label: Opens a document
+    evidence: "Parent: the file explorer"
+    stage: [user, mail, laptop]
+    beats:
+      - say: Somebody waits for a parcel, and opens an attachment.
+        do:
+          - click: mail.c
+          - send: { what: document, from: mail, to: laptop }
+
+  - side: neutral
+    label: Normal so far
+    evidence: Word, started by the explorer
+    stage: [laptop, tree]
+    beats:
+      - say: Every program is started by another one. Together, they make a tree.
+        look: tree
+        do:
+          - add: tree.b
+      - say: Word was started with a click. That happens a hundred times a day.
+        do:
+          - tick: tree.b
+
+  - side: red
+    label: Word starts a script tool
+    evidence: An unusual parent and child
+    stage: [laptop, tree]
+    beats:
+      - say: But then Word starts a script tool. Documents have no reason to do that.
+        look: tree
+        do:
+          - add: tree.c
+          - mark: { at: tree.c, words: script tool }
+          - hold: { who: laptop, what: skull }
+
+  - side: red
+    label: Something is loaded
+    evidence: Process, command line, destination
+    stage: [laptop, cloud]
+    beats:
+      - say: The script tool calls an address that nobody in this company has ever visited.
+        do:
+          - send: { what: Hello, from: laptop, to: cloud }
+          - send: { what: box, from: cloud, to: laptop }
+
+  - side: blue
+    label: Read it from the top
+    evidence: One tree with times
+    stage: [tree, analyst]
+    beats:
+      - say: Each step alone could be harmless. In one tree, they tell a single story.
+        look: tree
+        do:
+          - add: tree.d
+          - add: tree.e
+          - read: tree
+      - say: The analyst reads it like a family tree, and sees where it went wrong.
+        do:
+          - mark: { at: tree.b, words: word }
+          - mark: { at: tree.c, words: script tool }
+
+  - side: blue
+    label: Cut it off
+    evidence: Process ended, computer isolated
+    stage: [analyst, laptop, cloud]
+    beats:
+      - say: Stop the program, and take the laptop off the network.
+        do:
+          - send: { what: shield, from: analyst, to: laptop, keep: true }
+          - send: { what: Hello, from: laptop, to: cloud, refused: true }
+      - say: "Then comes the more important question: who else got this mail?"
+        do:
+          - pose: { who: analyst, as: chin }

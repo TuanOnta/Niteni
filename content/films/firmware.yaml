@@ -1,0 +1,137 @@
+title: Below the operating system
+remember: Before your system starts, another program has been running. Update that one too.
+
+cast:
+  one: { name: First program, looks: chip }
+  two: { name: Firmware, looks: gear }
+  three: { name: System, looks: laptop }
+  thief: { name: Attacker, looks: hood }
+  tech: { name: Technician, looks: helmet }
+  seal: { name: Signature, looks: shield }
+
+screens:
+  chain2:
+    kind: board
+    title: When you press the button
+    lines:
+      - { id: a, row: ["1", First program, can't be changed] }
+      - { id: b, row: ["2", Firmware, on a chip of its own] }
+      - { id: c, row: ["3", Starter, on the disk] }
+      - { id: d, row: ["4", System, what you see] }
+  disk2:
+    kind: board
+    title: The disk
+    lines:
+      - { id: a, pair: [Installed new, "today, 10:00"] }
+      - { id: b, pair: [Strange files, none] }
+      - { id: c, pair: [Strange behaviour, "yes, again"] }
+  inv:
+    kind: board
+    title: Firmware in our company
+    lines:
+      - { id: a, row: [Laptops, version 1.8, from 2021] }
+      - { id: b, row: [Servers, version 3.2, from 2020] }
+      - { id: c, row: [Network cards, nobody knows] }
+  log:
+    kind: code
+    title: Start
+    lines:
+      - { id: a, code: first program   ok }
+      - { id: b, code: firmware        signature wrong }
+      - { id: c, later: true, code: stopped. Please call the technician. }
+
+scenes:
+  - side: neutral
+    label: Before the logo
+    evidence: A chain of four programs
+    stage: [chain2, tech]
+    beats:
+      - say: You press the button. And before you see anything, three programs have already run.
+        look: chain2
+        do:
+          - read: chain2
+          - mark: { at: chain2.d }
+
+  - side: neutral
+    label: Each one checks the next
+    evidence: A chain without a gap
+    stage: [one, two, three]
+    beats:
+      - say: The first one can't be changed. It looks at the next one, and only then lets it go.
+        do:
+          - ring: one
+          - send: { what: key, from: one, to: two }
+          - ring: two
+      - say: And this one checks the one after it. So it goes on, up to the system that you know.
+        do:
+          - send: { what: key, from: two, to: three }
+          - ring: three
+
+  - side: red
+    label: In the middle
+    evidence: A new version of the firmware
+    stage: [thief, two, three]
+    beats:
+      - say: An attacker with administrator rights looks for the weakest link. Here it's old, and has a hole.
+        do:
+          - send: { what: bug, from: thief, to: two, keep: true }
+          - feel: { who: thief, as: happy }
+      - say: Something foreign now sits in the middle. Below everything that you can see.
+
+  - side: red
+    label: Before everyone else
+    evidence: Nothing on the disk
+    stage: [two, three, tech]
+    beats:
+      - say: It's awake before your virus scanner. It was there first, so it decides what the others get to see.
+        do:
+          - ring: two
+          - send: { what: bug, from: two, to: three, keep: true }
+          - feel: { who: tech, as: worried }
+
+  - side: red
+    label: "Install it new?"
+    evidence: The same signs come back
+    stage: [disk2, tech, three]
+    beats:
+      - say: The technician wipes the disk, and installs everything new. An hour later, it's all back.
+        look: disk2
+        do:
+          - hold: { who: three }
+          - mark: { at: disk2.a }
+          - mark: { at: disk2.b }
+          - hold: { who: three, what: bug }
+          - mark: { at: disk2.c }
+          - feel: { who: tech, as: shocked }
+      - say: Of course. It was never on the disk.
+
+  - side: blue
+    label: An unbroken chain
+    evidence: The start is refused, and reported
+    stage: [log, seal, two]
+    beats:
+      - say: If the chain is switched on, the start stops right here.
+        look: log
+        do:
+          - add: log.c
+          - cross: log.b
+          - ring: seal
+      - say: Loud, annoying, and exactly right.
+
+  - side: blue
+    label: "Which version do we have?"
+    evidence: A list of firmware versions
+    stage: [inv, tech]
+    beats:
+      - say: "And now the question that nearly nobody can answer. Which firmware do we have?"
+        look: inv
+        do:
+          - feel: { who: tech, as: calm }
+          - read: inv
+          - mark: { at: inv.a, words: "2021" }
+          - mark: { at: inv.b, words: "2020" }
+          - mark: { at: inv.c }
+      - say: It belongs into the same updates as everything else. On Tuesday, like all the others.
+        do:
+          - send: { what: gear, from: tech, to: inv }
+          - feel: { who: tech, as: happy }

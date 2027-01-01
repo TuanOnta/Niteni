@@ -14,6 +14,10 @@ advanced:
   - containers-and-kubernetes
   - serverless
   - handling-evidence
+  - cloud-assessment
+  - cloud-privilege-paths
+  - kubernetes-attack-paths
+  - container-escape
 skills:
   - Stay inside the accounts that were agreed on
   - Read a policy, and say what it really allows

@@ -6,7 +6,7 @@ attack:
   - T1550.004
   - T1110
   - T1606.001
-animation: loginflaw
+film: loginflaw
 sources:
   - name: "OWASP: Authentication cheat sheet"
     url: https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html

@@ -1,0 +1,56 @@
+# A simple film, made by a program from a few steps. Write a better one, and delete this line.
+title: "What changed after repair?"
+
+cast:
+  board: { name: Board, looks: chip }
+  service-desk: { name: Service desk, looks: gear }
+  release-record: { name: Release record, looks: document }
+  reviewer: { name: Reviewer, looks: veil }
+
+scenes:
+  - side: neutral
+    label: Production state
+    evidence: The record identifies board revision B.
+    stage: [release-record, reviewer]
+    beats:
+      - say: The release record says debug access requires authorisation.
+        do:
+          - send: { what: document, from: release-record, to: reviewer }
+
+  - side: neutral
+    label: Maintenance
+    evidence: The repair log records a temporary grant.
+    stage: [board, service-desk]
+    beats:
+      - say: A device enters an approved service session.
+        do:
+          - ring: board
+
+  - side: red
+    label: Lingering access
+    evidence: The expected lock confirmation is missing.
+    stage: [board, service-desk]
+    beats:
+      - say: The session ends but the device remains in its service state.
+        do:
+          - ring: service-desk
+
+  - side: blue
+    label: Independent check
+    evidence: The measured state differs from policy.
+    stage: [board, reviewer]
+    beats:
+      - say: An approved status report confirms that debug access remains enabled.
+        do:
+          - pose: { who: reviewer, as: give }
+      - do:
+          - pose: { who: reviewer, as: rest }
+
+  - side: blue
+    label: Close the repair
+    evidence: The final record matches revision B.
+    stage: [release-record, reviewer]
+    beats:
+      - say: The owner verifies production restrictions before release.
+        do:
+          - send: { what: document, from: reviewer, to: release-record }

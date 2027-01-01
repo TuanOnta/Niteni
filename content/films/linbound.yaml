@@ -1,0 +1,166 @@
+title: "Who may become root?"
+remember: Allow one command, never a tool that can start others.
+
+cast:
+  siti: { name: Siti, looks: curls }
+  root: { name: Root, looks: server }
+  svc2: { name: Web service, looks: gear }
+  thief: { name: Attacker, looks: hood }
+  admin2: { name: Administrator, looks: helmet }
+  room: { name: A small room, looks: box }
+  log4: { name: Log elsewhere, looks: book }
+
+screens:
+  id2:
+    kind: code
+    title: "Who may do what?"
+    lines:
+      - { id: a, code: root     everything }
+      - { id: b, code: siti     almost nothing }
+      - { id: c, code: www      reads the website }
+  sudo:
+    kind: code
+    title: "sudo: what may Siti do?"
+    lines:
+      - { id: a, code: restart web-server }
+      - { id: b, later: true, code: editor /etc/web.conf }
+  edit:
+    kind: code
+    title: Inside the editor
+    lines:
+      - { id: a, code: open   /etc/web.conf }
+      - { id: b, later: true, code: open   /etc/shadow }
+      - { id: c, later: true, code: start  a shell }
+  as:
+    kind: board
+    title: As good as root
+    lines:
+      - { id: a, row: ["In the group \"docker\""] }
+      - { id: b, row: [May write into /etc] }
+      - { id: c, row: [sudo with an editor] }
+      - { id: d, row: ["sudo with \"everything\""] }
+  ser:
+    kind: code
+    title: web-server.service
+    lines:
+      - { id: a, code: "user        = www" }
+      - { id: b, code: "files       = read only" }
+      - { id: c, code: "more rights = never" }
+  slog:
+    kind: code
+    title: On another machine
+    lines:
+      - { id: a, code: "10:04 siti  restart web-server" }
+      - { id: b, code: "03:12 siti  editor /etc/web.conf" }
+
+scenes:
+  - side: neutral
+    label: One may do everything
+    evidence: One account with all rights
+    stage: [id2, root, siti]
+    beats:
+      - say: On Linux, one may do everything. Its name is root. And all the others may do almost nothing.
+        look: id2
+        do:
+          - mark: { at: id2.a }
+          - mark: { at: id2.b }
+          - ring: root
+
+  - side: neutral
+    label: Something in between
+    evidence: A command, and a name in the log
+    stage: [siti, sudo, admin2]
+    beats:
+      - say: But Siti has to restart the web server sometimes. So she may do exactly this one thing.
+        look: sudo
+        do:
+          - mark: { at: sudo.a }
+          - feel: { who: siti, as: happy }
+      - say: That's a good rule. One person, one command.
+
+  - side: red
+    label: An editor, please
+    evidence: An editor that was started as root
+    stage: [sudo, edit, siti]
+    beats:
+      - say: "And then somebody adds: she may change this one file. With an editor."
+        look: sudo
+        do:
+          - add: sudo.b
+          - mark: { at: sudo.b }
+      - say: But an editor can open any file. And start other programs.
+        look: edit
+        do:
+          - add: edit.b
+          - add: edit.c
+          - mark: { at: edit.c }
+          - feel: { who: siti, as: shocked }
+      - say: That wasn't one command. That was the whole house.
+
+  - side: red
+    label: A service with too much
+    evidence: A shell, started by a service
+    stage: [thief, svc2, root]
+    beats:
+      - say: And here runs a web service, as root. Because that was easier back then.
+        do:
+          - send: { what: bug, from: thief, to: svc2 }
+          - send: { what: key, from: svc2, to: thief, keep: true }
+          - feel: { who: thief, as: happy }
+      - say: One mistake in it, and the attacker is root, too.
+        do:
+          - ring: root
+
+  - side: blue
+    label: As good as root
+    evidence: A list of hidden ways
+    stage: [as, admin2]
+    beats:
+      - say: So look for everything that is as good as root. It isn't always called that.
+        look: as
+        do:
+          - read: as
+          - mark: { at: as.a }
+          - mark: { at: as.c }
+
+  - side: blue
+    label: One command, not one tool
+    evidence: A changed rule, with its reason
+    stage: [admin2, sudo, siti]
+    beats:
+      - say: Then the rule gets smaller. There's a command that only changes this one file.
+        look: sudo
+        do:
+          - feel: { who: siti, as: calm }
+          - change: { at: sudo.b, to: sudoedit /etc/web.conf }
+          - tick: sudo.a
+          - tick: sudo.b
+          - feel: { who: siti, as: happy }
+
+  - side: blue
+    label: A small room
+    evidence: Refused access, in the log
+    stage: [ser, room, thief]
+    beats:
+      - say: And the service gets a small room. Its own account, nothing to write on, and no way up.
+        look: ser
+        do:
+          - hold: { who: thief }
+          - read: ser
+          - send: { what: bug, from: thief, to: room, refused: true }
+          - feel: { who: thief, as: angry }
+      - say: Somebody can still break in. They just don't get anywhere.
+
+  - side: blue
+    label: Written down elsewhere
+    evidence: A copy of the log on another machine
+    stage: [slog, log4, admin2]
+    beats:
+      - say: And each time somebody becomes root, another machine writes it down.
+        look: slog
+        do:
+          - mark: { at: slog.b, words: "03:12" }
+          - send: { what: document, from: slog, to: log4 }
+      - say: Then nobody can delete it at home.
+        do:
+          - feel: { who: admin2, as: happy }

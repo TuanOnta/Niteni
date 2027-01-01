@@ -4,7 +4,7 @@ status: draft
 attack:
   - T1040
   - T1557
-animation: pqc
+film: pqc
 sources:
   - name: "NIST: post-quantum cryptography"
     url: https://csrc.nist.gov/projects/post-quantum-cryptography

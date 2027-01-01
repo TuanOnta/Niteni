@@ -4,14 +4,14 @@ status: draft
 attack:
   - T1190
   - T1213
-animation: idor
+film: idor
 sources:
   - name: "OWASP: Authorization cheat sheet"
     url: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
   - name: "OWASP: Insecure Direct Object Reference Prevention cheat sheet"
     url: https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html
   - name: "OWASP API Security: broken object level authorization"
-    url: https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/
+    url: https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/
 ---
 
 The application knows who you are, and forgets to ask whether this is yours. No other weakness is so simple and so common. It stands at the top of the OWASP list of web risks.

@@ -4,10 +4,10 @@ status: draft
 attack:
   - T1657
   - T1552.004
-animation: chain
+film: chain
 sources:
   - name: "Ethereum: smart contract security"
-    url: https://ethereum.org/en/developers/docs/smart-contracts/security/
+    url: https://ethereum.org/developers/docs/smart-contracts/security/
   - name: "CWE-841: Improper Enforcement of Behavioral Workflow"
     url: https://cwe.mitre.org/data/definitions/841.html
   - name: "FBI: Internet Crime Complaint Center"

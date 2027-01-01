@@ -1,0 +1,141 @@
+title: Days before the message
+remember: The message is the end of the attack. You had days to notice.
+
+cast:
+  thief: { name: Attacker, looks: hood }
+  pc: { name: First computer, looks: laptop }
+  host: { name: Important servers, looks: server }
+  back: { name: Backup, looks: safe }
+  cold: { name: "Backup, offline", looks: safe }
+  maya: { name: Defender, looks: veil }
+  boss: { name: Management, looks: elder }
+
+screens:
+  note:
+    kind: page
+    title: Your files are locked
+    lines:
+      - { id: a, text: "Pay 900,000 within 3 days." }
+      - { id: b, text: Or we publish your data. }
+  days:
+    kind: board
+    title: What was there to see
+    lines:
+      - { id: a, row: [Monday, sign-in from a new place] }
+      - { id: b, row: [Tuesday, password theft on a server] }
+      - { id: c, row: [Thursday, "300 GB uploaded"] }
+      - { id: d, row: [Friday, old backups deleted] }
+      - { id: e, row: [Saturday, files locked] }
+  plan:
+    kind: board
+    title: The first hour
+    lines:
+      - { id: a, row: ["Cut off computers, leave them on"] }
+      - { id: b, row: [Save the backup first] }
+      - { id: c, row: [Call the people on the list] }
+
+scenes:
+  - side: red
+    label: Get in quietly
+    evidence: A sign-in from a new place
+    stage: [thief, pc]
+    beats:
+      - say: It's Monday. Somebody signs in, with a password that was stolen long ago.
+        do:
+          - time: Monday
+          - send: { what: key, from: thief, to: pc }
+          - hold: { who: pc, what: skull }
+      - say: No noise. Nobody notices anything.
+        do:
+          - feel: { who: thief, as: happy }
+
+  - side: red
+    label: Collect keys
+    evidence: Password theft, new remote sessions
+    stage: [pc, host, thief]
+    beats:
+      - say: On Tuesday and Wednesday, they go from computer to computer, and collect keys.
+        do:
+          - time: Tuesday
+          - send: { what: key, from: host, to: thief, keep: true }
+          - hold: { who: host, what: skull }
+
+  - side: red
+    label: First take it, then lock it
+    evidence: A large upload at night
+    stage: [host, thief]
+    beats:
+      - say: On Thursday, the data leaves the house. So there are two reasons to pay.
+        do:
+          - time: Thursday
+          - send: { what: document, from: host, to: thief, times: 10 }
+
+  - side: red
+    label: Destroy the way back
+    evidence: A command that deletes old versions
+    stage: [thief, back, host]
+    beats:
+      - say: On Friday, they look for the backup. Whoever has one doesn't need to pay.
+        do:
+          - time: Friday
+          - open: back
+          - send: { what: skull, from: thief, to: back }
+          - fall: back
+
+  - side: red
+    label: And now everybody knows
+    evidence: Thousands of renamed files
+    stage: [host, note, boss]
+    beats:
+      - say: And on Saturday night, everything stops at once. Only now does the message appear.
+        look: note
+        do:
+          - time: "Saturday, 03:00"
+          - fall: host
+          - read: note
+          - feel: { who: boss, as: shocked }
+
+  - side: blue
+    label: The first hour
+    evidence: Computers cut off, but not switched off
+    stage: [plan, maya, boss]
+    beats:
+      - say: Now keep calm. Cut off, but don't switch off. And protect what is still whole.
+        look: plan
+        do:
+          - tick: plan.a
+          - tick: plan.b
+          - tick: plan.c
+      - say: "Paying? It doesn't bring everything back. And nobody can promise that the data is really deleted."
+        do:
+          - feel: { who: boss, as: worried }
+
+  - side: blue
+    label: The copy they couldn't reach
+    evidence: A system that was restored and tested
+    stage: [cold, maya, host]
+    beats:
+      - say: One backup wasn't connected to anything. That's the whole difference.
+        do:
+          - open: cold
+          - send: { what: database, from: cold, to: host }
+          - rise: host
+          - hold: { who: host }
+          - feel: { who: maya, as: happy }
+
+  - side: blue
+    label: The days before
+    evidence: Five days, five chances
+    stage: [days, maya, boss]
+    beats:
+      - say: And later, they look back. Five days. And every single one had left a trace.
+        look: days
+        do:
+          - read: days
+          - mark: { at: days.a }
+          - mark: { at: days.b }
+          - mark: { at: days.c }
+          - mark: { at: days.d }
+      - say: Next time, somebody looks on Monday.
+        do:
+          - feel: { who: boss, as: calm }

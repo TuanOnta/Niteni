@@ -6,7 +6,6 @@ use ts_rs::TS;
 use crate::{
     Checked, FieldError,
     assessment::Assessment,
-    asset::Asset,
     field::{Form, named},
     finding::Finding,
     prose::Block,
@@ -38,8 +37,6 @@ pub struct ReportData {
     pub assessment: Option<Assessment>,
     /// The findings: what needs work comes first, then the most serious.
     pub findings: Vec<Finding>,
-    /// Every asset that is mentioned, by name.
-    pub assets: Vec<Asset>,
     /// When the newest of these records changed, in UTC.
     pub changed_at: Option<String>,
 }

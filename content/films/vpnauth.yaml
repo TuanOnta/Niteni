@@ -1,0 +1,120 @@
+title: How a VPN lets someone in
+remember: The tunnel hides the way. Who may enter is another question.
+
+cast:
+  rina: { name: "Rina, at home", looks: bun }
+  gate: { name: VPN gateway, looks: gate }
+  list: { name: Identity system, looks: book }
+  app: { name: Travel expenses, looks: server }
+  rest: { name: Everything else, looks: office }
+  thief: { name: Attacker, looks: hood }
+  spy: { name: Curious neighbour, looks: magnifier }
+
+screens:
+  sign:
+    kind: phone
+    title: Sign-in
+    lines:
+      - { id: a, text: "Is it you, Rina?" }
+      - { id: b, pair: [Number, "47"] }
+      - { id: c, button: "Yes" }
+  who:
+    kind: board
+    title: Rina
+    lines:
+      - { id: a, row: [Password, right] }
+      - { id: b, row: [Second factor, right] }
+      - { id: c, row: [Group, Field staff] }
+      - { id: d, row: [May reach, Travel expenses] }
+  try:
+    kind: board
+    title: "Sign-in 02:31"
+    lines:
+      - { id: a, row: [Password, right] }
+      - { id: b, row: [From, "6,000 km away"] }
+      - { id: c, row: [Second factor, no answer] }
+
+scenes:
+  - side: neutral
+    label: A road through the city
+    evidence: The VPN starts on the laptop
+    stage: [rina, spy, gate]
+    beats:
+      - say: Rina works at home, and needs an app inside the company. Between them lies the whole internet.
+        do:
+          - shake: spy
+      - say: The VPN builds a tunnel. From now on, everything in it is locked.
+        do:
+          - send: { what: mail, from: rina, to: gate, locked: true }
+      - say: Somebody on the way sees that she talks. But not what she says.
+        do:
+          - ring: spy
+
+  - side: blue
+    label: "Who is it?"
+    evidence: A sign-in with factor and device
+    stage: [rina, sign, gate]
+    beats:
+      - say: But a tunnel is only a road. At its end stands a gate, and the gate asks.
+        look: sign
+        do:
+          - click: sign.c
+          - send: { what: "47", from: rina, to: gate }
+
+  - side: blue
+    label: Yes, for this group
+    evidence: The group of this person
+    stage: [gate, who, list]
+    beats:
+      - say: The gate doesn't know people itself. It asks the system that does.
+        look: who
+        do:
+          - tick: who.a
+          - tick: who.b
+      - say: The answer also says what Rina may reach. And that is not much.
+        do:
+          - mark: { at: who.d }
+          - send: { what: document, from: list, to: gate }
+
+  - side: neutral
+    label: Only this one app
+    evidence: The allowed way of each person
+    stage: [rina, gate, app, rest]
+    beats:
+      - say: So her tunnel leads to one app.
+        do:
+          - open: gate
+          - send: { what: key, from: rina, to: app }
+      - say: Everything else stays dark to her. She doesn't need it.
+        do:
+          - send: { what: key, from: rina, to: rest, refused: true }
+
+  - side: red
+    label: A stolen password
+    evidence: A sign-in from an unusual country
+    stage: [thief, try, gate]
+    beats:
+      - say: One night, somebody has her password. It was in an old leak.
+        look: try
+        do:
+          - hold: { who: thief, what: key }
+          - tick: try.a
+          - mark: { at: try.b }
+      - say: Without a second factor, this would be enough. The attacker would sit in the middle of the network.
+        do:
+          - cross: try.c
+          - send: { what: key, from: thief, to: gate, refused: true }
+
+  - side: blue
+    label: Ask about the night
+    evidence: One refused sign-in
+    stage: [rina, try]
+    beats:
+      - say: "In the morning, Rina gets a question: was that you?"
+        do:
+          - feel: { who: rina, as: shocked }
+          - talk: { who: rina, text: "At half past two? I was asleep." }
+      - say: A new password, and the story is over.
+        do:
+          - feel: { who: rina, as: calm }
+          - send: { what: key, from: rina, to: try }

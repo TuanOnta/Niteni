@@ -1,0 +1,97 @@
+title: Recorded today, read in ten years
+remember: What has to stay secret for ten years needs new locks today.
+
+cast:
+  you: { name: You, looks: long }
+  lawyer: { name: Lawyer, looks: elder }
+  thief: { name: Collector, looks: hood }
+  store: { name: Archive, looks: database }
+  quantum: { name: Quantum computer, looks: chip }
+
+screens:
+  talk:
+    kind: mail
+    title: To my lawyer
+    lines:
+      - { id: a, text: The inheritance of my son }
+      - { id: b, pair: [Has to stay secret for, "30 years"] }
+  locks:
+    kind: board
+    title: Two locks
+    lines:
+      - { id: a, row: [Today's lock, strong today] }
+      - { id: b, row: [New lock, made for tomorrow] }
+  plan:
+    kind: board
+    title: "What first?"
+    lines:
+      - { id: a, row: [Medical records, "50 years"] }
+      - { id: b, row: [Contracts, "15 years"] }
+      - { id: c, row: [Lunch menu, "1 day"] }
+
+scenes:
+  - side: neutral
+    label: A secret for today
+    evidence: An ordinary secure connection
+    stage: [you, talk, lawyer]
+    beats:
+      - say: You write to your lawyer. The line is locked, and nobody can read along.
+        look: talk
+        do:
+          - send: { what: mail, from: you, to: lawyer, locked: true }
+          - mark: { at: talk.b }
+
+  - side: red
+    label: Just keep it
+    evidence: Nothing can be seen
+    stage: [thief, store]
+    beats:
+      - say: "Somebody listens anyway. They can't read a word. So why do they do it?"
+        do:
+          - send: { what: mail, from: thief, to: store, locked: true }
+          - send: { what: mail, from: thief, to: store, locked: true }
+      - say: Storage is cheap. They simply keep it.
+        do:
+          - time: "2027"
+          - count: { on: store, text: Letters, from: 0, to: 9000 }
+
+  - side: red
+    label: Years later
+    evidence: Nothing can be seen
+    stage: [quantum, store, thief]
+    beats:
+      - say: And wait. One day, there may be a computer that opens today's locks.
+        do:
+          - time: "2037?"
+          - ring: quantum
+          - send: { what: key, from: quantum, to: store }
+      - say: Then they read your letter. Ten years late, but still in time.
+        do:
+          - feel: { who: thief, as: happy }
+
+  - side: blue
+    label: Two locks
+    evidence: The combined method in the greeting
+    stage: [you, locks, lawyer]
+    beats:
+      - say: Nobody knows when this computer comes. So we don't wait for it.
+        look: locks
+        do:
+          - tick: locks.a
+          - tick: locks.b
+      - say: "Every new connection gets two locks at once: the proven one, and a new one. An attacker has to break both."
+        do:
+          - send: { what: mail, from: you, to: lawyer, locked: true }
+
+  - side: blue
+    label: Start with long secrets
+    evidence: A list, sorted by lifetime
+    stage: [plan, lawyer]
+    beats:
+      - say: "Where do you begin? Not with the lunch menu."
+        look: plan
+        do:
+          - strike: plan.c
+          - mark: { at: plan.a }
+          - mark: { at: plan.b }
+      - say: What has to stay secret the longest comes first. Because it is being collected already.

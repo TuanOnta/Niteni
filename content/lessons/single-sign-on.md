@@ -5,7 +5,7 @@ attack:
   - T1606.002
   - T1550.001
   - T1484.002
-animation: sso
+film: sso
 sources:
   - name: "NIST SP 800-63C-4: federation"
     url: https://pages.nist.gov/800-63-4/sp800-63c.html

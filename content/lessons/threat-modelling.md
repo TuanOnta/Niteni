@@ -1,12 +1,12 @@
 ---
 title: Threat modelling
 status: draft
-animation: tmodel
+film: tmodel
 sources:
   - name: "OWASP: Threat Modeling cheat sheet"
     url: https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html
   - name: OWASP Threat Dragon
-    url: https://owasp.org/www-project-threat-dragon/
+    url: https://owasp.org/projects/threat-dragon
   - name: "OWASP: Secure Product Design cheat sheet"
     url: https://cheatsheetseries.owasp.org/cheatsheets/Secure_Product_Design_Cheat_Sheet.html
 ---

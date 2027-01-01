@@ -1,0 +1,136 @@
+title: From a question to an answer
+remember: One question, one trail, and a name for everything you understand.
+
+cast:
+  boss: { name: Person who asked, looks: elder }
+  maya: { name: Analyst, looks: veil }
+  app: { name: Program, looks: box }
+  tool: { name: Tool, looks: gear }
+  note2: { name: Notes, looks: book }
+
+screens:
+  q:
+    kind: paper
+    title: The question
+    lines:
+      - { id: a, text: What does this program }
+      - { id: b, text: "send away about us?" }
+  fn:
+    kind: code
+    title: "1,400 functions"
+    lines:
+      - { id: a, code: func_401000 }
+      - { id: b, code: func_4012A0 }
+      - { id: c, code: func_401F30 }
+      - { id: d, code: func_402210 }
+  str:
+    kind: code
+    title: "Who uses this address?"
+    lines:
+      - { id: a, code: "\"https://203.0.113.40/r\"" }
+      - { id: b, code: "used in: func_4012A0" }
+      - { id: c, code: and nowhere else }
+  up:
+    kind: code
+    title: "Who calls it?"
+    lines:
+      - { id: a, code: func_401F30 }
+      - { id: b, code: "  list = names of all files" }
+      - { id: c, code: "  send_report(list)" }
+  ans:
+    kind: paper
+    title: Answer
+    lines:
+      - { id: a, text: It sends the names of all documents. }
+      - { id: b, text: It doesn't send their contents. }
+      - { id: c, small: Seen in two places. 401F30 and 4012A0. }
+
+scenes:
+  - side: neutral
+    label: One question
+    evidence: The question, on paper
+    stage: [boss, q, maya]
+    beats:
+      - say: You can take apart a program for a whole year. Or you begin with one question.
+        look: q
+        do:
+          - read: q
+          - talk: { who: boss, text: "What does it send about us?" }
+      - say: Now the work has an end.
+        do:
+          - mark: { at: q.a }
+          - mark: { at: q.b }
+          - feel: { who: maya, as: happy }
+
+  - side: blue
+    label: Open it, and let it sort
+    evidence: "1,400 functions without names"
+    stage: [app, tool, fn]
+    beats:
+      - say: A tool opens the program, and sorts it. Fourteen hundred functions. None of them has a name.
+        look: fn
+        do:
+          - open: app
+          - send: { what: box, from: app, to: tool }
+          - count: { on: fn, text: Functions, from: 0, to: 1400 }
+      - say: "Where do you begin? Not at the top."
+
+  - side: blue
+    label: Begin with a word
+    evidence: One function out of 1,400
+    stage: [str, maya]
+    beats:
+      - say: "Inside stands an address. So who uses it?"
+        look: str
+        do:
+          - mark: { at: str.a }
+      - say: One single function. Thirteen hundred and ninety-nine others don't matter any more.
+        do:
+          - mark: { at: str.b }
+          - feel: { who: maya, as: shocked }
+
+  - side: blue
+    label: Give it a name
+    evidence: A function with a name
+    stage: [maya, fn, note2]
+    beats:
+      - say: She reads it, understands it, and gives it a name.
+        look: fn
+        do:
+          - feel: { who: maya, as: calm }
+          - change: { at: fn.b, to: send_report }
+          - mark: { at: fn.b }
+      - say: This is the real work. With each name, the fog gets thinner.
+        do:
+          - send: { what: document, from: maya, to: note2 }
+
+  - side: blue
+    label: One step up
+    evidence: A list of file names is handed over
+    stage: [up, maya]
+    beats:
+      - say: "And who calls this one? And what does it bring along?"
+        look: up
+        do:
+          - read: up
+          - mark: { at: up.b }
+      - say: A list. The names of all files. Only the names.
+        do:
+          - mark: { at: up.c }
+          - feel: { who: maya, as: happy }
+
+  - side: blue
+    label: Answer
+    evidence: The answer, and where it was seen
+    stage: [maya, ans, boss]
+    beats:
+      - say: And this is the answer. In two sentences, and not in two hundred pages.
+        look: ans
+        do:
+          - type: ans.a
+          - type: ans.b
+          - send: { what: document, from: maya, to: boss }
+      - say: And how sure she is. She saw it in two places.
+        do:
+          - mark: { at: ans.c }
+          - feel: { who: boss, as: calm }

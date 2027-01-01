@@ -5,7 +5,7 @@ attack:
   - T1552.001
   - T1552.004
   - T1555.006
-animation: secret
+film: secret
 sources:
   - name: "OWASP: Secrets Management cheat sheet"
     url: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html

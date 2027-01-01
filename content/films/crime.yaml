@@ -1,0 +1,126 @@
+title: Follow the money, and ask for help
+remember: Report it today. Every hour, a trace disappears.
+
+cast:
+  rina: { name: Victim, looks: bun }
+  cop: { name: Police, looks: helmet }
+  svc: { name: Service abroad, looks: cloud }
+  judge: { name: Court, looks: bank }
+  thief: { name: Suspect, looks: hood }
+  m1: { name: Account 1, looks: coin }
+  m2: { name: Account 2, looks: coin }
+  exit: { name: Cash desk, looks: office }
+
+screens:
+  rep:
+    kind: paper
+    title: Report
+    lines:
+      - { id: a, pair: [When, "today, 10:42"] }
+      - { id: b, pair: [How much, "48,000"] }
+      - { id: c, pair: [Account, "8820 9038"] }
+      - { id: d, pair: [Mail from, "billing@shop.example.test"] }
+  keep:
+    kind: mail
+    title: Please keep this
+    lines:
+      - { id: a, text: Please don't delete anything }
+      - { id: b, text: about account u-7741. }
+      - { id: c, pair: [For, "90 days"] }
+  way:
+    kind: board
+    title: The money
+    lines:
+      - { id: a, row: ["10:42", Account 1] }
+      - { id: b, row: ["10:58", Account 2] }
+      - { id: c, row: ["11:30", changed into coins] }
+      - { id: d, row: [Next day, paid out in cash] }
+  id:
+    kind: paper
+    title: At the cash desk
+    lines:
+      - { id: a, pair: [Shown, identity card] }
+      - { id: b, pair: [Camera, "11:04"] }
+
+scenes:
+  - side: neutral
+    label: Report it today
+    evidence: A report with times and addresses
+    stage: [rina, rep, cop]
+    beats:
+      - say: Rina is ashamed. She'd rather tell nobody. But she goes to the police on the same day.
+        look: rep
+        do:
+          - feel: { who: rina, as: worried }
+          - read: rep
+          - send: { what: document, from: rina, to: cop }
+      - say: That's the most important step. After two days, the money would be far away.
+        do:
+          - feel: { who: cop, as: calm }
+
+  - side: blue
+    label: Please keep this
+    evidence: The data was frozen
+    stage: [cop, keep, svc]
+    beats:
+      - say: The mail came from a service in another country. There, old data is deleted every week.
+        look: keep
+        do:
+          - send: { what: mail, from: cop, to: svc }
+          - mark: { at: keep.a }
+      - say: "So the police don't ask for the data yet. They only ask: please keep it."
+        do:
+          - mark: { at: keep.c }
+
+  - side: blue
+    label: Then ask properly
+    evidence: An order with a clear limit
+    stage: [cop, judge, svc]
+    beats:
+      - say: Then a court decides what may be handed over. That takes longer, and it has to.
+        do:
+          - send: { what: document, from: cop, to: judge }
+          - send: { what: document, from: judge, to: svc }
+          - send: { what: document, from: svc, to: cop, keep: true }
+      - say: Without this paper, the best evidence is worth nothing later.
+
+  - side: neutral
+    label: "Where did it go?"
+    evidence: A chain of payments
+    stage: [m1, way, m2]
+    beats:
+      - say: Meanwhile, the money travels. From account to account, so that nobody can follow.
+        look: way
+        do:
+          - send: { what: coin, from: m1, to: m2 }
+          - read: way
+      - say: But every step leaves a line. Also with coins on the internet. There, even everybody can read it.
+        do:
+          - mark: { at: way.c }
+
+  - side: blue
+    label: At the end stands a person
+    evidence: A face, and an identity card
+    stage: [thief, exit, id]
+    beats:
+      - say: And at the end, somebody wants real money. Then they have to come out of the dark.
+        look: id
+        do:
+          - send: { what: coin, from: exit, to: thief }
+          - mark: { at: id.a }
+          - mark: { at: id.b }
+          - feel: { who: thief, as: angry }
+
+  - side: blue
+    label: What a company must not do
+    evidence: No attack in return
+    stage: [rina, cop, thief]
+    beats:
+      - say: "And what should you never do? Hit back. Not even when you think that you know who it was."
+        do:
+          - pose: { who: rina, as: point }
+          - talk: { who: cop, text: Please leave that to us. }
+      - say: It's forbidden, and you may hit the next victim. Give help, and give evidence.
+        do:
+          - pose: { who: rina, as: rest }
+          - feel: { who: rina, as: calm }

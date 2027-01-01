@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate, useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 
 import { messageOf } from "../../api/client";
 import type { Finding } from "../../api/types";
@@ -12,7 +12,6 @@ import { Loading, Problem } from "../../ui/notice";
 import { PageHead } from "../../ui/page-head";
 import { SeverityTag } from "../../ui/severity-tag";
 import { AttentionNote, StatusTag } from "../../ui/status-tag";
-import { Owner } from "../assets/owner";
 import { fullName } from "../attack/matrix";
 import { useMatrix } from "../attack/queries";
 import { EvidenceSection } from "../evidence/evidence-section";
@@ -78,16 +77,11 @@ function Details({ finding }: { finding: Finding }) {
             )}
           </Fact>
           <Fact name="On" wide>
-            {assets.length === 0 && "No asset"}
+            {assets.length === 0 && "Not written down"}
             <ul className="flex max-h-64 flex-wrap gap-x-6 gap-y-2 overflow-y-auto">
-              {assets.map(({ id, name }) => (
-                <li key={id} className="min-w-0">
-                  <Link
-                    to={`/assets/${id}`}
-                    className="font-bold underline decoration-gold decoration-2 underline-offset-4 wrap-anywhere hover:decoration-ink"
-                  >
-                    {name}
-                  </Link>
+              {assets.map((name) => (
+                <li key={name} className="min-w-0 font-bold wrap-anywhere">
+                  {name}
                 </li>
               ))}
             </ul>
@@ -106,7 +100,7 @@ function Details({ finding }: { finding: Finding }) {
           </section>
           <TextSection title="How to fix it" text={finding.fix} />
           <TextSection title="Where to read more" text={finding.sources} />
-          <FollowUpsAbout start={{ finding_id: finding.id, person: finding.owner ?? "" }} />
+          <FollowUpsAbout finding={finding.id} person={finding.owner ?? ""} />
         </div>
         <FindingHistory finding={finding} />
       </div>
@@ -140,5 +134,16 @@ function Details({ finding }: { finding: Finding }) {
         </DeleteDialog>
       )}
     </div>
+  );
+}
+
+/** Who fixes it. Says so when that is nobody. */
+function Owner({ name }: { name: string | null }) {
+  return name === null ? (
+    <span className="bg-gold px-2.5 py-1 text-sm font-bold whitespace-nowrap text-on-gold">
+      Needs an owner
+    </span>
+  ) : (
+    <span className="wrap-anywhere">{name}</span>
   );
 }

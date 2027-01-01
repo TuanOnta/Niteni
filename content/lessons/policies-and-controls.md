@@ -1,7 +1,7 @@
 ---
 title: Policies and controls
 status: draft
-animation: control
+film: control
 sources:
   - name: "NIST SP 800-53r5: Security and privacy controls for information systems and organizations"
     url: https://doi.org/10.6028/NIST.SP.800-53r5

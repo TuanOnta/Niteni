@@ -5,7 +5,7 @@ attack:
   - T1498.001
   - T1498.002
   - T1499
-animation: flood
+film: flood
 sources:
   - name: "MITRE ATT&CK: Network Denial of Service"
     url: https://attack.mitre.org/techniques/T1498/

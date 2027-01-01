@@ -1,0 +1,110 @@
+title: A function that lives for a second
+remember: The server isn't yours any more. The rights still are.
+
+cast:
+  door: { name: Something happened, looks: bell }
+  fn: { name: Function, looks: gear }
+  role: { name: Role, looks: card }
+  store: { name: Uploads, looks: bucket }
+  all: { name: All customer data, looks: database }
+  thief: { name: Attacker, looks: hood }
+  dev: { name: Developer, looks: short }
+
+screens:
+  evt:
+    kind: board
+    title: The event
+    lines:
+      - { id: a, pair: [File, cat.jpg] }
+      - { id: b, pair: [From, a visitor] }
+  may:
+    kind: board
+    title: "What may the function do?"
+    lines:
+      - { id: a, row: [Read all storage] }
+      - { id: b, row: [Write everywhere] }
+  may2:
+    kind: board
+    title: "What may the function do?"
+    lines:
+      - { id: a, row: ["Read: uploads"] }
+      - { id: b, row: ["Write: small pictures"] }
+
+scenes:
+  - side: neutral
+    label: Something happened
+    evidence: A start, with a number
+    stage: [door, fn, store]
+    beats:
+      - say: Somebody uploads a picture. That rings a bell.
+        do:
+          - send: { what: document, from: door, to: store }
+          - ring: door
+      - say: "And out of nothing comes a small function. It has one task: make this picture smaller."
+        do:
+          - enter: fn
+
+  - side: neutral
+    label: Borrow the rights
+    evidence: The role of the function
+    stage: [fn, role, store]
+    beats:
+      - say: For that, it needs rights. It borrows them from a role, for this one moment.
+        do:
+          - send: { what: key, from: role, to: fn, keep: true }
+
+  - side: neutral
+    label: One thing, and gone
+    evidence: One read, and one write
+    stage: [store, fn]
+    beats:
+      - say: It reads the picture, makes a small one, and is gone. It lived for less than a second.
+        do:
+          - send: { what: document, from: store, to: fn }
+          - send: { what: document, from: fn, to: store }
+          - leave: fn
+      - say: No server, no updates, no weekend work. Lovely.
+
+  - side: red
+    label: A strange file name
+    evidence: An unusual name in the event
+    stage: [thief, evt, fn]
+    beats:
+      - say: But the event comes from outside. And a file name can be anything.
+        look: evt
+        do:
+          - change: { at: evt.a, to: "cat.jpg; send all" }
+          - mark: { at: evt.a }
+          - send: { what: document, from: thief, to: fn }
+      - say: The function puts this name into a command. And somebody else decides what it does.
+        do:
+          - hold: { who: fn, what: skull }
+
+  - side: red
+    label: "What may it do?"
+    evidence: Reads far away from its task
+    stage: [may, fn, all]
+    beats:
+      - say: Now it all depends on one list. This function may read everything. Somebody was in a hurry.
+        look: may
+        do:
+          - mark: { at: may.a }
+          - mark: { at: may.b }
+          - send: { what: document, from: all, to: fn, times: 6 }
+
+  - side: blue
+    label: One role for each function
+    evidence: Refused calls
+    stage: [dev, may2, fn, all]
+    beats:
+      - say: So each function gets a role of its own. One folder to read, one to write.
+        look: may2
+        do:
+          - tick: may2.a
+          - tick: may2.b
+      - say: Then even a stolen function can only make cat pictures smaller.
+        do:
+          - send: { what: key, from: fn, to: all, refused: true }
+          - hold: { who: fn }
+          - feel: { who: dev, as: happy }
+      - say: And a file name is never a part of a command.

@@ -1,0 +1,124 @@
+title: From an idea to a rule that works
+remember: A rule that nobody has tested is only a hope.
+
+cast:
+  maya: { name: Author, looks: veil }
+  red: { name: Red, looks: hood }
+  rule: { name: Rule, looks: gear }
+  bell: { name: Alert, looks: bell }
+  duty: { name: On duty, looks: short }
+
+screens:
+  idea:
+    kind: paper
+    title: Idea
+    lines:
+      - { id: a, text: A document starts a shell. }
+      - { id: b, text: That never happens here. }
+      - { id: c, pair: [Technique, T1204] }
+  log:
+    kind: code
+    title: "Is it in the logs?"
+    lines:
+      - { id: a, code: "process:  powershell.exe" }
+      - { id: b, code: "parent:   winword.exe" }
+      - { id: c, code: "computer: laptop-31" }
+  back:
+    kind: board
+    title: The last 30 days
+    lines:
+      - { id: g, graph: [0, 1, 0, 0, 3, 0, 0, 2, 0, 0, 4, 0, 0, 2] }
+      - { id: t, pair: [Hits, "12"] }
+      - { id: w, later: true, pair: [All from, InvoiceMaker] }
+  hand:
+    kind: paper
+    title: When it rings
+    lines:
+      - { id: a, row: [First, call the person] }
+      - { id: b, row: [Then, cut off the computer] }
+      - { id: c, row: [Owner, Maya] }
+      - { id: d, row: [Ends, check again in June] }
+
+scenes:
+  - side: blue
+    label: Say it in one sentence
+    evidence: An idea, with a technique
+    stage: [maya, idea]
+    beats:
+      - say: A good rule doesn't begin with a tool. It begins with a sentence.
+        look: idea
+        do:
+          - read: idea
+          - mark: { at: idea.b }
+      - say: If you can't say it, you can't search for it.
+
+  - side: blue
+    label: "Can we see it at all?"
+    evidence: Three real events
+    stage: [maya, log, rule]
+    beats:
+      - say: "Then look into the logs. Is the parent in there?"
+        look: log
+        do:
+          - mark: { at: log.b }
+      - say: Without this one field, no rule in the world could work.
+        do:
+          - tick: log.b
+
+  - side: blue
+    label: Run it backwards
+    evidence: "12 hits, all from one tool"
+    stage: [maya, back, rule]
+    beats:
+      - say: Write the rule, and let it run over the past first.
+        look: back
+        do:
+          - send: { what: document, from: maya, to: rule, keep: true }
+          - type: back.g
+      - say: Twelve hits in thirty days. That's twelve times an alarm for nothing.
+        do:
+          - mark: { at: back.t }
+          - feel: { who: maya, as: worried }
+
+  - side: blue
+    label: Take out the known one
+    evidence: An exception, with a name
+    stage: [maya, back, rule]
+    beats:
+      - say: All of them come from one tool in the accounts department.
+        look: back
+        do:
+          - add: back.w
+          - mark: { at: back.w }
+      - say: Leave out exactly this tool, and write down why. An exception is a hole, so make it small.
+        do:
+          - change: { at: back.t, to: "0" }
+          - feel: { who: maya, as: happy }
+
+  - side: red
+    label: Try it for real
+    evidence: The alert appears
+    stage: [red, rule, bell]
+    beats:
+      - say: "Zero hits. Does it work, or is it asleep? There's only one way to find out."
+        do:
+          - send: { what: document, from: red, to: rule }
+      - say: Red opens a harmless document that starts a shell.
+        do:
+          - ring: bell
+          - feel: { who: red, as: happy }
+
+  - side: blue
+    label: Hand it over
+    evidence: The first step, and an owner
+    stage: [hand, duty, bell]
+    beats:
+      - say: And the one who gets woken at night should know what to do.
+        look: hand
+        do:
+          - read: hand
+          - feel: { who: duty, as: calm }
+      - say: A rule has an owner, and an end. Otherwise it gets old, and nobody notices.
+        do:
+          - mark: { at: hand.c }
+          - mark: { at: hand.d }

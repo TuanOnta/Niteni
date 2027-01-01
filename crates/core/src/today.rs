@@ -7,7 +7,6 @@ use ts_rs::TS;
 use crate::{
     assessment::AssessmentSummary,
     attention::{Attention, days_between},
-    cve::{CveSummary, Urgency},
     detection::Detection,
     finding::FindingSummary,
     follow_up::FollowUp,
@@ -27,16 +26,12 @@ pub enum TodoKind {
     FollowUp,
     /// A finding has to be fixed, tested or reviewed.
     Finding,
-    /// Assets have to be checked for a vulnerability.
-    Cve,
     /// Blue has to look for a test.
     Assessment,
     /// A detection has to be tested.
     Detection,
     /// Lessons are waiting to be repeated.
     Lessons,
-    /// Assets have no owner.
-    Assets,
     /// There is no recent backup.
     Backup,
 }
@@ -77,29 +72,6 @@ impl Todo {
         })
     }
 
-    /// A vulnerability that can't wait, and that isn't checked or written down yet.
-    pub fn cve(cve: &CveSummary, has_finding: bool) -> Option<Self> {
-        let urgent = match cve.advice.urgency {
-            Urgency::Now => true,
-            Urgency::Soon => false,
-            _ => return None,
-        };
-        let text = match (cve.unchecked, cve.affected) {
-            (0, _) if has_finding => return None,
-            (0, _) => "Affected, and no finding says who fixes it".to_owned(),
-            (unchecked, _) => format!("{} to check", count(unchecked, "asset")),
-        };
-        Some(Self {
-            kind: TodoKind::Cve,
-            id: Some(cve.id),
-            title: match &*cve.title {
-                "" => cve.name.clone(),
-                title => format!("{}: {title}", cve.name),
-            },
-            attention: Attention { text, urgent },
-        })
-    }
-
     /// An assessment with tests that blue hasn't looked for.
     pub fn assessment(assessment: &AssessmentSummary) -> Option<Self> {
         let unchecked = assessment.outcomes.unchecked;
@@ -131,16 +103,6 @@ impl Todo {
             id: None,
             title: format!("Repeat {}", count(due, "lesson")),
             attention: Attention::soon("A few minutes, before you forget them"),
-        })
-    }
-
-    /// Assets that nobody could fix anything on.
-    pub fn assets(without_owner: u32) -> Option<Self> {
-        (without_owner > 0).then(|| Self {
-            kind: TodoKind::Assets,
-            id: None,
-            title: format!("{} without an owner", count(without_owner, "asset")),
-            attention: Attention::soon("Nobody can fix what is found on them"),
         })
     }
 
@@ -187,36 +149,6 @@ mod tests {
     use jiff::civil::date;
 
     use super::*;
-    use crate::cve::Advice;
-
-    fn cve(urgency: Urgency, affected: u32, unchecked: u32) -> CveSummary {
-        CveSummary {
-            id: 1,
-            name: "CVE-2099-10001".to_owned(),
-            title: String::new(),
-            score: None,
-            severity: None,
-            advice: Advice {
-                urgency,
-                reasons: Vec::new(),
-            },
-            affected,
-            unchecked,
-        }
-    }
-
-    #[test]
-    fn a_vulnerability_needs_you_until_it_is_checked_and_written_down() {
-        let text = |cve, has_finding| Todo::cve(&cve, has_finding).map(|todo| todo.attention.text);
-        assert_eq!(
-            text(cve(Urgency::Now, 1, 2), true).unwrap(),
-            "2 assets to check"
-        );
-        assert!(text(cve(Urgency::Soon, 1, 0), false).is_some());
-        assert_eq!(text(cve(Urgency::Soon, 1, 0), true), None);
-        assert_eq!(text(cve(Urgency::Later, 1, 2), false), None);
-        assert_eq!(text(cve(Urgency::Nothing, 0, 0), false), None);
-    }
 
     #[test]
     fn an_old_backup_is_mentioned() {
@@ -229,12 +161,20 @@ mod tests {
 
     #[test]
     fn what_cannot_wait_comes_first() {
+        let urgent = Todo {
+            attention: Attention::now("Due today"),
+            ..Todo::lessons(2).unwrap()
+        };
         let todos = sorted(vec![
-            Todo::assets(3).unwrap(),
-            Todo::cve(&cve(Urgency::Now, 0, 1), false).unwrap(),
+            Todo::backup(None, date(2026, 12, 29)).unwrap(),
             Todo::lessons(1).unwrap(),
+            urgent.clone(),
         ]);
+        assert_eq!(todos[0], urgent);
         let kinds: Vec<_> = todos.iter().map(|todo| todo.kind).collect();
-        assert_eq!(kinds, [TodoKind::Cve, TodoKind::Lessons, TodoKind::Assets]);
+        assert_eq!(
+            kinds,
+            [TodoKind::Lessons, TodoKind::Lessons, TodoKind::Backup]
+        );
     }
 }

@@ -1,7 +1,7 @@
 ---
 title: OT and industrial security
 status: draft
-animation: ot
+film: ot
 sources:
   - name: "NIST SP 800-82r3: Guide to operational technology (OT) security"
     url: https://doi.org/10.6028/NIST.SP.800-82r3

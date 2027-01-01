@@ -1,9 +1,11 @@
 * text=auto eol=lf
 *.woff2 binary
 *.png binary
+*.webm binary
 
 # Written by programs, so nobody has to read the changes
 Cargo.lock linguist-generated
 web/package-lock.json linguist-generated
 web/src/api/types.ts linguist-generated
 crates/core/data/attack/*.json linguist-generated
+content/voices/* linguist-generated

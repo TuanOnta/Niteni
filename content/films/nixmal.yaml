@@ -1,0 +1,136 @@
+title: A server that works for someone else
+remember: Tasks, services, keys, processes. Ask these four places first.
+
+cast:
+  thief: { name: Attacker, looks: hood }
+  host: { name: Linux server, looks: server }
+  tomas: { name: Administrator, looks: helmet }
+  mac: { name: A Mac, looks: laptop }
+
+screens:
+  top:
+    kind: board
+    title: Load of the server
+    lines:
+      - { id: a, bar: [Website, "8"] }
+      - { id: b, bar: [kworkerds, "91"] }
+  four:
+    kind: board
+    title: Four places
+    lines:
+      - { id: a, row: [Running programs] }
+      - { id: b, row: [Planned tasks] }
+      - { id: c, row: [Services] }
+      - { id: d, row: [Keys for signing in] }
+  cron:
+    kind: code
+    title: Planned tasks
+    lines:
+      - { id: a, code: "0 2 * * *   backup" }
+      - { id: b, later: true, code: "* * * * *   /tmp/.x/kworkerds" }
+  keys:
+    kind: code
+    title: authorized_keys
+    lines:
+      - { id: a, code: "ssh-key ... tomas@work" }
+      - { id: b, later: true, code: "ssh-key ... root@x" }
+  mac2:
+    kind: page
+    title: Install
+    lines:
+      - { title: Free video player }
+      - { id: t, small: macOS can't check this app. }
+      - { id: b, small: "Right-click, and then \"Open\"." }
+
+scenes:
+  - side: neutral
+    label: Nobody attacks that
+    evidence: A comfortable sentence
+    stage: [tomas, host, mac]
+    beats:
+      - say: There's no malware for Linux, and none for Macs. A comfortable sentence. And a wrong one.
+        do:
+          - feel: { who: tomas, as: happy }
+          - ring: host
+      - say: Linux runs most of the servers in the world. That's reason enough.
+        do:
+          - feel: { who: tomas, as: calm }
+
+  - side: red
+    label: In through a weak spot
+    evidence: A sign-in after many failures
+    stage: [thief, host]
+    beats:
+      - say: Here it was a password. Too short, and open to the whole world.
+        do:
+          - send: { what: key, from: thief, to: host, times: 6, refused: true }
+          - send: { what: key, from: thief, to: host }
+
+  - side: red
+    label: It digs for coins
+    evidence: A high load, from /tmp
+    stage: [thief, top, host]
+    beats:
+      - say: And then the server works. But no longer for you.
+        look: top
+        do:
+          - hold: { who: host, what: skull }
+          - change: { at: top.b, to: "97" }
+          - mark: { at: top.b }
+          - send: { what: coin, from: host, to: thief, keep: true }
+      - say: The program has a boring name. So that nobody asks.
+
+  - side: red
+    label: Leave a key
+    evidence: A new line in authorized_keys
+    stage: [keys, thief, host]
+    beats:
+      - say: Before they go, they leave a key behind. One more line, and nobody counts them.
+        look: keys
+        do:
+          - add: keys.b
+          - mark: { at: keys.b }
+
+  - side: red
+    label: Back every minute
+    evidence: A new line in the planned tasks
+    stage: [cron, tomas, host]
+    beats:
+      - say: Tomas notices that the server is slow. He stops the program. And one minute later, it's back.
+        look: cron
+        do:
+          - feel: { who: tomas, as: shocked }
+          - add: cron.b
+          - mark: { at: cron.b }
+
+  - side: blue
+    label: Ask four places
+    evidence: Four things that nobody ordered
+    stage: [four, tomas, host]
+    beats:
+      - say: So don't begin with stopping it. Begin with looking. Four places, always the same.
+        look: four
+        do:
+          - feel: { who: tomas, as: calm }
+          - tick: four.a
+          - tick: four.b
+          - tick: four.c
+          - tick: four.d
+      - say: Who removes one of them and forgets the others will be back tomorrow.
+        do:
+          - hold: { who: host }
+          - send: { what: shield, from: tomas, to: host, keep: true }
+
+  - side: neutral
+    label: "And on a Mac?"
+    evidence: A program that asks for a right-click
+    stage: [mac2, mac, tomas]
+    beats:
+      - say: Macs have guards at the door. So the attacker asks you to walk around them.
+        look: mac2
+        do:
+          - mark: { at: mac2.t }
+          - mark: { at: mac2.b }
+      - say: If a page explains how to get past the protection, it's the wrong page.
+        do:
+          - pose: { who: tomas, as: up }

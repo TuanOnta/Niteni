@@ -1,7 +1,7 @@
 ---
 title: AI governance
 status: draft
-animation: aigov
+film: aigov
 sources:
   - name: NIST AI Risk Management Framework
     url: https://www.nist.gov/itl/ai-risk-management-framework

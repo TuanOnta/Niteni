@@ -1,7 +1,7 @@
 ---
 title: Laws by country
 status: draft
-animation: laws
+film: laws
 sources:
   - name: "EU: General Data Protection Regulation"
     url: https://eur-lex.europa.eu/eli/reg/2016/679/oj

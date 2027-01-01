@@ -1,0 +1,113 @@
+title: A parcel that builds itself
+remember: Send words and numbers. Never send things that build themselves.
+
+cast:
+  one: { name: Sender, looks: server }
+  two: { name: Receiver, looks: server }
+  box: { name: Parcel, looks: box }
+  thief: { name: Attacker, looks: hood }
+  dev: { name: Developer, looks: short }
+
+screens:
+  in:
+    kind: code
+    title: In the parcel
+    lines:
+      - { id: a, code: "thing:  Basket" }
+      - { id: b, code: "shoes:  1" }
+      - { id: c, code: "price:  59" }
+  evil:
+    kind: code
+    title: In the parcel
+    lines:
+      - { id: a, code: "thing:  StartProgram" }
+      - { id: b, code: "name:   calculator" }
+  plain:
+    kind: code
+    title: In the new parcel
+    lines:
+      - { id: a, code: "{ \"shoes\": 1," }
+      - { id: b, code: "  \"price\": 59 }" }
+      - { id: c, later: true, code: "thing: StartProgram   ignored" }
+
+scenes:
+  - side: neutral
+    label: Pack it
+    evidence: Bytes with the name of a thing
+    stage: [one, box, two]
+    beats:
+      - say: A program has a basket in its memory, and wants to send it to another one. So it packs it.
+        do:
+          - send: { what: gear, from: one, to: box }
+          - close: box
+
+  - side: neutral
+    label: Unpack it
+    evidence: The same basket again
+    stage: [box, in, two]
+    beats:
+      - say: "The other one opens the parcel. Inside is a building plan: what it is, and what belongs in it."
+        look: in
+        do:
+          - open: box
+          - read: in
+          - mark: { at: in.a }
+      - say: It builds the same basket again. Very comfortable.
+        do:
+          - send: { what: gear, from: box, to: two }
+
+  - side: red
+    label: Another plan
+    evidence: An unusual name in the parcel
+    stage: [thief, evil, box]
+    beats:
+      - say: But the parcel travels through the hands of strangers. And one of them writes another plan.
+        look: evil
+        do:
+          - open: box
+          - change: { at: evil.a, to: "thing:  StartProgram" }
+          - mark: { at: evil.a, words: StartProgram }
+          - feel: { who: thief, as: happy }
+
+  - side: red
+    label: Building is already doing
+    evidence: A new process of the application
+    stage: [box, two, thief]
+    beats:
+      - say: The receiver builds whatever is written there. And some things do something while they're being built.
+        do:
+          - send: { what: gear, from: box, to: two }
+          - hold: { who: two, what: skull }
+      - say: Too late to check it afterwards. It has already happened.
+        do:
+          - ring: two
+
+  - side: blue
+    label: Only words and numbers
+    evidence: Ignored fields
+    stage: [dev, plain, two]
+    beats:
+      - say: So send something boring. Words and numbers, and no building plans.
+        look: plain
+        do:
+          - hold: { who: two }
+          - read: plain
+      - say: What they mean, the receiver decides. A line that it doesn't know does nothing.
+        do:
+          - add: plain.c
+          - cross: plain.c
+
+  - side: blue
+    label: "Is this ours?"
+    evidence: A parcel with a broken seal
+    stage: [one, box, two, thief]
+    beats:
+      - say: And if a parcel has to come back to you, put a seal on it.
+        do:
+          - hold: { who: box, what: shield }
+          - send: { what: box, from: one, to: two }
+      - say: Then you see at once when somebody opened it on the way.
+        do:
+          - hold: { who: box }
+          - send: { what: box, from: thief, to: two, refused: true }
+          - feel: { who: thief, as: angry }

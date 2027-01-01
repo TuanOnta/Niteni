@@ -4,9 +4,6 @@ use rusqlite::{OptionalExtension, params};
 
 use crate::{Store, StoreError};
 
-/// The version of CISA's list that was imported last.
-pub(crate) const KEV_VERSION: &str = "kev_version";
-
 /// When the last backup was made, in UTC.
 pub(crate) const LAST_BACKUP: &str = "last_backup";
 

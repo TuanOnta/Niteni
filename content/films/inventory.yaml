@@ -1,0 +1,135 @@
+title: You can't protect what you don't know
+remember: Lay the lists on top of each other. Look at what stands in only one.
+
+cast:
+  sec: { name: Security, looks: veil }
+  ghost: { name: Forgotten server, looks: server }
+  thief: { name: Scanner, looks: hood }
+  boss: { name: Finance, looks: elder }
+  tomas: { name: Tomas, looks: short }
+  new: { name: New server, looks: box }
+
+screens:
+  a:
+    kind: board
+    title: Directory
+    lines:
+      - { id: a, row: [web-01] }
+      - { id: b, row: [web-02] }
+      - { id: c, row: [files-01] }
+  b:
+    kind: board
+    title: Scanner
+    lines:
+      - { id: a, row: [web-01] }
+      - { id: b, row: [web-02] }
+      - { id: c, row: [files-01] }
+      - { id: d, row: ["10.0.4.9"] }
+  bill:
+    kind: paper
+    title: Invoices, March
+    lines:
+      - { id: a, pair: [Electricity, "800"] }
+      - { id: b, pair: ["Cloud, office", "1,900"] }
+      - { id: c, pair: ["Cloud, unknown", "240"] }
+  card:
+    kind: board
+    title: demo-2021
+    lines:
+      - { id: a, pair: ["What is it?", a test for a customer] }
+      - { id: b, later: true, pair: ["Whose?", Tomas] }
+      - { id: c, later: true, pair: ["Still needed?", "no"] }
+
+scenes:
+  - side: neutral
+    label: "What is this machine?"
+    evidence: Nobody can answer
+    stage: [sec, ghost]
+    beats:
+      - say: "Every bad night begins with the same question. What is this server? And whose is it?"
+        do:
+          - ring: ghost
+          - feel: { who: sec, as: worried }
+      - say: And at the other end of the phone, it's quiet.
+
+  - side: blue
+    label: Ask several
+    evidence: Four lists that differ
+    stage: [a, b, sec]
+    beats:
+      - say: No single list knows everything. So take two of them, and lay them side by side.
+        look: b
+        do:
+          - read: a
+          - read: b
+      - say: Three names stand in both. Fine.
+        do:
+          - tick: b.a
+          - tick: b.b
+          - tick: b.c
+
+  - side: blue
+    label: Look for the odd one
+    evidence: Seen by one source only
+    stage: [a, b, sec]
+    beats:
+      - say: The interesting one stands in only one of them.
+        look: b
+        do:
+          - mark: { at: b.d }
+          - feel: { who: sec, as: shocked }
+
+  - side: blue
+    label: Follow the money
+    evidence: An invoice without an owner
+    stage: [boss, bill, sec]
+    beats:
+      - say: "And who else knows something? The people who pay. Every month, for something that nobody mentioned."
+        look: bill
+        do:
+          - mark: { at: bill.c }
+          - pose: { who: boss, as: chin }
+
+  - side: red
+    label: Somebody finds it first
+    evidence: An old name in public records
+    stage: [thief, ghost]
+    beats:
+      - say: It's the test server from 2021. It has been on the internet all this time.
+        do:
+          - time: Since 2021
+          - send: { what: key, from: thief, to: ghost, times: 3 }
+      - say: And others look at it every night. They know it better than you do.
+        do:
+          - hold: { who: ghost, what: skull }
+          - feel: { who: thief, as: happy }
+
+  - side: blue
+    label: Give it an owner
+    evidence: A name for every system
+    stage: [card, tomas, sec]
+    beats:
+      - say: Now it gets a card, and a name. Somebody who can decide.
+        look: card
+        do:
+          - add: card.b
+          - talk: { who: tomas, text: Oh. That was mine. }
+      - say: "Is it still needed? No. That's the cheapest repair there is."
+        do:
+          - add: card.c
+          - stamp: { on: card, text: "Off" }
+          - feel: { who: sec, as: happy }
+
+  - side: blue
+    label: And the next one
+    evidence: A new line by itself
+    stage: [new, a, sec]
+    beats:
+      - say: A list like this is old after a week. Unless new servers write their own names into it.
+        look: a
+        do:
+          - send: { what: document, from: new, to: a }
+      - say: What isn't in the list doesn't get built.
+        do:
+          - mark: { at: a.a }
+          - feel: { who: sec, as: happy }

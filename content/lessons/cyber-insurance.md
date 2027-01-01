@@ -1,7 +1,7 @@
 ---
 title: Cyber insurance
 status: draft
-animation: insurance
+film: insurance
 sources:
   - name: "NIST SP 800-30r1: Guide for conducting risk assessments"
     url: https://doi.org/10.6028/NIST.SP.800-30r1

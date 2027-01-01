@@ -5,7 +5,7 @@ attack:
   - T1648
   - T1546
   - T1190
-animation: serverless
+film: serverless
 sources:
   - name: "OWASP: Serverless FaaS Security cheat sheet"
     url: https://cheatsheetseries.owasp.org/cheatsheets/Serverless_FaaS_Security_Cheat_Sheet.html

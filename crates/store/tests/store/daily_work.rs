@@ -9,7 +9,7 @@ use niteni_core::{
 };
 use niteni_store::StoreError;
 
-use crate::common::{approved, asset, day, finding, open, test};
+use crate::common::{approved, day, finding, open, test};
 
 fn follow_up(due: &str) -> Checked<FollowUpInput> {
     FollowUpInput {
@@ -18,7 +18,6 @@ fn follow_up(due: &str) -> Checked<FollowUpInput> {
         due: due.to_owned(),
         note: String::new(),
         finding_id: None,
-        cve_id: None,
     }
     .check()
     .unwrap()
@@ -156,7 +155,6 @@ fn today_says_what_needs_you_and_why() {
             (TodoKind::FollowUp, "Due today"),
             (TodoKind::Finding, "28 days overdue"),
             (TodoKind::Assessment, "Blue has to look for 1 test"),
-            (TodoKind::Assets, "Nobody can fix what is found on them"),
             (TodoKind::Backup, "There is none yet"),
         ]
     );
@@ -164,11 +162,4 @@ fn today_says_what_needs_you_and_why() {
     store.backup_to(&dir.path().join("copy")).unwrap();
     let kinds = store.today_page().unwrap().todos;
     assert!(kinds.iter().all(|todo| todo.kind != TodoKind::Backup));
-}
-
-#[test]
-fn an_asset_alone_is_enough_to_begin() {
-    let (_dir, store) = open();
-    store.add_asset(&asset("web01", "Platform team")).unwrap();
-    assert!(!store.today_page().unwrap().is_empty);
 }

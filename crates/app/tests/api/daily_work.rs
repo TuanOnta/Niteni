@@ -10,7 +10,7 @@ async fn today_shows_who_has_to_be_asked() {
     let niteni = Niteni::unlocked().await;
     assert_eq!(niteni.get("/api/work/today").await.json()["is_empty"], true);
     let input = json!({ "what": "The new rule for passwords", "person": "Rina Hartono",
-        "due": "2020-01-01", "note": "", "finding_id": null, "cve_id": null });
+        "due": "2020-01-01", "note": "", "finding_id": null });
     let added = niteni.post("/api/follow-ups", input).await;
     assert_eq!(added.status, StatusCode::CREATED);
     let today = niteni.get("/api/work/today").await.json();

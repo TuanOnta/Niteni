@@ -1,0 +1,154 @@
+title: Around the second factor
+remember: Nobody breaks the lock any more. They walk around it. Test the ways around.
+
+cast:
+  thief: { name: Attacker, looks: hood }
+  rina: { name: Rina, looks: bun }
+  site: { name: Sign-in, looks: gate }
+  desk: { name: Help desk, looks: long }
+  maya: { name: Defender, looks: veil }
+  key5: { name: Security key, looks: key }
+
+screens:
+  push:
+    kind: phone
+    title: "03:12"
+    lines:
+      - { id: t1, text: "Sign in?" }
+      - { id: b1, button: "Yes" }
+      - { id: t2, later: true, text: "Sign in?" }
+      - { id: b2, later: true, button: "Yes" }
+      - { id: t3, later: true, text: "Sign in?" }
+      - { id: b3, later: true, button: "Yes" }
+  sess2:
+    kind: board
+    title: After the sign-in
+    lines:
+      - { id: a, pair: [Password, checked] }
+      - { id: b, pair: [Second factor, checked] }
+      - { id: c, pair: [From now on, this ticket is enough] }
+  desk2:
+    kind: chat
+    title: Help desk
+    lines:
+      - { id: a, said: ["\"Rina\"", "Hi, I have a new phone."] }
+      - { id: b, said: ["\"Rina\"", "Can you register it, please?"] }
+      - { id: c, said: [Help desk, "Sure! One moment."] }
+  fix2:
+    kind: board
+    title: "Which one helps against what?"
+    lines:
+      - { id: a, row: [Copied page, key that knows the address] }
+      - { id: b, row: [Stolen session, bound to the device] }
+      - { id: c, row: [New phone, call back a known number] }
+      - { id: d, row: [Many questions, type in a number] }
+  log3:
+    kind: board
+    title: Rina's account
+    lines:
+      - { id: a, pair: ["03:12 to 03:40", "14 times no"] }
+      - { id: b, pair: ["03:41", "yes"] }
+      - { id: c, later: true, pair: ["03:44", new device] }
+
+scenes:
+  - side: red
+    label: The password is right
+    evidence: A sign-in that waits for an answer
+    stage: [thief, site, rina]
+    beats:
+      - say: An attacker has the right password. And still stands in front of the door. Good.
+        do:
+          - hold: { who: thief, what: key }
+          - send: { what: key, from: thief, to: site, refused: true }
+          - feel: { who: thief, as: angry }
+      - say: So they don't touch the lock. They look for a way around it.
+
+  - side: red
+    label: Ask until it hurts
+    evidence: Many refusals, and one yes
+    stage: [thief, push, rina]
+    beats:
+      - say: "The first way: ask. Again, and again, in the middle of the night."
+        look: push
+        do:
+          - add: push.t2
+          - add: push.b2
+          - add: push.t3
+          - add: push.b3
+          - feel: { who: rina, as: angry }
+      - say: Until somebody presses yes, just to be able to sleep.
+        do:
+          - click: push.b3
+          - feel: { who: thief, as: happy }
+
+  - side: red
+    label: Or take the ticket
+    evidence: The same session at a new address
+    stage: [thief, sess2, rina]
+    beats:
+      - say: "The second way: don't come before the check, but after it. Then only a small ticket counts."
+        look: sess2
+        do:
+          - feel: { who: rina, as: calm }
+          - mark: { at: sess2.c }
+          - send: { what: ticket, from: rina, to: thief, keep: true }
+      - say: Who has the ticket is never asked again.
+
+  - side: red
+    label: Or ask nicely
+    evidence: A new device was registered
+    stage: [thief, desk2, desk]
+    beats:
+      - say: The third way has no technology in it at all.
+        look: desk2
+        do:
+          - become: { who: thief, looks: bun, name: "Rina?" }
+          - read: desk2
+      - say: Somebody is friendly, and wants to help.
+        do:
+          - feel: { who: desk, as: happy }
+          - send: { what: phone, from: desk, to: thief, keep: true }
+
+  - side: blue
+    label: Every way has an answer
+    evidence: Four ways, four answers
+    stage: [fix2, maya]
+    beats:
+      - say: None of these ways is magic. And each of them has its own answer.
+        look: fix2
+        do:
+          - read: fix2
+          - tick: fix2.a
+          - tick: fix2.b
+          - tick: fix2.c
+          - tick: fix2.d
+
+  - side: blue
+    label: A key that knows the address
+    evidence: A refused answer
+    stage: [rina, key5, thief]
+    beats:
+      - say: "The strongest one: a key that only answers the real page. It can't be talked into anything."
+        do:
+          - become: { who: thief, looks: hood, name: Attacker }
+          - hold: { who: thief }
+          - hold: { who: rina, what: key }
+          - feel: { who: rina, as: happy }
+          - send: { what: key, from: rina, to: thief, refused: true }
+
+  - side: blue
+    label: And it can be seen
+    evidence: "14 times no, then yes, then a new device"
+    stage: [log3, maya, rina]
+    beats:
+      - say: And all three leave traces. Fourteen times no. Then a yes. Then a new device.
+        look: log3
+        do:
+          - mark: { at: log3.a }
+          - mark: { at: log3.b }
+          - add: log3.c
+          - mark: { at: log3.c }
+          - feel: { who: maya, as: shocked }
+      - say: Put an alert on that order. It hardly ever happens by chance.
+        do:
+          - feel: { who: maya, as: happy }

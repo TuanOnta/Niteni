@@ -5,7 +5,7 @@ attack:
   - T1610
   - T1609
   - T1613
-animation: k8s
+film: k8s
 sources:
   - name: "Kubernetes: pod security standards"
     url: https://kubernetes.io/docs/concepts/security/pod-security-standards/

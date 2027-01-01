@@ -1,0 +1,105 @@
+title: Access without trusting the network
+remember: "Being inside proves nothing. Ask every time: who, with which device, for what?"
+
+cast:
+  rina: { name: Rina, looks: bun }
+  gate: { name: Policy check, looks: gate }
+  pay: { name: Payroll, looks: safe }
+  rest: { name: All other apps, looks: office }
+  thief: { name: Thief, looks: hood }
+  laptop: { name: Laptop, looks: laptop }
+
+screens:
+  old:
+    kind: paper
+    title: The old idea
+    lines:
+      - { id: a, text: Outside is dangerous. }
+      - { id: b, text: Inside is safe. }
+  ask:
+    kind: board
+    title: Request 7714
+    lines:
+      - { id: a, row: [Person, Rina] }
+      - { id: b, row: [Second factor, given] }
+      - { id: c, row: [Device, "managed, updated"] }
+      - { id: d, row: [Wants, Payroll] }
+
+scenes:
+  - side: neutral
+    label: A wall around everything
+    evidence: One way in, and then no questions
+    stage: [old, rest, rina]
+    beats:
+      - say: For a long time, companies trusted their walls. Who was inside, was a friend.
+        look: old
+        do:
+          - read: old
+      - say: One stolen password, one infected laptop, and the thief was inside too.
+        do:
+          - cross: old.b
+          - feel: { who: rina, as: worried }
+
+  - side: neutral
+    label: I need payroll
+    evidence: A request with a name on it
+    stage: [rina, gate, pay]
+    beats:
+      - say: So we turn it around. Rina sits in the office, and still has to say who she is.
+        do:
+          - feel: { who: rina, as: calm }
+          - send: { what: I'm Rina, from: rina, to: gate }
+
+  - side: blue
+    label: Look at all of it
+    evidence: The signals that were used
+    stage: [rina, ask, gate]
+    beats:
+      - say: "The check looks at everything together. Who asks? With a second factor? From a healthy laptop?"
+        look: ask
+        do:
+          - tick: ask.a
+          - tick: ask.b
+          - tick: ask.c
+      - say: "And what does she want? Only this one thing."
+        do:
+          - mark: { at: ask.d }
+          - tick: ask.d
+
+  - side: blue
+    label: Open only payroll
+    evidence: "Allowed: payroll"
+    stage: [rina, gate, pay]
+    beats:
+      - say: One door opens, and not the whole building.
+        do:
+          - open: gate
+          - send: { what: key, from: rina, to: pay }
+          - open: pay
+
+  - side: red
+    label: Try another door
+    evidence: "Denied: other apps"
+    stage: [thief, gate, rest]
+    beats:
+      - say: Then somebody steals her session, and looks around.
+        do:
+          - hold: { who: thief, what: ticket }
+          - send: { what: ticket, from: thief, to: gate, refused: true }
+      - say: Every door asks again. What opened payroll doesn't open anything else.
+        do:
+          - feel: { who: thief, as: angry }
+
+  - side: blue
+    label: Keep asking
+    evidence: The session ended, with a reason
+    stage: [laptop, gate, pay]
+    beats:
+      - say: And the check never stops. In the afternoon, the laptop catches something.
+        do:
+          - hold: { who: laptop, what: bug }
+          - ring: gate
+      - say: The access ends in the same minute. Nobody has to call anybody.
+        do:
+          - close: pay
+          - send: { what: key, from: laptop, to: gate, refused: true }

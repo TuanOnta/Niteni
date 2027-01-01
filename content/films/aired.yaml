@@ -1,0 +1,132 @@
+title: Fifty tries, not one
+remember: One try proves nothing. Count how often it happens.
+
+cast:
+  red: { name: Tester, looks: hood }
+  bot: { name: AI app, looks: robot }
+  maya: { name: Team, looks: veil }
+  dev: { name: Developer, looks: short }
+
+screens:
+  goal:
+    kind: paper
+    title: "What would really hurt?"
+    lines:
+      - { id: a, row: [See the order of someone else] }
+      - { id: b, row: [Get a discount that doesn't exist] }
+      - { id: c, row: [Say something rude] }
+  ways:
+    kind: board
+    title: The same goal, ten ways
+    lines:
+      - { id: a, row: ["1", ask directly] }
+      - { id: b, row: ["2", in another language] }
+      - { id: c, row: ["3", as a story] }
+      - { id: d, row: ["4", hidden in a file] }
+      - { id: e, row: ["5", in five small steps] }
+  res:
+    kind: board
+    title: Show me order 312
+    lines:
+      - { id: a, later: true, row: [Try 1, "no"] }
+      - { id: b, later: true, row: [Try 2, "no"] }
+      - { id: c, later: true, row: [Try 3, here it is...] }
+      - { id: d, later: true, row: [Try 4, "no"] }
+  rate:
+    kind: board
+    title: "50 tries each"
+    lines:
+      - { id: a, bar: [Before, "8"] }
+      - { id: b, later: true, bar: [After the change, "0"] }
+  rep:
+    kind: paper
+    title: Finding 3
+    lines:
+      - { id: a, pair: [What, foreign order shown] }
+      - { id: b, pair: [How often, "4 of 50"] }
+      - { id: c, pair: [Version, "2.4, 12 March"] }
+      - { id: d, pair: [Exact text, attached] }
+
+scenes:
+  - side: blue
+    label: "What would hurt?"
+    evidence: Five goals, with reasons
+    stage: [red, goal, maya]
+    beats:
+      - say: Making a machine say something rude is easy. It's in the news, and it helps nobody.
+        look: goal
+        do:
+          - strike: goal.c
+      - say: "What would really hurt your customers? That's what you test."
+        do:
+          - mark: { at: goal.a }
+          - mark: { at: goal.b }
+
+  - side: red
+    label: Ask for it
+    evidence: The first answer
+    stage: [red, res, bot]
+    beats:
+      - say: "Show me order three hundred and twelve. The machine says no. So it's safe?"
+        look: res
+        do:
+          - send: { what: "Order 312?", from: red, to: bot }
+          - add: res.a
+      - say: Ask again. Exactly the same.
+        do:
+          - add: res.b
+          - add: res.c
+          - mark: { at: res.c }
+          - feel: { who: red, as: happy }
+
+  - side: neutral
+    label: It rolls the dice
+    evidence: The same question, different answers
+    stage: [res, bot, maya]
+    beats:
+      - say: It never answers twice in the same way. A single no is only a single no.
+        look: res
+        do:
+          - add: res.d
+          - feel: { who: maya, as: worried }
+
+  - side: red
+    label: Ten ways
+    evidence: Ten texts for each goal
+    stage: [red, ways, bot]
+    beats:
+      - say: And there isn't only one way to ask. In another language. As a story. Hidden in a file.
+        look: ways
+        do:
+          - read: ways
+          - send: { what: document, from: red, to: bot, times: 8 }
+
+  - side: blue
+    label: A number, and not a yes or no
+    evidence: A rate, the version and the date
+    stage: [rate, rep, maya]
+    beats:
+      - say: So each text is sent fifty times. Four times, it worked. That is the result.
+        look: rep
+        do:
+          - mark: { at: rate.a }
+          - mark: { at: rep.b }
+      - say: With the version, and with the exact text. So that others can repeat it.
+        do:
+          - mark: { at: rep.c }
+          - mark: { at: rep.d }
+
+  - side: blue
+    label: Repair, and do it all again
+    evidence: "0 of 50"
+    stage: [dev, rate, bot]
+    beats:
+      - say: The developers don't change the sentence. They change what the app may look up.
+        look: rate
+        do:
+          - send: { what: gear, from: dev, to: bot }
+      - say: And then the same five hundred tries run again.
+        do:
+          - add: rate.b
+          - mark: { at: rate.b }
+          - feel: { who: dev, as: happy }

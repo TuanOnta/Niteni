@@ -1,0 +1,140 @@
+title: Guess at home, tell nobody
+remember: Count groups, never people. And destroy the file afterwards.
+
+cast:
+  maya: { name: First person, looks: veil }
+  mate: { name: Second person, looks: long }
+  pc: { name: Closed computer, looks: laptop }
+  safe5: { name: Hashes, looks: safe }
+  thief: { name: Attacker, looks: hood }
+  all: { name: Employees, looks: crowd }
+  robot: { name: Guessing, looks: gear }
+
+screens:
+  ways2:
+    kind: board
+    title: Two ways to guess
+    lines:
+      - { id: a, row: [At the door, "5 tries, then locked"] }
+      - { id: b, row: [At home, "9,000,000,000 a second"] }
+  try3:
+    kind: code
+    title: The first guesses
+    lines:
+      - { id: a, code: password1 }
+      - { id: b, code: Summer2026 }
+      - { id: c, code: "Summer2026!" }
+      - { id: d, code: CompanyName1 }
+      - { id: e, code: qwertz123 }
+  res4:
+    kind: board
+    title: After one hour
+    lines:
+      - { id: a, bar: [Guessed, "18"] }
+      - { id: b, pair: [Season and year, "212"] }
+      - { id: c, pair: [Name of the company, "40"] }
+      - { id: d, pair: [Names of people, not shown] }
+  mail5:
+    kind: mail
+    title: Your password
+    lines:
+      - { id: a, text: Yours can be guessed too easily. }
+      - { id: b, text: Nobody has seen it. }
+      - { id: c, text: Three random words are better. }
+
+scenes:
+  - side: neutral
+    label: "How good are they?"
+    evidence: A question that nobody can answer
+    stage: [maya, all]
+    beats:
+      - say: "How good are the passwords in your company? You can ask the people. They'll say: very good."
+        do:
+          - talk: { who: maya, text: "Is yours a good one?" }
+          - ring: all
+
+  - side: red
+    label: At the door, and at home
+    evidence: Two ways, with very different speed
+    stage: [ways2, thief]
+    beats:
+      - say: An attacker at the door has five tries. But with a stolen file, they guess at home.
+        look: ways2
+        do:
+          - mark: { at: ways2.a }
+          - mark: { at: ways2.b }
+          - feel: { who: thief, as: happy }
+      - say: Nine billion a second. And no alarm rings anywhere.
+
+  - side: blue
+    label: The most dangerous file
+    evidence: A copy, with two names
+    stage: [maya, safe5, mate]
+    beats:
+      - say: So we do it ourselves, before they do. And this file is the most dangerous one in the company.
+        do:
+          - open: safe5
+          - send: { what: key, from: safe5, to: maya }
+      - say: Two people take it. Once. Onto a computer without a network.
+        do:
+          - send: { what: key, from: maya, to: mate }
+          - close: safe5
+          - feel: { who: mate, as: calm }
+
+  - side: red
+    label: Guess like an attacker
+    evidence: Nothing in any log
+    stage: [pc, try3, robot]
+    beats:
+      - say: Then the machine guesses. And it begins with what people like.
+        look: try3
+        do:
+          - ring: robot
+          - read: try3
+          - mark: { at: try3.b }
+          - mark: { at: try3.c }
+      - say: A season, the year, and an exclamation mark. Everybody believes that they're the only one.
+
+  - side: blue
+    label: Count groups, not people
+    evidence: A table without names
+    stage: [res4, maya, mate]
+    beats:
+      - say: One hour later. Eighteen of a hundred.
+        look: res4
+        do:
+          - mark: { at: res4.a }
+          - mark: { at: res4.b }
+          - mark: { at: res4.c }
+          - feel: { who: maya, as: shocked }
+      - say: And nobody gets to see whose they were. Not even the boss.
+        do:
+          - mark: { at: res4.d }
+
+  - side: blue
+    label: Tell them kindly
+    evidence: New passwords
+    stage: [maya, mail5, all]
+    beats:
+      - say: Those who are affected get a mail. Without blame, and with a better idea.
+        look: mail5
+        do:
+          - feel: { who: maya, as: calm }
+          - read: mail5
+          - send: { what: mail, from: maya, to: all, times: 4 }
+          - mark: { at: mail5.c }
+      - say: And the rule changes, too. Long, and not complicated.
+
+  - side: blue
+    label: Then destroy it all
+    evidence: A record, with a date
+    stage: [mate, pc, maya]
+    beats:
+      - say: And then all of it goes. The file, the results, the notes. Two people watch.
+        do:
+          - fall: pc
+          - talk: { who: mate, text: "Gone. 14:20." }
+      - say: What you've just done at home, nobody else should be able to do.
+        do:
+          - feel: { who: maya, as: happy }
+          - feel: { who: mate, as: happy }

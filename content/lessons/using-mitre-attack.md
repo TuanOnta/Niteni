@@ -1,7 +1,7 @@
 ---
 title: "Using MITRE ATT&CK"
 status: draft
-animation: purple
+film: purple
 sources:
   - name: "MITRE ATT&CK"
     url: https://attack.mitre.org/

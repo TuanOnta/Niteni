@@ -1,0 +1,112 @@
+title: Public by accident
+remember: In the cloud, one click is a wall. And one click is a hole.
+
+cast:
+  people: { name: Customers, looks: crowd }
+  web: { name: Web server, looks: server }
+  data: { name: Database, looks: database }
+  dev: { name: Developer, looks: short }
+  thief: { name: Scanner, looks: hood }
+  check: { name: Checker, looks: robot }
+
+screens:
+  rules:
+    kind: board
+    title: Rules
+    lines:
+      - { id: a, row: [Everyone, Web server, "443"] }
+      - { id: b, row: [Web server, Database, "5432"] }
+      - { id: c, later: true, row: [Everyone, Database, "5432"] }
+  try:
+    kind: code
+    title: Database
+    lines:
+      - { id: a, later: true, code: "16:40 198.51.100.7  root  wrong" }
+      - { id: b, later: true, code: "16:40 203.0.113.80  admin wrong" }
+      - { id: c, later: true, code: "16:41 192.0.2.19    test  wrong" }
+  note:
+    kind: mail
+    title: "Your change, 15:02"
+    lines:
+      - { id: a, text: Databases must not be public. I closed it again. }
+      - { id: b, text: "Need it for a test? Use the company network." }
+
+scenes:
+  - side: neutral
+    label: Open on purpose
+    evidence: "A rule: port 443 for everyone"
+    stage: [people, web]
+    beats:
+      - say: A website has to be public. Everybody may come, through exactly one door.
+        do:
+          - send: { what: mail, from: people, to: web, times: 3 }
+
+  - side: neutral
+    label: And closed on purpose
+    evidence: "A rule: only from the web server"
+    stage: [web, rules, data]
+    beats:
+      - say: The database behind it isn't for everybody. Only the web server may talk to it.
+        look: rules
+        do:
+          - mark: { at: rules.b }
+          - send: { what: mail, from: web, to: data }
+      - say: In the cloud, these walls aren't built. They are lines in a list.
+
+  - side: red
+    label: Just for a test
+    evidence: "A rule: port 5432 for everyone"
+    stage: [dev, rules, data]
+    beats:
+      - say: Friday afternoon. Somebody wants to try something from home, quickly.
+        look: rules
+        do:
+          - time: "Friday, 15:02"
+          - add: rules.c
+      - say: One line, one click. And now the database is open to the whole world.
+        do:
+          - mark: { at: rules.c }
+          - hold: { who: data, what: skull }
+
+  - side: red
+    label: Found within hours
+    evidence: Sign-in attempts from many countries
+    stage: [thief, try, data]
+    beats:
+      - say: Nobody was told about it. That isn't necessary. Machines knock on every address, all day.
+        look: try
+        do:
+          - time: "Friday, 16:40"
+          - add: try.a
+          - add: try.b
+          - add: try.c
+          - send: { what: key, from: thief, to: data, times: 6, refused: true }
+
+  - side: blue
+    label: A check at every change
+    evidence: Who changed what, and when
+    stage: [check, rules, dev]
+    beats:
+      - say: So a robot looks at every change. And it knows a few things that must never be.
+        look: rules
+        do:
+          - ring: check
+          - cross: rules.c
+
+  - side: blue
+    label: Closed again
+    evidence: The rule is gone, and a message was sent
+    stage: [rules, note, dev]
+    beats:
+      - say: It takes the line away by itself. Within a minute, and not on Monday.
+        look: note
+        do:
+          - strike: rules.c
+          - read: note
+      - say: And it tells the developer why, and how to do it better.
+        do:
+          - send: { what: mail, from: note, to: dev }
+          - feel: { who: dev, as: happy }
+      - say: Nobody had to be angry.
+        do:
+          - feel: { who: dev, as: calm }

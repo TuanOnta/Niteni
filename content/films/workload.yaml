@@ -1,0 +1,112 @@
+title: A program shows who it is
+remember: No password in a file. The one who started it knows who it is.
+
+cast:
+  shop: { name: Shop service, looks: box }
+  stock: { name: Stock service, looks: box }
+  plat: { name: Platform, looks: gear }
+  ids: { name: Identity issuer, looks: bank }
+  thief: { name: Attacker, looks: hood }
+  ops: { name: Operator, looks: helmet }
+
+screens:
+  file:
+    kind: code
+    title: config of the shop
+    lines:
+      - { id: a, code: "stock = stock-service" }
+      - { id: b, code: "password = Kopi2019" }
+      - { id: c, code: "changed: never" }
+  pass:
+    kind: paper
+    title: Identity
+    lines:
+      - { id: a, pair: [Name, shop] }
+      - { id: b, pair: [For, stock service] }
+      - { id: c, pair: [Valid for, "1 hour"] }
+  may:
+    kind: board
+    title: "Who may do what?"
+    lines:
+      - { id: a, row: [shop, read stock] }
+      - { id: b, row: [shop, change prices] }
+
+scenes:
+  - side: red
+    label: A password for a program
+    evidence: A password, seven years old
+    stage: [file, thief]
+    beats:
+      - say: Programs sign in too. Far more often than people. And their passwords lie in files.
+        look: file
+        do:
+          - mark: { at: file.b }
+      - say: Nobody changes them, because nobody knows what would break.
+        do:
+          - mark: { at: file.c }
+          - send: { what: key, from: file, to: thief, keep: true }
+
+  - side: neutral
+    label: I'm new here
+    evidence: The service starts
+    stage: [ops, plat, shop]
+    beats:
+      - say: There is a better way. A service starts, with no password at all.
+        do:
+          - enter: shop
+      - say: "How can it prove who it is?"
+        do:
+          - send: { what: "Who am I?", from: shop, to: plat }
+
+  - side: blue
+    label: I know this one
+    evidence: The platform confirms what it started
+    stage: [plat, ids, shop]
+    beats:
+      - say: The platform has started it. So it knows exactly what it is, and from which image.
+        do:
+          - send: { what: I started it, from: plat, to: ids }
+      - say: And on its word, the service gets an identity. For one hour.
+        do:
+          - send: { what: card, from: ids, to: shop, keep: true }
+
+  - side: neutral
+    label: Hello, I am the shop
+    evidence: Both names, before any data
+    stage: [shop, pass, stock]
+    beats:
+      - say: Now it talks to its neighbour. And both show their cards first.
+        look: pass
+        do:
+          - read: pass
+          - send: { what: card, from: shop, to: stock }
+          - send: { what: card, from: stock, to: shop }
+
+  - side: blue
+    label: "And may you do this?"
+    evidence: Allowed, or refused
+    stage: [shop, may, stock]
+    beats:
+      - say: The name opens the talk, but not every drawer.
+        look: may
+        do:
+          - tick: may.a
+          - cross: may.b
+      - say: The stock service decides by name. Not by where the question comes from.
+        do:
+          - send: { what: "How many shoes?", from: shop, to: stock }
+
+  - side: red
+    label: Steal it, then
+    evidence: A use from another place
+    stage: [thief, stock, ops]
+    beats:
+      - say: Somebody copies the card. But it works only for this one service, and the hour is almost over.
+        do:
+          - hold: { who: thief, what: card }
+          - time: "61 minutes later"
+          - send: { what: card, from: thief, to: stock, refused: true }
+      - say: Tomorrow it will be a souvenir.
+        do:
+          - feel: { who: thief, as: angry }
+          - feel: { who: ops, as: happy }

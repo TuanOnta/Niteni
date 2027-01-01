@@ -4,7 +4,7 @@ status: draft
 attack:
   - T1011.001
   - T1557
-animation: relay
+film: relay
 sources:
   - name: "NIST SP 800-121r2: Guide to bluetooth security"
     url: https://doi.org/10.6028/NIST.SP.800-121r2

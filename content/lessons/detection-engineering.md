@@ -5,7 +5,7 @@ attack:
   - T1059
   - T1204.002
   - T1059.001
-animation: detect
+film: detect
 sources:
   - name: "Sigma: rules for log events"
     url: https://sigmahq.io/docs/

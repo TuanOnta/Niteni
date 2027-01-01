@@ -1,0 +1,129 @@
+title: One page about one opponent
+remember: Names change every month. Habits stay.
+
+cast:
+  maya: { name: Analyst, looks: veil }
+  group: { name: The group, looks: hood }
+  firm: { name: Your company, looks: office }
+  red: { name: Red team, looks: hood }
+  board2: { name: Reports, looks: book }
+
+screens:
+  facts:
+    kind: board
+    title: What was really seen
+    lines:
+      - { id: a, row: [Came in through, remote access] }
+      - { id: b, row: [Worked at, "night, 1 to 5"] }
+      - { id: c, row: [Looked for, payment data] }
+      - { id: d, row: [Left through, a cloud storage] }
+  name:
+    kind: board
+    title: One group, four names
+    lines:
+      - { id: a, row: [Report 1, Brown Tiger] }
+      - { id: b, row: [Report 2, UNC-0000] }
+      - { id: c, row: [Report 3, Silent Crab] }
+      - { id: d, row: [Report 4, Group 77] }
+  we:
+    kind: board
+    title: Nine of their steps
+    lines:
+      - { id: a, pair: [We would see, "4"] }
+      - { id: b, pair: [Only in a log, "2"] }
+      - { id: c, pair: [Nobody knows, "3"] }
+  next:
+    kind: paper
+    title: Next test
+    lines:
+      - { id: a, row: [Sign in with a stolen password] }
+      - { id: b, row: [Collect payment files] }
+      - { id: c, row: [Upload to a cloud] }
+
+scenes:
+  - side: blue
+    label: Collect what was seen
+    evidence: "12 facts with their sources"
+    stage: [maya, facts, board2]
+    beats:
+      - say: "What does your opponent look like? Forget the spy films. Collect what people have really seen."
+        look: facts
+        do:
+          - send: { what: document, from: board2, to: maya }
+          - read: facts
+
+  - side: blue
+    label: The name doesn't matter
+    evidence: Four names for one group
+    stage: [name, maya]
+    beats:
+      - say: Every company gives them another name. It's confusing, and it doesn't help you at all.
+        look: name
+        do:
+          - strike: name.a
+          - strike: name.b
+          - strike: name.c
+          - strike: name.d
+      - say: What counts are the habits. They have to learn a new one the hard way, just like we do.
+        do:
+          - feel: { who: maya, as: happy }
+
+  - side: red
+    label: "Would they come to us?"
+    evidence: We have what they look for
+    stage: [group, facts, firm]
+    beats:
+      - say: Now look through their eyes. They want payment data. They come in through remote access.
+        look: facts
+        do:
+          - mark: { at: facts.a }
+          - mark: { at: facts.c }
+          - send: { what: magnifier, from: group, to: firm }
+      - say: Your company has both.
+        do:
+          - ring: firm
+          - feel: { who: group, as: happy }
+
+  - side: blue
+    label: Hold it against your defences
+    evidence: "4 seen, 2 only logged, 3 unknown"
+    stage: [we, maya, firm]
+    beats:
+      - say: "So go through it, step by step. Which of them would we notice today?"
+        look: we
+        do:
+          - mark: { at: we.a }
+      - say: Four. Two more would only stand in a log. And with three, nobody knows.
+        do:
+          - mark: { at: we.b }
+          - mark: { at: we.c }
+          - feel: { who: maya, as: worried }
+
+  - side: blue
+    label: Be honest about it
+    evidence: How sure you are
+    stage: [maya, group]
+    beats:
+      - say: "And who was it really? Be careful. Others can copy habits, and leave false traces."
+        do:
+          - become: { who: group, looks: curls, name: "Or someone else?" }
+          - wait: 700
+          - become: { who: group, looks: hood, name: The group }
+      - say: "Write down how sure you are. \"Maybe\" is a good word."
+        do:
+          - pose: { who: maya, as: give }
+
+  - side: blue
+    label: Try the unknown ones
+    evidence: Three planned tests
+    stage: [next, red, maya]
+    beats:
+      - say: The page ends with work. The three unknown steps become the next test.
+        look: next
+        do:
+          - pose: { who: maya, as: rest }
+          - read: next
+          - send: { what: document, from: maya, to: red }
+      - say: Then the profile was worth it. Otherwise, it's only a good story.
+        do:
+          - feel: { who: maya, as: happy }

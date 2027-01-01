@@ -6,7 +6,7 @@ attack:
   - T1484.001
   - T1003.006
   - T1482
-animation: kerb
+film: kerb
 sources:
   - name: "Microsoft: securing Active Directory"
     url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory

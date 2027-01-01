@@ -393,7 +393,6 @@ fn read_test(row: &Row<'_>) -> rusqlite::Result<Test> {
     Ok(Test {
         id: row.get("id")?,
         assessment_id: row.get("assessment_id")?,
-        asset_id: row.get("asset_id")?,
         asset: row.get("asset")?,
         technique: row.get("technique")?,
         tactic: row.get("tactic")?,

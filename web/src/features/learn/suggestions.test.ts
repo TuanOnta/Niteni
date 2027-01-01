@@ -17,7 +17,6 @@ const logged = (technique: string, isUnnoticed: boolean): Test => ({
   assessment_id: 1,
   technique,
   tactic: "TA0006",
-  asset_id: 1,
   asset: "build01.example.test",
   activity: "Tried it.",
   outcome: isUnnoticed ? "missed" : "detected",

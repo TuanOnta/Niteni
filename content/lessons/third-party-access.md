@@ -5,7 +5,7 @@ attack:
   - T1199
   - T1133
   - T1078
-animation: partner
+film: partner
 sources:
   - name: "MITRE ATT&CK: Trusted Relationship"
     url: https://attack.mitre.org/techniques/T1199/

@@ -1,7 +1,7 @@
 ---
 title: Profiling threat actors
 status: draft
-animation: actor
+film: actor
 sources:
   - name: "MITRE ATT&CK: groups"
     url: https://attack.mitre.org/groups/

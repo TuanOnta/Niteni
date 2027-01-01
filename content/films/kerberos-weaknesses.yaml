@@ -1,0 +1,67 @@
+# A simple film, made by a program from a few steps. Write a better one, and delete this line.
+title: Tickets for a quiet service
+
+cast:
+  workstation: { name: Workstation, looks: laptop }
+  ticket-office: { name: Ticket office, looks: key }
+  archive: { name: Archive, looks: server }
+  analyst: { name: Analyst, looks: veil }
+
+scenes:
+  - side: neutral
+    label: Morning sign-in
+    evidence: "4768 names the account and client."
+    stage: [workstation, ticket-office]
+    beats:
+      - say: The workstation proves the user's identity to the domain.
+        do:
+          - ring: workstation
+
+  - side: neutral
+    label: First ticket
+    evidence: The ticket has a limited lifetime.
+    stage: [workstation, ticket-office]
+    beats:
+      - say: The client receives a ticket it can use to ask for others.
+        do:
+          - send: { what: document, from: ticket-office, to: workstation }
+
+  - side: red
+    label: Unusual request
+    evidence: "4769 names the archive account and client."
+    stage: [workstation, ticket-office]
+    beats:
+      - say: A compromised session asks for an archive ticket outside its usual work.
+        do:
+          - send: { what: document, from: workstation, to: ticket-office }
+
+  - side: neutral
+    label: Service ticket
+    evidence: Issue alone shows no archive visit.
+    stage: [workstation, ticket-office]
+    beats:
+      - say: The reply includes a part protected by the archive account's key.
+        do:
+          - send: { what: document, from: ticket-office, to: workstation }
+
+  - side: blue
+    label: Check for use
+    evidence: The usual sequence stops at issue.
+    stage: [archive, analyst]
+    beats:
+      - say: The analyst finds no corresponding archive session in complete service logs.
+        do:
+          - pose: { who: analyst, as: give }
+      - do:
+          - pose: { who: analyst, as: rest }
+
+  - side: blue
+    label: Compare the week
+    evidence: A sudden burst without failed logons.
+    stage: [ticket-office, analyst]
+    beats:
+      - say: Many seldom used services appear for this client in one minute.
+        do:
+          - pose: { who: analyst, as: give }
+      - do:
+          - pose: { who: analyst, as: rest }

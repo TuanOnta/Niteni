@@ -1,0 +1,60 @@
+# A simple film, made by a program from a few steps. Write a better one, and delete this line.
+title: The installed file and the running service
+
+cast:
+  update: { name: Update, looks: document }
+  host: { name: Host, looks: server }
+  service: { name: Service, looks: gear }
+  analyst: { name: Analyst, looks: veil }
+
+scenes:
+  - side: neutral
+    label: New package
+    evidence: The package record names the new build.
+    stage: [update, host]
+    beats:
+      - say: A signed update replaces a component on disk.
+        do:
+          - send: { what: document, from: update, to: host }
+
+  - side: blue
+    label: Verify the file
+    evidence: The file digest matches.
+    stage: [host, analyst]
+    beats:
+      - say: Blue compares the file with the approved release.
+        do:
+          - pose: { who: analyst, as: give }
+      - do:
+          - pose: { who: analyst, as: rest }
+
+  - side: blue
+    label: Check what runs
+    evidence: Its start time predates installation.
+    stage: [service, analyst]
+    beats:
+      - say: The service still reports the previous build.
+        do:
+          - pose: { who: analyst, as: give }
+      - do:
+          - pose: { who: analyst, as: rest }
+
+  - side: neutral
+    label: Reload completed
+    evidence: The running build now matches the package.
+    stage: [host, service]
+    beats:
+      - say: An approved maintenance restart loads the replacement.
+        do:
+          - ring: service
+
+  - side: blue
+    label: Confirm behaviour
+    evidence: Normal work still succeeds.
+    stage: [service, analyst]
+    beats:
+      - say: A harmless regression case returns the expected result.
+        do:
+          - pose: { who: analyst, as: give }
+      - do:
+          - pose: { who: analyst, as: rest }

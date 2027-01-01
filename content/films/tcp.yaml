@@ -1,0 +1,101 @@
+title: What a port answer tells you
+remember: Open answers, closed refuses, and filtered says nothing at all.
+
+cast:
+  client: { name: Client, looks: laptop }
+  gate: { name: Firewall, looks: gate }
+  server: { name: Server, looks: server }
+  analyst: { name: Analyst, looks: veil }
+
+screens:
+  ports:
+    kind: board
+    title: Doors of the server
+    lines:
+      - { id: a, row: ["443", Website] }
+      - { id: b, row: ["22", Remote access] }
+      - { id: c, row: ["8080", Nothing here] }
+      - { id: d, row: ["5432", Database] }
+  log:
+    kind: code
+    title: Firewall log
+    lines:
+      - { id: a, later: true, code: "02:14:01 DENY 192.0.2.44 > port 21" }
+      - { id: b, later: true, code: "02:14:01 DENY 192.0.2.44 > port 22" }
+      - { id: c, later: true, code: "02:14:02 DENY 192.0.2.44 > port 23" }
+      - { id: d, later: true, code: "02:14:02 DENY 192.0.2.44 > port 25" }
+      - { id: e, later: true, code: "02:14:02 DENY 192.0.2.44 > port 3389" }
+
+scenes:
+  - side: neutral
+    label: Knock on port 443
+    evidence: "Firewall: allowed, port 443"
+    stage: [client, gate, server]
+    beats:
+      - say: A server has thousands of numbered doors, called ports. A website waits behind number 443.
+        do:
+          - ring: server
+      - say: The client knocks. This first small message is called SYN.
+        do:
+          - open: gate
+          - send: { what: SYN, from: client, to: server }
+
+  - side: neutral
+    label: Somebody is home
+    evidence: "Server: half-open connection"
+    stage: [client, ports, server]
+    beats:
+      - say: A service listens there, so the server says yes, and asks back.
+        look: ports
+        do:
+          - mark: { at: ports.a }
+          - send: { what: SYN-ACK, from: server, to: client }
+      - say: The client confirms. Three short messages, and the two can talk.
+        do:
+          - send: { what: ACK, from: client, to: server }
+          - tick: ports.a
+
+  - side: neutral
+    label: Nobody lives there
+    evidence: Many resets from one host
+    stage: [client, ports, server]
+    beats:
+      - say: Now the client tries port 8080. No service listens there.
+        look: ports
+        do:
+          - send: { what: SYN, from: client, to: ports.c }
+      - say: "The server answers at once: go away. That port is closed."
+        do:
+          - send: { what: RST, from: server, to: client }
+          - cross: ports.c
+
+  - side: blue
+    label: No answer at all
+    evidence: "Firewall: denied, port, source"
+    stage: [client, gate, server]
+    beats:
+      - say: "And port 5432? The firewall throws the message away, and tells nobody."
+        do:
+          - send: { what: SYN, from: client, to: gate, refused: true }
+      - say: "The client waits, and waits. No answer means filtered: something stands in the way."
+        do:
+          - count: { on: client, text: Seconds, from: 0, to: 20 }
+
+  - side: blue
+    label: One source, many doors
+    evidence: "Alert: port count per source"
+    stage: [client, log, analyst]
+    beats:
+      - say: One knock is normal. But here somebody tries every door, one after the other.
+        do:
+          - send: { what: SYN, from: client, to: log, times: 6 }
+          - add: log.a
+          - add: log.b
+          - add: log.c
+      - say: "To the analyst, a scan looks like this: one source, many ports, in two seconds."
+        look: log
+        do:
+          - add: log.d
+          - add: log.e
+          - mark: { at: log.e, words: "192.0.2.44" }
+          - pose: { who: analyst, as: point }

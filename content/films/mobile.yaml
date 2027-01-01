@@ -1,0 +1,117 @@
+title: What a phone app gives away
+remember: You gave the app to everyone. So decide on the server.
+
+cast:
+  thief: { name: Attacker, looks: hood }
+  app: { name: Your app, looks: phone }
+  api: { name: Your server, looks: server }
+  fake: { name: Wrong server, looks: server }
+  dev: { name: Developer, looks: short }
+  vault: { name: Key store, looks: safe }
+
+screens:
+  in:
+    kind: code
+    title: Inside the app
+    lines:
+      - { id: a, code: "server = api.example.test" }
+      - { id: b, code: "key    = 9f3a-T3ST-77" }
+      - { id: c, code: "admin page = hidden" }
+  disk:
+    kind: board
+    title: What the app stores
+    lines:
+      - { id: a, row: [token.txt, plain text] }
+      - { id: b, row: [photos, plain text] }
+      - { id: c, later: true, row: [token, in the key store] }
+  price:
+    kind: code
+    title: A request
+    lines:
+      - { id: a, code: buy   ticket 12 }
+      - { id: b, code: price 20 }
+
+scenes:
+  - side: red
+    label: Take it apart
+    evidence: Nothing at your side
+    stage: [thief, app]
+    beats:
+      - say: You give your app to everybody. Also to people who take things apart.
+        do:
+          - send: { what: phone, from: app, to: thief, keep: true }
+
+  - side: red
+    label: Everything can be read
+    evidence: Nothing at your side
+    stage: [in, thief]
+    beats:
+      - say: Inside, they find addresses, hidden pages, and a key.
+        look: in
+        do:
+          - read: in
+          - mark: { at: in.b }
+      - say: What is in the app, isn't a secret. It doesn't matter how well you hid it.
+        do:
+          - feel: { who: thief, as: happy }
+
+  - side: red
+    label: "What does it write down?"
+    evidence: A token in an ordinary file
+    stage: [thief, disk]
+    beats:
+      - say: On a phone they control, they can also read what the app writes down.
+        look: disk
+        do:
+          - mark: { at: disk.a, words: plain text }
+          - mark: { at: disk.b, words: plain text }
+
+  - side: red
+    label: They don't need the app
+    evidence: Requests without the app
+    stage: [thief, price, api]
+    beats:
+      - say: And then they leave the app away. They talk to your server directly.
+        look: price
+        do:
+          - change: { at: price.b, to: price 1 }
+          - mark: { at: price.b }
+      - say: The app would never have allowed that. But the app wasn't asked.
+        do:
+          - send: { what: mail, from: thief, to: api }
+
+  - side: blue
+    label: A safe place on the phone
+    evidence: The key lies in the hardware
+    stage: [dev, disk, vault]
+    beats:
+      - say: So first, the token moves into the key store of the phone. Nobody gets it out of there.
+        look: disk
+        do:
+          - strike: disk.a
+          - add: disk.c
+          - send: { what: key, from: dev, to: vault }
+
+  - side: blue
+    label: The server decides
+    evidence: A refused request
+    stage: [thief, price, api]
+    fresh: [price]
+    beats:
+      - say: Second, every rule is checked on the server. Once more, and for everybody.
+        look: price
+        do:
+          - change: { at: price.b, to: price 1 }
+          - send: { what: mail, from: thief, to: api, refused: true }
+          - feel: { who: thief, as: angry }
+      - say: The app only has to be friendly. The server has to be strict.
+
+  - side: blue
+    label: "And who are you?"
+    evidence: A connection that the app broke off
+    stage: [app, fake, api]
+    beats:
+      - say: And third, the app asks as well. A server that can't show who it is gets nothing.
+        do:
+          - send: { what: key, from: app, to: fake, refused: true }
+          - send: { what: mail, from: app, to: api, locked: true }

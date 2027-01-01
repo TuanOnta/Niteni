@@ -1,0 +1,132 @@
+title: A sentence that something follows
+remember: A rule is a promise. Show what happens, not what is written.
+
+cast:
+  maya: { name: Checker, looks: veil }
+  tomas: { name: Tomas, looks: short }
+  sys: { name: Personnel system, looks: gear }
+  acc: { name: Accounts, looks: lock }
+  ext: { name: External helper, looks: curls }
+  rina: { name: Rina, looks: bun }
+
+screens:
+  pol:
+    kind: paper
+    title: Policy, page 4
+    lines:
+      - { id: a, text: Every account ends }
+      - { id: b, text: on the last day of work. }
+  set3:
+    kind: code
+    title: Link between two systems
+    lines:
+      - { id: a, code: when   last day is reached }
+      - { id: b, code: then   close the account }
+      - { id: c, code: and    write it down }
+  proof2:
+    kind: board
+    title: Last day, and account closed
+    lines:
+      - { id: a, row: [Lina, "31 Jan", "31 Jan"] }
+      - { id: b, row: [Bayu, "28 Feb", "28 Feb"] }
+      - { id: c, row: [Dewi, "15 Mar", "15 Mar"] }
+      - { id: d, later: true, row: [Mr. K, "31 Mar", open] }
+  res2:
+    kind: board
+    title: Ten by chance
+    lines:
+      - { id: a, bar: [Fits, "90"] }
+      - { id: b, pair: [Found, "1 of 10"] }
+  gap:
+    kind: paper
+    title: Gap 1
+    lines:
+      - { id: a, pair: [What, external people] }
+      - { id: b, pair: [Why, not in the system] }
+      - { id: c, pair: [Who repairs it, "Rina, until May"] }
+
+scenes:
+  - side: neutral
+    label: A good sentence
+    evidence: One line in the policy
+    stage: [pol, maya, tomas]
+    beats:
+      - say: In this policy stands a good sentence. Short, clear, and with a day.
+        look: pol
+        do:
+          - read: pol
+      - say: "But paper closes no account. Does it really happen?"
+        do:
+          - pose: { who: maya, as: chin }
+
+  - side: red
+    label: If people have to remember
+    evidence: A forgotten account
+    stage: [tomas, acc, ext]
+    beats:
+      - say: If somebody has to remember it, it happens mostly. And not on the Friday before a holiday.
+        do:
+          - feel: { who: tomas, as: worried }
+          - open: acc
+          - send: { what: key, from: acc, to: ext }
+
+  - side: blue
+    label: Build it in
+    evidence: A link between two systems
+    stage: [sys, set3, acc]
+    beats:
+      - say: So it's built in. The personnel system knows the last day. It closes the account by itself.
+        look: set3
+        do:
+          - read: set3
+          - send: { what: Close it, from: sys, to: acc }
+          - close: acc
+      - say: Nobody has to think of it any more.
+
+  - side: blue
+    label: It leaves a trace
+    evidence: A list with two dates
+    stage: [proof2, maya, sys]
+    beats:
+      - say: And each time, it writes a line. The last day, and the day it was closed.
+        look: proof2
+        do:
+          - read: proof2
+          - mark: { at: proof2.a }
+          - mark: { at: proof2.b }
+      - say: That's proof. Nobody had to collect it.
+        do:
+          - feel: { who: maya, as: happy }
+
+  - side: blue
+    label: Take ten of them
+    evidence: "9 of 10"
+    stage: [res2, proof2, maya]
+    beats:
+      - say: Now somebody checks. Not all of them. Ten, chosen by chance.
+        look: proof2
+        do:
+          - tick: proof2.a
+          - tick: proof2.b
+          - tick: proof2.c
+          - add: proof2.d
+          - cross: proof2.d
+      - say: Nine fit. One doesn't.
+        do:
+          - mark: { at: res2.b }
+          - feel: { who: maya, as: worried }
+
+  - side: blue
+    label: "And the tenth?"
+    evidence: A gap, with a task
+    stage: [ext, gap, rina]
+    beats:
+      - say: Don't ask who's to blame. Ask why.
+        look: gap
+        do:
+          - read: gap
+          - mark: { at: gap.b }
+      - say: Mr. K came from another company. The system had never heard of him. And there are forty more like him.
+        do:
+          - mark: { at: gap.c }
+          - feel: { who: rina, as: calm }

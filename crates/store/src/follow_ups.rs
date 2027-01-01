@@ -10,10 +10,8 @@ use rusqlite::{Row, params};
 
 use crate::{Store, StoreError};
 
-const SELECT: &str = "SELECT follow_up.*, finding.title AS finding, cve.name AS cve
-                      FROM follow_up
-                      LEFT JOIN finding ON finding.id = finding_id
-                      LEFT JOIN cve ON cve.id = cve_id";
+const SELECT: &str = "SELECT follow_up.*, finding.title AS finding
+                      FROM follow_up LEFT JOIN finding ON finding.id = finding_id";
 
 impl Store {
     /// Lists every follow-up: open ones by date, then the ones that were done last.
@@ -45,15 +43,14 @@ impl Store {
     /// Writes a follow-up down.
     pub fn add_follow_up(&self, input: &Checked<FollowUpInput>) -> Result<FollowUp, StoreError> {
         self.conn.execute(
-            "INSERT INTO follow_up (what, person, due, note, finding_id, cve_id)
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+            "INSERT INTO follow_up (what, person, due, note, finding_id)
+             VALUES (?1, ?2, ?3, ?4, ?5)",
             params![
                 input.what,
                 input.person,
                 input.due,
                 input.note,
-                input.finding_id,
-                input.cve_id
+                input.finding_id
             ],
         )?;
         self.follow_up(self.conn.last_insert_rowid())
@@ -67,7 +64,7 @@ impl Store {
     ) -> Result<FollowUp, StoreError> {
         self.conn.execute(
             "UPDATE follow_up
-             SET what = ?2, person = ?3, due = ?4, note = ?5, finding_id = ?6, cve_id = ?7
+             SET what = ?2, person = ?3, due = ?4, note = ?5, finding_id = ?6
              WHERE id = ?1",
             params![
                 id,
@@ -75,8 +72,7 @@ impl Store {
                 input.person,
                 input.due,
                 input.note,
-                input.finding_id,
-                input.cve_id
+                input.finding_id
             ],
         )?;
         self.follow_up(id)
@@ -133,7 +129,6 @@ impl Store {
                     due,
                     note: row.get("note")?,
                     finding: mention(row, "finding_id", "finding")?,
-                    cve: mention(row, "cve_id", "cve")?,
                     history,
                     done_at,
                     created_at: row.get("created_at")?,

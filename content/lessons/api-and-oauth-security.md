@@ -5,10 +5,10 @@ attack:
   - T1528
   - T1550.001
   - T1190
-animation: oauth
+film: oauth
 sources:
   - name: "OWASP API Security: broken object level authorization"
-    url: https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/
+    url: https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/
   - name: "RFC 9700: Best Current Practice for OAuth 2.0 Security"
     url: https://www.rfc-editor.org/info/rfc9700
   - name: "OWASP: REST Security cheat sheet"

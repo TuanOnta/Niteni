@@ -16,7 +16,6 @@ function empty(): FollowUpInput {
     due: addDays(toDay(new Date()), 3),
     note: "",
     finding_id: null,
-    cve_id: null,
   };
 }
 
@@ -27,7 +26,6 @@ function inputOf(followUp: FollowUp): FollowUpInput {
     due: followUp.due,
     note: followUp.note,
     finding_id: followUp.finding?.id ?? null,
-    cve_id: followUp.cve?.id ?? null,
   };
 }
 

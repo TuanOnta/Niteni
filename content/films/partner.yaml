@@ -1,0 +1,129 @@
+title: "How far does the plumber get?"
+remember: Don't test the supplier. Test the key that you gave them.
+
+cast:
+  maya: { name: Owner, looks: veil }
+  heat: { name: Supplier, looks: factory }
+  red: { name: Tester, looks: hood }
+  srv: { name: Entry server, looks: server }
+  rest: { name: "214 other machines", looks: crowd }
+  files: { name: Customer files, looks: safe }
+  bayu: { name: Bayu, looks: helmet }
+  gate: { name: Entry, looks: gate }
+
+screens:
+  may2:
+    kind: board
+    title: "May we test that?"
+    lines:
+      - { id: a, row: [Our own entry, "yes"] }
+      - { id: b, row: [Their company, "no"] }
+      - { id: c, row: [A copy of their key, "yes"] }
+  acct:
+    kind: paper
+    title: Test account
+    lines:
+      - { id: a, pair: [Rights, exactly like theirs] }
+      - { id: b, pair: [Ends, on Friday] }
+      - { id: c, pair: [Name, test-heating] }
+  five:
+    kind: board
+    title: Five questions
+    lines:
+      - { id: a, row: ["From any country?", "yes"] }
+      - { id: b, row: ["At any hour?", "yes"] }
+      - { id: c, row: ["With a second factor?", "no"] }
+      - { id: d, row: ["Does anybody see it?", "no"] }
+      - { id: e, row: ["How far does it go?", "214 machines"] }
+  new4:
+    kind: paper
+    title: Our suggestion
+    lines:
+      - { id: a, pair: [Who, "one person, by name"] }
+      - { id: b, pair: [When, when they call] }
+      - { id: c, pair: [How long, one hour] }
+      - { id: d, pair: [Where to, the heating] }
+
+scenes:
+  - side: neutral
+    label: "Whose house is it?"
+    evidence: One yes, one no
+    stage: [may2, maya, heat]
+    beats:
+      - say: "A supplier has a key to your house. You'd like to know how good it is. May you test them?"
+        look: may2
+        do:
+          - tick: may2.a
+          - cross: may2.b
+      - say: No. That's their house. But you can test your own door.
+
+  - side: blue
+    label: Build the same key
+    evidence: An account with an end date
+    stage: [maya, acct, red]
+    beats:
+      - say: So you make a copy. An account that may do exactly what theirs may do. And it ends on Friday.
+        look: acct
+        do:
+          - read: acct
+          - send: { what: key, from: maya, to: red, keep: true }
+          - mark: { at: acct.b }
+
+  - side: red
+    label: Like every Tuesday
+    evidence: "A sign-in at 23:10"
+    stage: [red, five, srv]
+    beats:
+      - say: "And then try it. From any country? At eleven in the evening? Without a second factor?"
+        look: five
+        do:
+          - time: "23:10"
+          - send: { what: key, from: red, to: srv }
+          - cross: five.a
+          - cross: five.b
+          - cross: five.c
+      - say: And nobody has noticed.
+        do:
+          - cross: five.d
+          - feel: { who: red, as: happy }
+
+  - side: red
+    label: And now look around
+    evidence: Many connections from one server
+    stage: [srv, rest, files]
+    beats:
+      - say: And from this one server, you can see two hundred and fourteen others.
+        do:
+          - send: { what: magnifier, from: srv, to: rest, times: 6 }
+          - count: { on: rest, text: Reached, from: 0, to: 214 }
+      - say: For a heating.
+        do:
+          - send: { what: magnifier, from: srv, to: files }
+
+  - side: blue
+    label: Only this one door
+    evidence: Refused connections
+    stage: [srv, gate, files]
+    beats:
+      - say: So it gets one door. Behind it stands the heating. And nothing else.
+        do:
+          - send: { what: key, from: srv, to: gate }
+          - send: { what: magnifier, from: gate, to: files, refused: true }
+          - ring: gate
+
+  - side: blue
+    label: When somebody calls
+    evidence: A session, with name and end
+    stage: [bayu, new4, maya]
+    beats:
+      - say: And the door is only open when somebody calls. One person, one hour, one job.
+        look: new4
+        do:
+          - pose: { who: bayu, as: call }
+          - talk: { who: bayu, text: I need to look at boiler 2. }
+          - read: new4
+      - say: It has to work for them, too. A rule that stops the heating won't survive the winter.
+        do:
+          - pose: { who: bayu, as: rest }
+          - feel: { who: bayu, as: happy }
+          - feel: { who: maya, as: happy }

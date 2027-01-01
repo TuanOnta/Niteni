@@ -8,9 +8,8 @@ use std::{
 use flate2::{Compression, read::GzDecoder, write::GzEncoder};
 use niteni_core::{
     Checked, FieldError,
-    asset::found_by_scan,
     evidence::checksum,
-    scan::{self, Comparison, Host, LastSeen, Port, SavedScan, Scan, ScanSummary, compare, hints},
+    scan::{self, Comparison, Host, Port, SavedScan, Scan, ScanSummary, compare, hints},
 };
 use rusqlite::{OptionalExtension, Row, params};
 
@@ -57,14 +56,10 @@ impl Store {
     }
 
     /// Imports a result file from nmap. Either all of it is saved, or nothing.
-    ///
-    /// Hosts that are known already are linked to their asset. With `add_assets`, the
-    /// others become new assets.
     pub fn import_scan(
         &self,
         name: &Checked<String>,
         file: &[u8],
-        add_assets: bool,
     ) -> Result<SavedScan, StoreError> {
         let refuse = |message: &str| StoreError::Invalid(vec![FieldError::new("file", message)]);
         let scan = scan::read(file).map_err(|error| refuse(error.as_text()))?;
@@ -102,34 +97,16 @@ impl Store {
             )?;
             let id = store.conn.last_insert_rowid();
             for host in &scan.hosts {
-                store.add_host(id, host, add_assets)?;
+                store.add_host(id, host)?;
             }
             store.scan(id)
         })
     }
 
-    fn add_host(&self, scan: i64, host: &Host, add_assets: bool) -> Result<(), StoreError> {
-        let known: Option<i64> = self
-            .conn
-            .prepare_cached(
-                "SELECT id FROM asset WHERE name = ?1 OR name = ?2
-                 ORDER BY name = ?1 DESC LIMIT 1",
-            )?
-            .query_row([host.label(), &host.address], |row| row.get(0))
-            .optional()?;
-        let asset = match known {
-            Some(id) => Some(id),
-            None if add_assets => match found_by_scan(host.label()) {
-                Some(asset) => Some(self.add_asset(&asset)?.id),
-                None => None,
-            },
-            None => None,
-        };
+    fn add_host(&self, scan: i64, host: &Host) -> Result<(), StoreError> {
         self.conn
-            .prepare_cached(
-                "INSERT INTO scan_host (scan_id, asset_id, address, name) VALUES (?1, ?2, ?3, ?4)",
-            )?
-            .execute(params![scan, asset, host.address, host.name])?;
+            .prepare_cached("INSERT INTO scan_host (scan_id, address, name) VALUES (?1, ?2, ?3)")?
+            .execute(params![scan, host.address, host.name])?;
         let id = self.conn.last_insert_rowid();
         for port in &host.ports {
             self.conn
@@ -164,7 +141,7 @@ impl Store {
         Ok(file)
     }
 
-    /// Deletes a scan. The assets that it added stay.
+    /// Deletes a scan with its hosts and its original file.
     pub fn delete_scan(&self, id: i64) -> Result<(), StoreError> {
         self.delete_one("DELETE FROM scan WHERE id = ?1", id)
     }
@@ -179,36 +156,6 @@ impl Store {
         Ok(compare(&load(before)?, &load(after)?))
     }
 
-    /// What the newest scan that saw an asset says about it.
-    pub fn last_seen(&self, asset: i64) -> Result<Option<LastSeen>, StoreError> {
-        let newest: Option<(i64, i64)> = self
-            .conn
-            .prepare_cached(
-                "SELECT scan_id, scan_host.id FROM scan_host JOIN scan ON scan.id = scan_id
-                 WHERE asset_id = ?1
-                 ORDER BY coalesce(started_at, imported_at) DESC, scan_host.id DESC LIMIT 1",
-            )?
-            .query_row([asset], |row| Ok((row.get(0)?, row.get(1)?)))
-            .optional()?;
-        let Some((scan, host)) = newest else {
-            return Ok(None);
-        };
-        let scan = self.saved_scan(scan)?.summary;
-        let mut hosts = self.hosts_where("scan_host.id = ?1", host)?;
-        Ok(hosts.pop().map(|host| LastSeen { scan, host }))
-    }
-
-    /// Links hosts in earlier scans to an asset that was added or renamed later.
-    pub(crate) fn link_scans(&self, asset: i64, name: &str) -> Result<(), StoreError> {
-        self.conn
-            .prepare_cached(
-                "UPDATE scan_host SET asset_id = ?1
-                 WHERE asset_id IS NULL AND (name = ?2 OR address = ?2)",
-            )?
-            .execute(params![asset, name])?;
-        Ok(())
-    }
-
     fn saved_scan(&self, id: i64) -> Result<Saved, StoreError> {
         let mut statement = self
             .conn
@@ -217,17 +164,12 @@ impl Store {
     }
 
     fn hosts(&self, scan: i64) -> Result<Vec<Host>, StoreError> {
-        self.hosts_where("scan_id = ?1", scan)
-    }
-
-    /// `condition` is always written in this file, never taken from anyone's input.
-    fn hosts_where(&self, condition: &'static str, value: i64) -> Result<Vec<Host>, StoreError> {
         let mut ports: HashMap<i64, Vec<Port>> = HashMap::new();
-        let mut statement = self.conn.prepare_cached(&format!(
+        let mut statement = self.conn.prepare_cached(
             "SELECT scan_port.* FROM scan_port JOIN scan_host ON scan_host.id = host_id
-             WHERE {condition} ORDER BY host_id, number, protocol"
-        ))?;
-        let mut rows = statement.query([value])?;
+             WHERE scan_id = ?1 ORDER BY host_id, number, protocol",
+        )?;
+        let mut rows = statement.query([scan])?;
         while let Some(row) = rows.next()? {
             ports
                 .entry(row.get("host_id")?)
@@ -235,15 +177,14 @@ impl Store {
                 .push(read_port(row)?);
         }
 
-        let mut statement = self.conn.prepare_cached(&format!(
-            "SELECT id, asset_id, address, name FROM scan_host WHERE {condition} ORDER BY id"
-        ))?;
+        let mut statement = self.conn.prepare_cached(
+            "SELECT id, address, name FROM scan_host WHERE scan_id = ?1 ORDER BY id",
+        )?;
         let hosts = statement
-            .query_map([value], |row| {
+            .query_map([scan], |row| {
                 Ok(Host {
                     address: row.get("address")?,
                     name: row.get("name")?,
-                    asset_id: row.get("asset_id")?,
                     ports: ports.remove(&row.get("id")?).unwrap_or_default(),
                 })
             })?

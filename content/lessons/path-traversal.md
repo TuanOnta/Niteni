@@ -5,7 +5,7 @@ attack:
   - T1190
   - T1005
   - T1083
-animation: traversal
+film: traversal
 sources:
   - name: "OWASP: Path Traversal Prevention cheat sheet"
     url: https://cheatsheetseries.owasp.org/cheatsheets/Path_Traversal_Prevention_Cheat_Sheet.html

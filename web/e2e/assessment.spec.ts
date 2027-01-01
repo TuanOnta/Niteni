@@ -68,19 +68,68 @@ test("every assessment has its own matrix, and one view shows all", async ({ pag
   await page.goto("/assessments/2");
   await logTest(page, { ...probe, outcome: "Prevented" });
 
-  const cell = page.getByRole("button", { name: /^Brute Force T1110/ });
+  const technique = page.getByRole("button", { name: /^Brute Force/ });
   await page.goto("/attack?assessment=1");
-  await expect(cell).toContainText("Missed, 1 test");
+  await expect(technique).toContainText("missed, 1 test");
   await page.getByLabel("Coloured by").selectOption("After the fix");
-  await expect(cell).toContainText("Prevented, 1 test");
+  await expect(technique).toContainText("prevented, 1 test");
 
-  // Together, the newest test on the same asset counts.
+  // Together, the newest test in the same place counts.
   await page.getByLabel("Coloured by").selectOption("All assessments together");
-  await expect(cell).toContainText("Prevented, 2 tests");
-  await cell.click();
+  await expect(technique).toContainText("prevented, 2 tests");
+  await technique.click();
   const dialog = page.getByRole("dialog", { name: "Brute Force" });
   await expect(dialog.getByRole("link", { name: "First try" })).toBeVisible();
   await expect(dialog.getByRole("link", { name: "After the fix" })).toBeVisible();
+});
+
+test("the matrix opens goal by goal, and scrolls only with the page", async ({ page }) => {
+  await setUp(page);
+  await approvedAssessment(page, "Guessing passwords");
+  await logTest(page, {
+    activity: "Tried it.",
+    technique: "T1110",
+    asset: "Customer portal",
+    outcome: "Missed",
+  });
+  await page.goto("/attack");
+  const matrix = page.getByRole("region", { name: "Matrix" });
+  const goal = matrix.getByRole("button", { name: /^Credential Access/ });
+  const forced = matrix.getByRole("button", { name: /^Forced Authentication/ });
+
+  // What was tested is there from the start. The rest unfolds with its goal.
+  await expect(goal).toContainText("1 of 18");
+  await expect(matrix.getByRole("button", { name: /^Brute Force/ })).toBeVisible();
+  await expect(forced).toHaveCount(0);
+  await goal.click();
+  await expect(forced).toContainText("T1187");
+
+  // Another choice of colours doesn't close it again.
+  await page.getByLabel("Coloured by").selectOption("Guessing passwords");
+  await expect(goal).toHaveAttribute("aria-expanded", "true");
+  await goal.click();
+  await expect(forced).toHaveCount(0);
+
+  // A search opens what it finds, and the numbers still count the whole goal.
+  await page.getByLabel("Find a technique").fill("T1187");
+  await expect(forced).toBeVisible();
+  await expect(matrix.getByRole("heading", { level: 3 })).toHaveCount(1);
+  await expect(matrix.getByRole("heading", { level: 3 })).toContainText("1 of 18");
+  await page.getByLabel("Find a technique").fill("");
+
+  await page.getByRole("button", { name: "Open all goals" }).click();
+  await expect(matrix.getByRole("button", { name: /^Active Scanning/ })).toBeVisible();
+  for (const width of [1440, 360]) {
+    await page.setViewportSize({ width, height: 700 });
+    const inside = await matrix.evaluate((section) =>
+      [section, ...section.querySelectorAll("*")]
+        .filter((part) => /auto|scroll/.test(getComputedStyle(part).overflow))
+        .map((part) => part.outerHTML.slice(0, 80)),
+    );
+    expect(inside).toEqual([]);
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(wide).toBeLessThanOrEqual(width);
+  }
 });
 
 test("a form explains what is missing and never loses changes", async ({ page }) => {

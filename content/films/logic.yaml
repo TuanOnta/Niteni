@@ -1,0 +1,117 @@
+title: Every step correct, the result wrong
+remember: Write down what must always be true. Then check it at the end.
+
+cast:
+  buyer: { name: Clever customer, looks: hood }
+  shop: { name: Shop, looks: server }
+  boss: { name: Owner of the shop, looks: elder }
+  dev: { name: Developer, looks: short }
+
+screens:
+  cart:
+    kind: page
+    title: Your basket
+    lines:
+      - { id: a, pair: [Jacket, "80"] }
+      - { id: b, pair: [Coupon, "- 10"] }
+      - { id: s, pair: [To pay, "70"] }
+  cart2:
+    kind: page
+    title: Your basket
+    lines:
+      - { id: a, pair: [Jacket, "80"] }
+      - { id: b, pair: [Coupon, "- 10"] }
+      - { id: c, later: true, pair: ["Coupon, again", "- 10"] }
+      - { id: d, later: true, pair: ["Shoes, minus one", "- 60"] }
+      - { id: s, pair: [To pay, "70"] }
+  rule:
+    kind: paper
+    title: Always true
+    lines:
+      - { id: a, row: [One coupon for each order] }
+      - { id: b, row: [Never less than one piece] }
+      - { id: c, row: [Never cheaper than it cost us] }
+  day:
+    kind: board
+    title: Orders at 0
+    lines:
+      - { id: g, graph: [0, 0, 1, 0, 0, 0, 1, 0, 0, 14, 22] }
+      - { id: t, small: "This week, day by day" }
+
+scenes:
+  - side: neutral
+    label: A jacket and a coupon
+    evidence: A basket, and a coupon
+    stage: [buyer, cart, shop]
+    beats:
+      - say: One jacket, one coupon. Seventy to pay.
+        look: cart
+        do:
+          - read: cart
+          - mark: { at: cart.s }
+
+  - side: red
+    label: And once more
+    evidence: The same coupon twice
+    stage: [buyer, cart2, shop]
+    beats:
+      - say: "What happens if I use the coupon again? Nobody thought of that."
+        look: cart2
+        do:
+          - add: cart2.c
+          - change: { at: cart2.s, to: "60" }
+
+  - side: red
+    label: Minus one pair of shoes
+    evidence: A negative number
+    stage: [buyer, cart2, shop]
+    beats:
+      - say: "And how many shoes? Minus one, please. The program only wanted a number."
+        look: cart2
+        do:
+          - add: cart2.d
+          - change: { at: cart2.s, to: "0" }
+          - mark: { at: cart2.s }
+
+  - side: red
+    label: Nothing to pay
+    evidence: An order below its cost
+    stage: [buyer, cart2, shop]
+    beats:
+      - say: No strange signs, no broken rule. Every single step was allowed.
+        do:
+          - send: { what: coin, from: buyer, to: shop, refused: true }
+      - say: And a jacket leaves the shop for nothing.
+        do:
+          - send: { what: box, from: shop, to: buyer, keep: true }
+          - feel: { who: buyer, as: happy }
+
+  - side: blue
+    label: "What must always be true?"
+    evidence: A refused order
+    stage: [rule, dev, shop]
+    beats:
+      - say: A scanner never finds this. You have to know what the shop is for.
+        look: rule
+        do:
+          - tick: rule.a
+          - tick: rule.b
+          - tick: rule.c
+      - say: Write it down as a sentence. Then check it at the very end, whatever happened before.
+        do:
+          - send: { what: shield, from: dev, to: shop, keep: true }
+
+  - side: blue
+    label: Ask those who know
+    evidence: Unusual orders on each day
+    stage: [boss, day, dev]
+    beats:
+      - say: "And who knows all the tricks? The people who run the shop. Ask them."
+        look: day
+        do:
+          - talk: { who: boss, text: "On Friday, someone always tries that." }
+      - say: They also know what is normal. Then you see it when it isn't.
+        do:
+          - type: day.g
+          - mark: { at: day.g, words: "14 22" }
+          - feel: { who: dev, as: shocked }

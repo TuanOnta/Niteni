@@ -9,6 +9,7 @@ use ts_rs::TS;
 use crate::{
     Checked, FieldError, attack,
     field::{Form, named},
+    film::Film,
     prose::{Block, Inline, Prose},
 };
 
@@ -93,89 +94,6 @@ pub struct Choice {
     pub right: bool,
 }
 
-/// What stands on the stage of an animation.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
-#[serde(rename_all = "snake_case")]
-#[ts(export_to = "types.ts")]
-#[expect(missing_docs, reason = "the names say what they are")]
-pub enum Icon {
-    Camera,
-    Car,
-    Chip,
-    Cloud,
-    Coin,
-    Database,
-    Document,
-    Factory,
-    Gear,
-    Key,
-    Laptop,
-    Mail,
-    Phone,
-    Radio,
-    Robot,
-    Server,
-    Shield,
-    Skull,
-    User,
-}
-
-/// Someone or something in an animation.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, TS)]
-#[serde(deny_unknown_fields)]
-#[ts(export_to = "types.ts")]
-pub struct Actor {
-    /// How it is drawn.
-    pub icon: Icon,
-    /// What it is called.
-    pub name: String,
-}
-
-/// Who acts in one step of an animation.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
-#[serde(rename_all = "snake_case")]
-#[ts(export_to = "types.ts")]
-pub enum Acting {
-    /// The attacker.
-    Red,
-    /// The defender.
-    Blue,
-    /// Nobody in particular. This is how it works on any day.
-    Neutral,
-}
-
-/// One step of an animation.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, TS)]
-#[serde(deny_unknown_fields)]
-#[ts(export_to = "types.ts")]
-pub struct Scene {
-    /// Where it starts: the place of an actor, counted from 0.
-    pub from: usize,
-    /// Where it goes. The same place means that the actor does it alone.
-    pub to: usize,
-    /// Who acts.
-    pub side: Acting,
-    /// The step in a few words.
-    pub label: String,
-    /// What happens, in a sentence or two.
-    pub text: String,
-    /// What can be seen of it afterwards.
-    pub evidence: String,
-}
-
-/// Something that happens step by step.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, TS)]
-#[serde(deny_unknown_fields)]
-#[ts(export_to = "types.ts")]
-pub struct Animation {
-    /// What it shows.
-    pub title: String,
-    /// Everyone on the stage, from left to right.
-    pub actors: Vec<Actor>,
-    /// The steps, in order.
-    pub steps: Vec<Scene>,
-}
-
 /// A lesson as it ships with Niteni.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
 #[ts(export_to = "types.ts")]
@@ -196,8 +114,9 @@ pub struct LessonText {
     pub goals: Vec<Block>,
     /// The explanation.
     pub sections: Vec<Section>,
-    /// What happens step by step.
-    pub animation: Option<Animation>,
+    /// The name of the film that shows it. A [`Lesson`] has the film itself.
+    #[serde(skip)]
+    pub film: Option<String>,
     /// Something safe to try.
     pub practice: Vec<Block>,
     /// Questions to answer from memory.
@@ -218,7 +137,7 @@ impl LessonText {
             intro: Vec::new(),
             goals: Vec::new(),
             sections: Vec::new(),
-            animation: None,
+            film: None,
             practice: Vec::new(),
             questions: Vec::new(),
             sources: Vec::new(),
@@ -416,6 +335,8 @@ pub struct LessonSummary {
 pub struct Lesson {
     /// The lesson itself.
     pub text: LessonText,
+    /// The film that shows it.
+    pub film: Option<Film>,
     /// Where someone is with it.
     pub progress: Progress,
     /// Your own words about it.

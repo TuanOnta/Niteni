@@ -37,7 +37,6 @@ struct ListQuery {
     #[serde(default)]
     search: String,
     assessment: Option<i64>,
-    asset: Option<i64>,
 }
 
 async fn list(
@@ -47,7 +46,6 @@ async fn list(
     let filter = FindingFilter {
         search: query.search,
         assessment: query.assessment,
-        asset: query.asset,
     };
     let findings = unlocked.run(move |store| store.findings(&filter)).await?;
     Ok(Json(findings))

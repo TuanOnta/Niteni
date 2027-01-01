@@ -1,7 +1,7 @@
 ---
 title: Threat-led scenarios
 status: draft
-animation: scenario
+film: scenario
 sources:
   - name: "ECB: TIBER-EU"
     url: https://www.ecb.europa.eu/paym/cyber-resilience/tiber-eu/html/index.en.html

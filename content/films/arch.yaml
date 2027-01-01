@@ -1,0 +1,138 @@
+title: The decision you can't take back
+remember: Spend your hour on what can't be changed later.
+
+cast:
+  mia: { name: Team, looks: long }
+  noah: { name: Developer, looks: short }
+  maya: { name: Architect, looks: veil }
+  thief: { name: Attacker, looks: hood }
+  web: { name: Website, looks: server }
+  pay4: { name: Payment, looks: server }
+  log2: { name: Customer data, looks: database }
+  kit: { name: Proven parts, looks: box }
+
+screens:
+  draw2:
+    kind: board
+    title: The idea, on one page
+    lines:
+      - { id: a, row: [Website, talks to payment] }
+      - { id: b, row: [Payment, talks to customer data] }
+      - { id: c, row: [Website, talks to customer data] }
+  big:
+    kind: board
+    title: "Easy to change later?"
+    lines:
+      - { id: a, row: [Colour of the button, in a minute] }
+      - { id: b, row: [A weak password, in an hour] }
+      - { id: c, row: [Everyone trusts everyone, in years] }
+  gap2:
+    kind: board
+    title: If this belonged to an attacker
+    lines:
+      - { id: a, row: [Payment, "would see: one order"] }
+      - { id: b, row: [Customer data, "would see: everything"] }
+      - { id: c, row: [Website, "would see: everything!"] }
+  why2:
+    kind: paper
+    title: Decision 9
+    lines:
+      - { id: a, text: The website never reads customer data. }
+      - { id: b, text: "It asks payment, for one customer." }
+      - { id: c, text: Because it is the part that is attacked first. }
+      - { id: d, small: "Maya, 4 March" }
+
+scenes:
+  - side: neutral
+    label: "What can be changed later?"
+    evidence: Three decisions
+    stage: [big, maya]
+    beats:
+      - say: Some mistakes cost a minute. And some cost years.
+        look: big
+        do:
+          - mark: { at: big.a }
+          - mark: { at: big.b }
+          - mark: { at: big.c }
+      - say: So put your hour where nobody can go back later.
+
+  - side: neutral
+    label: An idea on one page
+    evidence: A drawing with arrows
+    stage: [mia, draw2, noah]
+    beats:
+      - say: A team draws its idea. Three boxes, three arrows. One page is enough.
+        look: draw2
+        do:
+          - read: draw2
+          - feel: { who: mia, as: happy }
+
+  - side: red
+    label: "What if this one is theirs?"
+    evidence: Three answers, and one gap
+    stage: [thief, web, pay4, log2]
+    beats:
+      - say: "And then the architect asks one question of every box. What if this one belongs to an attacker?"
+        do:
+          - hold: { who: web, what: skull }
+          - send: { what: magnifier, from: thief, to: web }
+          - ring: web
+      - say: "What could they do from there?"
+        do:
+          - send: { what: magnifier, from: web, to: log2 }
+          - send: { what: document, from: log2, to: web, times: 6 }
+
+  - side: blue
+    label: One answer hurts
+    evidence: A gap that only exists on paper so far
+    stage: [gap2, maya, mia]
+    beats:
+      - say: Two answers are all right. And one hurts.
+        look: gap2
+        do:
+          - tick: gap2.a
+          - mark: { at: gap2.b }
+          - cross: gap2.c
+          - feel: { who: mia, as: shocked }
+      - say: The website is out on the street. And it could read everything.
+        do:
+          - pose: { who: maya, as: point }
+
+  - side: blue
+    label: One arrow less
+    evidence: A change that costs one minute
+    stage: [maya, draw2, noah]
+    beats:
+      - say: Now it's only an arrow on paper. So take it away.
+        look: draw2
+        do:
+          - pose: { who: maya, as: rest }
+          - strike: draw2.c
+      - say: In two years, that would have been a whole project.
+        do:
+          - feel: { who: noah, as: happy }
+
+  - side: blue
+    label: Take what exists already
+    evidence: Fewer new things
+    stage: [kit, noah, mia]
+    beats:
+      - say: "Sign-in, logs, and secrets: please don't invent them again. Somebody has already made those mistakes for you."
+        do:
+          - open: kit
+          - send: { what: key, from: kit, to: noah, keep: true }
+
+  - side: blue
+    label: Write down why
+    evidence: A decision, with its reason
+    stage: [maya, why2, noah]
+    beats:
+      - say: And write down why. Not only what.
+        look: why2
+        do:
+          - type: why2.a
+          - type: why2.b
+          - mark: { at: why2.c }
+      - say: In two years, somebody reads this. And doesn't draw that arrow in again.
+        do:
+          - mark: { at: why2.d }

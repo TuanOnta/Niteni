@@ -1,7 +1,7 @@
 ---
 title: Planning an assessment
 status: draft
-animation: plan
+film: plan
 sources:
   - name: "NIST SP 800-115: Technical guide to information security testing and assessment"
     url: https://doi.org/10.6028/NIST.SP.800-115

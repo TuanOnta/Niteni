@@ -1,0 +1,105 @@
+title: The same number twice
+remember: Used once means once. Let the library choose the number.
+
+cast:
+  sender: { name: Sender, looks: server }
+  box: { name: Cipher, looks: gear }
+  thief: { name: Listener, looks: hood }
+  dev: { name: Developer, looks: short }
+
+screens:
+  a:
+    kind: code
+    title: Message A, number 7
+    lines:
+      - { id: m, cells: P A Y . L I N A }
+      - { id: s, cells: "4 9 1 7 3 8 2 6" }
+      - { id: c, cells: k 3 x 0 v q 8 z }
+  b:
+    kind: code
+    title: Message B, number 7
+    lines:
+      - { id: m, cells: P A Y . T O M A }
+      - { id: s, cells: "4 9 1 7 3 8 2 6" }
+      - { id: c, cells: k 3 x 0 m w 1 z }
+  fix:
+    kind: code
+    title: The library chooses
+    lines:
+      - { id: a, code: message A   number 81553 }
+      - { id: b, code: message B   number 20714 }
+      - { id: c, later: true, code: "number 81553 again?  refused" }
+
+scenes:
+  - side: neutral
+    label: A number for every message
+    evidence: Number 7 on the line
+    stage: [sender, a, box]
+    beats:
+      - say: A cipher mixes your message with a long stream of random signs.
+        look: a
+        do:
+          - type: a.m
+          - type: a.s
+      - say: "Where does the stream come from? From the key, and from a number. This time, it's number seven."
+        do:
+          - type: a.c
+
+  - side: neutral
+    label: After a restart
+    evidence: Number 7, a second time
+    stage: [sender, b, box]
+    beats:
+      - say: The server restarts. Its counter begins again. And the next message gets number seven too.
+        look: b
+        do:
+          - time: After a restart
+          - type: b.m
+          - type: b.s
+          - type: b.c
+      - say: The same key and the same number. So it is the same stream.
+        do:
+          - mark: { at: b.s }
+
+  - side: red
+    label: Just listen
+    evidence: Nothing to see at your side
+    stage: [thief, a, b]
+    beats:
+      - say: Somebody recorded both. They know neither the key nor the stream.
+        do:
+          - mark: { at: a.c }
+          - mark: { at: b.c }
+      - say: "But look: where the secret texts are equal, the real ones are equal too."
+        look: b
+        do:
+          - mark: { at: b.c, words: k 3 x 0 }
+
+  - side: red
+    label: Lay them on top of each other
+    evidence: Nothing to see at your side
+    stage: [thief, a, b]
+    beats:
+      - say: Put one on top of the other, and the stream falls out. It was the same in both.
+        do:
+          - strike: a.s
+          - strike: b.s
+      - say: What is left is message A mixed with message B. A patient person can take that apart.
+        do:
+          - feel: { who: thief, as: happy }
+
+  - side: blue
+    label: Never by hand
+    evidence: An error, and not a message
+    stage: [dev, fix]
+    beats:
+      - say: The cipher was strong. Only the number was wrong.
+        look: fix
+        do:
+          - mark: { at: fix.a, words: "81553" }
+          - mark: { at: fix.b, words: "20714" }
+      - say: A good library picks a new one every time. And if one comes twice, it refuses.
+        do:
+          - add: fix.c
+          - mark: { at: fix.c, words: refused }
+          - feel: { who: dev, as: happy }

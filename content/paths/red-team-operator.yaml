@@ -7,6 +7,8 @@ core:
   - safe-red-team-operations
   - adversary-emulation
   - active-directory-security
+  - windows-privilege-boundaries
+  - linux-privilege-boundaries
 advanced:
   - open-source-intelligence
   - social-engineering-tests
@@ -14,6 +16,9 @@ advanced:
   - cloud-identity
   - endpoint-investigation
   - running-purple-team-exercises
+  - lateral-movement
+  - command-and-control
+  - persistence
 skills:
   - Build a plan from the behaviour of a real group
   - Stay inside the rules, and stop when asked

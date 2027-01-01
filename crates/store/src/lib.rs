@@ -5,7 +5,6 @@
 
 mod assessments;
 mod assets;
-mod cves;
 mod detections;
 mod error;
 mod evidence;
@@ -13,6 +12,7 @@ mod findings;
 mod follow_ups;
 mod learning;
 mod migrate;
+mod notes;
 mod passphrase;
 mod queries;
 mod read;
@@ -22,7 +22,6 @@ mod settings;
 mod vault;
 mod work_log;
 
-pub use assets::AssetFilter;
 pub use error::StoreError;
 pub use evidence::EvidenceOf;
 pub use findings::FindingFilter;

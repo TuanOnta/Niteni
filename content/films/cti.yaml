@@ -1,0 +1,125 @@
+title: From a report to a decision
+remember: No question, no intelligence. Only a pile of reports.
+
+cast:
+  boss: { name: Manager, looks: elder }
+  maya: { name: Analyst, looks: veil }
+  news: { name: Reports, looks: cloud }
+  vpn: { name: Our VPN, looks: gate }
+
+screens:
+  q:
+    kind: paper
+    title: The question
+    lines:
+      - { id: a, text: Do we have to replace the VPN }
+      - { id: b, text: "this month, or can it wait?" }
+      - { id: c, pair: [Answer until, Thursday] }
+  src:
+    kind: board
+    title: Three reports
+    lines:
+      - { id: a, row: [Blog A, saw it themselves, "1 week old"] }
+      - { id: b, row: [News B, copied from A] }
+      - { id: c, row: [News C, copied from A] }
+  our:
+    kind: board
+    title: At our place
+    lines:
+      - { id: a, row: [vpn-01, on the internet] }
+      - { id: b, row: [vpn-02, only inside] }
+  ans:
+    kind: paper
+    title: The answer
+    lines:
+      - { id: a, text: Very likely this week. }
+      - { id: b, text: It affects one of our two. }
+      - { id: c, text: Change vpn-01 until Friday. }
+
+scenes:
+  - side: neutral
+    label: Begin with a question
+    evidence: A question with a date
+    stage: [boss, q, maya]
+    beats:
+      - say: A list with a million bad addresses helps nobody. So it begins with someone who has to decide.
+        look: q
+        do:
+          - read: q
+          - send: { what: document, from: boss, to: maya }
+      - say: And with a date. An answer after Thursday is worth nothing.
+        do:
+          - mark: { at: q.c }
+
+  - side: neutral
+    label: Collect
+    evidence: Two are copies of the first
+    stage: [news, src, maya]
+    beats:
+      - say: "Now she collects. Three reports say: attackers use this hole."
+        look: src
+        do:
+          - send: { what: document, from: news, to: maya, times: 3 }
+          - read: src
+      - say: "Three! That sounds certain."
+        do:
+          - feel: { who: maya, as: shocked }
+
+  - side: blue
+    label: Weigh it
+    evidence: One good source, one week old
+    stage: [src, maya]
+    beats:
+      - say: "But who has really seen it? One. The other two have copied."
+        look: src
+        do:
+          - mark: { at: src.a }
+          - strike: src.b
+          - strike: src.c
+      - say: So it isn't three reports. It's one. But a good one, and only a week old.
+        do:
+          - pose: { who: maya, as: chin }
+
+  - side: blue
+    label: Hold it against yourself
+    evidence: Two devices, one of them on the internet
+    stage: [our, vpn, maya]
+    beats:
+      - say: "And what does it have to do with us? Do we have this device? Can anybody reach it?"
+        look: our
+        do:
+          - pose: { who: maya, as: rest }
+          - tick: our.a
+          - cross: our.b
+          - mark: { at: our.a }
+      - say: Without this step, it's only a story about other people.
+        do:
+          - ring: vpn
+
+  - side: blue
+    label: Answer the question
+    evidence: A judgement, its reason, and how sure
+    stage: [maya, ans, boss]
+    beats:
+      - say: Now she answers. In three lines, and how sure she is.
+        look: ans
+        do:
+          - type: ans.a
+          - type: ans.b
+          - type: ans.c
+      - say: Not a word about hacker groups or dark forums. He didn't ask for that.
+        do:
+          - send: { what: document, from: maya, to: boss }
+          - feel: { who: boss, as: happy }
+
+  - side: blue
+    label: And afterwards
+    evidence: The decision, and what came of it
+    stage: [boss, vpn, maya]
+    beats:
+      - say: He decides the same day. That was the point of it all.
+        do:
+          - send: { what: shield, from: boss, to: vpn, keep: true }
+      - say: "And later, she asks him: did that help you? This way, the next answer gets better."
+        do:
+          - feel: { who: maya, as: happy }

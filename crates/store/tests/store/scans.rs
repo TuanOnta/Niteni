@@ -6,15 +6,15 @@ use niteni_core::{
     evidence::file_name,
     scan::{ChangeKind, SavedScan},
 };
-use niteni_store::{AssetFilter, Store, StoreError};
+use niteni_store::{Store, StoreError};
 
-use crate::common::{asset, open};
+use crate::common::open;
 
 const FIRST: &[u8] = include_bytes!("../../../core/tests/scans/first.xml");
 const SECOND: &[u8] = include_bytes!("../../../core/tests/scans/second.xml");
 
 fn import(store: &Store, name: &str, file: &[u8]) -> Result<SavedScan, StoreError> {
-    store.import_scan(&file_name(name).unwrap(), file, true)
+    store.import_scan(&file_name(name).unwrap(), file)
 }
 
 /// Why a file was refused.
@@ -26,35 +26,16 @@ fn refusal(result: Result<SavedScan, StoreError>) -> String {
 }
 
 #[test]
-fn an_import_finds_known_assets_and_adds_the_others() {
+fn an_import_keeps_every_host_and_what_it_offers() {
     let (_dir, store) = open();
-    let known = store
-        .add_asset(&asset("WEB01.example.test", "Platform team"))
-        .unwrap();
     let scan = import(&store, "first.xml", FIRST).unwrap();
-    assert_eq!(scan.hosts[0].asset_id, Some(known.id));
     assert_eq!((scan.summary.hosts, scan.summary.tried), (4, 16));
     assert_eq!(scan.summary.open, 7);
     assert_eq!(scan.hints.len(), 3);
-
-    let summary = store.asset_summary().unwrap();
-    assert_eq!((summary.total, summary.needs_owner), (4, 3));
-    let seen = store.last_seen(known.id).unwrap().unwrap();
-    assert_eq!(seen.host.ports.len(), 3);
-    assert_eq!(seen.host.ports[2].tls, ["TLS 1.0", "TLS 1.1", "TLS 1.2"]);
-}
-
-#[test]
-fn assets_are_only_added_when_someone_wants_that() {
-    let (_dir, store) = open();
-    let name = file_name("first.xml").unwrap();
-    let scan = store.import_scan(&name, FIRST, false).unwrap();
-    assert!(scan.hosts.iter().all(|host| host.asset_id.is_none()));
-    assert_eq!(store.asset_summary().unwrap().total, 0);
-
-    // An asset that is added later still finds its scans.
-    let added = store.add_asset(&asset("web01.example.test", "")).unwrap();
-    assert!(store.last_seen(added.id).unwrap().is_some());
+    let web = &scan.hosts[0];
+    assert_eq!(web.label(), "web01.example.test");
+    assert_eq!(web.ports.len(), 3);
+    assert_eq!(web.ports[2].tls, ["TLS 1.0", "TLS 1.1", "TLS 1.2"]);
 }
 
 #[test]
@@ -81,7 +62,6 @@ fn a_broken_file_changes_nothing() {
         refusal(import(&store, "broken.xml", file));
     }
     assert!(store.scans().unwrap().is_empty());
-    assert!(store.assets(&AssetFilter::default()).unwrap().is_empty());
 }
 
 #[test]
@@ -105,12 +85,12 @@ fn saved_scans_are_compared_like_the_files() {
 }
 
 #[test]
-fn deleting_a_scan_keeps_the_assets() {
+fn a_deleted_scan_is_gone_and_can_be_imported_again() {
     let (_dir, store) = open();
     let id = import(&store, "first.xml", FIRST).unwrap().summary.id;
     store.delete_scan(id).unwrap();
     assert!(matches!(store.scan(id), Err(StoreError::NotFound)));
-    assert_eq!(store.asset_summary().unwrap().total, 4);
+    assert!(import(&store, "first.xml", FIRST).is_ok());
 }
 
 #[test]

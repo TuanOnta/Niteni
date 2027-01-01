@@ -6,7 +6,7 @@ attack:
   - T1098.001
   - T1496
   - T1578
-animation: cloudir
+film: cloudir
 sources:
   - name: "NIST SP 800-201: NIST cloud computing forensic reference architecture"
     url: https://doi.org/10.6028/NIST.SP.800-201

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router";
 
 import type { FindingInput, Test } from "../../api/types";
 import { Button } from "../../ui/button";
@@ -15,13 +14,8 @@ import { EvidenceSection } from "../evidence/evidence-section";
 import { FindingDialog } from "../findings/finding-dialog";
 import { BestLessons } from "../learn/suggested-lessons";
 
-const LINK = "underline decoration-edge underline-offset-4 hover:text-gold";
-
-/**
- * Tests, newest first. Inside an assessment pass `onEdit`. Elsewhere, each card
- * links to the assessment it belongs to.
- */
-export function TestList({ tests, onEdit }: { tests: Test[]; onEdit?: (test: Test) => void }) {
+/** The tests of one assessment, newest first. */
+export function TestList({ tests, onEdit }: { tests: Test[]; onEdit: (test: Test) => void }) {
   const matrix = useMatrix();
   const [open, setOpen] = useState<{ what: "proof" | "finding" | "detection"; id: number } | null>(
     null,
@@ -44,17 +38,7 @@ export function TestList({ tests, onEdit }: { tests: Test[]; onEdit?: (test: Tes
                     {matrix.data ? fullName(matrix.data, test.technique) : ""} ({test.technique})
                   </p>
                   <p>
-                    {onEdit ? (
-                      <>
-                        On{" "}
-                        <Link to={`/assets/${test.asset_id}`} className={LINK}>
-                          {test.asset}
-                        </Link>
-                        , {readable(test.at)}
-                      </>
-                    ) : (
-                      readable(test.at)
-                    )}
+                    On {test.asset}, {readable(test.at)}
                   </p>
                 </>
               }
@@ -66,38 +50,30 @@ export function TestList({ tests, onEdit }: { tests: Test[]; onEdit?: (test: Tes
                     </p>
                   ))}
                   {test.unnoticed && <BestLessons technique={test.technique} />}
-                  {onEdit ? (
-                    <div className="flex flex-wrap items-center gap-x-6">
-                      <Button look="quiet" onClick={() => onEdit(test)}>
-                        {test.outcome === "unchecked" ? "Say what blue saw" : "Edit"}
+                  <div className="flex flex-wrap items-center gap-x-6">
+                    <Button look="quiet" onClick={() => onEdit(test)}>
+                      {test.outcome === "unchecked" ? "Say what blue saw" : "Edit"}
+                    </Button>
+                    <Button look="quiet" onClick={() => setOpen({ what: "proof", id: test.id })}>
+                      {test.evidence.length > 0 ? count(test.evidence.length, "file") : "Add proof"}
+                    </Button>
+                    {test.outcome !== "prevented" && test.findings.length === 0 && (
+                      <Button
+                        look="quiet"
+                        onClick={() => setOpen({ what: "finding", id: test.id })}
+                      >
+                        Write a finding
                       </Button>
-                      <Button look="quiet" onClick={() => setOpen({ what: "proof", id: test.id })}>
-                        {test.evidence.length > 0
-                          ? count(test.evidence.length, "file")
-                          : "Add proof"}
+                    )}
+                    {test.unnoticed && (
+                      <Button
+                        look="quiet"
+                        onClick={() => setOpen({ what: "detection", id: test.id })}
+                      >
+                        Plan a detection
                       </Button>
-                      {test.outcome !== "prevented" && test.findings.length === 0 && (
-                        <Button
-                          look="quiet"
-                          onClick={() => setOpen({ what: "finding", id: test.id })}
-                        >
-                          Write a finding
-                        </Button>
-                      )}
-                      {test.unnoticed && (
-                        <Button
-                          look="quiet"
-                          onClick={() => setOpen({ what: "detection", id: test.id })}
-                        >
-                          Plan a detection
-                        </Button>
-                      )}
-                    </div>
-                  ) : (
-                    <TextLink to={`/assessments/${test.assessment_id}`}>
-                      Open the assessment
-                    </TextLink>
-                  )}
+                    )}
+                  </div>
                 </div>
               }
             />

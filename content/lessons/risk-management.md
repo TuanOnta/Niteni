@@ -1,7 +1,7 @@
 ---
 title: Risk management
 status: draft
-animation: risk
+film: risk
 sources:
   - name: "NIST SP 800-30r1: Guide for conducting risk assessments"
     url: https://doi.org/10.6028/NIST.SP.800-30r1

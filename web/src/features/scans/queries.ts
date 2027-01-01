@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { getFile, getJson, sendForm, sendOnly } from "../../api/client";
-import type { Comparison, LastSeen, SavedScan, ScanSummary } from "../../api/types";
+import type { Comparison, SavedScan, ScanSummary } from "../../api/types";
 import { saveFile } from "../../ui/save-file";
 
 export function useScans() {
@@ -25,20 +25,13 @@ export function useComparison(before: number, after: number) {
   });
 }
 
-export function useLastSeen(asset: number) {
-  return useQuery({
-    queryKey: ["assets", asset, "last-seen"],
-    queryFn: () => getJson<LastSeen | null>(`/assets/${asset}/last-seen`),
-  });
-}
-
 export function useImportScan() {
   const queries = useQueryClient();
   return useMutation({
-    mutationFn: ({ file, addAssets }: { file: File; addAssets: boolean }) => {
+    mutationFn: (file: File) => {
       const form = new FormData();
       form.append("file", file);
-      return sendForm<SavedScan>(`/scans?add_assets=${addAssets}`, form);
+      return sendForm<SavedScan>("/scans", form);
     },
     onSuccess: () => queries.invalidateQueries(),
   });

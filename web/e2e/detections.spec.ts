@@ -1,4 +1,4 @@
-import { approvedAssessment, expect, logTest, setUp, test } from "./niteni";
+import { approvedAssessment, copiedText, expect, logTest, setUp, test } from "./niteni";
 
 const TEST = {
   activity: "Searched deployment files for a planted test password.",
@@ -59,9 +59,7 @@ test("a query is kept, found and copied", async ({ page, context }) => {
   await page.getByText("Files searched for the word password").click();
   await page.getByRole("button", { name: "Copy the query" }).click();
   await expect(page.getByText(/last used/)).toBeVisible();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-    "detection:\n  selection:\n    a0: grep",
-  );
+  expect(await copiedText(page)).toBe("detection:\n  selection:\n    a0: grep");
   await page.getByLabel("Find a query").fill("nothing like this");
   await expect(page.getByText("No query matches this search.")).toBeVisible();
 });

@@ -1,0 +1,60 @@
+# A simple film, made by a program from a few steps. Write a better one, and delete this line.
+title: A live feed from the wrong page
+
+cast:
+  reader: { name: Reader, looks: bun }
+  browser: { name: Browser, looks: laptop }
+  orders: { name: Orders, looks: server }
+  analyst: { name: Analyst, looks: veil }
+
+scenes:
+  - side: neutral
+    label: Signed in
+    evidence: The browser holds a session cookie.
+    stage: [reader, browser]
+    beats:
+      - say: A reader opens the normal order page.
+        do:
+          - pose: { who: reader, as: give }
+      - do:
+          - pose: { who: reader, as: rest }
+
+  - side: neutral
+    label: Another tab
+    evidence: The page has a different origin.
+    stage: [reader, browser]
+    beats:
+      - say: The reader visits an unrelated page in the same browser.
+        do:
+          - pose: { who: reader, as: give }
+      - do:
+          - pose: { who: reader, as: rest }
+
+  - side: red
+    label: Unexpected handshake
+    evidence: The Origin differs from the order site.
+    stage: [browser, orders]
+    beats:
+      - say: That page opens a socket and cookie rules allow the session to accompany it.
+        do:
+          - send: { what: document, from: browser, to: orders }
+
+  - side: red
+    label: Private update
+    evidence: An upgrade, a subscription and a delivery.
+    stage: [browser, orders]
+    beats:
+      - say: The server accepts the session and sends a private order to the wrong page.
+        do:
+          - send: { what: document, from: orders, to: browser }
+
+  - side: blue
+    label: Refuse the origin
+    evidence: Only the approved page can open the feed.
+    stage: [orders, analyst]
+    beats:
+      - say: Blue checks the fix with an approved client and an unrelated test page.
+        do:
+          - pose: { who: analyst, as: give }
+      - do:
+          - pose: { who: analyst, as: rest }

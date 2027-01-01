@@ -1,0 +1,146 @@
+title: Through the side door
+remember: "The best alarm system is a friendly question: can I help you?"
+
+cast:
+  tom: { name: Tester, looks: hood }
+  rina: { name: Rina, looks: bun }
+  sec: { name: Security, looks: helmet }
+  side: { name: Side door, looks: door }
+  sock: { name: Socket in the wall, looks: router }
+  pc: { name: Small computer, looks: laptop }
+  owner: { name: Owner, looks: elder }
+
+screens:
+  let:
+    kind: paper
+    title: Letter
+    lines:
+      - { id: a, pair: [This person, tests our building] }
+      - { id: b, pair: [Until, Friday] }
+      - { id: c, pair: [Please call, "555 0142, day and night"] }
+  day5:
+    kind: board
+    title: From the street to the socket
+    lines:
+      - { id: a, row: [Side door, "held open, politely"] }
+      - { id: b, row: [Corridor, "4 friendly nods"] }
+      - { id: c, row: [Meeting room 3, "empty, not locked"] }
+      - { id: d, row: [Socket in the wall, alive] }
+      - { id: e, row: [Asked who I am, nobody] }
+  safe6:
+    kind: paper
+    title: Safety first
+    lines:
+      - { id: a, row: [Nobody runs away] }
+      - { id: b, row: [Nobody climbs] }
+      - { id: c, row: ["If in doubt: show the letter"] }
+  sug:
+    kind: board
+    title: What we suggest
+    lines:
+      - { id: a, row: ["A sign: \"Nobody is rude here\"", "no"] }
+      - { id: b, row: ["The sentence: can I help you?", "yes"] }
+      - { id: c, row: [Empty sockets switched off, "yes"] }
+      - { id: d, row: [Side door closes by itself, "yes"] }
+
+scenes:
+  - side: blue
+    label: A letter in the pocket
+    evidence: A letter, with a number to call
+    stage: [tom, let, owner]
+    beats:
+      - say: Somebody will try to get in today. And they have a letter in their pocket.
+        look: let
+        do:
+          - read: let
+          - stamp: { on: let, text: Signed }
+          - feel: { who: owner, as: calm }
+
+  - side: blue
+    label: Nobody gets hurt
+    evidence: Three rules for the day
+    stage: [safe6, tom, sec]
+    beats:
+      - say: And nobody runs, nobody climbs. If a guard gets angry, the letter comes out at once.
+        look: safe6
+        do:
+          - tick: safe6.a
+          - tick: safe6.b
+          - tick: safe6.c
+
+  - side: red
+    label: Where people come out
+    evidence: A person without a badge, on the camera
+    stage: [tom, side, rina]
+    beats:
+      - say: At the front door stands a guard. At the side door, people are on their break.
+        do:
+          - open: side
+          - feel: { who: rina, as: happy }
+      - say: And they hold the door open. That's how they were brought up.
+        do:
+          - talk: { who: rina, text: "Here you go!" }
+
+  - side: red
+    label: A socket in the wall
+    evidence: A new device in the network
+    stage: [tom, sock, pc]
+    beats:
+      - say: In an empty meeting room is a socket. And it's alive.
+        do:
+          - send: { what: laptop, from: tom, to: sock }
+          - ring: sock
+          - feel: { who: tom, as: happy }
+      - say: Nobody would find this small computer until the next time they clean.
+
+  - side: red
+    label: Twenty minutes
+    evidence: A visitor without company
+    stage: [day5, tom]
+    beats:
+      - say: Twenty minutes. Four people nodded kindly. Nobody asked.
+        look: day5
+        do:
+          - read: day5
+          - mark: { at: day5.e }
+      - say: It's a nice company. And that is exactly what can be used.
+
+  - side: blue
+    label: "Can I help you?"
+    evidence: A call to reception
+    stage: [rina, tom, sec]
+    beats:
+      - say: And then somebody asks.
+        do:
+          - talk: { who: rina, text: "Hi! Can I help you?" }
+          - feel: { who: tom, as: shocked }
+      - say: One sentence. No uniform, no camera, no money. And it's over.
+        do:
+          - pose: { who: rina, as: call }
+          - feel: { who: sec, as: calm }
+
+  - side: blue
+    label: Letter, name, thanks
+    evidence: The time and the place, in the report
+    stage: [sec, let, tom]
+    beats:
+      - say: Now the letter. A call to that number. And then everybody laughs.
+        look: let
+        do:
+          - mark: { at: let.c }
+          - talk: { who: sec, text: "All right. Well done, Rina!" }
+          - feel: { who: tom, as: happy }
+
+  - side: blue
+    label: What people will really do
+    evidence: Three suggestions
+    stage: [sug, owner, sec]
+    beats:
+      - say: "And what comes out of it? Not a sign on the wall. Things that people will really do."
+        look: sug
+        do:
+          - strike: sug.a
+          - tick: sug.b
+          - tick: sug.c
+          - tick: sug.d
+          - feel: { who: owner, as: happy }

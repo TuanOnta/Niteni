@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import type { Assessment } from "../../api/types";
 import { Pennant, TechniqueCell } from "../attack/cell";
-import { buildColumns, cellFinder, type Family, fullName, parentId } from "../attack/matrix";
+import { buildGoals, cellFinder, type Family, fullName, parentId } from "../attack/matrix";
 import { useMatrix } from "../attack/queries";
 import { TechniqueDialog } from "../attack/technique-dialog";
 
@@ -21,7 +21,7 @@ export function TestedTechniques({ assessment }: { assessment: Assessment }) {
     logged.has(`${cell.technique} ${cell.tactic}`),
   );
   const find = cellFinder(cells);
-  const families = buildColumns(matrix.data).flatMap((column) => column.families);
+  const families = buildGoals(matrix.data).flatMap((goal) => goal.families);
   const familyOf = (technique: string) =>
     families.find((family) => family.technique.id === parentId(technique)) ?? null;
 

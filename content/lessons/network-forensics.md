@@ -6,7 +6,7 @@ attack:
   - T1048
   - T1041
   - T1071.004
-animation: netforensic
+film: netforensic
 sources:
   - name: "Wireshark user's guide"
     url: https://www.wireshark.org/docs/wsug_html_chunked/

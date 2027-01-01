@@ -1,0 +1,122 @@
+title: Security in a delivery pipeline
+remember: Whatever builds your software can change it. Protect it like production.
+
+cast:
+  dev: { name: Developer, looks: short }
+  mate: { name: Colleague, looks: long }
+  line: { name: Pipeline, looks: gear }
+  prod: { name: Production, looks: cloud }
+  attacker: { name: Attacker, looks: hood }
+
+screens:
+  change:
+    kind: code
+    title: A change
+    lines:
+      - { id: a, code: "- discount = 5" }
+      - { id: b, code: "+ discount = 10" }
+      - { id: c, code: "+ key = \"t3st-1234\"" }
+  checks:
+    kind: board
+    title: Checks
+    lines:
+      - { id: a, row: [Looked at by a second person] }
+      - { id: b, row: [Dangerous code] }
+      - { id: c, row: [Known holes in packages] }
+      - { id: d, row: [Passwords in the code] }
+  build:
+    kind: code
+    title: Build 4127
+    lines:
+      - { id: a, code: get packages }
+      - { id: b, code: build program }
+      - { id: c, later: true, code: open 198.51.100.9 }
+      - { id: d, code: pack }
+  seal:
+    kind: paper
+    title: Origin
+    lines:
+      - { id: a, pair: [Built from, change 88c1] }
+      - { id: b, pair: [Built on, pipeline 2] }
+      - { id: c, pair: [Signed, "yes"] }
+
+scenes:
+  - side: neutral
+    label: Push a change
+    evidence: The reviewer, and the approval
+    stage: [dev, change, mate]
+    beats:
+      - say: A developer changes two lines, and sends them off.
+        do:
+          - read: change
+          - send: { what: document, from: dev, to: mate }
+      - say: Nothing goes on before a second person has looked at it.
+        do:
+          - feel: { who: mate, as: happy }
+
+  - side: blue
+    label: Let machines look too
+    evidence: Results for every build
+    stage: [change, checks]
+    beats:
+      - say: Then the pipeline starts. It reads every line, and never gets tired.
+        do:
+          - tick: checks.a
+          - tick: checks.b
+          - tick: checks.c
+      - say: "It finds what both people missed: a key in the middle of the code."
+        look: change
+        do:
+          - cross: checks.d
+          - mark: { at: change.c }
+          - strike: change.c
+
+  - side: red
+    label: A step that nobody knows
+    evidence: An unexpected connection during the build
+    stage: [attacker, build, line]
+    beats:
+      - say: Attackers love this place. Change the pipeline, and you change everything that it builds.
+        do:
+          - send: { what: bug, from: attacker, to: line, keep: true }
+      - say: One manipulated package is enough. Suddenly the build talks to a stranger.
+        look: build
+        do:
+          - add: build.c
+          - mark: { at: build.c }
+
+  - side: blue
+    label: Sign the result
+    evidence: Signature and origin
+    stage: [line, seal]
+    beats:
+      - say: So the clean build gets a seal. It says where the program comes from, and from which change.
+        do:
+          - hold: { who: line }
+          - read: seal
+          - tick: seal.c
+
+  - side: blue
+    label: Check the seal, then deliver
+    evidence: A refused program without a seal
+    stage: [line, prod]
+    beats:
+      - say: Production only takes parcels with this seal.
+        do:
+          - send: { what: box, from: line, to: prod }
+      - say: A program without one stays outside, no matter who sends it.
+        do:
+          - send: { what: skull, from: line, to: prod, refused: true }
+
+  - side: blue
+    label: Tell the developers
+    evidence: A task, linked to the version
+    stage: [prod, dev]
+    beats:
+      - say: What goes wrong later comes back to the team, like any other work.
+        do:
+          - send: { what: document, from: prod, to: dev }
+          - feel: { who: dev, as: calm }
+      - say: Then the next change begins.
+        do:
+          - pose: { who: dev, as: chin }

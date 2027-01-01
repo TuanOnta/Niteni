@@ -1,0 +1,158 @@
+title: One mistake is no longer enough
+remember: A protection buys you time. Only a repair removes the mistake.
+
+cast:
+  thief: { name: Attacker, looks: hood }
+  prog: { name: Program, looks: laptop }
+  mem: { name: Memory, looks: chip }
+  guard: { name: Protections, looks: gate }
+  files: { name: Your files, looks: safe }
+  dev: { name: Developer, looks: short }
+  maya: { name: Reviewer, looks: veil }
+
+screens:
+  c1:
+    kind: code
+    title: In memory
+    lines:
+      - { id: "n", cells: ". . . . . . . ." }
+      - { id: m, cells: "7 3 8 1" }
+      - { id: r, cells: go back }
+  dep:
+    kind: code
+    title: Data, and program
+    lines:
+      - { id: a, code: "0x1000  data     may be read" }
+      - { id: b, code: "0x2000  program  may be run" }
+      - { id: c, later: true, code: "0x1000  run it?  refused" }
+  aslr:
+    kind: board
+    title: "Where is the function?"
+    lines:
+      - { id: a, row: [Monday, "0x7f31a0"] }
+      - { id: b, row: [Tuesday, "0x55c9e2"] }
+      - { id: c, row: [Wednesday, "0x2b18f4"] }
+  chk4:
+    kind: board
+    title: "Is it on?"
+    lines:
+      - { id: a, row: [Data can't be run, "new: yes", "old: yes"] }
+      - { id: b, row: [Random places, "new: yes", "old: no"] }
+      - { id: c, row: [Marker, "new: yes", "old: no"] }
+      - { id: d, row: [Small room, "new: yes", "old: no"] }
+  rep5:
+    kind: paper
+    title: Finding 7
+    lines:
+      - { id: a, pair: [Mistake, reads too much] }
+      - { id: b, pair: [Today, the program only crashes] }
+      - { id: c, pair: [Still to do, repair it] }
+
+scenes:
+  - side: red
+    label: A file with a surprise
+    evidence: A file from an unknown sender
+    stage: [thief, prog, c1]
+    beats:
+      - say: A program opens a file. And the file is longer than it says.
+        look: c1
+        do:
+          - send: { what: document, from: thief, to: prog }
+          - change: { at: c1.n, to: A A A A A A A A }
+
+  - side: red
+    label: Over the edge
+    evidence: An unusual input
+    stage: [c1, mem, thief]
+    beats:
+      - say: So it writes on, into the row below. In the old days, that was it. The attacker had won.
+        look: c1
+        do:
+          - change: { at: c1.r, to: my code }
+          - mark: { at: c1.r }
+          - feel: { who: thief, as: happy }
+
+  - side: blue
+    label: You can't run that
+    evidence: Refused by the processor
+    stage: [dep, guard, mem]
+    beats:
+      - say: "Today, four guards stand in between. The first one says: this is data. Nobody runs data."
+        look: dep
+        do:
+          - add: dep.c
+          - cross: dep.c
+          - ring: guard
+
+  - side: blue
+    label: It isn't where you think
+    evidence: A crash at a random address
+    stage: [aslr, thief, guard]
+    beats:
+      - say: "So use something that's there already. But where is it? It's somewhere else every time."
+        look: aslr
+        do:
+          - mark: { at: aslr.a }
+          - mark: { at: aslr.b }
+          - mark: { at: aslr.c }
+          - feel: { who: thief, as: angry }
+      - say: Guess wrong, and everything falls over.
+
+  - side: blue
+    label: The marker has changed
+    evidence: Ended by its own check
+    stage: [c1, guard, prog]
+    fresh: [c1]
+    beats:
+      - say: The third one counts. A secret number lies in between.
+        look: c1
+        do:
+          - mark: { at: c1.m }
+          - change: { at: c1.n, to: A A A A A A A A }
+          - change: { at: c1.m, to: A A A A }
+          - mark: { at: c1.m, words: A A A A }
+      - say: If it's different, the program stops itself. Better no answer than a wrong one.
+        do:
+          - cross: c1.m
+          - fall: prog
+
+  - side: blue
+    label: A small room
+    evidence: Refused by the sandbox
+    stage: [prog, guard, files]
+    beats:
+      - say: "And if somebody gets past all of them? Then they're in a room without windows."
+        do:
+          - rise: prog
+          - hold: { who: prog, what: skull }
+          - send: { what: magnifier, from: prog, to: guard, refused: true }
+      - say: Your files are in another house.
+
+  - side: blue
+    label: "Are they switched on?"
+    evidence: A list, program by program
+    stage: [chk4, dev, maya]
+    beats:
+      - say: "But somebody has to switch them on. This new one has all four. And the old one?"
+        look: chk4
+        do:
+          - mark: { at: chk4.b }
+          - mark: { at: chk4.c }
+          - mark: { at: chk4.d }
+          - feel: { who: dev, as: worried }
+
+  - side: neutral
+    label: The mistake is still there
+    evidence: A crash, and a repair to do
+    stage: [rep5, maya, dev]
+    beats:
+      - say: And be honest in the report. Today, it only crashes.
+        look: rep5
+        do:
+          - read: rep5
+          - mark: { at: rep5.b }
+          - mark: { at: rep5.c }
+      - say: The mistake is still there. And somebody has time until next year.
+        do:
+          - feel: { who: dev, as: calm }
+          - stamp: { on: rep5, text: Repair it }

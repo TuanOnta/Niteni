@@ -30,7 +30,7 @@ function useChange<T>(change: (input: T) => Promise<Assessment>) {
     mutationFn: change,
     onSuccess: (assessment) => {
       queries.setQueryData(["assessments", assessment.id], assessment);
-      // Lists, assets and the matrix may all depend on it. The server is on this
+      // Lists and the matrix may all depend on it. The server is on this
       // computer, so asking for everything again is quick.
       queries.invalidateQueries();
     },

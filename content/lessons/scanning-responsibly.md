@@ -5,7 +5,7 @@ attack:
   - T1046
   - T1595.002
   - T1595.001
-animation: scan
+film: scan
 sources:
   - name: Nmap reference guide
     url: https://nmap.org/book/man.html

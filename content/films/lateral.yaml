@@ -1,0 +1,65 @@
+# A simple film, made by a program from a few steps. Write a better one, and delete this line.
+title: A second machine accepts the account
+
+cast:
+  workstation: { name: Workstation, looks: laptop }
+  file-server: { name: File server, looks: server }
+  directory: { name: Directory, looks: server }
+  analyst: { name: Analyst, looks: veil }
+
+scenes:
+  - side: red
+    label: Remote connection
+    evidence: A new destination for this process.
+    stage: [workstation, file-server]
+    beats:
+      - say: A compromised workstation opens a file sharing connection.
+        do:
+          - ring: workstation
+
+  - side: neutral
+    label: Challenge
+    evidence: The negotiation selects NTLM.
+    stage: [workstation, file-server]
+    beats:
+      - say: The file server asks the client to prove its identity.
+        do:
+          - send: { what: document, from: file-server, to: workstation }
+
+  - side: red
+    label: Proof of identity
+    evidence: A response travels. The hash stays local.
+    stage: [workstation, file-server]
+    beats:
+      - say: The client supplies a valid response using stolen account material.
+        do:
+          - send: { what: document, from: workstation, to: file-server }
+
+  - side: neutral
+    label: Domain check
+    evidence: Domain validation can leave event 4776.
+    stage: [file-server, directory]
+    beats:
+      - say: The server asks the domain to validate the response.
+        do:
+          - ring: file-server
+
+  - side: neutral
+    label: Network session
+    evidence: A type 3 logon ID links the share activity.
+    stage: [workstation, file-server]
+    beats:
+      - say: The server accepts the account and permits a share read.
+        do:
+          - send: { what: document, from: file-server, to: workstation }
+
+  - side: blue
+    label: Follow the session
+    evidence: File access with no desktop evidence.
+    stage: [file-server, analyst]
+    beats:
+      - say: Blue compares the share and account with expected support activity.
+        do:
+          - pose: { who: analyst, as: give }
+      - do:
+          - pose: { who: analyst, as: rest }

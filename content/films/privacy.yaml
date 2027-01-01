@@ -1,0 +1,135 @@
+title: One address, three purposes
+remember: First ask why you have it. What you don't need, you can delete.
+
+cast:
+  lina: { name: Lina, looks: curls }
+  shop: { name: Shop, looks: office }
+  ads: { name: Advertising, looks: robot }
+  maya: { name: Data protection, looks: veil }
+  old: { name: Archive, looks: bucket }
+  thief: { name: Attacker, looks: hood }
+
+screens:
+  form2:
+    kind: page
+    title: shop.example.test
+    lines:
+      - { title: "Where should it go?" }
+      - { id: a, field: [Address, "12 Garden Lane"] }
+      - { id: b, small: Only for the delivery }
+  use:
+    kind: board
+    title: "Why do we have it?"
+    lines:
+      - { id: a, row: [Deliver the parcel, "yes, she asked for it"] }
+      - { id: b, row: [Write an invoice, "yes, the law wants it"] }
+      - { id: c, row: [Send adverts, nobody asked her] }
+  del:
+    kind: board
+    title: Lina's data
+    lines:
+      - { id: a, row: [Address, deleted after delivery] }
+      - { id: b, row: [Invoice, kept for some years] }
+      - { id: c, row: [Birthday, "why do we have that?"] }
+  ans2:
+    kind: mail
+    title: "What do you know about me?"
+    lines:
+      - { id: a, text: Here is everything we have. }
+      - { id: b, text: "Shall we delete something?" }
+
+scenes:
+  - side: neutral
+    label: "Where should it go?"
+    evidence: An address, for one delivery
+    stage: [lina, form2, shop]
+    beats:
+      - say: Lina orders something. So the shop needs her address.
+        look: form2
+        do:
+          - type: form2.a
+          - mark: { at: form2.b }
+          - send: { what: document, from: lina, to: shop }
+      - say: That's fine. Without it, the parcel doesn't arrive.
+        do:
+          - send: { what: box, from: shop, to: lina }
+          - feel: { who: lina, as: happy }
+
+  - side: red
+    label: We have it anyway
+    evidence: An export of 80,000 addresses
+    stage: [shop, ads, maya]
+    beats:
+      - say: "Then somebody from advertising comes along. We have all these addresses anyway!"
+        do:
+          - send: { what: document, from: shop, to: ads, times: 6, refused: true }
+      - say: Yes. But she gave it for a parcel.
+        do:
+          - feel: { who: maya, as: worried }
+
+  - side: blue
+    label: "What for?"
+    evidence: The purpose of each use
+    stage: [use, maya, ads]
+    beats:
+      - say: "This is the first question of data protection. Not \"is it safe?\". But \"why do we have it?\"."
+        look: use
+        do:
+          - tick: use.a
+          - tick: use.b
+          - cross: use.c
+          - feel: { who: maya, as: calm }
+
+  - side: blue
+    label: Then ask her
+    evidence: A question, with a real no
+    stage: [maya, lina, ads]
+    beats:
+      - say: "If advertising wants it, then ask her. And a \"no\" has to be just as easy as a \"yes\"."
+        do:
+          - talk: { who: maya, text: "May we write to you?" }
+      - do:
+          - talk: { who: lina, text: "No, thank you." }
+
+  - side: blue
+    label: Throw it away
+    evidence: A date for deleting
+    stage: [del, maya, old]
+    beats:
+      - say: And what nobody needs any more goes away.
+        look: del
+        do:
+          - strike: del.a
+          - mark: { at: del.b }
+          - cross: del.c
+          - send: { what: document, from: maya, to: old }
+      - say: "That hurts a little. Maybe we'll need it one day?"
+        do:
+          - feel: { who: maya, as: happy }
+
+  - side: red
+    label: What isn't there
+    evidence: An attacker finds little
+    stage: [thief, shop, old]
+    beats:
+      - say: And one day, somebody breaks in. And finds two years instead of twenty.
+        do:
+          - send: { what: magnifier, from: thief, to: shop }
+          - send: { what: document, from: shop, to: thief }
+          - feel: { who: thief, as: angry }
+      - say: Deleting is the cheapest protection in the world.
+
+  - side: blue
+    label: "What do you know about me?"
+    evidence: An answer with all her data
+    stage: [lina, ans2, maya]
+    beats:
+      - say: "And sometimes, somebody asks: what do you know about me?"
+        look: ans2
+        do:
+          - send: { what: mail, from: lina, to: maya }
+          - read: ans2
+          - send: { what: mail, from: maya, to: lina }
+      - say: Who can answer within a day has his house in order.
+        do:
+          - feel: { who: lina, as: happy }

@@ -6,7 +6,7 @@ attack:
   - T1490
   - T1489
   - T1657
-animation: ransom
+film: ransom
 sources:
   - name: "CISA: StopRansomware guide"
     url: https://www.cisa.gov/stopransomware/ransomware-guide

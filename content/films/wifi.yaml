@@ -1,0 +1,133 @@
+title: A net that reaches the car park
+remember: Listen first. Only touch what is yours. And look for the one too many.
+
+cast:
+  red: { name: "Tester, outside", looks: hood }
+  ap: { name: Access point, looks: router }
+  maya: { name: Defender, looks: veil }
+  rina: { name: Rina, looks: bun }
+  box2: { name: Small router, looks: router }
+  files: { name: File server, looks: server }
+  guest: { name: Guest, looks: curls }
+  gate: { name: Rule, looks: gate }
+
+screens:
+  air:
+    kind: board
+    title: What can be heard here
+    lines:
+      - { id: a, row: [Office, ours] }
+      - { id: b, row: [Office-Guest, ours] }
+      - { id: c, row: [Cafe Mawar, not ours] }
+      - { id: d, row: [Family-Net, not ours] }
+      - { id: e, later: true, row: [TP-4412, "?"] }
+  pw2:
+    kind: paper
+    title: On the wall
+    lines:
+      - { id: a, text: "Wi-Fi: Coffee2019" }
+      - { id: b, small: "Since 2019, for 84 people" }
+  own5:
+    kind: board
+    title: One key for each person
+    lines:
+      - { id: a, row: [Rina, her own] }
+      - { id: b, row: [Tomas, his own] }
+      - { id: c, row: [Left in May, taken away] }
+
+scenes:
+  - side: neutral
+    label: It goes through walls
+    evidence: Nothing at your side
+    stage: [red, ap, maya]
+    beats:
+      - say: A cable ends at the wall. Radio doesn't. It doesn't care who owns the car park.
+        do:
+          - ring: ap
+          - feel: { who: maya, as: calm }
+
+  - side: red
+    label: Just listen
+    evidence: Nothing at your side
+    stage: [red, air]
+    beats:
+      - say: So somebody sits outside in the car, and listens. They don't send a thing. Nobody can notice that.
+        look: air
+        do:
+          - read: air
+
+  - side: blue
+    label: "Which ones are ours?"
+    evidence: A list that was confirmed
+    stage: [air, maya, red]
+    beats:
+      - say: Four names. Two of them are ours. And two belong to other people.
+        look: air
+        do:
+          - tick: air.a
+          - tick: air.b
+          - cross: air.c
+          - cross: air.d
+      - say: Those are taboo. Also when they're open.
+        do:
+          - pose: { who: maya, as: up }
+
+  - side: red
+    label: One too many
+    evidence: An unknown device in your own network
+    stage: [rina, box2, air]
+    beats:
+      - say: And then there's one that nobody knows.
+        look: air
+        do:
+          - add: air.e
+          - mark: { at: air.e }
+          - ring: box2
+      - say: The signal at Rina's desk was so weak. So she brought one along. From home, without a password.
+        do:
+          - feel: { who: rina, as: happy }
+
+  - side: red
+    label: "What can guests reach?"
+    evidence: A guest asks for an inside address
+    stage: [guest, gate, files]
+    beats:
+      - say: Guests have their own network. But one rule was wrong.
+        do:
+          - open: gate
+          - send: { what: magnifier, from: guest, to: files }
+          - feel: { who: guest, as: shocked }
+      - say: And suddenly a visitor sees the file server. And only wanted to read a mail.
+        do:
+          - close: gate
+          - send: { what: magnifier, from: guest, to: gate, refused: true }
+
+  - side: blue
+    label: A key for everyone
+    evidence: A password for 84 people
+    stage: [pw2, maya]
+    beats:
+      - say: And then this note on the wall. Eighty-four people know it.
+        look: pw2
+        do:
+          - mark: { at: pw2.a }
+          - mark: { at: pw2.b }
+      - say: "And when one of them leaves? Then you'd have to change it for eighty-three others. So nobody does."
+        do:
+          - feel: { who: maya, as: worried }
+
+  - side: blue
+    label: One key for each
+    evidence: A sign-in with a name
+    stage: [own5, rina, maya]
+    beats:
+      - say: So everyone gets a key of their own. If one leaves, one key goes. And no one else notices.
+        look: own5
+        do:
+          - tick: own5.a
+          - tick: own5.b
+          - strike: own5.c
+          - feel: { who: maya, as: happy }
+      - say: And Rina gets a better signal. That was the reason for it all.
+        do:
+          - feel: { who: rina, as: happy }

@@ -1,0 +1,146 @@
+title: Four steps up
+remember: Some borders are walls. Others only ask if you are sure.
+
+cast:
+  rina: { name: Rina, looks: bun }
+  adm: { name: Administrator, looks: key }
+  sys: { name: System service, looks: gear }
+  core: { name: Kernel, looks: chip }
+  thief: { name: Malware, looks: hood }
+  tomas: { name: Technician, looks: helmet }
+
+screens:
+  lv:
+    kind: board
+    title: Four floors
+    lines:
+      - { id: a, row: ["1", Ordinary account, "mail, browser"] }
+      - { id: b, row: ["2", Administrator, changes everything] }
+      - { id: c, row: ["3", System service, runs all the time] }
+      - { id: d, row: ["4", Kernel, sees everything] }
+  uac:
+    kind: page
+    title: "Do you want to allow this?"
+    lines:
+      - { id: a, text: This app wants to change your computer. }
+      - { id: yes2, button: "Yes" }
+      - { id: no2, button: "No" }
+  svc:
+    kind: board
+    title: "Service \"PrintHelp\""
+    lines:
+      - { id: a, pair: [Runs as, SYSTEM] }
+      - { id: b, pair: [Starts, "C:\\Tools\\print.exe"] }
+      - { id: c, pair: [Who may change it, everyone] }
+  wall2:
+    kind: board
+    title: "Wall, or only a sign?"
+    lines:
+      - { id: a, row: [Ordinary to administrator, "a wall, if it's another account"] }
+      - { id: b, row: ["\"Do you want to allow this?\"", a sign] }
+      - { id: c, row: [Administrator to kernel, nothing] }
+  two3:
+    kind: board
+    title: Tomas has two
+    lines:
+      - { id: a, row: [tomas, "mail, browser"] }
+      - { id: b, row: [tomas-adm, repairs only] }
+
+scenes:
+  - side: neutral
+    label: Four floors
+    evidence: Programs with ordinary rights
+    stage: [lv, rina]
+    beats:
+      - say: A Windows computer has four floors. And on most days, you're on the ground floor.
+        look: lv
+        do:
+          - read: lv
+          - mark: { at: lv.a }
+      - say: Your mail, your browser. They may do what you may do. Nothing more.
+        do:
+          - feel: { who: rina, as: happy }
+
+  - side: red
+    label: "Are you sure?"
+    evidence: A program with full rights
+    stage: [rina, uac, thief]
+    beats:
+      - say: "Then a window asks. Do you want to allow this?"
+        look: uac
+        do:
+          - click: uac.yes2
+          - send: { what: key, from: uac, to: thief, keep: true }
+      - say: It protects you from a slip. Not from a program that only waits for your yes.
+        do:
+          - feel: { who: thief, as: happy }
+
+  - side: red
+    label: An open door further up
+    evidence: A changed file of a service
+    stage: [svc, thief, sys]
+    beats:
+      - say: And sometimes you don't need anybody's yes. Here's a service, two floors up.
+        look: svc
+        do:
+          - mark: { at: svc.a }
+          - mark: { at: svc.b }
+      - say: "And who may change the program that it starts? Everyone."
+        do:
+          - mark: { at: svc.c }
+          - send: { what: bug, from: thief, to: sys, keep: true }
+
+  - side: red
+    label: "And from there?"
+    evidence: A new driver, protection turned off
+    stage: [thief, sys, core]
+    beats:
+      - say: "And from an administrator up to the very top? There's no wall. There never was one."
+        do:
+          - send: { what: bug, from: sys, to: core, keep: true }
+          - ring: core
+      - say: Microsoft says so itself. Who is an administrator owns the computer.
+
+  - side: blue
+    label: "Wall, or a sign?"
+    evidence: A list of what really holds
+    stage: [wall2, tomas]
+    beats:
+      - say: So learn which one is which. Some are walls. And some are only signs.
+        look: wall2
+        do:
+          - tick: wall2.a
+          - cross: wall2.b
+          - cross: wall2.c
+
+  - side: blue
+    label: Not an administrator at all
+    evidence: A second account for repairs
+    stage: [tomas, two3, adm]
+    beats:
+      - say: "And the best change costs nothing. For mail and browser: an ordinary account."
+        look: two3
+        do:
+          - mark: { at: two3.a }
+          - feel: { who: tomas, as: happy }
+      - say: And for repairs a second one. It never reads a mail.
+        do:
+          - mark: { at: two3.b }
+          - send: { what: key, from: adm, to: tomas, keep: true }
+
+  - side: blue
+    label: Close the door
+    evidence: "A list: who may change what"
+    stage: [svc, tomas, thief]
+    beats:
+      - say: "And then go through the services. Who may change what they start?"
+        look: svc
+        do:
+          - hold: { who: thief }
+          - change: { at: svc.c, to: administrators }
+          - tick: svc.c
+          - send: { what: bug, from: thief, to: svc, refused: true }
+      - say: An afternoon of work. And half of all tricks are gone.
+        do:
+          - feel: { who: tomas, as: happy }
+          - feel: { who: thief, as: angry }

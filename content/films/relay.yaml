@@ -1,0 +1,96 @@
+title: A door that opens for a key far away
+remember: Nobody broke the key. They only made the way longer.
+
+cast:
+  owner: { name: Owner, looks: curls }
+  door: { name: Door, looks: door }
+  one: { name: First device, looks: radio }
+  two: { name: Second device, looks: radio }
+  thief: { name: Thief, looks: hood }
+  mate: { name: Helper, looks: hood }
+  guard: { name: Security, looks: helmet }
+
+screens:
+  time:
+    kind: board
+    title: "How long did the answer take?"
+    lines:
+      - { id: a, bar: [Card at the door, "8 ms"] }
+      - { id: b, bar: [Tonight, "90 ms"] }
+      - { id: c, small: "More than 20 ms means: too far away" }
+
+scenes:
+  - side: neutral
+    label: Prove yourself
+    evidence: An ordinary opening
+    stage: [owner, door]
+    beats:
+      - say: "The door calls into the air: who are you? And it asks a new question every time."
+        do:
+          - hold: { who: owner, what: card }
+          - ring: door
+          - send: { what: "371?", from: door, to: owner }
+
+  - side: neutral
+    label: The right answer
+    evidence: Card number and time
+    stage: [owner, door]
+    beats:
+      - say: The card in the pocket calculates an answer. Its secret stays inside, and never travels.
+        do:
+          - send: { what: "808!", from: owner, to: door }
+          - open: door
+      - say: Good idea. You can't copy such a card by listening.
+
+  - side: red
+    label: Stand in the queue
+    evidence: Nothing at the door yet
+    stage: [owner, mate, one]
+    unaware: owner
+    beats:
+      - say: So the thieves don't copy it. One of them stands behind the owner, in the queue at the bakery.
+        do:
+          - hold: { who: mate, what: radio }
+          - ring: one
+
+  - side: red
+    label: The question travels
+    evidence: A door that opens without its owner
+    stage: [door, thief, two]
+    beats:
+      - say: The other one waits at the door, with the second device.
+        do:
+          - ring: door
+          - send: { what: "552?", from: door, to: two }
+      - say: The question flies through the city, to the card in the pocket.
+        do:
+          - time: "3 km away"
+          - ring: two
+
+  - side: red
+    label: And the answer comes back
+    evidence: A door opening at an unusual hour
+    stage: [two, thief, door]
+    beats:
+      - say: The card does what it always does. It answers, and the answer flies back.
+        do:
+          - send: { what: "919!", from: two, to: door }
+          - open: door
+      - say: Every check was right. And still the wrong person walks in.
+        do:
+          - feel: { who: thief, as: happy }
+          - leave: thief
+
+  - side: blue
+    label: "How long did it take?"
+    evidence: An answer that took too long
+    stage: [time, guard, door]
+    beats:
+      - say: A better door doesn't only check the answer. It also looks at the clock.
+        look: time
+        do:
+          - mark: { at: time.b }
+      - say: "Radio is fast, but not fast enough. Too late means: too far away."
+        do:
+          - ring: door
+          - feel: { who: guard, as: happy }

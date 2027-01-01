@@ -4,7 +4,7 @@ status: draft
 attack:
   - T1190
   - T1552.005
-animation: ssrf
+film: ssrf
 sources:
   - name: "OWASP: Server Side Request Forgery Prevention cheat sheet"
     url: https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html

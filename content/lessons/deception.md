@@ -6,7 +6,7 @@ attack:
   - T1135
   - T1087
   - T1552.001
-animation: canary
+film: canary
 sources:
   - name: MITRE D3FEND
     url: https://d3fend.mitre.org/

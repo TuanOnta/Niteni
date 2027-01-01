@@ -1,0 +1,157 @@
+title: "From a finding to \"it holds\""
+remember: Show it, repair the cause, and try exactly the same way again.
+
+cast:
+  maya: { name: Finder, looks: veil }
+  noah: { name: Developer, looks: short }
+  app: { name: The shop, looks: office }
+  fn2: { name: One function, looks: gear }
+  thief: { name: Same attack, looks: hood }
+  hist: { name: History, looks: book }
+
+screens:
+  mail6:
+    kind: mail
+    title: Finding 12
+    lines:
+      - { id: a, text: "Broken access control, CWE-639" }
+      - { id: b, text: Please fix by Friday. }
+  see3:
+    kind: page
+    title: shop.example.test/order/312
+    lines:
+      - { title: Order 312 }
+      - { id: a, pair: [For, Tomas] }
+      - { id: b, pair: [You are, Lina] }
+  why3:
+    kind: chat
+    title: At one screen
+    lines:
+      - { id: a, said: [Maya, "Why is it built like that?"] }
+      - { id: b, later: true, said: [Noah, "It had to be fast, for the app."] }
+      - { id: c, later: true, said: [Maya, Then let's keep it fast.] }
+  fix4:
+    kind: board
+    title: "What do we repair?"
+    lines:
+      - { id: a, row: [This one page, "1 page"] }
+      - { id: b, row: [The function behind it, "30 pages"] }
+  re:
+    kind: board
+    title: Tried again, 14 March
+    lines:
+      - { id: a, later: true, row: [Exactly as in the report, refused] }
+      - { id: b, later: true, row: [With another number, refused] }
+      - { id: c, later: true, row: [From the phone app, refused] }
+  end4:
+    kind: paper
+    title: Finding 12
+    lines:
+      - { id: a, pair: [Repaired in, "5.3"] }
+      - { id: b, pair: [Tried again, "14 March, three ways"] }
+      - { id: c, pair: [Result, holds] }
+
+scenes:
+  - side: neutral
+    label: Please fix by Friday
+    evidence: A mail without an answer
+    stage: [maya, mail6, noah]
+    beats:
+      - say: Somebody found a mistake. And sends a mail.
+        look: mail6
+        do:
+          - send: { what: mail, from: maya, to: noah }
+          - read: mail6
+          - feel: { who: noah, as: worried }
+      - say: Twelve mails later, both are annoyed. And it's still open.
+        do:
+          - feel: { who: maya, as: worried }
+
+  - side: blue
+    label: Show it, don't send it
+    evidence: Both have seen it happen
+    stage: [maya, see3, noah]
+    beats:
+      - say: So sit down next to each other. Fifteen minutes, one screen.
+        look: see3
+        do:
+          - feel: { who: maya, as: calm }
+          - mark: { at: see3.a }
+          - mark: { at: see3.b }
+          - feel: { who: noah, as: shocked }
+      - do:
+          - talk: { who: noah, text: "Oh! Now I see it." }
+
+  - side: neutral
+    label: "Why is it like that?"
+    evidence: The reason, and not only the symptom
+    stage: [why3, noah, maya]
+    beats:
+      - say: "And then ask. Not \"who did that?\". But \"why?\"."
+        look: why3
+        do:
+          - feel: { who: noah, as: calm }
+          - add: why3.b
+          - add: why3.c
+          - feel: { who: noah, as: happy }
+      - say: There's nearly always a reason. And it belongs into the repair.
+
+  - side: blue
+    label: Repair the cause
+    evidence: One change, thirty pages
+    stage: [fix4, noah, fn2]
+    beats:
+      - say: You could repair this one page. Then there are twenty-nine left.
+        look: fix4
+        do:
+          - strike: fix4.a
+          - tick: fix4.b
+          - send: { what: gear, from: noah, to: fn2 }
+      - say: Or the one function that all of them use.
+
+  - side: blue
+    label: The same way again
+    evidence: Refused, three times
+    stage: [thief, app, re]
+    beats:
+      - say: Then comes the retest. Exactly the same steps as in the report.
+        look: re
+        do:
+          - send: { what: magnifier, from: thief, to: app, refused: true }
+          - add: re.a
+          - tick: re.a
+      - say: And two more, a little different. Because attackers don't read reports.
+        do:
+          - add: re.b
+          - tick: re.b
+          - add: re.c
+          - tick: re.c
+          - feel: { who: thief, as: angry }
+
+  - side: blue
+    label: "And if it fails?"
+    evidence: Another round, without any drama
+    stage: [maya, noah, fn2]
+    beats:
+      - say: "And if it doesn't hold? Then you sit down again. That's not a defeat."
+        do:
+          - ring: fn2
+          - talk: { who: noah, text: Then we've missed something. }
+      - say: It's the reason why we look twice.
+        do:
+          - feel: { who: noah, as: happy }
+
+  - side: blue
+    label: Close it with proof
+    evidence: A date, a version, and what was tried
+    stage: [end4, hist, maya]
+    beats:
+      - say: And when it's closed, it says why. Date, version, and what was tried.
+        look: end4
+        do:
+          - read: end4
+          - stamp: { on: end4, text: Holds }
+          - send: { what: document, from: end4, to: hist }
+      - say: In a year, somebody will ask. And there it stands.
+        do:
+          - feel: { who: maya, as: happy }

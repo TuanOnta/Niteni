@@ -12,6 +12,10 @@ updates:
     cooldown: { default-days: 7 }
     groups:
       web: { patterns: ["*"] }
+    # These types belong to the oldest Node.js that builds Niteni.
+    ignore:
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }

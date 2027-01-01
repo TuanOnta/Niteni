@@ -8,9 +8,9 @@ import { DeleteDialog, FormDialog } from "../../ui/form-dialog";
 import { fromField, toField } from "../../ui/moment";
 import { Loading, Problem } from "../../ui/notice";
 import { OUTCOME_ORDER, OutcomeTag } from "../../ui/outcome-tag";
-import { useAssets } from "../assets/queries";
 import { useMatrix } from "../attack/queries";
 import { TechniquePicker } from "../attack/technique-picker";
+import { PlaceField } from "../places/place-field";
 import { NoteField } from "../text/note-field";
 import { useDeleteTest, useSaveTest } from "./queries";
 
@@ -115,7 +115,7 @@ function TestForm({
         </Field>
       )}
       <div className="grid gap-5 sm:grid-cols-2">
-        <AssetField value={input.asset} error={fields.asset} onChange={(asset) => set({ asset })} />
+        <PlaceField value={input.asset} error={fields.asset} onChange={(asset) => set({ asset })} />
         <Field label="When?" error={fields.at}>
           {(props) => (
             <TextInput
@@ -151,40 +151,6 @@ function TestForm({
         onChange={(seen) => set({ seen })}
       />
     </FormDialog>
-  );
-}
-
-/** Suggests known assets while typing. Any other name becomes a new asset. */
-function AssetField({
-  value,
-  error,
-  onChange,
-}: {
-  value: string;
-  error: string | undefined;
-  onChange: (asset: string) => void;
-}) {
-  const known = useAssets({ search: value, needsOwner: false });
-  const listId = useId();
-  return (
-    <Field label="On which asset?" hint="A new name is added to your assets." error={error}>
-      {(props) => (
-        <>
-          <TextInput
-            {...props}
-            list={listId}
-            placeholder="build01.example.test"
-            value={value}
-            onChange={(event) => onChange(event.target.value)}
-          />
-          <datalist id={listId}>
-            {known.data?.slice(0, 20).map((asset) => (
-              <option key={asset.id} value={asset.name} />
-            ))}
-          </datalist>
-        </>
-      )}
-    </Field>
   );
 }
 

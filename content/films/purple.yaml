@@ -1,0 +1,115 @@
+title: A purple team loop
+remember: Attack together, look together, repair together. Then do it again.
+
+cast:
+  red: { name: Red, looks: hood }
+  blue: { name: Blue, looks: veil }
+  host: { name: Test system, looks: server }
+
+screens:
+  matrix:
+    kind: board
+    title: Techniques
+    lines:
+      - { id: a, row: [T1110, Guess passwords] }
+      - { id: b, row: [T1053, Start at a fixed time] }
+      - { id: c, row: [T1021, Move to the next computer] }
+  plan:
+    kind: paper
+    title: One technique
+    lines:
+      - { id: a, pair: [Technique, T1053] }
+      - { id: b, pair: [Where, test-04] }
+      - { id: c, pair: [Stop word, Mango] }
+      - { id: d, pair: [Approved, "yes"] }
+  log:
+    kind: code
+    title: Logs of test-04
+    lines:
+      - { id: a, code: "14:00 backup started" }
+      - { id: b, later: true, code: "14:07 task \"update\" created" }
+      - { id: c, code: "14:10 backup finished" }
+  result:
+    kind: board
+    title: Results
+    lines:
+      - { id: a, pair: [First time, Missed] }
+      - { id: b, later: true, pair: [Second time, Detected] }
+
+scenes:
+  - side: neutral
+    label: Choose one
+    evidence: A technique number, and an approval
+    stage: [red, matrix, blue]
+    beats:
+      - say: "Red and blue speak the same language. Every trick of an attacker has a number in ATT&CK."
+        do:
+          - read: matrix
+      - say: Today they choose a single one. Small is good.
+        do:
+          - mark: { at: matrix.b }
+
+  - side: neutral
+    label: Agree before you start
+    evidence: Scope, time and a stop word
+    stage: [red, plan, blue]
+    beats:
+      - say: Both know the plan, the computer, and the word that stops everything.
+        look: plan
+        do:
+          - tick: plan.b
+          - tick: plan.c
+          - tick: plan.d
+
+  - side: red
+    label: A safe test
+    evidence: Time, computer and action
+    stage: [red, host, blue]
+    unaware: blue
+    beats:
+      - say: Red creates a small task on the test computer. It does no harm, and red writes down the minute.
+        do:
+          - time: "14:07"
+          - send: { what: gear, from: red, to: host, keep: true }
+
+  - side: blue
+    label: Look for it together
+    evidence: Found, or not found
+    stage: [red, log, blue]
+    beats:
+      - say: "Now comes the interesting part. Did anybody notice?"
+        look: log
+        do:
+          - read: log
+      - say: "There is a line, but nobody was told. So the result is: missed."
+        do:
+          - add: log.b
+          - mark: { at: log.b }
+          - feel: { who: blue, as: worried }
+
+  - side: blue
+    label: Repair it on the spot
+    evidence: A new rule
+    stage: [blue, log]
+    beats:
+      - say: They don't write a report. Blue writes a rule, right now, with red at the table.
+        do:
+          - feel: { who: blue, as: calm }
+          - talk: { who: blue, text: "New task, and not from us? Ring!" }
+
+  - side: red
+    label: The same test again
+    evidence: Before and after
+    stage: [red, host, result, blue]
+    beats:
+      - say: Then red does exactly the same thing once more.
+        do:
+          - send: { what: gear, from: red, to: host, keep: true }
+          - ring: host
+      - say: This time it rings. That is the only proof that counts.
+        look: result
+        do:
+          - add: result.b
+          - mark: { at: result.b }
+          - feel: { who: blue, as: happy }
+          - feel: { who: red, as: happy }

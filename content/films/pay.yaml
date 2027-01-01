@@ -1,0 +1,148 @@
+title: The card number that never arrives
+remember: What you don't have, nobody can steal from you.
+
+cast:
+  lina: { name: Customer, looks: curls }
+  shop: { name: Shop, looks: office }
+  thief: { name: Foreign script, looks: hood }
+  prov: { name: Payment provider, looks: bank }
+  dev: { name: Shop owner, looks: short }
+  buyer: { name: Buyer of numbers, looks: hood }
+
+screens:
+  pay1:
+    kind: page
+    title: shop.example.test/pay
+    lines:
+      - { title: Pay 59 }
+      - { id: "n", field: [Card number, "4000 0000 0000 0002"] }
+      - { id: b, button: Pay }
+  scr:
+    kind: board
+    title: Scripts on this page
+    lines:
+      - { id: a, row: [Ours, "2"] }
+      - { id: b, row: [Statistics, "4"] }
+      - { id: c, row: [Chat window, "3"] }
+      - { id: d, row: [Adverts, "3"] }
+  send:
+    kind: code
+    title: What leaves the page
+    lines:
+      - { id: a, code: "> pay.provider.example.test" }
+      - { id: b, later: true, code: "> stats.x77.example.test" }
+  pay2:
+    kind: page
+    title: shop.example.test/pay
+    lines:
+      - { title: Pay 59 }
+      - { id: "n", field: ["Card number, by the provider", "••••"] }
+      - { id: b, button: Pay }
+  tok:
+    kind: board
+    title: What the shop gets
+    lines:
+      - { id: a, pair: [Token, tok_8f2a] }
+      - { id: b, pair: [Last four, "0002"] }
+      - { id: c, pair: [Card number, never seen] }
+  ok2:
+    kind: board
+    title: Allowed here
+    lines:
+      - { id: a, row: [Ours, "2"] }
+      - { id: b, row: [Provider, "1"] }
+      - { id: c, row: [All others, "0"] }
+
+scenes:
+  - side: neutral
+    label: Type it in
+    evidence: A page with twelve scripts
+    stage: [lina, pay1, shop]
+    beats:
+      - say: Lina buys shoes, and types in her card number. Just like every time.
+        look: pay1
+        do:
+          - type: pay1.n
+      - say: But look who else is in this room. Twelve scripts, and only two of them belong to the shop.
+        do:
+          - feel: { who: lina, as: happy }
+          - count: { on: pay1, text: Scripts, from: 0, to: 12 }
+
+  - side: red
+    label: Somebody reads along
+    evidence: A new address in the page
+    stage: [scr, send, thief]
+    beats:
+      - say: One of the others was changed last night. It copies every letter.
+        look: send
+        do:
+          - mark: { at: scr.b }
+          - add: send.b
+          - mark: { at: send.b }
+
+  - side: red
+    label: Nobody notices
+    evidence: A complaint from a bank, weeks later
+    stage: [lina, thief, buyer]
+    beats:
+      - say: The payment works. The shoes arrive. Everybody's happy.
+        do:
+          - send: { what: card, from: lina, to: thief, keep: true }
+          - feel: { who: lina, as: happy }
+      - say: And weeks later, the number is sold.
+        do:
+          - time: "6 weeks later"
+          - send: { what: card, from: thief, to: buyer, keep: true }
+          - send: { what: coin, from: buyer, to: thief }
+
+  - side: blue
+    label: A field from somebody else
+    evidence: The shop never sees the number
+    stage: [dev, pay2, prov]
+    beats:
+      - say: So the shop gives the field away. It comes from the provider now, in a frame of its own.
+        look: pay2
+        do:
+          - send: { what: mail, from: prov, to: pay2 }
+          - mark: { at: pay2.n }
+      - say: It looks the same. But a script of the shop can't look into it.
+
+  - side: blue
+    label: A token instead
+    evidence: A token, and four digits
+    stage: [prov, tok, shop]
+    beats:
+      - say: "And what does the shop get? A replacement."
+        look: tok
+        do:
+          - send: { what: ticket, from: prov, to: shop, keep: true }
+          - mark: { at: tok.a }
+          - mark: { at: tok.c }
+      - say: Good for this one shop, and worth nothing anywhere else.
+
+  - side: blue
+    label: And fewer guests
+    evidence: A refused script
+    stage: [dev, ok2, thief]
+    beats:
+      - say: And at the till, nobody needs a chat window. So there's a list, and the rest stays outside.
+        look: ok2
+        do:
+          - tick: ok2.a
+          - tick: ok2.b
+          - cross: ok2.c
+          - send: { what: bug, from: thief, to: ok2, refused: true }
+
+  - side: blue
+    label: Nothing to steal
+    evidence: A break-in without any loss
+    stage: [thief, shop, dev]
+    beats:
+      - say: "And if somebody breaks into the shop one day?"
+        do:
+          - send: { what: magnifier, from: thief, to: shop }
+          - send: { what: ticket, from: shop, to: thief }
+          - feel: { who: thief, as: angry }
+      - say: "They find tokens. That's the best protection there is: not to have it."
+        do:
+          - feel: { who: dev, as: happy }

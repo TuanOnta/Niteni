@@ -6,7 +6,7 @@ attack:
   - T1542.003
   - T1542.002
   - T1495
-animation: firmware
+film: firmware
 sources:
   - name: "NIST SP 800-193: Platform firmware resiliency guidelines"
     url: https://doi.org/10.6028/NIST.SP.800-193

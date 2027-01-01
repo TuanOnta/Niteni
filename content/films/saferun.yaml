@@ -1,0 +1,139 @@
+title: Leave nothing behind
+remember: Write first, take the smallest step, and clean up so that others can check it.
+
+cast:
+  red: { name: Red, looks: hood }
+  host: { name: Target, looks: server }
+  contact: { name: Contact, looks: veil }
+  mate: { name: Second person, looks: long }
+
+screens:
+  dia2:
+    kind: code
+    title: Diary, in UTC
+    lines:
+      - { id: a, code: "14:02 web-02, sign in with test account" }
+      - { id: b, later: true, code: "14:06 web-02, write one file" }
+      - { id: c, later: true, code: "14:31 web-02 gets slow. Stopped." }
+  small2:
+    kind: board
+    title: "How do I prove it?"
+    lines:
+      - { id: a, row: [Write a file with my name] }
+      - { id: b, row: [Read all customers] }
+      - { id: c, row: [Restart the server] }
+  clean:
+    kind: board
+    title: What I have left there
+    lines:
+      - { id: a, later: true, row: [test-account-7, account] }
+      - { id: b, later: true, row: [red-team-0417.txt, file] }
+      - { id: c, later: true, row: [allow 8443, rule] }
+  resp2:
+    kind: board
+    title: web-02
+    lines:
+      - { id: a, bar: [Load, "20"] }
+
+scenes:
+  - side: blue
+    label: Write first
+    evidence: A line, with a time in UTC
+    stage: [red, dia2]
+    beats:
+      - say: Good red teams are known for something that nobody sees. Nothing breaks.
+        look: dia2
+        do:
+          - type: dia2.a
+          - mark: { at: dia2.a }
+      - say: It begins with this. First write it down, and then press the key.
+        do:
+          - feel: { who: red, as: calm }
+
+  - side: red
+    label: The smallest step
+    evidence: A file with a harmless name
+    stage: [small2, red, host]
+    beats:
+      - say: I could prove it in three ways. And only one of them hurts nobody.
+        look: small2
+        do:
+          - tick: small2.a
+          - cross: small2.b
+          - cross: small2.c
+          - send: { what: document, from: red, to: host }
+      - say: A small file with my name on it. That's enough.
+
+  - side: blue
+    label: Everything you create
+    evidence: A list that grows at once
+    stage: [clean, red, dia2]
+    beats:
+      - say: And what you leave there goes onto a list. At once, and not in the evening.
+        look: clean
+        do:
+          - add: clean.a
+          - add: clean.b
+          - add: clean.c
+          - add: dia2.b
+      - say: In the evening, you'll have forgotten one.
+
+  - side: neutral
+    label: Something is strange
+    evidence: Longer and longer answer times
+    stage: [resp2, host, red]
+    beats:
+      - say: "Then the server gets slow. Is that me? Or is it only Tuesday?"
+        look: resp2
+        do:
+          - change: { at: resp2.a, to: "85" }
+          - shake: host
+          - feel: { who: red, as: worried }
+
+  - side: blue
+    label: Stop, and say so
+    evidence: A call after two minutes
+    stage: [red, dia2, contact]
+    beats:
+      - say: You don't know it. So stop, and call.
+        look: dia2
+        do:
+          - add: dia2.c
+          - mark: { at: dia2.c }
+          - pose: { who: red, as: call }
+          - with: { pose: { who: contact, as: call } }
+      - do:
+          - talk: { who: red, text: web-02 is slow. It may be me. }
+      - say: Ten wrong alarms are better than one broken system.
+        do:
+          - feel: { who: contact, as: happy }
+          - feel: { who: red, as: calm }
+
+  - side: blue
+    label: Clean up
+    evidence: An empty list
+    stage: [clean, red, host]
+    beats:
+      - say: And at the end, everything goes away again. Line by line.
+        look: clean
+        do:
+          - pose: { who: red, as: rest }
+          - tick: clean.a
+          - tick: clean.b
+          - tick: clean.c
+          - hold: { who: host }
+
+  - side: blue
+    label: And somebody else looks
+    evidence: A second signature
+    stage: [mate, clean, red]
+    beats:
+      - say: And then somebody else has a look. Not because we don't trust you.
+        look: clean
+        do:
+          - read: clean
+          - stamp: { on: clean, text: Empty }
+          - feel: { who: mate, as: happy }
+      - say: Because you've been looking at it for three weeks.
+        do:
+          - feel: { who: red, as: happy }

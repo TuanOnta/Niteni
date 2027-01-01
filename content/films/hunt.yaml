@@ -1,0 +1,124 @@
+title: Looking before there is an alert
+remember: Begin with an idea, count, and look at the short end.
+
+cast:
+  maya: { name: Hunter, looks: veil }
+  all: { name: "3,000 computers", looks: crowd }
+  lens: { name: Search, looks: magnifier }
+  thief: { name: Visitor, looks: hood }
+  rule: { name: New rule, looks: gear }
+
+screens:
+  idea:
+    kind: paper
+    title: The idea
+    lines:
+      - { id: a, text: "If somebody wanted to stay," }
+      - { id: b, text: they would add a planned task. }
+      - { id: c, small: "And if I don't find one? Then I know that, too." }
+  num:
+    kind: board
+    title: Planned tasks
+    lines:
+      - { id: a, row: [Browser update, "on 2,990"] }
+      - { id: b, row: [Virus scan, "on 2,988"] }
+      - { id: c, row: [Backup, "on 2,970"] }
+      - { id: d, later: true, row: ["\"syshelp\"", on 2] }
+  look:
+    kind: code
+    title: syshelp, on pc-0412
+    lines:
+      - { id: a, code: "starts:  every day, 03:00" }
+      - { id: b, code: "runs:    C:\\Temp\\s.vbs" }
+      - { id: c, code: "made by: account of Tomas" }
+      - { id: d, code: "made at: 02:51" }
+  end:
+    kind: board
+    title: What came of it
+    lines:
+      - { id: a, row: [Two computers, cleaned] }
+      - { id: b, row: [One new rule, planned tasks in Temp] }
+      - { id: c, row: [One missing log, now switched on] }
+
+scenes:
+  - side: blue
+    label: Begin with an idea
+    evidence: One technique, one sentence
+    stage: [maya, idea]
+    beats:
+      - say: No alarm rings. Everything's quiet. And still, somebody goes to look.
+        look: idea
+        do:
+          - read: idea
+      - say: But not just anywhere. She has an idea, and it could be wrong. That makes it a good one.
+        do:
+          - mark: { at: idea.b }
+
+  - side: blue
+    label: Ask everyone the same thing
+    evidence: "180,000 tasks"
+    stage: [maya, lens, all]
+    beats:
+      - say: "Now she asks all three thousand computers the same question. What have you planned?"
+        do:
+          - send: { what: "What's planned?", from: maya, to: all }
+          - send: { what: document, from: all, to: maya, times: 8 }
+          - count: { on: lens, text: Tasks, from: 0, to: 180000 }
+
+  - side: blue
+    label: Count, and turn it around
+    evidence: "14 names on fewer than 3 computers"
+    stage: [num, maya]
+    beats:
+      - say: Nobody can read one hundred and eighty thousand lines. So count.
+        look: num
+        do:
+          - read: num
+      - say: What is everywhere is boring. Turn the list around, and begin at the other end.
+        do:
+          - add: num.d
+          - mark: { at: num.d }
+
+  - side: blue
+    label: Look at the rare ones
+    evidence: Two computers to check
+    stage: [look, maya]
+    beats:
+      - say: Most rare things are harmless. An old tool, a special printer.
+        look: look
+        do:
+          - pose: { who: maya, as: chin }
+          - read: look
+      - say: "But this one? It starts at three in the morning, from a folder for rubbish."
+        do:
+          - pose: { who: maya, as: rest }
+          - mark: { at: look.a }
+          - mark: { at: look.b }
+          - feel: { who: maya, as: shocked }
+
+  - side: red
+    label: Somebody was here
+    evidence: A visitor, without any alarm
+    stage: [thief, all]
+    beats:
+      - say: Somebody had been living here, for eleven days. And no rule had ever rung.
+        do:
+          - time: "11 days"
+          - hold: { who: thief, what: key }
+          - feel: { who: thief, as: angry }
+
+  - side: blue
+    label: Always end with something
+    evidence: A result that was written down
+    stage: [end, maya, rule]
+    beats:
+      - say: Every hunt ends with something. An incident, a new rule, or a log that was missing.
+        look: end
+        do:
+          - tick: end.a
+          - tick: end.b
+          - tick: end.c
+          - send: { what: document, from: maya, to: rule, keep: true }
+      - say: "And if you find nothing? Then you've learned that as well. Write it down."
+        do:
+          - feel: { who: maya, as: happy }

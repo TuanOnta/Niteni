@@ -1,0 +1,141 @@
+title: Enough, and not more
+remember: Count, don't copy. One covered picture is enough to convince.
+
+cast:
+  red: { name: Red, looks: hood }
+  data: { name: Customer data, looks: database }
+  safe4: { name: Locked store, looks: safe }
+  dora: { name: Owner, looks: elder }
+  mate: { name: Second person, looks: long }
+
+screens:
+  open2:
+    kind: board
+    title: customers
+    lines:
+      - { id: a, value: [Rows, "80,412"] }
+      - { id: b, small: "Columns: name, address, account" }
+  much:
+    kind: paper
+    title: "How much do you need?"
+    lines:
+      - { id: a, row: [The number of rows] }
+      - { id: b, row: [The names of the columns] }
+      - { id: c, row: [One covered line] }
+      - { id: d, row: ["All 80,412 customers"] }
+  pic2:
+    kind: board
+    title: One line
+    lines:
+      - { id: a, pair: [Name, Lina M.] }
+      - { id: b, pair: [Address, "12 Garden Lane"] }
+      - { id: c, pair: [Account, "8820 9038"] }
+      - { id: d, small: "4 March, 14:20 UTC" }
+  arch2:
+    kind: board
+    title: In the store
+    lines:
+      - { id: a, pair: [Proof 3, "7c1e 09ab"] }
+      - { id: b, pair: [Who can open it, two people] }
+      - { id: c, pair: [Deleted on, "30 April"] }
+
+scenes:
+  - side: red
+    label: The door is open
+    evidence: A read that worked
+    stage: [red, data]
+    beats:
+      - say: The test account shouldn't see any customers. But it does. All of them.
+        do:
+          - send: { what: key, from: red, to: data }
+          - send: { what: document, from: data, to: red }
+          - feel: { who: red, as: shocked }
+      - say: Now you could take everything. Just as proof.
+        do:
+          - pose: { who: red, as: chin }
+
+  - side: blue
+    label: "How much do you need?"
+    evidence: A short answer
+    stage: [much, red]
+    beats:
+      - say: "Stop. What do you need to convince somebody?"
+        look: much
+        do:
+          - pose: { who: red, as: rest }
+          - tick: much.a
+          - tick: much.b
+          - tick: much.c
+          - cross: much.d
+      - say: If you copy it all, there are two leaks.
+
+  - side: blue
+    label: Count, don't copy
+    evidence: The number, and the columns
+    stage: [open2, red, data]
+    beats:
+      - say: So count. Eighty thousand, four hundred and twelve. And what stands in them.
+        look: open2
+        do:
+          - count: { on: open2, text: Counted, from: 0, to: 80412 }
+          - mark: { at: open2.b }
+      - say: Nobody has lost a thing by that.
+
+  - side: blue
+    label: One line, covered
+    evidence: A picture with black bars
+    stage: [red, pic2, dora]
+    beats:
+      - say: And one single line, as an example. With black bars over everything that belongs to a person.
+        look: pic2
+        do:
+          - change: { at: pic2.a, to: "██████" }
+          - change: { at: pic2.b, to: "████████████" }
+          - change: { at: pic2.c, to: "████ ████" }
+      - say: With a date. The owner will believe you.
+        do:
+          - mark: { at: pic2.d }
+          - feel: { who: dora, as: worried }
+
+  - side: blue
+    label: Lock it away
+    evidence: An entry, with its fingerprint
+    stage: [red, safe4, arch2]
+    beats:
+      - say: And even this goes into a safe. With a fingerprint, and only two people have a key.
+        look: arch2
+        do:
+          - open: safe4
+          - send: { what: document, from: red, to: safe4 }
+          - close: safe4
+          - mark: { at: arch2.a }
+          - mark: { at: arch2.b }
+
+  - side: blue
+    label: "And if it's something else?"
+    evidence: A call, and no further look
+    stage: [red, dora]
+    beats:
+      - say: "And if you see something that you weren't looking for? Something really bad?"
+        do:
+          - feel: { who: red, as: worried }
+          - pose: { who: red, as: call }
+          - with: { pose: { who: dora, as: call } }
+          - talk: { who: red, text: I have to tell you something. }
+      - say: Don't look any further. Close it, and call.
+        do:
+          - feel: { who: red, as: calm }
+
+  - side: blue
+    label: Then throw it away
+    evidence: A confirmation, with a date
+    stage: [mate, arch2, dora]
+    beats:
+      - say: After the report, it's destroyed. And two people sign for it.
+        look: arch2
+        do:
+          - pose: { who: dora, as: rest }
+          - mark: { at: arch2.c }
+          - stamp: { on: arch2, text: Gone }
+          - feel: { who: dora, as: happy }
+      - say: What you don't have any more, nobody can take from you.

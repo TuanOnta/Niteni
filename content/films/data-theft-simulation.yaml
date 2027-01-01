@@ -1,0 +1,58 @@
+# A simple film, made by a program from a few steps. Write a better one, and delete this line.
+title: "Did the whole set arrive?"
+
+cast:
+  samples: { name: Samples, looks: document }
+  lab-sender: { name: Lab sender, looks: laptop }
+  local-receiver: { name: Local receiver, looks: server }
+  analyst: { name: Analyst, looks: veil }
+
+scenes:
+  - side: neutral
+    label: Mark the set
+    evidence: The source list contains two markers.
+    stage: [samples, lab-sender]
+    beats:
+      - say: The sender receives two invented files with distinct markers.
+        do:
+          - send: { what: document, from: samples, to: lab-sender }
+
+  - side: red
+    label: First delivery
+    evidence: One receipt names the first marker.
+    stage: [lab-sender, local-receiver]
+    beats:
+      - say: The local test receiver accepts the first sample.
+        do:
+          - send: { what: document, from: lab-sender, to: local-receiver }
+
+  - side: red
+    label: Incomplete set
+    evidence: There is no second receipt.
+    stage: [lab-sender, local-receiver]
+    beats:
+      - say: The second sample stays on the sender.
+        do:
+          - ring: lab-sender
+
+  - side: blue
+    label: Check the result
+    evidence: One of two samples is present.
+    stage: [local-receiver, analyst]
+    beats:
+      - say: Blue compares the expected set with the received set.
+        do:
+          - pose: { who: analyst, as: give }
+      - do:
+          - pose: { who: analyst, as: rest }
+
+  - side: blue
+    label: Explain the gap
+    evidence: The test shows partial delivery.
+    stage: [lab-sender, analyst]
+    beats:
+      - say: The sender records a cancellation before the second copy.
+        do:
+          - pose: { who: analyst, as: give }
+      - do:
+          - pose: { who: analyst, as: rest }

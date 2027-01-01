@@ -3,7 +3,7 @@ title: Building a timeline
 status: draft
 attack:
   - T1070.006
-animation: timeline
+film: timeline
 sources:
   - name: "NIST SP 800-86: Guide to integrating forensic techniques into incident response"
     url: https://doi.org/10.6028/NIST.SP.800-86

@@ -18,10 +18,7 @@ const PAGES = [
   "/assessments",
   "/findings",
   "/findings/write-ups",
-  "/assets",
-  "/assets/1",
   "/scans",
-  "/cves",
   "/attack",
   "/detections",
   "/detections/queries",
@@ -70,7 +67,19 @@ for (const colorScheme of ["light", "dark"] as const) {
       await page.waitForLoadState("networkidle");
       await check(page, path);
     }
+    await page.goto("/learn/threat-modelling");
+    await page.getByRole("button", { name: "What can go wrong?" }).click();
+    await page.getByText("Read the film").click();
+    await check(page, "a film, in the middle");
+
+    await page.goto("/reports");
+    await page.getByRole("button", { name: "Save everything as notes" }).click();
+    await expect(page.getByRole("button", { name: /^Save \d+ notes$/ })).toBeVisible();
+    await check(page, "save everything as notes");
+
     await page.goto("/attack");
+    await page.getByRole("button", { name: "Open all goals" }).click();
+    await check(page, "every goal of the matrix");
     await page.getByRole("button", { name: /^Brute Force/ }).click();
     await check(page, "technique");
     await page.getByRole("button", { name: "Close", exact: true }).click();
@@ -81,6 +90,7 @@ for (const colorScheme of ["light", "dark"] as const) {
 }
 
 test("the whole app can be used on a phone, without scrolling sideways", async ({ page }) => {
+  test.slow();
   await setUp(page);
   await approvedAssessment(page, "Passwords in deployment files on every build server");
   await logTest(page, {
@@ -100,6 +110,6 @@ test("the whole app can be used on a phone, without scrolling sideways", async (
     expect(sideways, path).toBe(0);
   }
   await page.getByRole("button", { name: "Menu" }).click();
-  await page.getByRole("link", { name: "Assets", exact: true }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Assets");
+  await page.getByRole("link", { name: "Findings", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Findings");
 });

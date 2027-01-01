@@ -5,6 +5,7 @@ core:
   - rules-of-engagement
   - iot-security
   - ot-and-industrial-security
+  - safe-ot-testing
   - scanning-responsibly
 advanced:
   - firmware-security
@@ -13,6 +14,7 @@ advanced:
   - wireless-assessment
   - medical-device-security
   - handling-evidence
+  - hardware-interfaces
 skills:
   - Ask the people who run a plant before touching anything
   - Listen to a network instead of scanning it

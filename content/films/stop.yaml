@@ -1,0 +1,139 @@
+title: "\"Is that you?\""
+remember: Within ten minutes, and always the truth. Otherwise a real attacker gets a day.
+
+cast:
+  blue: { name: Blue, looks: veil }
+  contact: { name: Contact, looks: long }
+  red: { name: Red, looks: hood }
+  host: { name: Server, looks: server }
+  stop2: { name: Stop, looks: button }
+  real: { name: Somebody else, looks: hood }
+
+screens:
+  al2:
+    kind: board
+    title: Alert
+    lines:
+      - { id: a, pair: [What, strange sign-in] }
+      - { id: b, pair: [When, "14:12"] }
+      - { id: c, pair: [From, "203.0.113.66"] }
+  dia3:
+    kind: code
+    title: Diary of the test
+    lines:
+      - { id: a, code: "14:10 web-02  signed in" }
+      - { id: b, code: "14:15 web-02  listed files" }
+      - { id: c, later: true, code: "14:12 ?      not in here" }
+  when:
+    kind: board
+    title: "When do we stop?"
+    lines:
+      - { id: a, row: [It isn't us] }
+      - { id: b, row: [Something breaks] }
+      - { id: c, row: [Somebody is in danger] }
+      - { id: d, row: [We don't know] }
+  day4:
+    kind: board
+    title: "How long did it take?"
+    lines:
+      - { id: a, pair: [Without a contact, a whole day] }
+      - { id: b, pair: [With one, "19 minutes"] }
+
+scenes:
+  - side: neutral
+    label: Something rings
+    evidence: A sign-in that nobody knows
+    stage: [al2, blue, host]
+    beats:
+      - say: During a test, something rings. A strange sign-in. And everybody thinks the same.
+        look: al2
+        do:
+          - ring: host
+          - mark: { at: al2.b }
+          - feel: { who: blue, as: worried }
+      - say: Ah, that's only the test.
+        do:
+          - pose: { who: blue, as: chin }
+
+  - side: red
+    label: "And if it isn't?"
+    evidence: A day lost with waiting
+    stage: [real, host, day4]
+    beats:
+      - say: "And if it isn't? Then somebody now has a whole day, because nobody asks."
+        look: day4
+        do:
+          - send: { what: key, from: real, to: host }
+          - hold: { who: host, what: skull }
+          - mark: { at: day4.a }
+          - feel: { who: real, as: happy }
+
+  - side: blue
+    label: One person who knows both
+    evidence: A question, with time and address
+    stage: [blue, contact, red]
+    beats:
+      - say: So there's one person who knows both sides. And answers at any time.
+        do:
+          - pose: { who: blue, as: call }
+          - with: { pose: { who: contact, as: call } }
+          - talk: { who: blue, text: "14:12. Is that you?" }
+
+  - side: blue
+    label: Look it up
+    evidence: A diary without this minute
+    stage: [contact, dia3]
+    beats:
+      - say: "She looks into the diary. Ten past two, yes. Quarter past two, yes. But twelve past?"
+        look: dia3
+        do:
+          - pose: { who: contact, as: rest }
+          - mark: { at: dia3.a }
+          - mark: { at: dia3.b }
+          - add: dia3.c
+          - mark: { at: dia3.c }
+          - feel: { who: contact, as: shocked }
+
+  - side: blue
+    label: The truth, within ten minutes
+    evidence: "A \"no\" from red"
+    stage: [contact, red, blue]
+    beats:
+      - say: And she asks red. The answer comes within ten minutes, and it's always true.
+        do:
+          - talk: { who: contact, text: "Was that you?" }
+      - do:
+          - talk: { who: red, text: No. }
+      - say: Who lies here, because the test would look nicer, should look for another job.
+        do:
+          - feel: { who: blue, as: shocked }
+
+  - side: blue
+    label: Press it
+    evidence: "The test was stopped at 14:31"
+    stage: [stop2, when, contact]
+    beats:
+      - say: Then the test stops. At once, and for everyone.
+        look: when
+        do:
+          - ring: stop2
+          - tick: when.a
+          - mark: { at: when.d }
+      - say: And it also stops when you simply don't know.
+
+  - side: blue
+    label: Real work begins
+    evidence: An incident, with a number
+    stage: [blue, host, real]
+    beats:
+      - say: And nobody has to ask any more whether this is a game.
+        do:
+          - time: "14:31"
+          - pose: { who: blue, as: rest }
+          - feel: { who: blue, as: calm }
+          - send: { what: shield, from: blue, to: host, keep: true }
+          - feel: { who: real, as: angry }
+          - leave: real
+      - say: Nineteen minutes. That's what this one phone number was worth.
+        do:
+          - feel: { who: blue, as: happy }

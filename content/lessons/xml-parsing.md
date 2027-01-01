@@ -5,7 +5,7 @@ attack:
   - T1190
   - T1005
   - T1499.004
-animation: xxe
+film: xxe
 sources:
   - name: "OWASP: XML External Entity Prevention cheat sheet"
     url: https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html

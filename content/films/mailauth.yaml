@@ -1,0 +1,124 @@
+title: SPF, DKIM and DMARC
+remember: "Three records, and a clear last word: reject."
+
+cast:
+  shop: { name: shop.example.test, looks: office }
+  thief: { name: Attacker, looks: hood }
+  rina: { name: Rina, looks: bun }
+  dns: { name: DNS records, looks: book }
+  gate: { name: Receiving server, looks: gate }
+
+screens:
+  mail:
+    kind: mail
+    title: New mail
+    lines:
+      - { id: a, pair: [From, "billing@shop.example.test"] }
+      - { id: b, text: Your invoice is attached. }
+  dmail:
+    kind: mail
+    title: The same mail, from inside
+    lines:
+      - { id: a, pair: [Envelope says, "192.0.2.66"] }
+      - { id: b, pair: [From, "billing@shop.example.test"] }
+      - { id: c, pair: [Signature, missing] }
+  list:
+    kind: paper
+    title: "Who may send for the shop?"
+    lines:
+      - { id: a, row: [SPF, "203.0.113.25"] }
+      - { id: b, row: [DKIM, "key 7f2c…"] }
+      - { id: c, row: [DMARC, reject] }
+  check:
+    kind: board
+    title: Three checks
+    lines:
+      - { id: a, row: ["Allowed server?"] }
+      - { id: b, row: ["Signature right?"] }
+      - { id: c, row: ["Same name as in \"From\"?"] }
+  report:
+    kind: board
+    title: Mail in your name
+    lines:
+      - { id: a, pair: [Your server, "4,120"] }
+      - { id: b, pair: [Newsletter tool, "310"] }
+      - { id: c, pair: [Unknown, "2,077"] }
+
+scenes:
+  - side: red
+    label: Anyone can write a name
+    evidence: The name, and the address behind it
+    stage: [thief, mail, rina]
+    beats:
+      - say: On a letter, you can write any sender you like. Mail works just like that.
+        do:
+          - type: mail.a
+          - feel: { who: thief, as: happy }
+      - say: "So how should Rina know who really sent it?"
+        do:
+          - send: { what: mail, from: thief, to: rina }
+          - pose: { who: rina, as: chin }
+
+  - side: blue
+    label: The shop writes it down
+    evidence: Three records in DNS
+    stage: [shop, list, dns]
+    beats:
+      - say: The shop can help her. It writes three lines into the public book of its domain.
+        look: list
+        do:
+          - read: list
+          - send: { what: document, from: shop, to: dns }
+
+  - side: blue
+    label: "SPF: an allowed server?"
+    evidence: "SPF: pass or fail"
+    stage: [dmail, check, gate]
+    beats:
+      - say: "The mail arrives. First question: may this server send for the shop?"
+        look: check
+        do:
+          - mark: { at: dmail.a }
+          - cross: check.a
+      - say: No. It isn't on the list.
+
+  - side: blue
+    label: "DKIM: a real signature?"
+    evidence: "DKIM: pass or fail"
+    stage: [dmail, check, gate]
+    beats:
+      - say: "Second question: is there a signature that fits to the key in the book?"
+        do:
+          - mark: { at: dmail.c }
+          - cross: check.b
+      - say: Real mail from the shop always has one. It also shows that nobody changed a word.
+
+  - side: blue
+    label: "DMARC: does the name match?"
+    evidence: "DMARC: pass or fail"
+    stage: [check, gate, rina]
+    beats:
+      - say: "Third: one of the two must be right, and belong to the name that Rina sees. Here, none is."
+        look: check
+        do:
+          - cross: check.c
+      - say: "And the shop has said what to do then: reject. Rina never sees this mail."
+        do:
+          - send: { what: mail, from: check, to: gate, refused: true }
+          - feel: { who: rina, as: happy }
+
+  - side: blue
+    label: "Who sends in my name?"
+    evidence: A report, once a day
+    stage: [gate, report, shop]
+    beats:
+      - say: "Every day, the shop gets a report. Who sent mail in our name?"
+        look: report
+        do:
+          - send: { what: document, from: gate, to: shop }
+          - read: report
+      - say: Look first, before you say reject. Or your own newsletter is the next one to disappear.
+        do:
+          - mark: { at: report.b }
+          - tick: report.a
+          - cross: report.c

@@ -5,7 +5,7 @@ attack:
   - T1078.001
   - T1584.005
   - T1498
-animation: iot
+film: iot
 sources:
   - name: "RFC 8576: Internet of Things (IoT) Security: State of the Art and Challenges"
     url: https://www.rfc-editor.org/info/rfc8576

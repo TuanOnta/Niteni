@@ -5,7 +5,7 @@ attack:
   - T1593
   - T1591
   - T1589
-animation: osint
+film: osint
 sources:
   - name: "MITRE ATT&CK: Search Open Websites/Domains"
     url: https://attack.mitre.org/techniques/T1593/

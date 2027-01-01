@@ -6,6 +6,9 @@ use jiff::{Timestamp, Unit, civil::Date};
 use serde::Serialize;
 use ts_rs::TS;
 
+/// The longest name of a person or a team.
+pub(crate) const PERSON_MAX: usize = 120;
+
 /// One thing to fix in one field of a form.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
 #[ts(export_to = "types.ts")]

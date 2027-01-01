@@ -1,0 +1,141 @@
+title: Twenty minutes with the board
+remember: Say the end first. Then give them three choices, and a price for each.
+
+cast:
+  maya: { name: Speaker, looks: veil }
+  boss: { name: Management, looks: elder }
+  mia2: { name: Finance, looks: long }
+  rina: { name: Rina, looks: bun }
+  pile: { name: "60 pages", looks: book }
+  prod: { name: Production, looks: factory }
+
+screens:
+  q10:
+    kind: paper
+    title: "What do they decide?"
+    lines:
+      - { id: a, text: Do we separate production }
+      - { id: b, text: "from the office, or not?" }
+  words2:
+    kind: board
+    title: Words that help nobody
+    lines:
+      - { id: a, row: [Lateral movement] }
+      - { id: b, row: ["Critical, 9.8"] }
+      - { id: c, row: ["It was a disaster!"] }
+  four3:
+    kind: board
+    title: Four questions always come
+    lines:
+      - { id: a, row: ["Are we worse than others?"] }
+      - { id: b, row: ["Can it happen again?"] }
+      - { id: c, row: ["What does it cost?"] }
+      - { id: d, row: ["Who is to blame?"] }
+  opt:
+    kind: board
+    title: Three choices
+    lines:
+      - { id: a, row: [Nothing, "0", a week can be lost] }
+      - { id: b, row: [Separate it, "80,000", a day] }
+      - { id: c, row: [Rebuild it all, "900,000", an hour] }
+  min:
+    kind: paper
+    title: Minutes
+    lines:
+      - { id: a, pair: [Decided, separate it] }
+      - { id: b, pair: [Who, Rina] }
+      - { id: c, pair: [Until, end of March] }
+
+scenes:
+  - side: neutral
+    label: Twenty minutes
+    evidence: A report with 60 pages
+    stage: [maya, pile, boss]
+    beats:
+      - say: "Three months of work. Sixty pages. And now: twenty minutes."
+        do:
+          - ring: pile
+          - feel: { who: maya, as: worried }
+      - say: They won't read it. That's not rude. They have eleven other topics today.
+
+  - side: blue
+    label: One question is left
+    evidence: One sentence out of 60 pages
+    stage: [maya, q10, pile]
+    beats:
+      - say: "So what do they have to decide? If you can't say that, don't go in yet."
+        look: q10
+        do:
+          - feel: { who: maya, as: calm }
+          - type: q10.a
+          - type: q10.b
+
+  - side: blue
+    label: Leave these outside
+    evidence: Words that were crossed out
+    stage: [words2, maya]
+    beats:
+      - say: And these stay outside. Nobody decides better because of them.
+        look: words2
+        do:
+          - strike: words2.a
+          - strike: words2.b
+          - strike: words2.c
+      - say: Fear least of all. Who is afraid buys something, and not the right thing.
+
+  - side: blue
+    label: The end comes first
+    evidence: One minute, without slides
+    stage: [maya, boss, prod]
+    beats:
+      - say: And then you begin with the end.
+        do:
+          - talk: { who: maya, text: Production could have stood still for a week. }
+      - say: No slide. One minute. And it's very quiet.
+        do:
+          - feel: { who: boss, as: shocked }
+          - fall: prod
+
+  - side: neutral
+    label: "Are we worse than others?"
+    evidence: Four questions that always come
+    stage: [four3, boss, maya]
+    beats:
+      - say: And then come the questions. Always the same four.
+        look: four3
+        do:
+          - mark: { at: four3.a }
+          - feel: { who: boss, as: worried }
+          - talk: { who: boss, text: "Are we worse than others?" }
+      - say: "Have an honest answer ready. And for the last one: nobody. That was the house, and not a person."
+        do:
+          - mark: { at: four3.d }
+
+  - side: blue
+    label: Three choices
+    evidence: A table with three lines
+    stage: [opt, maya, mia2]
+    beats:
+      - say: And then three choices. Each one with a price, and with what is left of the risk.
+        look: opt
+        do:
+          - read: opt
+      - say: "\"Nothing\" is one of them. It's their house."
+        do:
+          - mark: { at: opt.a }
+          - feel: { who: mia2, as: calm }
+
+  - side: blue
+    label: With a name
+    evidence: A decision, in the minutes
+    stage: [min, boss, rina]
+    beats:
+      - say: And then somebody says it.
+        look: min
+        do:
+          - feel: { who: boss, as: calm }
+          - talk: { who: boss, text: "The second one. Rina, by the end of March." }
+          - stamp: { on: min, text: Decided }
+      - say: Write it down before they stand up.
+        do:
+          - feel: { who: rina, as: happy }

@@ -4,7 +4,7 @@ status: draft
 attack:
   - T1539
   - T1552.001
-animation: mobile
+film: mobile
 sources:
   - name: OWASP Mobile Application Security Verification Standard
     url: https://mas.owasp.org/MASVS/

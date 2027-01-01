@@ -6,7 +6,7 @@ attack:
   - T1590
   - T1596
   - T1595
-animation: mapping
+film: mapping
 sources:
   - name: "MITRE ATT&CK: Search Open Technical Databases"
     url: https://attack.mitre.org/techniques/T1596/
@@ -50,7 +50,7 @@ The best moment is when somebody says: "What is *that*?"
 
 "Nobody" is the most important word in it. Things without an owner get no updates.
 
-In Niteni, new hosts from a scan become assets, and those without an owner are marked.
+In Niteni, compare a new scan with the one before it. Hosts and ports that are new stand at the top.
 
 ## What red does
 

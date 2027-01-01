@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import type { Matrix } from "../../api/types";
-import { buildColumns, cellFinder, fullName, mitreUrl, searchTechniques } from "./matrix";
+import { buildGoals, cellFinder, fullName, mitreUrl, searchTechniques } from "./matrix";
 
 const MATRIX: Matrix = {
   version: "0.0",
@@ -18,15 +18,15 @@ const MATRIX: Matrix = {
   ],
 };
 
-const names = (columns: ReturnType<typeof buildColumns>) =>
-  columns.map(({ tactic, families }) => [
+const names = (goals: ReturnType<typeof buildGoals>) =>
+  goals.map(({ tactic, families }) => [
     tactic.name,
     ...families.map(({ technique }) => technique.name),
   ]);
 
-describe("buildColumns", () => {
-  it("puts a technique under each of its tactics and drops empty ones", () => {
-    expect(names(buildColumns(MATRIX))).toEqual([
+describe("buildGoals", () => {
+  it("puts a technique under each of its goals and drops empty ones", () => {
+    expect(names(buildGoals(MATRIX))).toEqual([
       ["Initial Access", "Unsecured Credentials", "Valid Accounts"],
       ["Credential Access", "Brute Force", "Unsecured Credentials"],
     ]);
@@ -34,19 +34,19 @@ describe("buildColumns", () => {
 
   it("finds a technique through its sub-techniques", () => {
     for (const search of ["in files", "t1552.001", " UNSECURED "]) {
-      expect(names(buildColumns(MATRIX, { search }))).toEqual([
+      expect(names(buildGoals(MATRIX, { search }))).toEqual([
         ["Initial Access", "Unsecured Credentials"],
         ["Credential Access", "Unsecured Credentials"],
       ]);
     }
-    expect(buildColumns(MATRIX, { search: "nothing like this" })).toEqual([]);
+    expect(buildGoals(MATRIX, { search: "nothing like this" })).toEqual([]);
   });
 
   it("can keep only the cells that were tested", () => {
     const find = cellFinder([{ technique: "T1552", tactic: "TA2", outcome: "missed", tests: 1 }]);
     const keep = (technique: string, tactic: string) => find(technique, tactic) !== undefined;
-    // The same technique in another column was not tested.
-    expect(names(buildColumns(MATRIX, { keep }))).toEqual([
+    // The same technique was not tested for the other goal.
+    expect(names(buildGoals(MATRIX, { keep }))).toEqual([
       ["Credential Access", "Unsecured Credentials"],
     ]);
   });

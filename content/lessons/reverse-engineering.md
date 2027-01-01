@@ -5,7 +5,7 @@ attack:
   - T1027
   - T1140
   - T1027.007
-animation: reverse
+film: reverse
 sources:
   - name: Ghidra
     url: https://github.com/NationalSecurityAgency/ghidra

@@ -4,7 +4,7 @@ status: draft
 attack:
   - T1213
   - T1530
-animation: privacy
+film: privacy
 sources:
   - name: "EU: General Data Protection Regulation"
     url: https://eur-lex.europa.eu/eli/reg/2016/679/oj

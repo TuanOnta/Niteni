@@ -1,0 +1,116 @@
+title: A leaked cloud key
+remember: A key that never ends is a key that will be found.
+
+cast:
+  dev: { name: Developer, looks: short }
+  thief: { name: Attacker, looks: hood }
+  acc: { name: Cloud account, looks: cloud }
+  store: { name: Storage, looks: bucket }
+  blue: { name: Blue team, looks: veil }
+
+screens:
+  repo:
+    kind: code
+    title: Public project
+    lines:
+      - { id: a, code: "region = asia-1" }
+      - { id: b, code: "key    = AKTEST123EXAMPLE" }
+  log:
+    kind: code
+    title: Audit log
+    lines:
+      - { id: a, code: "09:10 deploy     update shop    office" }
+      - { id: b, later: true, code: "14:03 deploy     who am I?      198.51.100.9" }
+      - { id: c, later: true, code: "14:03 deploy     list storage   198.51.100.9" }
+      - { id: d, later: true, code: "14:04 deploy     read x 4,210   198.51.100.9" }
+  role:
+    kind: board
+    title: A role
+    lines:
+      - { id: a, pair: [May, update the shop] }
+      - { id: b, pair: [Ends after, "1 hour"] }
+
+scenes:
+  - side: red
+    label: Found in public
+    evidence: The provider or a scanner calls
+    stage: [dev, repo, thief]
+    unaware: dev
+    beats:
+      - say: A developer shares some code. In line two stands a key to the company's cloud.
+        look: repo
+        do:
+          - mark: { at: repo.b }
+      - say: Machines look for such keys all day long. This one was found after four minutes.
+        do:
+          - time: "4 minutes later"
+          - send: { what: key, from: repo, to: thief, keep: true }
+          - feel: { who: thief, as: happy }
+
+  - side: red
+    label: "Who am I?"
+    evidence: An identity call from a new address
+    stage: [thief, acc]
+    beats:
+      - say: A cloud has no wall. Whoever holds the key can use it from anywhere.
+        do:
+          - send: { what: key, from: thief, to: acc }
+      - say: "The first question is nearly always the same: who am I, and what may I do?"
+        do:
+          - send: { what: "Who am I?", from: thief, to: acc }
+
+  - side: red
+    label: Look around, and read
+    evidence: Very many reads
+    stage: [thief, acc, store]
+    beats:
+      - say: "It turns out: quite a lot. This key should only update the shop. But it may read everything."
+        do:
+          - send: { what: key, from: thief, to: store }
+          - send: { what: document, from: store, to: thief, times: 10, keep: true }
+
+  - side: blue
+    label: The cloud writes it all down
+    evidence: A new country, a new tool
+    stage: [log, blue]
+    beats:
+      - say: But every request leaves a line. Who, what, and from where.
+        look: log
+        do:
+          - add: log.b
+          - add: log.c
+          - add: log.d
+      - say: The same key as always. But suddenly from another place, and very curious.
+        do:
+          - mark: { at: log.b, words: "198.51.100.9" }
+          - mark: { at: log.d, words: "read x 4,210" }
+          - feel: { who: blue, as: shocked }
+
+  - side: blue
+    label: First turn it off
+    evidence: The key doesn't work any more
+    stage: [blue, acc, thief]
+    beats:
+      - say: First, turn the key off. Not delete it, and not discuss it. Off.
+        do:
+          - send: { what: shield, from: blue, to: acc }
+          - send: { what: key, from: thief, to: acc, refused: true }
+          - feel: { who: thief, as: angry }
+      - say: Then look at everything that it did, and ask what else it could have done.
+        do:
+          - feel: { who: blue, as: calm }
+
+  - side: blue
+    label: Keys that end by themselves
+    evidence: A role with an end
+    stage: [dev, role, acc]
+    beats:
+      - say: And then make sure that there's nothing left to find.
+        look: role
+        do:
+          - read: role
+      - say: The program borrows a role for one hour, and only for the shop. There is no key in the code any more.
+        do:
+          - mark: { at: role.a }
+          - mark: { at: role.b }
+          - feel: { who: dev, as: happy }

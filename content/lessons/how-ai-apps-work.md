@@ -1,7 +1,7 @@
 ---
 title: How AI apps work
 status: draft
-animation: aiapp
+film: aiapp
 sources:
   - name: OWASP AI Exchange
     url: https://owaspai.org/

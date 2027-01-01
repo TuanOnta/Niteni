@@ -1,0 +1,141 @@
+title: The number moves away
+remember: Your phone number isn't an identity card. Anyone can walk off with it.
+
+cast:
+  thief: { name: Attacker, looks: hood }
+  clerk: { name: Phone shop, looks: long }
+  you: { name: You, looks: curls }
+  bank: { name: Your bank, looks: bank }
+  net: { name: Mobile network, looks: radio }
+  lock: { name: Passkey, looks: key }
+
+screens:
+  face:
+    kind: page
+    title: social.example.test/you
+    lines:
+      - { id: a, text: "Happy birthday!" }
+      - { id: b, small: "14 May, 40 candles" }
+      - { id: c, small: "New number: 555 0187" }
+  pw:
+    kind: page
+    title: bank.example.test
+    lines:
+      - { title: "Forgot your password?" }
+      - { id: a, field: [Number, "555 0187"] }
+      - { id: b, button: Send a code }
+  who2:
+    kind: phone
+    title: Incoming call
+    lines:
+      - { id: a, text: Your bank }
+      - { id: b, small: "555 0100" }
+  set2:
+    kind: board
+    title: Your settings
+    lines:
+      - { id: a, row: [Code by text message, "on"] }
+      - { id: b, row: [Passkey, "off"] }
+      - { id: c, row: [Password at the phone shop, none] }
+
+scenes:
+  - side: neutral
+    label: Everybody trusts it
+    evidence: Codes, sent by text message
+    stage: [you, net, bank]
+    beats:
+      - say: Your number is your identity card. The bank sends codes there. So do the mail, the doctor, the tax office.
+        do:
+          - send: { what: Code, from: bank, to: net }
+          - send: { what: Code, from: net, to: you }
+      - say: But it doesn't belong to you. It belongs to a phone company.
+        do:
+          - ring: net
+
+  - side: red
+    label: I lost my card
+    evidence: A new card for your number
+    stage: [thief, face, clerk]
+    beats:
+      - say: Somebody collects three things about you. Your name, your birthday, your number.
+        look: face
+        do:
+          - mark: { at: face.b }
+          - mark: { at: face.c }
+      - say: And goes to a shop.
+        do:
+          - become: { who: thief, looks: curls, name: "You?" }
+          - talk: { who: thief, text: I lost my SIM card. }
+          - send: { what: card, from: clerk, to: thief, keep: true }
+
+  - side: red
+    label: Suddenly it's quiet
+    evidence: "\"No service\", without a reason"
+    stage: [you, net, thief]
+    beats:
+      - say: "In the same minute, your phone goes silent. No service. You think: bad weather."
+        do:
+          - become: { who: thief, looks: hood, name: Attacker }
+          - send: { what: Code, from: net, to: thief }
+          - feel: { who: you, as: worried }
+
+  - side: red
+    label: Forgot my password
+    evidence: A new password was asked for
+    stage: [thief, pw, bank]
+    beats:
+      - say: Then they go to your bank, and say that they have forgotten the password.
+        look: pw
+        do:
+          - type: pw.a
+          - click: pw.b
+      - say: The bank is helpful, and sends a code. To your number.
+        do:
+          - send: { what: "481 902", from: bank, to: thief }
+          - feel: { who: thief, as: happy }
+
+  - side: neutral
+    label: And the other way round
+    evidence: A number that says nothing
+    stage: [who2, you]
+    beats:
+      - say: "By the way, it also works the other way round. This says: your bank."
+        look: who2
+        do:
+          - feel: { who: you, as: calm }
+          - ring: who2
+          - mark: { at: who2.b }
+      - say: Anyone can write that there. So hang up, and call the number on your card.
+        do:
+          - pose: { who: you, as: up }
+
+  - side: blue
+    label: Something that stays with you
+    evidence: Codes by text are switched off
+    stage: [you, set2, lock]
+    beats:
+      - say: So take something that can't move away. A passkey lives in your device, and not in your number.
+        look: set2
+        do:
+          - pose: { who: you, as: rest }
+          - change: { at: set2.b, to: "on" }
+          - change: { at: set2.a, to: "off" }
+          - tick: set2.b
+          - hold: { who: you, what: key }
+          - feel: { who: you, as: happy }
+
+  - side: blue
+    label: A password for the shop
+    evidence: A refused request
+    stage: [thief, clerk, set2]
+    beats:
+      - say: And agree on a password with the phone company. Without it, they change nothing.
+        look: set2
+        do:
+          - change: { at: set2.c, to: agreed }
+          - tick: set2.c
+      - do:
+          - talk: { who: clerk, text: "And your password, please?" }
+      - say: It's one call. Do it today.
+        do:
+          - feel: { who: thief, as: angry }

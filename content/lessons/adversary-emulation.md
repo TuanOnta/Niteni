@@ -1,7 +1,7 @@
 ---
 title: Adversary emulation
 status: draft
-animation: emulate
+film: emulate
 sources:
   - name: "MITRE: adversary emulation library"
     url: https://github.com/center-for-threat-informed-defense/adversary_emulation_library

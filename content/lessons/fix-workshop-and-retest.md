@@ -1,14 +1,14 @@
 ---
 title: Fix workshop and retest
 status: draft
-animation: workshop
+film: workshop
 sources:
   - name: "NIST SP 800-115: Technical guide to information security testing and assessment"
     url: https://doi.org/10.6028/NIST.SP.800-115
   - name: "OWASP: Virtual Patching cheat sheet"
     url: https://cheatsheetseries.owasp.org/cheatsheets/Virtual_Patching_Cheat_Sheet.html
   - name: OWASP Application Security Verification Standard
-    url: https://owasp.org/www-project-application-security-verification-standard/
+    url: https://asvs.owasp.org/
 ---
 
 A finding is worth nothing until it is repaired, and a repair is a hope until somebody has tried it. The last part of a test is the least exciting one, and the only one that makes anything better.

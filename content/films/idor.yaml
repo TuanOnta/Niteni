@@ -1,0 +1,126 @@
+title: Signed in isn't the same as allowed
+remember: "Who are you? And is this yours? Ask both, every time."
+
+cast:
+  lina: { name: Lina, looks: curls }
+  api: { name: Shop, looks: gate }
+  data: { name: Invoices, looks: database }
+  tomas: { name: Tomas, looks: short }
+  dev: { name: Developer, looks: veil }
+
+screens:
+  page1:
+    kind: page
+    title: shop.example.test/invoice/1001
+    lines:
+      - { title: Invoice 1001 }
+      - { id: a, pair: [For, Lina] }
+      - { id: b, pair: [Shoes, "59"] }
+  page2:
+    kind: page
+    title: shop.example.test/invoice/1002
+    lines:
+      - { title: Invoice 1002 }
+      - { id: a, pair: [For, Tomas] }
+      - { id: b, pair: [Medicine, "212"] }
+  weak:
+    kind: code
+    title: The question, before
+    lines:
+      - { id: a, code: find invoice 1002 }
+  good:
+    kind: code
+    title: The question, now
+    lines:
+      - { id: a, code: find invoice 1002 }
+      - { id: b, code: "where owner = Lina" }
+  log:
+    kind: code
+    title: Shop
+    lines:
+      - { id: a, code: "10:02 lina    invoice 1001  found" }
+      - { id: b, code: "10:03 lina    invoice 1002  not found" }
+      - { id: c, later: true, code: "03:10 acc-88  invoice 1003  not found" }
+      - { id: d, later: true, code: "03:10 acc-88  invoice 1004  not found" }
+      - { id: e, later: true, code: "03:10 acc-88  invoice 1005  not found" }
+
+scenes:
+  - side: neutral
+    label: My invoice
+    evidence: Lina, invoice 1001
+    stage: [lina, page1, api]
+    beats:
+      - say: Lina opens her invoice. Its number stands in the address.
+        look: page1
+        do:
+          - ring: page1
+      - say: The shop knows her. She's signed in, everything is fine.
+        do:
+          - send: { what: "1001", from: lina, to: api }
+          - open: api
+
+  - side: red
+    label: "And the next number?"
+    evidence: Lina, invoice 1002
+    stage: [lina, page2, tomas]
+    unaware: tomas
+    beats:
+      - say: Then she wonders what happens with the next number.
+        do:
+          - time: "1002 instead of 1001"
+      - say: And there it is. The invoice of Tomas, with his medicine.
+        look: page2
+        do:
+          - mark: { at: page2.a }
+          - mark: { at: page2.b }
+          - feel: { who: lina, as: shocked }
+
+  - side: red
+    label: A question was missing
+    evidence: "Success: it looks healthy"
+    stage: [weak, api, data]
+    beats:
+      - say: "The shop asked: who are you? It forgot to ask: is this yours?"
+        look: weak
+        do:
+          - read: weak
+      - say: For the log, all is well. Nobody broke anything. That's why so few notice it.
+        do:
+          - ring: data
+
+  - side: blue
+    label: Ask for both
+    evidence: No matching invoice
+    stage: [dev, good, data]
+    beats:
+      - say: The repair belongs into the question itself. Find this invoice, where the owner is Lina.
+        look: good
+        do:
+          - mark: { at: good.b }
+      - say: The database finds nothing. There is no such invoice for her.
+        do:
+          - ring: data
+
+  - side: blue
+    label: Not found
+    evidence: A refused number
+    stage: [lina, api, data]
+    beats:
+      - say: "The shop says \"not found\". It doesn't even say that this invoice exists."
+        do:
+          - send: { what: "1002", from: lina, to: api, refused: true }
+      - say: Hiding the button wouldn't have helped. An address can be typed by anyone.
+
+  - side: blue
+    label: And watch the curious
+    evidence: Many numbers, one account
+    stage: [log, dev]
+    beats:
+      - say: And if one account walks through the numbers at night, you can see that.
+        look: log
+        do:
+          - add: log.c
+          - add: log.d
+          - add: log.e
+          - mark: { at: log.c, words: acc-88 }
+          - mark: { at: log.e, words: acc-88 }

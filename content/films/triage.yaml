@@ -1,0 +1,125 @@
+title: One alert in fifteen minutes
+remember: An alert is a question. Your verdict is the answer.
+
+cast:
+  ana: { name: Analyst, looks: veil }
+  bell: { name: Alert, looks: bell }
+  rina: { name: Rina, looks: bun }
+  next: { name: Next shift, looks: short }
+
+screens:
+  al:
+    kind: board
+    title: Alert 5120
+    lines:
+      - { id: a, pair: [Title, Suspicious script tool] }
+      - { id: b, pair: [Really, Word started a script tool] }
+      - { id: c, pair: [Where, laptop-31] }
+  hist:
+    kind: board
+    title: "Was this ever here?"
+    lines:
+      - { id: a, row: [On this laptop, never] }
+      - { id: b, row: [On all others, never] }
+      - { id: c, row: [In 90 days, first time] }
+  round:
+    kind: code
+    title: laptop-31
+    lines:
+      - { id: a, code: "09:12 mail from unknown sender" }
+      - { id: b, code: "09:14 opens invoice.docm" }
+      - { id: c, code: "09:14 Word starts script tool" }
+      - { id: d, code: "09:15 calls 203.0.113.66" }
+  end:
+    kind: paper
+    title: Case 5120
+    lines:
+      - { id: a, pair: [What, a real attack] }
+      - { id: b, pair: [How do I know, "mail, document, call"] }
+      - { id: c, pair: [Done, laptop cut off] }
+      - { id: d, pair: [Still open, "who else got the mail?"] }
+
+scenes:
+  - side: neutral
+    label: Read what really rang
+    evidence: The rule, and the raw event
+    stage: [bell, al, ana]
+    beats:
+      - say: An alert comes in. Its title sounds terrible. But a title is only a title.
+        look: al
+        do:
+          - ring: bell
+          - read: al
+      - say: "What does the rule say? Word has started a script tool. That's a fact."
+        do:
+          - mark: { at: al.b }
+
+  - side: blue
+    label: "Is that normal here?"
+    evidence: The first time in 90 days
+    stage: [hist, ana]
+    beats:
+      - say: "Next question: does this happen here every day?"
+        look: hist
+        do:
+          - read: hist
+      - say: No. Never. Not on this laptop, and not on any other.
+        do:
+          - mark: { at: hist.c }
+          - feel: { who: ana, as: worried }
+
+  - side: blue
+    label: Look around
+    evidence: A mail, a document, a connection
+    stage: [round, ana]
+    beats:
+      - say: Now ten minutes before, and ten minutes after. That's where the story lies.
+        look: round
+        do:
+          - mark: { at: round.a }
+          - mark: { at: round.b }
+      - say: A strange mail. A document. And then a call to the outside.
+        do:
+          - mark: { at: round.d }
+
+  - side: blue
+    label: Just ask
+    evidence: An answer with a time
+    stage: [ana, rina]
+    beats:
+      - say: Sometimes, one phone call is faster than ten tools.
+        do:
+          - pose: { who: ana, as: call }
+          - with: { pose: { who: rina, as: call } }
+          - talk: { who: ana, text: "Did you open an invoice at 9:14?" }
+      - do:
+          - feel: { who: rina, as: worried }
+          - talk: { who: rina, text: Yes. It was empty. }
+      - say: No blame. Her answer just saved half an hour.
+        do:
+          - feel: { who: rina, as: calm }
+
+  - side: blue
+    label: Write the verdict
+    evidence: The verdict, and the reason
+    stage: [end, ana]
+    beats:
+      - say: Fifteen minutes are over. Write down what it was, and how you know.
+        look: end
+        do:
+          - pose: { who: ana, as: rest }
+          - with: { read: end }
+      - say: And what you don't know yet. That line is the most important one.
+        do:
+          - mark: { at: end.d }
+
+  - side: blue
+    label: For the next person
+    evidence: A case that others can go on with
+    stage: [ana, end, next]
+    beats:
+      - say: The next shift begins where you stopped, and not from zero.
+        do:
+          - send: { what: document, from: ana, to: next }
+          - feel: { who: next, as: happy }
+          - feel: { who: ana, as: happy }

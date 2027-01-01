@@ -27,8 +27,7 @@ fn a_report_only_gets_what_belongs_to_its_assessment() {
 
     let one = store.report_data(Some(first)).unwrap();
     assert_eq!(one.findings.len(), 1);
-    let assets: Vec<_> = one.assets.iter().map(|asset| &*asset.name).collect();
-    assert_eq!(assets, ["build01", "build02"]);
+    assert_eq!(one.findings[0].assets, ["build01", "build02"]);
     assert!(one.changed_at.is_some());
 
     let all = store.report_data(None).unwrap();

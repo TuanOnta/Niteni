@@ -1,0 +1,124 @@
+title: A mistake that is copied a hundred times
+remember: Read it before it exists. And change the file, never the machine.
+
+cast:
+  dev: { name: Engineer, looks: short }
+  check: { name: Check, looks: robot }
+  pipe: { name: Pipeline, looks: gear }
+  net: { name: Cloud, looks: cloud }
+  box: { name: Servers, looks: server }
+  night: { name: "Colleague, at night", looks: curls }
+
+screens:
+  file:
+    kind: code
+    title: network.tf
+    lines:
+      - { id: a, code: web   open to  everyone  443 }
+      - { id: b, code: admin open to  everyone  22 }
+      - { id: c, code: "copies = 100" }
+  res:
+    kind: board
+    title: Before it is built
+    lines:
+      - { id: a, row: [Website for everyone, fine] }
+      - { id: b, row: [Remote access for everyone, "no"] }
+  plan:
+    kind: board
+    title: What will change
+    lines:
+      - { id: a, pair: [New, "100 servers"] }
+      - { id: b, pair: [Changed, "0"] }
+      - { id: c, pair: [Deleted, "0"] }
+  diff:
+    kind: board
+    title: File and reality
+    lines:
+      - { id: a, row: [web, the same] }
+      - { id: b, row: [admin, the same] }
+      - { id: c, later: true, row: [port 8443, only in the cloud] }
+
+scenes:
+  - side: neutral
+    label: Write it down
+    evidence: A change with an author and a reason
+    stage: [dev, file]
+    beats:
+      - say: Nobody clicks a hundred servers together. You write down what you want, in a file.
+        look: file
+        do:
+          - read: file
+      - say: A good idea is built a hundred times. And a bad one, too.
+        do:
+          - mark: { at: file.c }
+
+  - side: blue
+    label: Read it before it exists
+    evidence: A failed check, with its line
+    stage: [file, res, check]
+    beats:
+      - say: That's the nice part. A machine can read the file before there's anything to attack.
+        look: res
+        do:
+          - send: { what: document, from: file, to: check }
+          - tick: res.a
+          - cross: res.b
+      - say: "Remote access for the whole world? That stops here."
+        do:
+          - mark: { at: file.b, words: everyone }
+
+  - side: blue
+    label: One line, not a hundred machines
+    evidence: The second version
+    stage: [dev, file, check]
+    beats:
+      - say: The engineer changes one single line.
+        look: file
+        do:
+          - change: { at: file.b, to: admin open to  office    22 }
+          - tick: file.b
+      - say: Later, it would have been a hundred machines. And a sleepless weekend.
+        do:
+          - feel: { who: dev, as: happy }
+
+  - side: neutral
+    label: Build it
+    evidence: The plan, and what came of it
+    stage: [plan, pipe, box]
+    beats:
+      - say: Then the pipeline shows what it would do. Read this page, too. Above all the last line.
+        look: plan
+        do:
+          - read: plan
+          - mark: { at: plan.c }
+      - say: Nothing is deleted. Good. Go.
+        do:
+          - send: { what: gear, from: pipe, to: box, times: 6 }
+
+  - side: red
+    label: By hand, at night
+    evidence: A change outside of the pipeline
+    stage: [night, net, box]
+    beats:
+      - say: Three weeks later, in the middle of the night, something doesn't work. Somebody opens a port by hand.
+        do:
+          - time: "02:40"
+          - send: { what: key, from: night, to: box }
+      - say: It works again. And the file now tells a lie.
+        do:
+          - feel: { who: night, as: happy }
+
+  - side: blue
+    label: Find the difference
+    evidence: A list of differences
+    stage: [check, diff, dev]
+    beats:
+      - say: Every morning, a machine compares the file with reality.
+        look: diff
+        do:
+          - add: diff.c
+          - cross: diff.c
+          - ring: check
+      - say: "Then you decide: into the file with it, or away with it. But never leave it like that."
+        do:
+          - pose: { who: dev, as: chin }

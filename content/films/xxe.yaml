@@ -1,0 +1,139 @@
+title: A letter with a request in it
+remember: It can do something that you never needed. Turn that off.
+
+cast:
+  shop: { name: Customer, looks: office }
+  thief: { name: Attacker, looks: hood }
+  reader: { name: Reader, looks: gear }
+  files: { name: Files of the server, looks: safe }
+  dev: { name: Developer, looks: short }
+
+screens:
+  a7:
+    kind: code
+    title: order.xml
+    lines:
+      - { id: a, code: "<order>" }
+      - { id: b, code: "  <item>Shoes</item>" }
+      - { id: c, code: "  <count>1</count>" }
+      - { id: d, code: "</order>" }
+  b7:
+    kind: code
+    title: order.xml
+    lines:
+      - { id: a, code: "short name \"x\" = the file secret.txt" }
+      - { id: b, code: "<order>" }
+      - { id: c, code: "  <item> x </item>" }
+      - { id: d, code: "</order>" }
+  ans5:
+    kind: page
+    title: Answer
+    lines:
+      - { title: Something went wrong }
+      - { id: a, text: "We don't have this item:" }
+      - { id: b, later: true, text: "db-password = Mangga#8812" }
+  where:
+    kind: board
+    title: "Where do we read XML?"
+    lines:
+      - { id: a, row: [Invoices, "yes"] }
+      - { id: b, row: [Office files, "yes, inside"] }
+      - { id: c, row: [Sign-in of partners, "yes"] }
+      - { id: d, row: [Pictures (SVG), "yes!"] }
+  set4:
+    kind: code
+    title: Settings of the reader
+    lines:
+      - { id: a, code: "external definitions = on" }
+
+scenes:
+  - side: neutral
+    label: An ordinary order
+    evidence: An uploaded file
+    stage: [shop, a7, reader]
+    beats:
+      - say: Two companies talk to each other. One sends an order, as a file.
+        look: a7
+        do:
+          - read: a7
+          - send: { what: document, from: shop, to: reader }
+      - say: It explains itself. Item, count, done.
+
+  - side: neutral
+    label: It can do more
+    evidence: A feature that nobody uses
+    stage: [reader, a7, dev]
+    beats:
+      - say: This format is old. And it can do more than most people know.
+        do:
+          - ring: reader
+          - pose: { who: dev, as: chin }
+      - say: "You can define a short name in it. And a short name can also mean: a whole other file."
+
+  - side: red
+    label: First insert this
+    evidence: A definition at the top of the file
+    stage: [thief, b7, reader]
+    beats:
+      - say: "So somebody writes at the top: x stands for this file here."
+        look: b7
+        do:
+          - mark: { at: b7.a }
+          - mark: { at: b7.c, words: x }
+          - feel: { who: thief, as: happy }
+      - say: It's not a trick. It's in the manual.
+
+  - side: red
+    label: The reader obeys
+    evidence: A local file was read
+    stage: [reader, files, thief]
+    beats:
+      - say: And the reader goes and gets it. It's allowed to read all files here.
+        do:
+          - send: { what: secret.txt, from: reader, to: files }
+          - open: files
+          - send: { what: document, from: files, to: reader }
+
+  - side: red
+    label: And puts it into the answer
+    evidence: Strange text in an answer
+    stage: [ans5, thief]
+    beats:
+      - say: And then something goes wrong. The server answers politely. We don't have this item.
+        look: ans5
+        do:
+          - add: ans5.b
+          - mark: { at: ans5.b }
+      - say: And there it stands.
+
+  - side: blue
+    label: "Where do we read that?"
+    evidence: A list of places
+    stage: [where, dev]
+    beats:
+      - say: "Where do we use that at all? In more places than you think."
+        look: where
+        do:
+          - feel: { who: dev, as: shocked }
+          - tick: where.a
+          - tick: where.b
+          - tick: where.c
+          - mark: { at: where.d }
+          - tick: where.d
+      - say: Even some pictures are written like this.
+
+  - side: blue
+    label: Turn it off
+    evidence: A refused file
+    stage: [dev, set4, thief]
+    beats:
+      - say: "And the repair? One setting. Nobody ever needed it."
+        look: set4
+        do:
+          - feel: { who: dev, as: calm }
+          - change: { at: set4.a, to: "external definitions = off" }
+          - mark: { at: set4.a, words: "off" }
+          - send: { what: document, from: thief, to: set4, refused: true }
+          - feel: { who: thief, as: angry }
+          - feel: { who: dev, as: happy }
+      - say: Most old mistakes are like this. Something that could do too much.

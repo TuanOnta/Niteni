@@ -1,0 +1,100 @@
+title: A small question, a huge answer
+remember: It steals nothing. It fills the door, so nobody else gets through.
+
+cast:
+  thief: { name: Attacker, looks: hood }
+  helpers: { name: Open servers, looks: server }
+  shop: { name: Your website, looks: office }
+  people: { name: Visitors, looks: crowd }
+  filter: { name: Filter in the cloud, looks: gate }
+  rina: { name: Rina, looks: bun }
+
+screens:
+  trick:
+    kind: mail
+    title: A question to an open server
+    lines:
+      - { id: a, pair: [Sender, your website] }
+      - { id: b, pair: [Question, "60 bytes"] }
+      - { id: c, pair: [Answer, "3,000 bytes"] }
+  line:
+    kind: board
+    title: Your line
+    lines:
+      - { id: a, bar: [In use, "12"] }
+      - { id: b, text: The website itself is healthy. }
+
+scenes:
+  - side: red
+    label: Ask in your name
+    evidence: Nothing at your side yet
+    stage: [thief, trick, helpers]
+    beats:
+      - say: All over the world stand servers that answer everybody. The attacker sends them tiny questions.
+        look: trick
+        do:
+          - type: trick.a
+          - mark: { at: trick.a }
+      - say: As the sender, they write your address. And every answer is fifty times as large.
+        do:
+          - mark: { at: trick.b }
+          - mark: { at: trick.c }
+          - send: { what: mail, from: thief, to: helpers }
+
+  - side: red
+    label: The answers arrive
+    evidence: Answers to questions that nobody asked
+    stage: [helpers, shop]
+    beats:
+      - say: So thousands of servers answer. Not to the attacker. To you.
+        do:
+          - send: { what: document, from: helpers, to: shop, times: 12 }
+          - shake: shop
+
+  - side: red
+    label: The line is full
+    evidence: A full line, and an idle computer
+    stage: [people, line, shop]
+    beats:
+      - say: Your website still works. But the road to it is jammed.
+        look: line
+        do:
+          - change: { at: line.a, to: "100" }
+      - say: Real visitors stand outside, and go away again.
+        do:
+          - send: { what: mail, from: people, to: shop, refused: true }
+
+  - side: blue
+    label: Call for help
+    evidence: A changed route
+    stage: [rina, filter, shop]
+    beats:
+      - say: You can't win this alone. So all traffic is led through a provider with a much wider road.
+        do:
+          - feel: { who: rina, as: worried }
+          - pose: { who: rina, as: call }
+          - enter: filter
+      - say: This has to be arranged before. In the middle of the flood, it's too late to look for a number.
+
+  - side: blue
+    label: Only the clean part
+    evidence: What was dropped, and what was let in
+    stage: [helpers, filter, shop]
+    beats:
+      - say: The filter throws away what nobody asked for.
+        do:
+          - send: { what: document, from: helpers, to: filter, times: 6, refused: true }
+      - say: The rest may pass.
+        do:
+          - open: filter
+          - send: { what: mail, from: filter, to: shop }
+
+  - side: neutral
+    label: Business goes on
+    evidence: Ordinary requests again
+    stage: [people, filter, shop]
+    beats:
+      - say: Your visitors noticed one slow minute, and not a lost day.
+        do:
+          - open: filter
+          - send: { what: mail, from: people, to: shop, times: 4 }

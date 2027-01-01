@@ -1,7 +1,14 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { getFile, getJson, postForFile, sendJson, sendOnly } from "../../api/client";
-import type { Name, Report, ReportInput, Template, TemplateInput } from "../../api/types";
+import type {
+  Name,
+  NotesAbout,
+  Report,
+  ReportInput,
+  Template,
+  TemplateInput,
+} from "../../api/types";
 import { saveFile } from "../../ui/save-file";
 
 export function useTemplates() {
@@ -44,6 +51,21 @@ export function useSaveAsExcel() {
         await getFile(`/reports/excel${assessment === null ? "" : `?assessment=${assessment}`}`),
         `${fileName(name)}.xlsx`,
       ),
+  });
+}
+
+/** What someone should know before everything is saved as notes. */
+export function useNotesAbout() {
+  return useQuery({
+    queryKey: ["reports", "notes"],
+    queryFn: () => getJson<NotesAbout>("/reports/notes/about"),
+    staleTime: 0,
+  });
+}
+
+export function useSaveNotes() {
+  return useMutation({
+    mutationFn: async () => saveFile(await getFile("/reports/notes"), "Niteni notes.zip"),
   });
 }
 

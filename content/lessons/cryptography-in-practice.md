@@ -4,7 +4,7 @@ status: draft
 attack:
   - T1573
   - T1600
-animation: sign
+film: sign
 sources:
   - name: "OWASP: Cryptographic Storage cheat sheet"
     url: https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html

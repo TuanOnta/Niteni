@@ -1,0 +1,58 @@
+# A simple film, made by a program from a few steps. Write a better one, and delete this line.
+title: A private receipt becomes a shared copy
+
+cast:
+  buyer: { name: Buyer, looks: bun }
+  cache: { name: Cache, looks: server }
+  receipts: { name: Receipts, looks: gear }
+  visitor: { name: Visitor, looks: laptop }
+  analyst: { name: Analyst, looks: veil }
+
+scenes:
+  - side: neutral
+    label: First view
+    evidence: The cache records a miss.
+    stage: [buyer, cache]
+    beats:
+      - say: A buyer opens a link while signed in.
+        do:
+          - send: { what: document, from: buyer, to: cache }
+
+  - side: neutral
+    label: Two readings
+    evidence: The route and cache class disagree.
+    stage: [cache, receipts]
+    beats:
+      - say: The cache classifies the path as static.
+        do:
+          - ring: cache
+      - say: The application sees a receipt.
+
+  - side: neutral
+    label: Personal reply
+    evidence: The origin records the buyer's session.
+    stage: [cache, receipts]
+    beats:
+      - say: The application returns the buyer's receipt.
+        do:
+          - send: { what: document, from: receipts, to: cache }
+
+  - side: red
+    label: Second view
+    evidence: A hit appears without a second origin read.
+    stage: [cache, visitor]
+    beats:
+      - say: The cache serves the stored reply to an unrelated visitor.
+        do:
+          - send: { what: document, from: cache, to: visitor }
+
+  - side: blue
+    label: Check the repair
+    evidence: The visitor receives a fresh denial.
+    stage: [cache, analyst]
+    beats:
+      - say: Private routes now bypass shared storage.
+        do:
+          - pose: { who: analyst, as: give }
+      - do:
+          - pose: { who: analyst, as: rest }

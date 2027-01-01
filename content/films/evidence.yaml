@@ -1,0 +1,120 @@
+title: A copy that can prove itself
+remember: Copy first. Look at the copy. And write down every hand.
+
+cast:
+  maya: { name: Investigator, looks: veil }
+  pc: { name: Computer, looks: laptop }
+  disk: { name: Disk, looks: database }
+  copy: { name: Copy, looks: safe }
+  doubt: { name: Lawyer, looks: elder }
+  kind: { name: Kind colleague, looks: curls }
+
+screens:
+  fade:
+    kind: board
+    title: "What fades first?"
+    lines:
+      - { id: a, row: [Memory, gone with the power] }
+      - { id: b, row: [Connections, gone in minutes] }
+      - { id: c, row: [Files, stay for now] }
+      - { id: d, row: [Backups, stay for years] }
+  hash:
+    kind: board
+    title: Fingerprint
+    lines:
+      - { id: a, pair: [Disk, "7c1e 09ab"] }
+      - { id: b, later: true, pair: [Copy, "7c1e 09ab"] }
+      - { id: c, later: true, pair: [Ten months later, "7c1e 09ab"] }
+  hand:
+    kind: paper
+    title: "Who had it?"
+    lines:
+      - { id: a, row: ["4 March, 10:12", Maya, collected] }
+      - { id: b, row: ["4 March, 15:40", Safe 2, stored] }
+      - { id: c, later: true, row: ["9 March, 09:00", Dewi, examined] }
+
+scenes:
+  - side: red
+    label: Just a quick look
+    evidence: "340 changed files"
+    stage: [kind, pc]
+    beats:
+      - say: A kind colleague only wants to have a quick look. He starts the computer.
+        do:
+          - send: { what: key, from: kind, to: pc }
+          - ring: pc
+      - say: And three hundred files have changed. By accident, he has just destroyed evidence.
+        do:
+          - count: { on: pc, text: Changed files, from: 0, to: 340 }
+          - feel: { who: kind, as: shocked }
+
+  - side: blue
+    label: "What fades first?"
+    evidence: The memory was saved, with its time
+    stage: [maya, fade, pc]
+    beats:
+      - say: So first think about what disappears.
+        look: fade
+        do:
+          - read: fade
+          - mark: { at: fade.a }
+      - say: Memory is gone with the power. That comes first. The backup can wait until tomorrow.
+        do:
+          - send: { what: document, from: pc, to: maya }
+
+  - side: blue
+    label: Read, never write
+    evidence: The disk can only be read
+    stage: [maya, disk, copy]
+    beats:
+      - say: Then the disk is connected through a small box. It lets reading through, and no writing.
+        do:
+          - send: { what: shield, from: maya, to: disk, keep: true }
+      - say: Every single byte is copied. Also the empty space, because things may lie there, too.
+        do:
+          - open: copy
+          - send: { what: document, from: disk, to: copy, times: 8 }
+
+  - side: blue
+    label: The same, down to the last bit
+    evidence: Two equal fingerprints
+    stage: [hash, maya]
+    beats:
+      - say: "Is the copy really the same? Take a fingerprint of both."
+        look: hash
+        do:
+          - add: hash.b
+          - mark: { at: hash.a }
+          - mark: { at: hash.b }
+      - say: Both are equal. From now on, she only works with the copy.
+        do:
+          - tick: hash.b
+          - feel: { who: maya, as: happy }
+
+  - side: neutral
+    label: Every hand
+    evidence: Name, date, signature
+    stage: [hand, maya]
+    beats:
+      - say: And every hand that touches it goes onto a list. Who, when, and why.
+        look: hand
+        do:
+          - read: hand
+          - add: hand.c
+      - say: One gap in it, and somebody will ask what happened there.
+
+  - side: neutral
+    label: "Has it been changed?"
+    evidence: The same fingerprint as on the first day
+    stage: [doubt, hash, copy]
+    beats:
+      - say: Ten months later, a lawyer asks exactly that.
+        look: hash
+        do:
+          - time: "10 months later"
+          - talk: { who: doubt, text: "Who says nobody changed it?" }
+      - say: They take the fingerprint again. It's the same one. The copy answers for itself.
+        do:
+          - add: hash.c
+          - tick: hash.c
+          - feel: { who: doubt, as: calm }

@@ -4,7 +4,7 @@ status: draft
 attack:
   - T1588
   - T1583
-animation: cti
+film: cti
 sources:
   - name: "NIST SP 800-150: Guide to cyber threat information sharing"
     url: https://doi.org/10.6028/NIST.SP.800-150

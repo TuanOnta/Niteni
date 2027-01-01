@@ -4,7 +4,7 @@ status: draft
 attack:
   - T1490
   - T1485
-animation: restore
+film: restore
 sources:
   - name: "NIST SP 800-34r1: Contingency planning guide for federal information systems"
     url: https://doi.org/10.6028/NIST.SP.800-34r1

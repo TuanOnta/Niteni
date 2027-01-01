@@ -6,7 +6,7 @@ attack:
   - T1110.004
   - T1078
   - T1650
-animation: leak
+film: leak
 sources:
   - name: "MITRE ATT&CK: Credentials"
     url: https://attack.mitre.org/techniques/T1589/001/

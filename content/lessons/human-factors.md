@@ -4,7 +4,7 @@ status: draft
 attack:
   - T1204
   - T1621
-animation: human
+film: human
 sources:
   - name: "NCSC UK: phishing attacks"
     url: https://www.ncsc.gov.uk/guidance/phishing

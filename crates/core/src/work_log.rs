@@ -50,8 +50,6 @@ pub enum WorkKind {
     Assessment,
     /// A finding was written, or something happened to it.
     Finding,
-    /// A vulnerability was added or checked.
-    Cve,
     /// A scan was imported.
     Scan,
     /// Someone was asked.
@@ -83,10 +81,6 @@ pub enum Event {
     RiskAccepted,
     /// A finding came back.
     Reopened,
-    /// A vulnerability was added.
-    CveAdded,
-    /// Assets were checked for a vulnerability.
-    CveChecked,
     /// A scan was imported.
     ScanImported,
     /// Someone was asked for something.
@@ -119,8 +113,6 @@ named!(Event {
     RetestFailed = "retest_failed",
     RiskAccepted = "risk_accepted",
     Reopened = "reopened",
-    CveAdded = "cve_added",
-    CveChecked = "cve_checked",
     ScanImported = "scan_imported",
     Asked = "asked",
     AskedAgain = "asked_again",
@@ -145,7 +137,6 @@ impl Event {
             | Self::RetestFailed
             | Self::RiskAccepted
             | Self::Reopened => WorkKind::Finding,
-            Self::CveAdded | Self::CveChecked => WorkKind::Cve,
             Self::ScanImported => WorkKind::Scan,
             Self::Asked | Self::AskedAgain | Self::Answered => WorkKind::FollowUp,
             Self::DetectionPlanned
@@ -168,8 +159,6 @@ impl Event {
             Self::RetestFailed => "Retest failed",
             Self::RiskAccepted => "Risk accepted",
             Self::Reopened => "Opened again",
-            Self::CveAdded => "Added a CVE",
-            Self::CveChecked => "Checked assets for",
             Self::ScanImported => "Imported a scan",
             Self::Asked => "Asked",
             Self::AskedAgain => "Asked again",
@@ -181,10 +170,7 @@ impl Event {
             Self::LessonFinished => "Finished a lesson",
             Self::LessonRepeated => "Repeated a lesson",
         };
-        match self {
-            Self::CveChecked => format!("{start} {about}"),
-            _ => format!("{start}: {about}"),
-        }
+        format!("{start}: {about}")
     }
 }
 

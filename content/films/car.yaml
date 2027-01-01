@@ -1,0 +1,144 @@
+title: One door for all the others
+remember: Inside a car, every message is believed. So guard the one door.
+
+cast:
+  app: { name: App, looks: phone }
+  net: { name: Maker's cloud, looks: cloud }
+  radio: { name: Radio unit, looks: radio }
+  gw: { name: Gateway, looks: gate }
+  car: { name: Brakes and steering, looks: car }
+  thief: { name: Attacker, looks: hood }
+  lina: { name: Lina, looks: curls }
+  dev: { name: Maker, looks: short }
+
+screens:
+  order:
+    kind: code
+    title: An order
+    lines:
+      - { id: a, code: "heat: on" }
+      - { id: b, code: "car:  4711" }
+      - { id: c, code: "from: lina" }
+  bus:
+    kind: code
+    title: Inside the car
+    lines:
+      - { id: a, code: speed 82 }
+      - { id: b, code: door  closed }
+      - { id: c, later: true, code: brake full }
+      - { id: d, code: light on }
+  chk:
+    kind: board
+    title: The cloud asks
+    lines:
+      - { id: a, row: ["Who is that?", Lina] }
+      - { id: b, row: ["Is this her car?", "..."] }
+  own:
+    kind: board
+    title: "Who cares for it?"
+    lines:
+      - { id: a, row: [Year 1 to 3, everyone] }
+      - { id: b, row: [Year 10, hopefully the maker] }
+      - { id: c, row: [Year 15, still drives] }
+
+scenes:
+  - side: neutral
+    label: Warm it up, please
+    evidence: An order with a customer number
+    stage: [lina, app, net]
+    beats:
+      - say: It's winter. Lina would like a warm car. A harmless wish, sent from her kitchen.
+        do:
+          - send: { what: "Heat, please", from: app, to: net }
+          - feel: { who: lina, as: happy }
+
+  - side: neutral
+    label: Through the air
+    evidence: A signed message
+    stage: [net, radio, car]
+    beats:
+      - say: It flies through the maker's cloud, and down to the car. Because a car has a phone built in.
+        do:
+          - send: { what: mail, from: net, to: radio }
+          - ring: radio
+          - ring: car
+
+  - side: red
+    label: Another number
+    evidence: Orders for foreign cars
+    stage: [thief, order, net]
+    beats:
+      - say: "But what if somebody changes the number of the car?"
+        look: order
+        do:
+          - change: { at: order.b, to: "car:  4712" }
+          - mark: { at: order.b }
+      - say: "Did the cloud ask whose car that is? If not, one mistake opens every car of this maker."
+        do:
+          - send: { what: mail, from: thief, to: net }
+          - feel: { who: thief, as: happy }
+
+  - side: red
+    label: "And from there to the brakes?"
+    evidence: A message at the wrong time
+    stage: [radio, bus, car]
+    beats:
+      - say: "And inside? There, dozens of small computers talk. And each of them believes every message."
+        look: bus
+        do:
+          - read: bus
+      - say: "Nobody signs there. So a radio could say: brake. And the brakes would do it."
+        do:
+          - add: bus.c
+          - mark: { at: bus.c }
+          - shake: car
+
+  - side: blue
+    label: Not from there
+    evidence: A refused message
+    stage: [radio, gw, car]
+    beats:
+      - say: That's why there's a gate in the middle. It knows what a radio may say.
+        do:
+          - send: { what: Heat, from: radio, to: gw }
+          - open: gw
+          - send: { what: Heat, from: gw, to: car }
+      - say: And braking isn't on that list.
+        do:
+          - close: gw
+          - send: { what: Brake, from: radio, to: gw, refused: true }
+
+  - side: blue
+    label: "Is this her car?"
+    evidence: A question that was missing
+    stage: [chk, dev, net]
+    beats:
+      - say: "And the cloud asks the second question now. Not only \"who are you?\"."
+        look: chk
+        do:
+          - change: { at: chk.b, to: "yes, 4711" }
+          - tick: chk.a
+          - tick: chk.b
+
+  - side: blue
+    label: Repair it overnight
+    evidence: A new version, with the right signature
+    stage: [dev, net, car]
+    beats:
+      - say: And the repair flies through the air as well. Signed, overnight, to all cars at once.
+        do:
+          - send: { what: gear, from: dev, to: net }
+          - send: { what: gear, from: net, to: car }
+          - ring: car
+          - feel: { who: dev, as: happy }
+
+  - side: blue
+    label: For fifteen years
+    evidence: Updates until the end
+    stage: [own, dev, car]
+    beats:
+      - say: A phone lives for four years. A car for fifteen. So somebody has to care for it that long.
+        look: own
+        do:
+          - read: own
+          - mark: { at: own.c }

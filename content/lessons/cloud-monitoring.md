@@ -5,7 +5,7 @@ attack:
   - T1685.002
   - T1580
   - T1538
-animation: cloud
+film: cloud
 sources:
   - name: "MITRE ATT&CK: Disable or Modify Cloud Log"
     url: https://attack.mitre.org/techniques/T1685/002/

@@ -1,0 +1,127 @@
+title: The last four weeks
+remember: Protect the company, and the person. Ask before you accuse.
+
+cast:
+  tomas: { name: Tomas, looks: short }
+  boss: { name: Manager, looks: elder }
+  files: { name: Customer files, looks: safe }
+  home: { name: Private storage, looks: cloud }
+  maya: { name: Security, looks: veil }
+  law: { name: Personnel office, looks: long }
+
+screens:
+  bye:
+    kind: mail
+    title: Notice
+    lines:
+      - { id: a, text: I found a new job. }
+      - { id: b, text: My last day is the 31st. }
+  week:
+    kind: board
+    title: Opened customer files
+    lines:
+      - { id: g, graph: [40, 38, 44, 41, 120, 130, 115, 110] }
+      - { id: t, small: The last eight weeks }
+  case:
+    kind: board
+    title: Case 12
+    lines:
+      - { id: a, pair: [Who knows about it, "3 people"] }
+      - { id: b, pair: [What we know, "6,000 files, Saturday"] }
+      - { id: c, pair: [What we don't know, why] }
+  end:
+    kind: board
+    title: On the 31st
+    lines:
+      - { id: a, row: [Mailbox] }
+      - { id: b, row: [Customer files] }
+      - { id: c, row: [Door card] }
+
+scenes:
+  - side: neutral
+    label: A new job
+    evidence: The date of the last day
+    stage: [tomas, bye, boss]
+    beats:
+      - say: Tomas has found a new job. That happens every week, and it's his good right.
+        look: bye
+        do:
+          - read: bye
+          - send: { what: mail, from: tomas, to: boss }
+          - feel: { who: boss, as: happy }
+
+  - side: neutral
+    label: He hands over
+    evidence: More reads than usual
+    stage: [tomas, week, files]
+    beats:
+      - say: Now he opens more files than before. Of course. Somebody else has to take over his work.
+        look: week
+        do:
+          - open: files
+          - type: week.g
+          - mark: { at: week.g, words: "120 130 115 110" }
+      - say: Until here, there is nothing to see. Most people leave honestly.
+        do:
+          - feel: { who: tomas, as: happy }
+
+  - side: red
+    label: A quiet Saturday
+    evidence: A large upload to a private address
+    stage: [files, tomas, home]
+    beats:
+      - say: And then comes a quiet Saturday. Six thousand customers go to a private account.
+        do:
+          - time: "Saturday, 22:10"
+          - open: files
+          - send: { what: document, from: files, to: home, times: 12 }
+      - say: "He tells himself: I built this up. It's a little bit mine."
+        do:
+          - pose: { who: tomas, as: chin }
+
+  - side: blue
+    label: Not one person alone
+    evidence: A case that few people can read
+    stage: [maya, case, law]
+    beats:
+      - say: On Monday, somebody notices. But nobody runs to his desk.
+        look: case
+        do:
+          - read: case
+      - say: Security, personnel office and a lawyer look at it together. Three people, and nobody else.
+        do:
+          - mark: { at: case.a }
+          - feel: { who: maya, as: worried }
+
+  - side: blue
+    label: Ask first
+    evidence: An answer, and what proves it
+    stage: [law, tomas]
+    beats:
+      - say: Then they ask him. Calmly, and with an open end.
+        do:
+          - pose: { who: tomas, as: rest }
+          - talk: { who: law, text: "Can you help us understand Saturday?" }
+      - do:
+          - feel: { who: tomas, as: worried }
+          - talk: { who: tomas, text: I wanted to keep my contacts. }
+      - say: Sometimes there's a harmless reason. Sometimes there isn't. Both need the question first.
+        do:
+          - feel: { who: law, as: calm }
+
+  - side: blue
+    label: Close the doors in time
+    evidence: A list of rights, and it is empty
+    stage: [boss, end, files]
+    beats:
+      - say: He deletes the files, and a paper says so. And on the last day, every door closes.
+        look: end
+        do:
+          - tick: end.a
+          - tick: end.b
+          - tick: end.c
+          - close: files
+      - say: With everybody. So nobody has to feel like a suspect.
+        do:
+          - feel: { who: boss, as: calm }
+          - leave: boss

@@ -4,7 +4,7 @@ status: draft
 attack:
   - T1556
   - T1539
-animation: passkey
+film: passkey
 sources:
   - name: passkeys.dev
     url: https://passkeys.dev/docs/intro/what-are-passkeys/

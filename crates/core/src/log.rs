@@ -100,7 +100,7 @@ pub struct TestInput {
     pub technique: String,
     /// The tactic it was used for, for example `TA0006`.
     pub tactic: String,
-    /// The name of the asset it was done on. A new name adds a new asset.
+    /// The name of the host, website or application that it was done on.
     pub asset: String,
     /// What red did.
     pub activity: String,
@@ -147,7 +147,7 @@ impl TestInput {
 }
 
 impl Checked<TestInput> {
-    /// The name of the asset, ready to be added if it isn't known yet.
+    /// The name of what was tested, ready to be saved.
     pub fn asset_name(&self) -> Checked<String> {
         Checked::new(self.asset.clone())
     }
@@ -167,10 +167,7 @@ pub struct Test {
     pub technique: String,
     /// The tactic it was used for.
     pub tactic: String,
-    /// The asset it was done on.
-    #[ts(type = "number")]
-    pub asset_id: i64,
-    /// The name of that asset.
+    /// The name of the host, website or application that it was done on.
     pub asset: String,
     /// What red did.
     pub activity: String,

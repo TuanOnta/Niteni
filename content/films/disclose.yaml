@@ -1,0 +1,152 @@
+title: A letter to a stranger
+remember: Tell the maker first, give them time, and then tell everyone together.
+
+cast:
+  nia: { name: Finder, looks: curls }
+  maker: { name: Maker, looks: factory }
+  thief: { name: Attacker, looks: hood }
+  users: { name: Users, looks: crowd }
+  coord: { name: National centre, looks: bank }
+  dev: { name: Developer, looks: short }
+
+screens:
+  choice:
+    kind: board
+    title: "What now?"
+    lines:
+      - { id: a, row: [Say nothing, others will find it] }
+      - { id: b, row: [Post it tonight, attackers say thanks] }
+      - { id: c, row: [Write to the maker, it gets repaired] }
+  sec2:
+    kind: code
+    title: example.test/security.txt
+    lines:
+      - { id: a, code: "Contact: security@example.test" }
+      - { id: b, code: "Languages: en, id" }
+      - { id: c, code: We answer within 3 days }
+  rep2:
+    kind: mail
+    title: A weakness in DoorCam 2
+    lines:
+      - { id: a, row: [What, a password that is fixed] }
+      - { id: b, row: [Where, version 1.0 to 1.8] }
+      - { id: c, row: [How to repeat it, "4 steps"] }
+      - { id: d, row: [What could happen, strangers see the door] }
+  time2:
+    kind: board
+    title: "90 days"
+    lines:
+      - { id: a, bar: [Time left, "90 days"] }
+      - { id: b, pair: [Answer, day 3] }
+      - { id: c, pair: [Repaired in, "7 weeks"] }
+  pub:
+    kind: paper
+    title: "4 June"
+    lines:
+      - { id: a, pair: [Number, CVE-2099-4711] }
+      - { id: b, pair: [Repaired in, "1.9"] }
+      - { id: c, pair: [Found by, Nia] }
+
+scenes:
+  - side: neutral
+    label: "Now what?"
+    evidence: A weakness in a strange product
+    stage: [nia, choice]
+    beats:
+      - say: Nia finds a weakness in a camera. In all of them. And it isn't her camera company.
+        look: choice
+        do:
+          - feel: { who: nia, as: shocked }
+          - read: choice
+      - say: Saying nothing helps nobody. Posting it tonight helps the wrong ones.
+        do:
+          - cross: choice.a
+          - cross: choice.b
+          - tick: choice.c
+          - feel: { who: nia, as: calm }
+
+  - side: neutral
+    label: "Whom do I write to?"
+    evidence: A small file with an address
+    stage: [nia, sec2, maker]
+    beats:
+      - say: "But whom do you write to? Some companies have a small file for that."
+        look: sec2
+        do:
+          - read: sec2
+          - mark: { at: sec2.a }
+      - say: "Do you have one?"
+
+  - side: blue
+    label: Write it so that it helps
+    evidence: A report in four parts
+    stage: [nia, rep2, maker]
+    beats:
+      - say: And then a letter. What, where, how to repeat it, and what could happen.
+        look: rep2
+        do:
+          - read: rep2
+          - send: { what: mail, from: nia, to: maker }
+      - say: No threat, and no invoice.
+
+  - side: neutral
+    label: Thank you, we're looking
+    evidence: A confirmation, and a number
+    stage: [maker, nia, time2]
+    beats:
+      - say: After three days, an answer. Thank you. We're looking at it.
+        look: time2
+        do:
+          - send: { what: mail, from: maker, to: nia }
+          - mark: { at: time2.b }
+          - feel: { who: nia, as: happy }
+      - say: And both agree on a date. Ninety days are usual.
+        do:
+          - mark: { at: time2.a }
+
+  - side: blue
+    label: It takes time
+    evidence: Seven weeks for five versions
+    stage: [dev, time2, maker]
+    beats:
+      - say: It takes seven weeks. Not because they're lazy. Five versions are affected, and nothing else may break.
+        look: time2
+        do:
+          - change: { at: time2.a, to: "41 days" }
+          - mark: { at: time2.c }
+          - send: { what: gear, from: dev, to: maker }
+
+  - side: blue
+    label: "And if nobody answers?"
+    evidence: A second letter, from someone with weight
+    stage: [nia, coord, maker]
+    beats:
+      - say: "And if nobody answers? Then you go to a national centre. People listen to them."
+        do:
+          - send: { what: mail, from: nia, to: coord }
+          - send: { what: mail, from: coord, to: maker }
+          - ring: maker
+
+  - side: blue
+    label: Everyone on the same day
+    evidence: A notice, with a CVE number
+    stage: [pub, maker, users]
+    beats:
+      - say: Then, on one day, everything together. The repair, the number, and the description.
+        look: pub
+        do:
+          - send: { what: gear, from: maker, to: users, times: 5 }
+          - read: pub
+          - mark: { at: pub.b }
+
+  - side: red
+    label: Too late
+    evidence: Attackers, one day later
+    stage: [thief, users, nia]
+    beats:
+      - say: On that day, attackers read it too. But the repair is already there.
+        do:
+          - send: { what: bug, from: thief, to: users, refused: true }
+          - feel: { who: thief, as: angry }
+          - feel: { who: nia, as: happy }
+      - say: That's the whole trick.

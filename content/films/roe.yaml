@@ -1,0 +1,129 @@
+title: A letter in your pocket
+remember: "Who may say yes? To what, until when? And whom do you call at night?"
+
+cast:
+  dora: { name: Owner, looks: elder }
+  red: { name: Red, looks: hood }
+  pal: { name: Friendly colleague, looks: curls }
+  prov: { name: Provider, looks: cloud }
+  shop: { name: Shop, looks: server }
+  cop: { name: Guard, looks: helmet }
+
+screens:
+  deal3:
+    kind: paper
+    title: Rules
+    lines:
+      - { id: a, pair: [Allowed, shop.example.test] }
+      - { id: b, pair: [When, "3 to 7 March, at night"] }
+      - { id: c, pair: [Never, "payments, real customers"] }
+      - { id: d, pair: [In an emergency, "555 0142"] }
+      - { id: e, later: true, pair: [Signed, owner of the shop] }
+  pal2:
+    kind: chat
+    title: Chat
+    lines:
+      - { id: a, said: [Red, "May I test your shop?"] }
+      - { id: b, said: [Colleague, "Sure, go ahead!"] }
+  dia:
+    kind: code
+    title: Diary
+    lines:
+      - { id: a, code: "22:10 found 203.0.113.9" }
+      - { id: b, code: "22:11 belongs to the provider?" }
+      - { id: c, later: true, code: "22:12 stopped, and asked" }
+
+scenes:
+  - side: neutral
+    label: The same action
+    evidence: One action, two meanings
+    stage: [red, shop, cop]
+    beats:
+      - say: Two people try a door at night. One of them is a burglar. The other one is doing a job.
+        do:
+          - send: { what: magnifier, from: red, to: shop }
+          - feel: { who: cop, as: angry }
+      - say: From outside, you can't see the difference.
+        do:
+          - feel: { who: red, as: calm }
+
+  - side: blue
+    label: "Who may say yes?"
+    evidence: A signature, with a role
+    stage: [pal2, red, pal]
+    beats:
+      - say: "A colleague says: sure, go ahead! That's kind. And it's worth nothing."
+        look: pal2
+        do:
+          - cross: pal2.b
+      - say: The shop doesn't belong to him.
+        do:
+          - feel: { who: pal, as: worried }
+
+  - side: blue
+    label: Who it belongs to
+    evidence: A signature that counts
+    stage: [dora, deal3, red]
+    beats:
+      - say: So somebody has to sign who is responsible for it. And with a role, not only with a name.
+        look: deal3
+        do:
+          - add: deal3.e
+          - stamp: { on: deal3, text: "Yes" }
+          - feel: { who: red, as: happy }
+
+  - side: blue
+    label: This, and not that
+    evidence: A list with limits
+    stage: [deal3, red]
+    beats:
+      - say: And it stands there what's allowed, when, and what never happens.
+        look: deal3
+        do:
+          - mark: { at: deal3.a }
+          - mark: { at: deal3.b }
+          - mark: { at: deal3.c }
+
+  - side: red
+    label: One step too far
+    evidence: An address that isn't on the list
+    stage: [red, shop, prov]
+    beats:
+      - say: In the night, the way leads on. To a server that isn't on the list. It belongs to the provider.
+        do:
+          - send: { what: magnifier, from: red, to: shop }
+          - ring: prov
+          - feel: { who: red, as: shocked }
+      - say: The owner has allowed her house. Not the neighbour's.
+        do:
+          - pose: { who: red, as: up }
+
+  - side: blue
+    label: Stop, and ask
+    evidence: A question, with a time
+    stage: [dia, red, dora]
+    beats:
+      - say: "So: stop. No quick look. Write down the minute, and ask."
+        look: dia
+        do:
+          - add: dia.c
+          - mark: { at: dia.c }
+          - pose: { who: red, as: call }
+          - with: { pose: { who: dora, as: call } }
+      - do:
+          - talk: { who: red, text: There's a server of your provider. }
+
+  - side: blue
+    label: And at night
+    evidence: One number that somebody answers
+    stage: [deal3, dora, red]
+    beats:
+      - say: And somebody has to be awake. One number, during the whole test.
+        look: deal3
+        do:
+          - pose: { who: red, as: rest }
+          - with: { pose: { who: dora, as: rest } }
+          - mark: { at: deal3.d }
+      - say: Keep this letter in your pocket. One day, a guard will ask for it.
+        do:
+          - feel: { who: red, as: happy }

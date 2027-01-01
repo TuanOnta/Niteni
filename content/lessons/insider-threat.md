@@ -6,7 +6,7 @@ attack:
   - T1567.002
   - T1052.001
   - T1078
-animation: insider
+film: insider
 sources:
   - name: "MITRE ATT&CK: Data from Information Repositories"
     url: https://attack.mitre.org/techniques/T1213/

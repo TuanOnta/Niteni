@@ -36,7 +36,7 @@ export function FollowUpList({ followUps }: { followUps: FollowUp[] }) {
 }
 
 function Row({ followUp, onOpen }: { followUp: FollowUp; onOpen: (open: Open) => void }) {
-  const { what, person, due, note, finding, cve, history, done_at, attention } = followUp;
+  const { what, person, due, note, finding, history, done_at, attention } = followUp;
   // The last entry of one that is done isn't another time that someone was asked.
   const asked = history.filter((ask) => ask.due !== null);
   const last = history.at(-1);
@@ -62,11 +62,9 @@ function Row({ followUp, onOpen }: { followUp: FollowUp; onOpen: (open: Open) =>
             {readable(last.at)}: {last.note}
           </p>
         )}
-        {(finding || cve) && (
+        {finding && (
           <p className="wrap-anywhere">
-            About {finding && <TextLink to={`/findings/${finding.id}`}>{finding.name}</TextLink>}
-            {finding && cve && " and "}
-            {cve && <TextLink to={`/cves/${cve.id}`}>{cve.name}</TextLink>}
+            About <TextLink to={`/findings/${finding.id}`}>{finding.name}</TextLink>
           </p>
         )}
       </div>

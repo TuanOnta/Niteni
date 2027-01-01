@@ -6,7 +6,7 @@ attack:
   - T1204.002
   - T1547.001
   - T1218
-animation: endpoint
+film: endpoint
 sources:
   - name: "Microsoft: Sysmon"
     url: https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon

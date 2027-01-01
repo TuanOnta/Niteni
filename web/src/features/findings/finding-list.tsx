@@ -38,6 +38,6 @@ export function FindingList({ findings }: { findings: FindingSummary[] }) {
 }
 
 function details({ asset, assets, owner, due }: FindingSummary): string {
-  const where = asset && (assets > 1 ? `${asset} and ${count(assets - 1, "other asset")}` : asset);
+  const where = asset && (assets > 1 ? `${asset} and ${count(assets - 1, "other place")}` : asset);
   return [where, owner, due && `due ${readableDay(due)}`].filter(Boolean).join(", ");
 }

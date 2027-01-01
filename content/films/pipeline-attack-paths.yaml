@@ -1,0 +1,57 @@
+# A simple film, made by a program from a few steps. Write a better one, and delete this line.
+title: The build chose another source
+
+cast:
+  project: { name: Project, looks: document }
+  runner: { name: Runner, looks: gear }
+  registry: { name: Registry, looks: server }
+  release: { name: Release, looks: cloud }
+  analyst: { name: Analyst, looks: veil }
+
+scenes:
+  - side: neutral
+    label: Start the build
+    evidence: The build records the approved revision.
+    stage: [project, runner]
+    beats:
+      - say: A reviewed project requests a familiar dependency.
+        do:
+          - send: { what: document, from: project, to: runner }
+
+  - side: neutral
+    label: Resolve a name
+    evidence: The resolver records the registry.
+    stage: [runner, registry]
+    beats:
+      - say: The runner searches a permitted package source.
+        do:
+          - ring: runner
+
+  - side: red
+    label: Unexpected package
+    evidence: The digest differs from the approved copy.
+    stage: [runner, registry]
+    beats:
+      - say: A different publisher supplies the same package name.
+        do:
+          - send: { what: document, from: registry, to: runner }
+
+  - side: red
+    label: New output
+    evidence: The resulting release has a new digest.
+    stage: [runner, release]
+    beats:
+      - say: The build includes the unexpected component.
+        do:
+          - send: { what: document, from: runner, to: release }
+
+  - side: blue
+    label: Hold publication
+    evidence: The release gate records a mismatch.
+    stage: [release, analyst]
+    beats:
+      - say: Blue compares the resolved inputs with the approved set.
+        do:
+          - pose: { who: analyst, as: give }
+      - do:
+          - pose: { who: analyst, as: rest }

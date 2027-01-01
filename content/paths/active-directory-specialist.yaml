@@ -3,6 +3,7 @@ side: red
 about: Finds the paths through Active Directory, and closes them with the owner.
 core:
   - active-directory-security
+  - windows-privilege-boundaries
   - password-attacks
   - password-audits
   - privileged-access
@@ -13,6 +14,10 @@ advanced:
   - segmentation-and-zero-trust
   - attack-path-story
   - fix-workshop-and-retest
+  - windows-privilege-escalation
+  - kerberos-weaknesses
+  - delegation-and-permission-paths
+  - certificate-services
 skills:
   - See who may change what, also through groups in groups
   - Draw the way from a normal account to an administrator

@@ -1,0 +1,136 @@
+title: What the internet already knows
+remember: Read about yourself before others do. Once a quarter is enough.
+
+cast:
+  thief: { name: Somebody who reads, looks: hood }
+  maya: { name: Security, looks: veil }
+  rina: { name: Rina, looks: bun }
+  web2: { name: Public pages, looks: cloud }
+  firm: { name: Your company, looks: office }
+
+screens:
+  job2:
+    kind: page
+    title: jobs.example.test
+    lines:
+      - { title: Administrator wanted }
+      - { id: a, text: You know NetBox Gateway 9.1 }
+      - { id: b, text: and our plant in Bandung. }
+  doc2:
+    kind: board
+    title: brochure.pdf
+    lines:
+      - { id: a, pair: [Title, Summer offers] }
+      - { id: b, pair: [Written by, rina.s] }
+      - { id: c, pair: [Saved on, "\\\\files-02\\marketing"] }
+  pro:
+    kind: paper
+    title: What I know now
+    lines:
+      - { id: a, later: true, row: [Product, NetBox Gateway 9.1] }
+      - { id: b, later: true, row: [User names, "first name, dot, letter"] }
+      - { id: c, later: true, row: [Server, files-02] }
+      - { id: d, later: true, row: [Rina, spoke on Tuesday] }
+  mail4:
+    kind: mail
+    title: Your great talk
+    lines:
+      - { id: a, text: "Dear Rina," }
+      - { id: b, text: I loved your talk on Tuesday. }
+      - { id: c, text: Here are my photos of it. }
+      - { id: d, button: Open photos }
+  own3:
+    kind: board
+    title: Read about yourself
+    lines:
+      - { id: a, row: [Job adverts, without version numbers] }
+      - { id: b, row: [Documents, cleaned before] }
+      - { id: c, row: [Photos of the office, without screens] }
+
+scenes:
+  - side: red
+    label: Only reading
+    evidence: Nothing at your side
+    stage: [thief, web2, firm]
+    beats:
+      - say: Before anybody touches your door, they read about you. Nobody notices. It's all public.
+        do:
+          - send: { what: magnifier, from: thief, to: web2 }
+          - feel: { who: thief, as: happy }
+      - say: You put it there yourself. And with the best intentions.
+
+  - side: red
+    label: A job advert
+    evidence: The product, and its version
+    stage: [thief, job2, pro]
+    beats:
+      - say: You're looking for an administrator. So you write what they have to know. Exactly.
+        look: job2
+        do:
+          - mark: { at: job2.a, words: NetBox Gateway 9.1 }
+          - add: pro.a
+      - say: Now somebody knows which doors you have.
+
+  - side: red
+    label: Inside a document
+    evidence: Names, hidden in a file
+    stage: [thief, doc2, pro]
+    beats:
+      - say: Your summer brochure. In the file stands who wrote it. And where it was saved.
+        look: doc2
+        do:
+          - mark: { at: doc2.b }
+          - mark: { at: doc2.c }
+          - add: pro.b
+          - add: pro.c
+      - say: Now they know what your user names look like. All of them.
+
+  - side: red
+    label: The pieces fit together
+    evidence: A picture made of small pieces
+    stage: [pro, thief]
+    beats:
+      - say: Alone, each of these is harmless. Together, they're a map.
+        look: pro
+        do:
+          - add: pro.d
+          - read: pro
+
+  - side: red
+    label: And now it gets personal
+    evidence: A mail that fits very well
+    stage: [thief, mail4, rina]
+    beats:
+      - say: And then Rina gets a mail. About her talk. By name, and in the right tone.
+        look: mail4
+        do:
+          - read: mail4
+          - feel: { who: rina, as: happy }
+          - mark: { at: mail4.c }
+      - say: It took one afternoon. And nobody has touched a single server.
+
+  - side: blue
+    label: Read about yourself
+    evidence: A list, with owners
+    stage: [maya, web2, firm]
+    beats:
+      - say: So do the same. Once a quarter, sit down and read about yourself.
+        do:
+          - send: { what: magnifier, from: maya, to: web2 }
+          - feel: { who: maya, as: shocked }
+      - say: You'll be surprised.
+
+  - side: blue
+    label: Say less, without hiding
+    evidence: Three small habits
+    stage: [own3, maya, rina]
+    beats:
+      - say: You don't have to hide. Just leave out what helps nobody except them.
+        look: own3
+        do:
+          - tick: own3.a
+          - tick: own3.b
+          - tick: own3.c
+          - feel: { who: rina, as: calm }
+          - feel: { who: maya, as: calm }
+      - say: People are allowed to know that you exist.

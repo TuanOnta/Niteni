@@ -5,7 +5,7 @@ attack:
   - T1609
   - T1059.013
   - T1611
-animation: runtime
+film: runtime
 sources:
   - name: Falco documentation
     url: https://falco.org/docs/

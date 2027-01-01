@@ -1,0 +1,139 @@
+title: A letter that wants a click
+remember: The document isn't the damage. It only asks you to open the door.
+
+cast:
+  rina: { name: Rina, looks: bun }
+  pc: { name: Her laptop, looks: laptop }
+  far: { name: Foreign server, looks: cloud }
+  maya: { name: Analyst, looks: veil }
+  gate: { name: Protection, looks: gate }
+
+screens:
+  mail1:
+    kind: mail
+    title: New order
+    lines:
+      - { id: a, pair: [From, a customer] }
+      - { id: b, text: Please see our order attached. }
+      - { id: c, button: Open order.docm }
+  doc:
+    kind: paper
+    title: Order
+    lines:
+      - { id: a, text: This document is protected. }
+      - { id: b, text: "Please click \"Enable content\"" }
+      - { id: c, text: to see it. }
+      - { id: ok, button: Enable content }
+  tree:
+    kind: code
+    title: What happens
+    lines:
+      - { id: a, code: outlook.exe }
+      - { id: b, code: "└ winword.exe" }
+      - { id: c, later: true, code: "  └ powershell.exe" }
+      - { id: d, later: true, code: "    └ loads 203.0.113.90/b" }
+  in:
+    kind: code
+    title: Inside, without opening it
+    lines:
+      - { id: a, code: AutoOpen }
+      - { id: b, code: Shell }
+      - { id: c, code: "http://203.0.113.90/b" }
+  rule:
+    kind: board
+    title: Nobody here needs this
+    lines:
+      - { id: a, row: [Macros from the internet, "off"] }
+      - { id: b, row: [Word starts other programs, "off"] }
+
+scenes:
+  - side: neutral
+    label: A letter arrives
+    evidence: A mail with an attachment
+    stage: [rina, mail1]
+    beats:
+      - say: Nobody is surprised to get an order. That's why it is such good wrapping paper.
+        look: mail1
+        do:
+          - read: mail1
+          - click: mail1.c
+
+  - side: red
+    label: Please click here
+    evidence: A request to switch something on
+    stage: [rina, doc]
+    beats:
+      - say: And then the document talks. It says it's protected, and that she has to click.
+        look: doc
+        do:
+          - read: doc
+          - mark: { at: doc.b }
+      - say: It isn't protected. It's only a picture with a sentence on it.
+        do:
+          - feel: { who: rina, as: calm }
+
+  - side: red
+    label: One click
+    evidence: The hidden part was started
+    stage: [rina, doc, pc]
+    beats:
+      - say: Until now, nothing has happened. Word keeps the hidden part asleep. Until she says yes.
+        look: doc
+        do:
+          - click: doc.ok
+          - hold: { who: pc, what: bug }
+
+  - side: red
+    label: Word starts a shell
+    evidence: winword.exe starts powershell.exe
+    stage: [tree, pc]
+    beats:
+      - say: Now it wakes up. And Word starts a program.
+        look: tree
+        do:
+          - add: tree.c
+          - mark: { at: tree.c }
+
+  - side: red
+    label: The rest comes later
+    evidence: A connection to a new address
+    stage: [pc, tree, far]
+    beats:
+      - say: What was in the letter is tiny. Its only task is to fetch the big one.
+        look: tree
+        do:
+          - send: { what: Ready, from: pc, to: far }
+          - add: tree.d
+          - send: { what: skull, from: far, to: pc, keep: true }
+
+  - side: blue
+    label: Look without opening it
+    evidence: Three signs inside the document
+    stage: [maya, in]
+    beats:
+      - say: "Could anyone have seen that before? Yes. A document can be searched without opening it."
+        look: in
+        do:
+          - read: in
+          - mark: { at: in.a }
+          - mark: { at: in.b }
+          - mark: { at: in.c }
+      - say: It starts by itself, calls a shell, and knows an address. No order needs that.
+        do:
+          - feel: { who: maya, as: shocked }
+
+  - side: blue
+    label: Take the way away
+    evidence: A blocked start, in the log
+    stage: [rule, gate, maya]
+    beats:
+      - say: "And even better: take the way away. Who here needs macros from the internet? Nobody."
+        look: rule
+        do:
+          - tick: rule.a
+          - tick: rule.b
+          - ring: gate
+          - feel: { who: maya, as: happy }
+      - say: Then Rina may click as often as she likes.
+        do:
+          - send: { what: skull, from: rule, to: gate, refused: true }

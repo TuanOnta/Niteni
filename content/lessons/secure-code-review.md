@@ -3,14 +3,14 @@ title: Secure code review
 status: draft
 attack:
   - T1190
-animation: review2
+film: review2
 sources:
   - name: "OWASP: Secure Code Review cheat sheet"
     url: https://cheatsheetseries.owasp.org/cheatsheets/Secure_Code_Review_Cheat_Sheet.html
   - name: "OWASP: Input Validation cheat sheet"
     url: https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html
   - name: OWASP Application Security Verification Standard
-    url: https://owasp.org/www-project-application-security-verification-standard/
+    url: https://asvs.owasp.org/
 ---
 
 Reading code finds what tests can't reach: the forgotten check, the wrong assumption, the key in line 40. You don't have to understand everything. You have to ask the right questions.

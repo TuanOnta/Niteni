@@ -1,0 +1,137 @@
+title: A stolen key in the cloud
+remember: Turn off the key, and the sessions, and whatever was made with it.
+
+cast:
+  thief: { name: Attacker, looks: hood }
+  maya: { name: Responder, looks: veil }
+  acc: { name: Cloud account, looks: cloud }
+  copy: { name: Other account, looks: safe }
+  farm: { name: Unknown machines, looks: factory }
+
+screens:
+  log:
+    kind: code
+    title: Audit log
+    lines:
+      - { id: a, code: "03:11 key-1  from a new country" }
+      - { id: b, code: "03:12 key-1  creates key-2" }
+      - { id: c, code: "03:13 key-1  creates role \"helper\"" }
+      - { id: d, later: true, code: "03:40 key-1  refused" }
+      - { id: e, later: true, code: "03:40 session of key-1  reads on" }
+      - { id: f, later: true, code: "03:46 session of key-1  refused" }
+  map:
+    kind: board
+    title: Costs for each region
+    lines:
+      - { id: a, row: [Singapore, "410"] }
+      - { id: b, row: [Frankfurt, "220"] }
+      - { id: c, row: [Sao Paulo, "9,300"] }
+  todo:
+    kind: board
+    title: "Switched off?"
+    lines:
+      - { id: a, row: [key-1] }
+      - { id: b, row: [Its sessions] }
+      - { id: c, row: [key-2] }
+      - { id: d, row: ["Role \"helper\""] }
+      - { id: e, row: ["40 machines"] }
+
+scenes:
+  - side: red
+    label: From anywhere
+    evidence: The same key, in a new place
+    stage: [thief, acc]
+    beats:
+      - say: In the cloud, you can't pull out a cable. There isn't one.
+        do:
+          - hold: { who: thief, what: key }
+          - send: { what: key, from: thief, to: acc }
+      - say: The attacker sits somewhere, and calls the same buttons as you. Only faster.
+        do:
+          - feel: { who: thief, as: happy }
+
+  - side: red
+    label: A second key, in case
+    evidence: A new key for an old user
+    stage: [thief, log, acc]
+    beats:
+      - say: And the first thing they do is make a spare key.
+        look: log
+        do:
+          - mark: { at: log.b }
+          - mark: { at: log.c }
+          - send: { what: key, from: acc, to: thief, times: 2, keep: true }
+
+  - side: blue
+    label: Turn off the key
+    evidence: The key is off, and calls go on
+    stage: [maya, log, acc]
+    beats:
+      - say: "You turn off the stolen key. Done?"
+        look: log
+        do:
+          - send: { what: shield, from: maya, to: acc }
+          - add: log.d
+      - say: No. What was opened with it stays open.
+        do:
+          - add: log.e
+          - mark: { at: log.e }
+          - feel: { who: maya, as: shocked }
+
+  - side: blue
+    label: And the sessions
+    evidence: Refused calls
+    stage: [maya, log, thief]
+    beats:
+      - say: "So a rule says: whatever began before this minute ends now."
+        look: log
+        do:
+          - add: log.f
+          - mark: { at: log.f, words: refused }
+          - feel: { who: thief, as: angry }
+          - feel: { who: maya, as: calm }
+
+  - side: blue
+    label: Save, then clean
+    evidence: Copies with a date
+    stage: [acc, copy, maya]
+    beats:
+      - say: Before you delete anything, make a copy. Disks and logs, into an account that they never had.
+        do:
+          - open: copy
+          - send: { what: database, from: acc, to: copy }
+          - send: { what: document, from: acc, to: copy }
+          - close: copy
+      - say: A machine in the cloud is gone in a second. And all its traces with it.
+
+  - side: blue
+    label: Look where nobody lives
+    evidence: Costs in an empty region
+    stage: [map, farm, maya]
+    beats:
+      - say: "And then look into the corners. Where do we pay for something that we don't know?"
+        look: map
+        do:
+          - read: map
+          - mark: { at: map.c }
+          - feel: { who: maya, as: shocked }
+      - say: Forty machines, in a country where nobody of us works. They were digging for coins.
+        do:
+          - send: { what: coin, from: farm, to: map }
+          - feel: { who: maya, as: calm }
+
+  - side: blue
+    label: "Is it really over?"
+    evidence: A list, with a tick at each line
+    stage: [todo, maya, thief]
+    beats:
+      - say: Only when every line has a tick is it over. The key alone was never enough.
+        look: todo
+        do:
+          - tick: todo.a
+          - tick: todo.b
+          - tick: todo.c
+          - tick: todo.d
+          - tick: todo.e
+          - send: { what: key, from: thief, to: todo, refused: true }
+          - feel: { who: maya, as: happy }

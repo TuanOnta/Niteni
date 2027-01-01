@@ -1,0 +1,158 @@
+title: From paper to the pump
+remember: Read first, then listen, then the table. And maybe the real one.
+
+cast:
+  red: { name: Tester, looks: hood }
+  shift: { name: Shift leader, looks: helmet }
+  plan3: { name: Drawings, looks: book }
+  tap: { name: Copy of the traffic, looks: radio }
+  plc: { name: Spare controller, looks: chip }
+  pump: { name: Running plant, looks: pump }
+  maya: { name: Safety, looks: veil }
+
+screens:
+  lad:
+    kind: board
+    title: The ladder
+    lines:
+      - { id: a, row: ["1", Read, nothing can break] }
+      - { id: b, row: ["2", Listen, nothing is sent] }
+      - { id: c, row: ["3", On the table, may break] }
+      - { id: d, row: ["4", In the plant, only if it stands still] }
+  pap:
+    kind: paper
+    title: Before we begin
+    lines:
+      - { id: a, pair: [Who says stop, the shift leader] }
+      - { id: b, pair: [Number, "555 0177"] }
+      - { id: c, pair: [Never, water line 2] }
+  find3:
+    kind: board
+    title: Found in the drawings
+    lines:
+      - { id: a, row: [Remote access, never removed] }
+      - { id: b, row: [Password, the maker's] }
+      - { id: c, row: [Safety valve, not on the network] }
+  lis:
+    kind: code
+    title: "Who talks to whom?"
+    lines:
+      - { id: a, code: "station-1  > controller-4   read" }
+      - { id: b, code: "station-1  > controller-7   read" }
+      - { id: c, code: "laptop-??  > controller-7   write" }
+  win2:
+    kind: board
+    title: Test window
+    lines:
+      - { id: a, bar: [Time left, "60 minutes"] }
+      - { id: b, pair: [Plant, stands still] }
+      - { id: c, pair: [At the same time, one device] }
+
+scenes:
+  - side: neutral
+    label: Here, something moves
+    evidence: A question that comes first
+    stage: [red, pump, maya]
+    beats:
+      - say: A test in an office costs somebody an afternoon. Here, something moves.
+        do:
+          - ring: pump
+          - feel: { who: red, as: worried }
+      - say: "So don't ask: what can I find? Ask: what can happen, and to whom?"
+        do:
+          - talk: { who: maya, text: Nobody gets hurt today. }
+
+  - side: blue
+    label: "Who says stop?"
+    evidence: An agreement, with a phone number
+    stage: [shift, pap, red]
+    beats:
+      - say: One person knows this plant. And may end the test at any moment, without a reason.
+        look: pap
+        do:
+          - feel: { who: red, as: calm }
+          - read: pap
+          - mark: { at: pap.a }
+          - mark: { at: pap.b }
+
+  - side: neutral
+    label: A ladder
+    evidence: Four steps, from harmless to risky
+    stage: [lad, red, shift]
+    beats:
+      - say: And then you climb a ladder. And most answers lie on the two lowest steps.
+        look: lad
+        do:
+          - read: lad
+          - mark: { at: lad.a }
+          - mark: { at: lad.b }
+
+  - side: neutral
+    label: Read
+    evidence: Notes from the drawings
+    stage: [plan3, find3, red]
+    beats:
+      - say: First, paper. Drawings, lists, old contracts. Nothing can break.
+        look: find3
+        do:
+          - send: { what: document, from: plan3, to: red }
+          - mark: { at: find3.a }
+          - mark: { at: find3.b }
+      - say: And half of it is already there.
+        do:
+          - feel: { who: red, as: happy }
+
+  - side: neutral
+    label: Listen
+    evidence: A list of who talks to whom
+    stage: [tap, lis, red]
+    beats:
+      - say: Then listen. You get a copy of the traffic. You don't send a single packet.
+        look: lis
+        do:
+          - ring: tap
+          - read: lis
+          - mark: { at: lis.c }
+      - say: "Who is that, and why does it write?"
+        do:
+          - feel: { who: red, as: shocked }
+
+  - side: red
+    label: Try it on the table
+    evidence: A controller that stops, on a table
+    stage: [red, plc, maya]
+    beats:
+      - say: Then the table. A spare controller, without a pump behind it. It may fall over here.
+        do:
+          - feel: { who: red, as: calm }
+          - send: { what: Odd packet, from: red, to: plc }
+          - fall: plc
+      - say: Good. Better here than there.
+        do:
+          - feel: { who: maya, as: happy }
+
+  - side: red
+    label: The real one, if at all
+    evidence: A test window, with start and end
+    stage: [red, win2, pump]
+    beats:
+      - say: "And the real one? Only when it stands still. One device, and with a clock."
+        look: win2
+        do:
+          - mark: { at: win2.b }
+          - mark: { at: win2.c }
+          - send: { what: magnifier, from: red, to: pump }
+          - change: { at: win2.a, to: "20 minutes" }
+      - say: "Often, the answer is: we don't need that any more."
+
+  - side: blue
+    label: Back to normal
+    evidence: A signature in the shift book
+    stage: [shift, pump, pap]
+    beats:
+      - say: And at the end, the people who run it start it again. Not you.
+        look: pap
+        do:
+          - ring: pump
+          - stamp: { on: pap, text: Running }
+          - feel: { who: shift, as: happy }

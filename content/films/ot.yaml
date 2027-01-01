@@ -1,0 +1,134 @@
+title: From the office to the pump
+remember: Here, a wrong command moves real water. Protect people first.
+
+cast:
+  pc: { name: Office, looks: laptop }
+  zone: { name: Zone between, looks: server }
+  ctl: { name: Control station, looks: gear }
+  plc: { name: Controller, looks: chip }
+  pump: { name: Pump, looks: pump }
+  thief: { name: Attacker, looks: hood }
+  tech: { name: Technician, looks: helmet }
+  gate: { name: Border, looks: gate }
+
+screens:
+  val:
+    kind: board
+    title: Pressure
+    lines:
+      - { id: a, bar: [Now, "42"] }
+      - { id: b, small: More than 80 is dangerous }
+  log:
+    kind: code
+    title: Controller
+    lines:
+      - { id: a, code: "08:00 read  pressure" }
+      - { id: b, code: "08:01 read  pressure" }
+      - { id: c, later: true, code: "02:14 WRITE speed = 100" }
+  prio:
+    kind: board
+    title: "What comes first?"
+    lines:
+      - { id: a, row: [In an office, data stays secret] }
+      - { id: b, row: [Here, nobody gets hurt] }
+      - { id: c, row: ["Here, second", it keeps running] }
+  open:
+    kind: board
+    title: Remote access
+    lines:
+      - { id: a, pair: [Who, "Bayu, maker's service"] }
+      - { id: b, pair: [Until, "16:00"] }
+      - { id: c, pair: [Who watches, shift leader] }
+
+scenes:
+  - side: neutral
+    label: This moves things
+    evidence: Other priorities than in an office
+    stage: [prio, tech]
+    beats:
+      - say: In an office, a dead computer costs time. Here, it moves water, steam and steel.
+        look: prio
+        do:
+          - read: prio
+      - say: "So the first question is always: can somebody get hurt?"
+        do:
+          - mark: { at: prio.b }
+
+  - side: neutral
+    label: Numbers for the office
+    evidence: A copy of the values
+    stage: [pc, zone, ctl]
+    beats:
+      - say: The office needs numbers from the plant. They don't go and get them. The numbers wait in a zone in between.
+        do:
+          - send: { what: document, from: ctl, to: zone }
+          - send: { what: document, from: zone, to: pc }
+      - say: From there, nobody goes on into the plant.
+
+  - side: red
+    label: A forgotten way
+    evidence: A sign-in from the office network
+    stage: [thief, pc, ctl]
+    beats:
+      - say: But years ago, somebody put in a remote access. Just for a week. It's still there.
+        do:
+          - send: { what: key, from: thief, to: pc }
+          - send: { what: key, from: pc, to: ctl }
+          - hold: { who: ctl, what: skull }
+          - feel: { who: thief, as: happy }
+
+  - side: red
+    label: It doesn't ask who you are
+    evidence: An order to write, at an odd time
+    stage: [ctl, log, plc]
+    beats:
+      - say: The controller is twenty years old. It has no password. Whoever speaks to it is obeyed.
+        look: log
+        do:
+          - send: { what: Speed 100, from: ctl, to: plc }
+          - add: log.c
+          - mark: { at: log.c }
+
+  - side: red
+    label: The pump obeys
+    evidence: The speed changes without a reason
+    stage: [plc, pump, val]
+    beats:
+      - say: And now something happens in the real world.
+        look: val
+        do:
+          - ring: pump
+          - change: { at: val.a, to: "78" }
+          - shake: pump
+      - say: No data was stolen. But the pressure goes up.
+        do:
+          - mark: { at: val.a }
+
+  - side: blue
+    label: A safety without a computer
+    evidence: The pressure stays within its limits
+    stage: [pump, val, tech]
+    beats:
+      - say: And then a simple valve opens. It has a spring, and no network. Nobody can hack a spring.
+        look: val
+        do:
+          - rise: pump
+          - change: { at: val.a, to: "42" }
+          - feel: { who: tech, as: happy }
+      - say: The best protection doesn't know what the internet is.
+
+  - side: blue
+    label: One way in
+    evidence: Who, until when, and who is watching
+    stage: [gate, open, tech]
+    beats:
+      - say: And there's only one way in from now on. Through the zone, with a name, and with an end.
+        look: open
+        do:
+          - read: open
+          - mark: { at: open.b }
+          - mark: { at: open.c }
+      - say: And somebody from the plant is always there.
+        do:
+          - open: gate
+          - send: { what: key, from: tech, to: gate }

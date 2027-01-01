@@ -1,0 +1,58 @@
+# A simple film, made by a program from a few steps. Write a better one, and delete this line.
+title: The program comes back
+
+cast:
+  session: { name: Session, looks: laptop }
+  startup: { name: Startup, looks: gear }
+  machine: { name: Machine, looks: server }
+  analyst: { name: Analyst, looks: veil }
+
+scenes:
+  - side: red
+    label: Lasting change
+    evidence: A registry event names the writer.
+    stage: [session, startup]
+    beats:
+      - say: An unwanted program leaves a new sign-in entry.
+        do:
+          - send: { what: document, from: session, to: startup }
+
+  - side: blue
+    label: Process stopped
+    evidence: The process exits but the entry remains.
+    stage: [session, analyst]
+    beats:
+      - say: Blue ends the unexpected process.
+        do:
+          - pose: { who: analyst, as: give }
+      - do:
+          - pose: { who: analyst, as: rest }
+
+  - side: neutral
+    label: Next sign-in
+    evidence: The session has a new logon ID.
+    stage: [session, startup]
+    beats:
+      - say: A new user session starts.
+        do:
+          - ring: session
+
+  - side: red
+    label: Program returns
+    evidence: A matching image starts in the new session.
+    stage: [startup, machine]
+    beats:
+      - say: Windows honours the earlier startup instruction.
+        do:
+          - ring: startup
+
+  - side: blue
+    label: Verify removal
+    evidence: Only approved programs start.
+    stage: [startup, analyst]
+    beats:
+      - say: Blue checks the repaired configuration through another sign-in.
+        do:
+          - pose: { who: analyst, as: give }
+      - do:
+          - pose: { who: analyst, as: rest }

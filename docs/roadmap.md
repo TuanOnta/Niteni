@@ -8,7 +8,6 @@ starts.
 | | |
 | --- | --- |
 | Encrypted storage, passphrase, backup and restore | Done |
-| Assets with owners and test history | Done |
 | Assessments with eight stages | Done |
 | Test log and ATT&CK matrix | Done |
 | Findings with severity, evidence, owner, due date and retest | Done |
@@ -16,13 +15,12 @@ starts.
 | Encrypted evidence files | Done |
 | Scan import (nmap), and comparing two scans | Done |
 | Reports as HTML, PDF and Excel, from templates you can edit | Done |
-| Downloads for Windows, macOS and Linux | |
+| Downloads for Windows, macOS and Linux | Ready. The first one waits for the first release |
 
 ## Release 2: more daily work
 
 | | |
 | --- | --- |
-| CVE workbench | Done |
 | Today page, work log and follow-ups | Done |
 | Detection backlog and query library | Done |
 
@@ -30,16 +28,18 @@ starts.
 
 | | |
 | --- | --- |
-| Lessons, animations, questions, notes and repetition in the app | Done |
-| 200 lessons | 169 written, 1 short draft, 30 missing |
-| Cheat sheet, words and a real case for each of the 22 areas | 14 of 22 |
+| Lessons, films with a voice, questions, notes and repetition in the app | Done |
+| 200 lessons | 200 written. All are drafts awaiting human review |
+| Cheat sheet, words and a real case for each of the 22 areas | 22 of 22 |
 | Role paths | Done |
 | A missed test suggests the lesson that explains it | Done |
 
 ## Later
 
-- Obsidian export
-- Incident mode. The app has a page that says it is coming
+| | |
+| --- | --- |
+| Everything as notes, for Obsidian and other editors | Done |
+| Incident mode | The app has a page that says it is coming |
 
 ## When a release is ready
 
@@ -48,13 +48,22 @@ starts.
 - Someone new could install it with only the README.
 - Every screen handles empty, wrong and very large data.
 
+Then this makes the downloads:
+
+1. Write the new version in `Cargo.toml` and `web/package.json`, and run `cargo build`.
+   Commit that.
+2. Give the commit a tag with the same number, and push it:
+   `git tag v0.1.0 && git push origin v0.1.0`.
+3. GitHub tests everything, builds the program for each system, and puts it into a draft.
+4. Try the files, write what is new, and publish the draft.
+
 ## Before the first public commit
 
 - [ ] Check any employment contract for rules about side projects and ownership
 - [ ] Check the name Niteni for conflicts: GitHub, domains, trademarks
 - [ ] Make sure the history contains no private data
-- [ ] Turn on private vulnerability reporting on GitHub
-- [ ] Add the licenses of all compiled-in libraries to the downloads
+- [x] Turn on private vulnerability reporting on GitHub
+- [x] Add the licenses of all compiled-in libraries to the downloads
 
 ## Open questions
 

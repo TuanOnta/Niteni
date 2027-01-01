@@ -1,0 +1,57 @@
+# A simple film, made by a program from a few steps. Write a better one, and delete this line.
+title: A familiar name answers from a new place
+
+cast:
+  client: { name: Client, looks: laptop }
+  local-network: { name: Local network, looks: radio }
+  intermediary: { name: Intermediary, looks: hood }
+  service: { name: Service, looks: server }
+  analyst: { name: Analyst, looks: veil }
+
+scenes:
+  - side: neutral
+    label: A name is missing
+    evidence: A local query follows a failed lookup.
+    stage: [client, local-network]
+    beats:
+      - say: The client asks local neighbours to resolve a name.
+        do:
+          - send: { what: document, from: client, to: local-network }
+
+  - side: red
+    label: Wrong answer
+    evidence: The reply address differs from inventory.
+    stage: [client, intermediary]
+    beats:
+      - say: An unexpected device claims the name.
+        do:
+          - send: { what: document, from: intermediary, to: client }
+
+  - side: neutral
+    label: Misplaced trust
+    evidence: The connection goes to the new address.
+    stage: [client, intermediary]
+    beats:
+      - say: The client begins authentication with the responder.
+        do:
+          - ring: client
+
+  - side: red
+    label: Relayed exchange
+    evidence: The account appears from a different host.
+    stage: [intermediary, service]
+    beats:
+      - say: The intermediary forwards the live exchange to a poorly protected service.
+        do:
+          - send: { what: document, from: intermediary, to: service }
+
+  - side: blue
+    label: Verify the peer
+    evidence: Unprotected sessions now fail.
+    stage: [service, analyst]
+    beats:
+      - say: Blue checks signing enforcement and the intended service identity.
+        do:
+          - pose: { who: analyst, as: give }
+      - do:
+          - pose: { who: analyst, as: rest }

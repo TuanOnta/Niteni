@@ -12,6 +12,9 @@ import { PageHead } from "../../ui/page-head";
 import { SEVERITY_ORDER, SeverityTag } from "../../ui/severity-tag";
 import { StageStrip } from "../../ui/stage-strip";
 import { TestCard } from "../../ui/test-card";
+import { PEOPLE } from "../learn/film/people";
+import { Portrait } from "../learn/film/strokes";
+import { THINGS } from "../learn/film/things";
 
 /** Every part of the look in one place. The rules behind it are in docs/design.md. */
 export function StyleGuidePage() {
@@ -106,6 +109,13 @@ export function StyleGuidePage() {
       </Section>
 
       <Section
+        title="Figures"
+        text="Everyone and everything that plays in the films of the lessons, carved and painted, with the names that a storyboard uses. What is carried from one to the other is made of gold."
+      >
+        <Figures />
+      </Section>
+
+      <Section
         title="Results and severity"
         text="Every result has its own sign, and every severity its own number of dips, so nobody has to tell colours apart."
       >
@@ -169,6 +179,20 @@ function Stages() {
   return <StageStrip stages={STAGES} finished={3} selected={selected} onSelect={setSelected} />;
 }
 
+/** Everyone and everything that plays in the films of the lessons. */
+function Figures() {
+  return (
+    <ul className="grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-x-4 gap-y-6">
+      {[...PEOPLE, ...THINGS].map((looks) => (
+        <li key={looks} className="grid justify-items-center gap-1.5">
+          <Portrait looks={looks} size={112} />
+          <span>{looks}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 const COLOURS = [
   { name: "Gold", swatch: "bg-gold", meaning: "Look here: act, missed, running now, no owner" },
   { name: "Soga", swatch: "bg-done", meaning: "Done, prevented or detected. Also the focus ring." },
@@ -210,7 +234,7 @@ function Controls() {
         <Field label="Text" hint="A hint says what belongs here.">
           {(props) => <TextInput {...props} placeholder="web01.example.test" />}
         </Field>
-        <Field label="With a problem" error="Give the asset a name.">
+        <Field label="With a problem" error="Give it a name.">
           {(props) => <TextInput {...props} />}
         </Field>
         <Field label="Choice">

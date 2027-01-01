@@ -1,7 +1,7 @@
 ---
 title: Responsible disclosure
 status: draft
-animation: disclose
+film: disclose
 sources:
   - name: "ISO/IEC 29147: vulnerability disclosure"
     url: https://www.iso.org/standard/72311.html

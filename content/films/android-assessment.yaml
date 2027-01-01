@@ -1,0 +1,56 @@
+# A simple film, made by a program from a few steps. Write a better one, and delete this line.
+title: An export starts outside the app
+
+cast:
+  other-app: { name: Other app, looks: phone }
+  export-activity: { name: Export activity, looks: gear }
+  records: { name: Records, looks: server }
+  analyst: { name: Analyst, looks: veil }
+
+scenes:
+  - side: red
+    label: Request an export
+    evidence: The activity starts without the usual screen.
+    stage: [other-app, export-activity]
+    beats:
+      - say: Another app sends an intent to an exposed activity.
+        do:
+          - send: { what: document, from: other-app, to: export-activity }
+
+  - side: neutral
+    label: Use the session
+    evidence: A request ID links the activity and server.
+    stage: [export-activity, records]
+    beats:
+      - say: The activity requests a record under the current user's session.
+        do:
+          - ring: export-activity
+
+  - side: neutral
+    label: Return the record
+    evidence: The server sees a permitted read.
+    stage: [export-activity, records]
+    beats:
+      - say: The service permits the signed-in user to read it.
+        do:
+          - send: { what: document, from: records, to: export-activity }
+
+  - side: red
+    label: Unexpected recipient
+    evidence: A result leaves the app without confirmation.
+    stage: [other-app, export-activity]
+    beats:
+      - say: The activity returns private data to an untrusted caller.
+        do:
+          - send: { what: document, from: export-activity, to: other-app }
+
+  - side: blue
+    label: Limit access
+    evidence: Only the internal export succeeds.
+    stage: [export-activity, analyst]
+    beats:
+      - say: The repaired activity remains internal to the app.
+        do:
+          - pose: { who: analyst, as: give }
+      - do:
+          - pose: { who: analyst, as: rest }

@@ -3,7 +3,7 @@ title: Reading assembly
 status: draft
 attack:
   - T1027.016
-animation: asm
+film: asm
 sources:
   - name: "Intel: software developer manuals"
     url: https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html

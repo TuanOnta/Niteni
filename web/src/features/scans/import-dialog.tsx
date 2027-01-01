@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 
 import { ApiProblem } from "../../api/client";
-import { Checkbox, Field, FileInput } from "../../ui/field";
+import { Field, FileInput } from "../../ui/field";
 import { FormDialog } from "../../ui/form-dialog";
 import { readableSize } from "../../ui/size";
 import { useImportScan } from "./queries";
@@ -10,7 +10,6 @@ import { useImportScan } from "./queries";
 export function ImportDialog({ onClose }: { onClose: () => void }) {
   const navigate = useNavigate();
   const [file, setFile] = useState<File | null>(null);
-  const [addAssets, setAddAssets] = useState(true);
   const [missing, setMissing] = useState(false);
   const load = useImportScan();
   const problem =
@@ -25,10 +24,7 @@ export function ImportDialog({ onClose }: { onClose: () => void }) {
       setMissing(true);
       return;
     }
-    load.mutate(
-      { file, addAssets },
-      { onSuccess: ({ summary }) => navigate(`/scans/${summary.id}`) },
-    );
+    load.mutate(file, { onSuccess: ({ summary }) => navigate(`/scans/${summary.id}`) });
   }
 
   return (
@@ -64,14 +60,6 @@ export function ImportDialog({ onClose }: { onClose: () => void }) {
         )}
       </Field>
       {file && <p className="text-ink-soft">{readableSize(file.size)}</p>}
-      <Checkbox checked={addAssets} onChange={(event) => setAddAssets(event.target.checked)}>
-        <span className="grid">
-          Add hosts that are new to my assets
-          <span className="text-sm font-normal text-ink-soft">
-            They start without an owner, so you see what is missing.
-          </span>
-        </span>
-      </Checkbox>
     </FormDialog>
   );
 }

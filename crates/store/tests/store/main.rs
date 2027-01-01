@@ -5,11 +5,11 @@
 mod assessments;
 mod assets;
 mod common;
-mod cves;
 mod daily_work;
 mod detections;
 mod findings;
 mod learning;
+mod notes;
 mod reports;
 mod scans;
 mod vault;

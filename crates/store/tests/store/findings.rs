@@ -86,31 +86,17 @@ fn a_mistake_can_be_taken_back() {
 }
 
 #[test]
-fn a_finding_can_stand_on_many_assets_and_protects_them() {
+fn a_finding_can_be_in_many_places() {
     let (_dir, store) = open();
     let saved = add(&store, "Old TLS versions", &["web02", "WEB01", "web01"]);
-    let names: Vec<_> = saved.assets.iter().map(|asset| &*asset.name).collect();
-    assert_eq!(names, ["WEB01", "web02"]);
-
-    let asset = saved.assets[0].id;
-    assert_eq!(store.asset(asset).unwrap().findings, 1);
-    assert_eq!(
-        refusal(store.delete_asset(asset)),
-        "This asset has 1 finding, so it has to stay."
-    );
-    let on_asset = FindingFilter {
-        asset: Some(asset),
-        ..FindingFilter::default()
-    };
-    assert_eq!(store.findings(&on_asset).unwrap().len(), 1);
+    assert_eq!(saved.assets, ["WEB01", "web02"]);
 
     let mut input = finding("Old TLS versions", &["web02"]);
     input.severity = Severity::Low;
     let changed = store
         .update_finding(saved.id, &input.check().unwrap())
         .unwrap();
-    assert_eq!(changed.assets.len(), 1);
-    store.delete_asset(asset).unwrap();
+    assert_eq!(changed.assets, ["web02"]);
 }
 
 #[test]
@@ -145,7 +131,7 @@ fn what_needs_work_comes_first_and_then_the_most_serious() {
 }
 
 #[test]
-fn search_looks_in_titles_texts_owners_and_assets() {
+fn search_looks_in_titles_texts_owners_and_places() {
     let (_dir, store) = open();
     add(&store, "Password in deployment files", &["build01"]);
     let mut other = finding("Old TLS versions", &["web01"]);
@@ -250,11 +236,8 @@ fn a_finding_cannot_belong_to_something_that_does_not_exist() {
         store.add_finding(&input.check().unwrap()),
         Err(StoreError::NotFound)
     ));
-    assert_eq!(
-        store.asset_summary().unwrap().total,
-        0,
-        "nothing is half saved"
-    );
+    let saved = store.findings(&FindingFilter::default()).unwrap();
+    assert!(saved.is_empty(), "nothing is half saved");
 }
 
 #[test]

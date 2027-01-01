@@ -1,7 +1,7 @@
 ---
 title: Alert triage
 status: draft
-animation: triage
+film: triage
 sources:
   - name: "NIST SP 800-61r3: Incident response recommendations and considerations for cybersecurity risk management"
     url: https://doi.org/10.6028/NIST.SP.800-61r3

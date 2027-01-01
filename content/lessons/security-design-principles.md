@@ -1,7 +1,7 @@
 ---
 title: Security design principles
 status: draft
-animation: zero
+film: zero
 sources:
   - name: "OWASP: Secure Product Design cheat sheet"
     url: https://cheatsheetseries.owasp.org/cheatsheets/Secure_Product_Design_Cheat_Sheet.html

@@ -5,7 +5,7 @@ attack:
   - T1078
   - T1213
   - T1087
-animation: ueba
+film: ueba
 sources:
   - name: "MITRE ATT&CK: Valid Accounts"
     url: https://attack.mitre.org/techniques/T1078/

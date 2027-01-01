@@ -10,16 +10,13 @@ import type {
   WriteUpInput,
 } from "../../api/types";
 
-export function useFindings({ search = "", asset }: { search?: string; asset?: number }) {
+export function useFindings({ search = "" }: { search?: string }) {
   return useQuery({
-    queryKey: ["findings", "list", search, asset],
+    queryKey: ["findings", "list", search],
     queryFn: () => {
       const params = new URLSearchParams();
       if (search.trim()) {
         params.set("search", search);
-      }
-      if (asset !== undefined) {
-        params.set("asset", String(asset));
       }
       return getJson<FindingSummary[]>(`/findings?${params}`);
     },

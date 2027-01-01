@@ -1,0 +1,134 @@
+title: A pump, not a computer
+remember: "The first question is never \"is it safe from attackers?\" It's \"is the patient safe?\""
+
+cast:
+  tia: { name: Patient, looks: curls }
+  pump: { name: Infusion pump, looks: pump }
+  net: { name: Hospital network, looks: server }
+  bug2: { name: Malware, looks: bug }
+  nina: { name: Nurse, looks: veil }
+  tech: { name: Technician, looks: helmet }
+  gate: { name: Own zone, looks: gate }
+  pc: { name: Office computer, looks: laptop }
+
+screens:
+  dose:
+    kind: board
+    title: Room 12
+    lines:
+      - { id: a, pair: [Patient, Tia] }
+      - { id: b, pair: [Dose, "5 ml an hour"] }
+      - { id: c, pair: [Comes from, hospital network] }
+  old:
+    kind: board
+    title: This pump
+    lines:
+      - { id: a, pair: [Inside, a system from 2014] }
+      - { id: b, pair: [Update, only by the maker] }
+      - { id: c, pair: [Will be used until, "2031"] }
+  hand:
+    kind: paper
+    title: By hand
+    lines:
+      - { id: a, row: ["14:02", Room 12, "5 ml", Nina] }
+      - { id: b, row: ["14:06", Room 14, "3 ml", Nina] }
+      - { id: c, later: true, row: ["15:00", Room 12, checked, Nina] }
+  q2:
+    kind: paper
+    title: Before we change something
+    lines:
+      - { id: a, row: ["What does it do to the treatment?"] }
+      - { id: b, row: ["Who is at the bed?"] }
+      - { id: c, row: ["What if it goes wrong?"] }
+
+scenes:
+  - side: neutral
+    label: The dose arrives
+    evidence: An order, with patient and dose
+    stage: [dose, pump, tia]
+    beats:
+      - say: A pump gives a patient her medicine, drop by drop. The dose comes over the network.
+        look: dose
+        do:
+          - read: dose
+          - send: { what: document, from: dose, to: pump }
+          - feel: { who: tia, as: calm }
+
+  - side: neutral
+    label: You can't just update it
+    evidence: A device that was approved as it is
+    stage: [old, tech, pump]
+    beats:
+      - say: There's a computer inside, and it's old. The technician would love to repair it.
+        look: old
+        do:
+          - mark: { at: old.a }
+          - feel: { who: tech, as: worried }
+      - say: But he may not. This pump was tested exactly as it is. Only the maker may change it.
+        do:
+          - mark: { at: old.b }
+
+  - side: red
+    label: Nobody meant the pump
+    evidence: A search from an office computer
+    stage: [bug2, pc, net]
+    beats:
+      - say: One day, malware gets into an office. It doesn't know about patients. It looks for any old computer.
+        do:
+          - send: { what: bug, from: bug2, to: pc, keep: true }
+          - send: { what: magnifier, from: pc, to: net }
+          - hold: { who: net, what: bug }
+
+  - side: red
+    label: And there are many
+    evidence: The pump doesn't react
+    stage: [net, pump, tia]
+    beats:
+      - say: And it finds them.
+        do:
+          - send: { what: bug, from: net, to: pump, keep: true }
+          - fall: pump
+          - feel: { who: tia, as: worried }
+      - say: Nobody wanted to hurt her. That doesn't help her now.
+
+  - side: blue
+    label: By hand
+    evidence: A note on paper, with the time
+    stage: [nina, hand, tia]
+    beats:
+      - say: The nurse doesn't wait for the technician. She has practised this.
+        look: hand
+        do:
+          - enter: nina
+          - read: hand
+          - add: hand.c
+          - feel: { who: tia, as: calm }
+      - say: Paper, a pen, and a clock. It works without electricity.
+
+  - side: blue
+    label: A room of their own
+    evidence: A refused connection from the office
+    stage: [pc, gate, pump]
+    beats:
+      - say: And then the pumps move into a zone of their own. They talk to their server, and to nobody else.
+        do:
+          - rise: pump
+          - hold: { who: pump, what: shield }
+          - send: { what: bug, from: pc, to: gate, refused: true }
+      - say: You don't change the pump. You change what can reach it.
+
+  - side: blue
+    label: And before every step
+    evidence: A decision, together with the ward
+    stage: [q2, nina, tech]
+    beats:
+      - say: And before each measure, they ask the ward. Security comes second here.
+        look: q2
+        do:
+          - feel: { who: tech, as: calm }
+          - tick: q2.a
+          - tick: q2.b
+          - tick: q2.c
+      - say: A locked device that nobody can open in an emergency isn't safe.
+        do:
+          - feel: { who: nina, as: happy }

@@ -1,4 +1,4 @@
-//! Reports, their templates and the files they can be saved as.
+//! Reports, their templates and the files they can be saved as. Also everything as notes.
 
 use axum::{
     Json, Router,
@@ -8,12 +8,14 @@ use axum::{
     routing::{get, post, put},
 };
 use jiff::tz::TimeZone;
+use niteni_content::curriculum;
 use niteni_core::{
     FieldError,
     evidence::media_type,
+    notes::{LessonNote, NotesAbout},
     report::{Report, Template, TemplateInput},
 };
-use niteni_report::{NAMES, Name, render, web_page, workbook};
+use niteni_report::{NAMES, Name, Notes, render, web_page, workbook};
 use niteni_store::{Store, StoreError};
 use serde::Deserialize;
 use ts_rs::TS;
@@ -30,6 +32,8 @@ pub(crate) fn routes() -> Router<AppState> {
         .route("/page", post(page))
         .route("/excel", get(excel))
         .route("/names", get(names))
+        .route("/notes", get(notes))
+        .route("/notes/about", get(about_notes))
         .route("/templates", get(list).post(add))
         .route("/templates/{id}", put(update).delete(delete))
 }
@@ -89,6 +93,43 @@ async fn excel(unlocked: Unlocked, Query(query): Query<ExcelQuery>) -> Result<Re
     let book = workbook(&data, &TimeZone::system()).map_err(ApiError::unexpected)?;
     let kind = HeaderValue::from_static("application/octet-stream");
     Ok(([(CONTENT_TYPE, kind)], book).into_response())
+}
+
+/// Every record as a note of its own.
+async fn load_notes(unlocked: Unlocked) -> Result<Notes, ApiError> {
+    let data = unlocked
+        .run(|store| {
+            let mut data = store.notes_data()?;
+            let written = store.learned()?.into_iter();
+            data.lessons = written
+                .filter(|(_, learned)| !learned.note.is_empty())
+                .filter_map(|(key, learned)| {
+                    let lesson = curriculum().lesson(&key)?;
+                    Some(LessonNote {
+                        key,
+                        title: lesson.title.clone(),
+                        attack: lesson.attack.clone(),
+                        note: learned.note,
+                    })
+                })
+                .collect();
+            data.lessons.sort_by(|a, b| a.key.cmp(&b.key));
+            Ok(data)
+        })
+        .await?;
+    Ok(Notes::new(&data, TimeZone::system()))
+}
+
+/// One zip file with all of them. It isn't encrypted, and the app says so.
+async fn notes(unlocked: Unlocked) -> Result<Response, ApiError> {
+    let packed = load_notes(unlocked).await?.zip();
+    let kind = HeaderValue::from_static("application/octet-stream");
+    let packed = packed.map_err(ApiError::unexpected)?;
+    Ok(([(CONTENT_TYPE, kind)], packed).into_response())
+}
+
+async fn about_notes(unlocked: Unlocked) -> Result<Json<NotesAbout>, ApiError> {
+    Ok(Json(load_notes(unlocked).await?.about()))
 }
 
 async fn names(_unlocked: Unlocked) -> Json<&'static [Name]> {

@@ -1,0 +1,108 @@
+title: A key that can't be stolen
+remember: Nobody can carry the key away. But who sits at the keyboard can still use it.
+
+cast:
+  one: { name: First officer, looks: elder }
+  two: { name: Second officer, looks: long }
+  box: { name: Security module, looks: safe }
+  host: { name: Signing service, looks: server }
+  thief: { name: Attacker, looks: hood }
+  sec: { name: Security team, looks: veil }
+
+screens:
+  new:
+    kind: board
+    title: "Key \"releases\""
+    lines:
+      - { id: a, pair: [Made, inside the module] }
+      - { id: b, pair: [Can be copied, "no"] }
+      - { id: c, pair: [Can be shown, "no"] }
+  count:
+    kind: board
+    title: This week
+    lines:
+      - { id: a, pair: [Releases, "4"] }
+      - { id: b, pair: [Signatures, "4"] }
+
+scenes:
+  - side: blue
+    label: Two cards
+    evidence: Both names, and the time
+    stage: [one, box, two]
+    beats:
+      - say: Some keys are worth more than the building. This one signs all programs of a company.
+        do:
+          - hold: { who: one, what: card }
+          - with: { hold: { who: two, what: card } }
+      - say: To start the module, it takes two people with two cards. One alone can't.
+        do:
+          - send: { what: card, from: one, to: box }
+          - send: { what: card, from: two, to: box }
+          - ring: box
+
+  - side: blue
+    label: Born inside, stays inside
+    evidence: Created, and not exportable
+    stage: [new, box]
+    beats:
+      - say: The key is made in the module. Nobody has ever seen it.
+        look: new
+        do:
+          - read: new
+          - cross: new.b
+          - cross: new.c
+
+  - side: neutral
+    label: Please sign
+    evidence: Every use, with a number
+    stage: [host, box]
+    beats:
+      - say: When a program is ready, the service sends its fingerprint.
+        do:
+          - send: { what: document, from: host, to: box }
+      - say: The module signs, and gives the signature back. The key doesn't move.
+        do:
+          - send: { what: Signature, from: box, to: host }
+
+  - side: red
+    label: Take over the server
+    evidence: An unknown process on the server
+    stage: [thief, host, box]
+    beats:
+      - say: One day, an attacker takes over the signing service.
+        do:
+          - send: { what: bug, from: thief, to: host, keep: true }
+          - feel: { who: thief, as: happy }
+      - say: They want the key. But the module doesn't give it to anybody. Not even to its owner.
+        do:
+          - send: { what: key, from: box, to: thief, refused: true }
+          - feel: { who: thief, as: angry }
+
+  - side: red
+    label: Then sign this for me
+    evidence: More requests than usual
+    stage: [thief, host, box]
+    beats:
+      - say: But they don't need to have it. They only need to ask.
+        do:
+          - send: { what: skull, from: host, to: box }
+          - send: { what: Signature, from: box, to: host }
+          - send: { what: skull, from: host, to: box }
+      - say: As long as the attacker sits there, the module signs whatever it gets.
+        do:
+          - feel: { who: thief, as: happy }
+
+  - side: blue
+    label: Count
+    evidence: More signatures than releases
+    stage: [count, sec]
+    beats:
+      - say: So somebody has to count. Four releases this week.
+        look: count
+        do:
+          - tick: count.a
+      - say: And seven signatures. Three too many.
+        do:
+          - change: { at: count.b, to: "7" }
+          - cross: count.b
+          - feel: { who: sec, as: shocked }

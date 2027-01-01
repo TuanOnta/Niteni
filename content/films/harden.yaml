@@ -1,0 +1,121 @@
+title: From open to only what is needed
+remember: What isn't there can't be attacked.
+
+cast:
+  host: { name: New server, looks: server }
+  tech: { name: Technician, looks: helmet }
+  thief: { name: Attacker, looks: hood }
+  robot: { name: Weekly check, looks: robot }
+
+screens:
+  all:
+    kind: board
+    title: Running on it
+    lines:
+      - { id: a, row: [Website, needed] }
+      - { id: b, row: [Printer service, nobody prints here] }
+      - { id: c, row: [Remote desktop, nobody uses it] }
+      - { id: d, row: [Example page, from the maker] }
+  set:
+    kind: board
+    title: Settings
+    lines:
+      - { id: a, pair: [Password, admin] }
+      - { id: b, pair: [Updates, by hand] }
+      - { id: c, pair: [Logging, "off"] }
+  diff:
+    kind: board
+    title: Compared with the checklist
+    lines:
+      - { id: a, row: [Updates, as agreed] }
+      - { id: b, row: [Logging, as agreed] }
+      - { id: c, later: true, row: [Remote desktop, open again] }
+  note:
+    kind: paper
+    title: A change
+    lines:
+      - { id: a, pair: [Who, Tomas] }
+      - { id: b, pair: [Why, just for a moment] }
+      - { id: c, pair: [Until, no date] }
+
+scenes:
+  - side: neutral
+    label: As it was delivered
+    evidence: A list of services and ports
+    stage: [host, all]
+    beats:
+      - say: A new server is ready for everything. It runs whatever somebody might need one day.
+        look: all
+        do:
+          - read: all
+      - say: That is friendly. But every extra service is an extra door.
+
+  - side: blue
+    label: Take away
+    evidence: A shorter list
+    stage: [tech, all, host]
+    beats:
+      - say: "So the technician asks at each line: do we need this here?"
+        look: all
+        do:
+          - strike: all.b
+          - strike: all.c
+          - strike: all.d
+      - say: One door is left.
+        do:
+          - tick: all.a
+
+  - side: blue
+    label: Change what is left
+    evidence: Settings that somebody looks after
+    stage: [tech, set, host]
+    beats:
+      - say: Then the settings. The maker's password is printed in every manual.
+        look: set
+        do:
+          - change: { at: set.a, to: long and random }
+      - say: Updates come by themselves. And the server writes down what happens.
+        do:
+          - change: { at: set.b, to: every night }
+          - change: { at: set.c, to: "on" }
+          - send: { what: shield, from: tech, to: host, keep: true }
+
+  - side: red
+    label: Try the usual ways
+    evidence: Failed sign-ins, refused requests
+    stage: [thief, host]
+    beats:
+      - say: Soon somebody knocks. They always begin with the easy things.
+        do:
+          - send: { what: admin / admin, from: thief, to: host, refused: true }
+          - send: { what: key, from: thief, to: host, refused: true }
+      - say: Nothing easy is left.
+        do:
+          - feel: { who: thief, as: angry }
+
+  - side: blue
+    label: Compare every week
+    evidence: What has changed since last week
+    stage: [robot, diff]
+    beats:
+      - say: A hardened system doesn't stay hard. Somebody always opens something, just for a moment.
+        look: diff
+        do:
+          - add: diff.c
+          - cross: diff.c
+          - ring: robot
+
+  - side: blue
+    label: Close it again
+    evidence: A change with a name and a reason
+    stage: [tech, note, host]
+    beats:
+      - say: The technician asks why, and closes it again.
+        look: note
+        do:
+          - mark: { at: note.b }
+          - mark: { at: note.c }
+          - send: { what: shield, from: tech, to: host, keep: true }
+      - say: If someone needs it every week, they need a better way, and not an open door.
+        do:
+          - pose: { who: tech, as: chin }

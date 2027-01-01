@@ -1,7 +1,7 @@
 ---
 title: Crisis communication
 status: draft
-animation: crisis
+film: crisis
 sources:
   - name: "EU: General Data Protection Regulation"
     url: https://eur-lex.europa.eu/eli/reg/2016/679/oj

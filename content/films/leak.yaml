@@ -1,0 +1,139 @@
+title: An old password opens a new door
+remember: One password for everything means one robbery for everything.
+
+cast:
+  rina: { name: Rina, looks: bun }
+  shop4: { name: Small shoe shop, looks: office }
+  thief: { name: Attacker, looks: hood }
+  site: { name: Company sign-in, looks: gate }
+  maya: { name: Defender, looks: veil }
+  list4: { name: Public list of leaks, looks: book }
+
+screens:
+  reuse:
+    kind: board
+    title: Rina's passwords
+    lines:
+      - { id: a, row: [Shoe shop, Mangga88] }
+      - { id: b, row: [Mail, Mangga88] }
+      - { id: c, row: [Work, "Mangga88!"] }
+  dump:
+    kind: code
+    title: shoes-2021.txt
+    lines:
+      - { id: a, code: "lina@example.test   ******" }
+      - { id: b, code: "rina@example.test   Mangga88" }
+      - { id: c, code: "tomas@example.test  ******" }
+  hash2:
+    kind: code
+    title: Ask, without telling
+    lines:
+      - { id: a, code: "hash of it:   5BAA6 1E4C9B93..." }
+      - { id: b, code: "we send:      5BAA6" }
+      - { id: c, later: true, code: "we get:       812 lines" }
+      - { id: d, later: true, code: "ours in it?   yes" }
+  todo2:
+    kind: board
+    title: In this order
+    lines:
+      - { id: a, row: [New password] }
+      - { id: b, row: [End all sessions] }
+      - { id: c, row: [Second factor] }
+      - { id: d, row: [Look what happened] }
+
+scenes:
+  - side: neutral
+    label: Somewhere else
+    evidence: A report in the news
+    stage: [rina, shop4, thief]
+    beats:
+      - say: Years ago, Rina bought shoes. The shop was robbed. She never heard about it.
+        do:
+          - time: "2021"
+          - send: { what: document, from: shop4, to: thief, times: 6, keep: true }
+          - feel: { who: rina, as: happy }
+      - say: It had nothing to do with your company.
+
+  - side: neutral
+    label: One for everything
+    evidence: The same password, three times
+    stage: [reuse, rina]
+    beats:
+      - say: But Rina has a good memory for exactly one password. And so do most people.
+        look: reuse
+        do:
+          - mark: { at: reuse.a }
+          - mark: { at: reuse.b }
+          - mark: { at: reuse.c }
+          - feel: { who: rina, as: calm }
+      - say: At work, she adds an exclamation mark.
+
+  - side: red
+    label: The list is for sale
+    evidence: An offer in a forum
+    stage: [dump, thief]
+    beats:
+      - say: The list is sold, and sold again. After a few years, it's free.
+        look: dump
+        do:
+          - read: dump
+          - mark: { at: dump.b }
+          - feel: { who: thief, as: happy }
+
+  - side: red
+    label: Try it at your door
+    evidence: Sign-ins with old passwords
+    stage: [thief, site, rina]
+    beats:
+      - say: And then somebody tries it. At your mail, at your bank. And at your company.
+        do:
+          - send: { what: Mangga88, from: thief, to: site, refused: true }
+          - send: { what: "Mangga88!", from: thief, to: site }
+          - open: site
+      - say: The exclamation mark was the third thing they tried.
+        do:
+          - feel: { who: rina, as: shocked }
+
+  - side: blue
+    label: Ask, without telling
+    evidence: A question with five letters
+    stage: [maya, hash2, list4]
+    beats:
+      - say: You can ask whether a password is in such a list. Without telling anyone which.
+        look: hash2
+        do:
+          - mark: { at: hash2.b }
+          - send: { what: "5BAA6", from: maya, to: list4 }
+      - say: You send five letters, and get eight hundred answers. Only you know which one is yours.
+        do:
+          - add: hash2.c
+          - add: hash2.d
+          - mark: { at: hash2.d }
+
+  - side: blue
+    label: In the right order
+    evidence: Old sessions are refused
+    stage: [todo2, maya, thief]
+    beats:
+      - say: "And if it's in there? A new password. And end the sessions, or they'll simply stay inside."
+        look: todo2
+        do:
+          - tick: todo2.a
+          - tick: todo2.b
+          - tick: todo2.c
+          - tick: todo2.d
+          - send: { what: key, from: thief, to: todo2, refused: true }
+          - feel: { who: thief, as: angry }
+
+  - side: blue
+    label: And for next time
+    evidence: One password for each place
+    stage: [rina, site, maya]
+    beats:
+      - say: And a small program that remembers a hundred passwords for her. All different.
+        do:
+          - feel: { who: rina, as: calm }
+          - hold: { who: rina, what: key }
+          - send: { what: key, from: rina, to: site }
+          - feel: { who: rina, as: happy }
+      - say: Then the next robbery stays a shoe shop's problem.

@@ -5,7 +5,7 @@ attack:
   - T1078
   - T1621
   - T1556.006
-animation: mfa
+film: mfa
 sources:
   - name: "NIST SP 800-63B-4: authentication"
     url: https://pages.nist.gov/800-63-4/sp800-63b.html

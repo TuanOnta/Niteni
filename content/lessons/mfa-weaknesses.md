@@ -7,7 +7,7 @@ attack:
   - T1539
   - T1550.004
   - T1111
-animation: mfaweak
+film: mfaweak
 sources:
   - name: "OWASP: Multifactor Authentication cheat sheet"
     url: https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html

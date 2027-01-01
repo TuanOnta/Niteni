@@ -1,0 +1,109 @@
+title: Four questions about a new feature
+remember: "What are we building? What can go wrong? What do we do? Was it enough?"
+
+cast:
+  dev: { name: Developer, looks: short }
+  mate: { name: Designer, looks: long }
+  tester: { name: "\"What if?\"", looks: hood }
+  phone: { name: App, looks: phone }
+  server: { name: Server, looks: server }
+  data: { name: Photos, looks: database }
+
+screens:
+  draw:
+    kind: board
+    title: "New: send us a photo"
+    lines:
+      - { id: a, row: ["1", Phone, sends a photo] }
+      - { id: b, row: ["2", Server, makes it small] }
+      - { id: c, row: ["3", Storage, keeps it] }
+  wrong:
+    kind: board
+    title: "What can go wrong?"
+    lines:
+      - { id: a, later: true, row: [It isn't a photo, repair] }
+      - { id: b, later: true, row: ["It is 9,000 MB", limit] }
+      - { id: c, later: true, row: [Someone sees it, repair] }
+      - { id: d, later: true, row: [Sent twice, accept] }
+  todo:
+    kind: paper
+    title: Next week
+    lines:
+      - { id: a, row: [Look at the content] }
+      - { id: b, row: [At most 10 MB] }
+      - { id: c, row: [Only the owner sees it] }
+
+scenes:
+  - side: neutral
+    label: "What are we building?"
+    evidence: A drawing with borders
+    stage: [dev, draw, mate]
+    beats:
+      - say: "The app gets something new: people can send a photo. Before anybody writes code, they draw it."
+        look: draw
+        do:
+          - read: draw
+      - say: Then a thick line goes wherever data comes from somebody they don't know.
+        do:
+          - mark: { at: draw.a }
+
+  - side: red
+    label: "What can go wrong?"
+    evidence: A list of threats
+    stage: [dev, tester, wrong]
+    beats:
+      - say: "Now everyone is allowed to be mean. What would you do with this?"
+        do:
+          - talk: { who: tester, text: I'd send a program. }
+      - say: "What if it's huge? What if somebody guesses the address of the picture?"
+        look: wrong
+        do:
+          - add: wrong.a
+          - add: wrong.b
+          - add: wrong.c
+          - add: wrong.d
+
+  - side: blue
+    label: "What do we do about it?"
+    evidence: A decision for each line, with a name
+    stage: [wrong, dev, mate]
+    beats:
+      - say: Each line gets an answer. Repair it, limit it, hand it over, or live with it.
+        look: wrong
+        do:
+          - mark: { at: wrong.a, words: repair }
+          - mark: { at: wrong.b, words: limit }
+          - mark: { at: wrong.c, words: repair }
+          - mark: { at: wrong.d, words: accept }
+      - say: To accept something is fine. To forget it isn't.
+        do:
+          - feel: { who: mate, as: happy }
+
+  - side: blue
+    label: Build it in
+    evidence: Tasks that belong to the threats
+    stage: [todo, dev, server]
+    beats:
+      - say: The answers become ordinary work, next to all the other work.
+        look: todo
+        do:
+          - tick: todo.a
+          - tick: todo.b
+          - tick: todo.c
+      - say: It took one hour. After the release, it would have taken weeks.
+        do:
+          - send: { what: shield, from: dev, to: server, keep: true }
+
+  - side: blue
+    label: "Was it enough?"
+    evidence: The drawing, brought up to date
+    stage: [phone, server, data]
+    beats:
+      - say: Then the first photo arrives. And everything that isn't one stays outside.
+        do:
+          - send: { what: document, from: phone, to: server }
+          - send: { what: skull, from: phone, to: server, refused: true }
+          - send: { what: document, from: server, to: data }
+      - say: And when something new comes, they take out the same drawing again.
+        do:
+          - ring: server

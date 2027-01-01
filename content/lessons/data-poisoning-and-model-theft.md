@@ -5,12 +5,12 @@ attack:
   - T1565.001
   - T1195.001
   - T1608.007
-animation: poison
+film: poison
 sources:
   - name: "MITRE ATLAS: attacks on AI"
     url: https://atlas.mitre.org/
   - name: OWASP Machine Learning Security Top 10
-    url: https://owasp.org/www-project-machine-learning-security-top-10/
+    url: https://owasp.org/projects/machine-learning-security-top-ten
   - name: "OWASP: Secure AI Model Ops cheat sheet"
     url: https://cheatsheetseries.owasp.org/cheatsheets/Secure_AI_Model_Ops_Cheat_Sheet.html
 ---

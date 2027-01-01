@@ -1,7 +1,7 @@
 ---
 title: Metrics and leadership
 status: draft
-animation: metrics
+film: metrics
 sources:
   - name: "NIST SP 800-55v1: Measurement guide for information security volume 1"
     url: https://doi.org/10.6028/NIST.SP.800-55v1

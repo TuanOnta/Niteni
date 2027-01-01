@@ -1,7 +1,7 @@
 ---
 title: Security architecture
 status: draft
-animation: arch
+film: arch
 sources:
   - name: "NIST SP 800-160v1r1: Engineering trustworthy secure systems"
     url: https://doi.org/10.6028/NIST.SP.800-160v1r1

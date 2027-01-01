@@ -1,0 +1,121 @@
+title: One package, many victims
+remember: Most of your software was written by strangers. Know who, and which version.
+
+cast:
+  kind: { name: Maintainer, looks: elder }
+  thief: { name: New helper, looks: hood }
+  pack: { name: Package, looks: box }
+  build: { name: Your build, looks: gear }
+  shop: { name: Your product, looks: server }
+  people: { name: Your customers, looks: crowd }
+  robot: { name: Check, looks: robot }
+
+screens:
+  mail1:
+    kind: mail
+    title: From a helper
+    lines:
+      - { id: a, text: You do so much alone. Let me help you. }
+      - { id: b, small: "34 good changes in six months" }
+  ver:
+    kind: board
+    title: tiny-dates
+    lines:
+      - { id: a, row: ["2.1.0", "4 years old", fine] }
+      - { id: b, later: true, row: ["2.1.1", since today, "?"] }
+  lock:
+    kind: code
+    title: lock file
+    lines:
+      - { id: a, code: tiny-dates  2.1.0 }
+      - { id: b, code: fingerprint 7c1e09ab }
+      - { id: c, later: true, code: found       e44b1f02 }
+  list:
+    kind: board
+    title: "What is in our product?"
+    lines:
+      - { id: a, row: [tiny-dates, "2.1.0", in 3 places] }
+      - { id: b, row: [big-charts, "5.0.2", in 1 place] }
+      - { id: c, row: [old-mail, "1.9.8", in 2 places] }
+
+scenes:
+  - side: red
+    label: I'd like to help
+    evidence: A new maintainer
+    stage: [thief, mail1, kind]
+    beats:
+      - say: One person looks after a small package. Alone, in the evenings. Thousands of companies use it.
+        look: mail1
+        do:
+          - read: mail1
+          - feel: { who: kind, as: happy }
+      - say: The helper is patient. After half a year, they get a key to the package.
+        do:
+          - send: { what: key, from: kind, to: thief, keep: true }
+
+  - side: red
+    label: A small update
+    evidence: The package differs from its public code
+    stage: [thief, ver, pack]
+    beats:
+      - say: Then comes a small new version. The public code looks harmless.
+        look: ver
+        do:
+          - add: ver.b
+          - mark: { at: ver.b }
+      - say: But in the finished package is something that nobody can read there.
+        do:
+          - send: { what: bug, from: thief, to: pack, keep: true }
+
+  - side: red
+    label: Taken without asking
+    evidence: A changed version
+    stage: [pack, build, shop]
+    beats:
+      - say: "And your build? It always takes the newest one. It has always done that."
+        do:
+          - send: { what: box, from: pack, to: build }
+          - hold: { who: build, what: bug }
+
+  - side: red
+    label: Delivered
+    evidence: A call to an unknown address
+    stage: [build, shop, people]
+    beats:
+      - say: Now it's in your product. And it goes to your customers, with your good name on it.
+        do:
+          - send: { what: box, from: build, to: shop }
+          - hold: { who: shop, what: bug }
+          - send: { what: box, from: shop, to: people, times: 6 }
+
+  - side: blue
+    label: Only what we know
+    evidence: A build that stops
+    stage: [lock, build, robot]
+    beats:
+      - say: A lock file ends this automatism. It names one version, and its fingerprint.
+        look: lock
+        do:
+          - hold: { who: build }
+          - mark: { at: lock.a }
+          - mark: { at: lock.b }
+      - say: If anything else arrives, the build stops. And a person has a look.
+        do:
+          - add: lock.c
+          - cross: lock.c
+          - send: { what: box, from: robot, to: build, refused: true }
+
+  - side: blue
+    label: "What is in it?"
+    evidence: A search in the list of parts
+    stage: [list, robot, shop]
+    beats:
+      - say: "And when the news comes, there is only one question: do we have that?"
+        look: list
+        do:
+          - hold: { who: shop }
+          - mark: { at: list.a }
+      - say: Who has a list of all parts answers in a minute. Who doesn't, searches for a week.
+        do:
+          - ring: robot
+          - tick: list.a

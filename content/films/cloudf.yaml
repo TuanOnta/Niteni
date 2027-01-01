@@ -1,0 +1,135 @@
+title: A computer that no longer exists
+remember: In the cloud, the evidence disappears by itself. Prepare before you need it.
+
+cast:
+  plat: { name: Cloud platform, looks: cloud }
+  vm: { name: Machine, looks: server }
+  snap: { name: Copy, looks: safe }
+  maya: { name: Investigator, looks: veil }
+  thief: { name: Attacker, looks: hood }
+  log: { name: Platform log, looks: book }
+
+screens:
+  life:
+    kind: code
+    title: The life of a machine
+    lines:
+      - { id: a, code: "09:02 created" }
+      - { id: b, later: true, code: "10:15 unknown program" }
+      - { id: c, later: true, code: "12:20 deleted, with its disk" }
+  ask:
+    kind: code
+    title: Platform log
+    lines:
+      - { id: a, code: "10:14 role \"build\"" }
+      - { id: b, code: "   opens a shell on web-7" }
+      - { id: c, code: "   from 198.51.100.9" }
+  prep:
+    kind: board
+    title: "Ready before it happens?"
+    lines:
+      - { id: a, row: [Platform log, "on, kept for 1 year"] }
+      - { id: b, row: [Who may copy disks, Maya] }
+      - { id: c, row: [Where copies go, other account] }
+  hash:
+    kind: board
+    title: As it arrived
+    lines:
+      - { id: a, pair: [Copy of web-7, "7c1e 09ab"] }
+      - { id: b, pair: [Saved in, Frankfurt] }
+      - { id: c, pair: [Saved at, "11:58 UTC"] }
+
+scenes:
+  - side: neutral
+    label: Made this morning
+    evidence: The start of a machine, in the log
+    stage: [plat, life, vm]
+    beats:
+      - say: In the morning, many visitors come. So the platform makes a new machine, in seconds.
+        look: life
+        do:
+          - ring: plat
+          - mark: { at: life.a }
+      - say: Nobody ordered it. Nobody knows its name.
+
+  - side: red
+    label: Somebody uses it
+    evidence: A strange process
+    stage: [thief, life, vm]
+    beats:
+      - say: For two hours, it works for somebody else.
+        look: life
+        do:
+          - send: { what: skull, from: thief, to: vm, keep: true }
+          - add: life.b
+          - mark: { at: life.b }
+
+  - side: neutral
+    label: Gone at noon
+    evidence: The end of the machine, in the log
+    stage: [plat, life]
+    beats:
+      - say: At noon, fewer visitors come. The platform takes the machine away. And its disk as well.
+        look: life
+        do:
+          - time: "12:20"
+          - add: life.c
+          - mark: { at: life.c }
+      - say: You can't drive there and take it with you. There's nothing there.
+
+  - side: blue
+    label: Copy it in time
+    evidence: A copy, with number and time
+    stage: [vm, snap, maya]
+    beats:
+      - say: Unless somebody was faster. One command copies the whole disk, while it still lives.
+        do:
+          - time: "11:58"
+          - open: snap
+          - send: { what: database, from: vm, to: snap }
+          - close: snap
+          - feel: { who: maya, as: happy }
+
+  - side: blue
+    label: Ask the diary
+    evidence: Who, from where, and when
+    stage: [log, ask, maya]
+    beats:
+      - say: And the platform keeps a diary. It knows every order, also about machines that are long gone.
+        look: ask
+        do:
+          - ring: log
+          - read: ask
+          - mark: { at: ask.a }
+          - mark: { at: ask.c }
+
+  - side: blue
+    label: A fingerprint on arrival
+    evidence: The fingerprint, and the place
+    stage: [hash, maya, snap]
+    beats:
+      - say: Everything that arrives gets a fingerprint at once. And a note about the country it lies in.
+        look: hash
+        do:
+          - read: hash
+          - mark: { at: hash.a }
+          - mark: { at: hash.b }
+      - say: Because in another country, other laws may apply.
+        do:
+          - pose: { who: maya, as: chin }
+
+  - side: blue
+    label: All of this is decided before
+    evidence: A list that was ready in time
+    stage: [prep, maya, plat]
+    beats:
+      - say: "And here's the catch. Was the diary on? May you copy disks at all?"
+        look: prep
+        do:
+          - pose: { who: maya, as: rest }
+          - tick: prep.a
+          - tick: prep.b
+          - tick: prep.c
+      - say: On the day itself, it's too late to find out.
+        do:
+          - feel: { who: maya, as: calm }

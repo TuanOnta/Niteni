@@ -4,7 +4,7 @@ status: draft
 attack:
   - T1213.006
   - T1190
-animation: sqli
+film: sqli
 sources:
   - name: "OWASP: Database Security cheat sheet"
     url: https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html

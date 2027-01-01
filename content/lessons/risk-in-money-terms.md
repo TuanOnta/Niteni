@@ -1,7 +1,7 @@
 ---
 title: Risk in money terms
 status: draft
-animation: money
+film: money
 sources:
   - name: FAIR Institute
     url: https://www.fairinstitute.org/

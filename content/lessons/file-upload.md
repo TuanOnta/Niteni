@@ -4,7 +4,7 @@ status: draft
 attack:
   - T1505.003
   - T1190
-animation: upload
+film: upload
 sources:
   - name: "OWASP: File Upload cheat sheet"
     url: https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html

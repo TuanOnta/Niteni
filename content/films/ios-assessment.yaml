@@ -1,0 +1,56 @@
+# A simple film, made by a program from a few steps. Write a better one, and delete this line.
+title: A preview survives sign-out
+
+cast:
+  reader: { name: Reader, looks: phone }
+  app: { name: App, looks: gear }
+  preview: { name: Preview, looks: document }
+  analyst: { name: Analyst, looks: veil }
+
+scenes:
+  - side: neutral
+    label: Open a statement
+    evidence: The app requests the statement.
+    stage: [reader, app]
+    beats:
+      - say: A reader opens a marked sample statement.
+        do:
+          - send: { what: document, from: reader, to: app }
+
+  - side: neutral
+    label: Save a preview
+    evidence: A preview appears in local storage.
+    stage: [app, preview]
+    beats:
+      - say: The app keeps an image for quick display.
+        do:
+          - send: { what: document, from: app, to: preview }
+
+  - side: neutral
+    label: Sign out
+    evidence: The service records a session close.
+    stage: [reader, app]
+    beats:
+      - say: The app clears its account session.
+        do:
+          - ring: reader
+
+  - side: red
+    label: Old image returns
+    evidence: There is no new statement request.
+    stage: [reader, app]
+    beats:
+      - say: The next reader sees the previous preview before signing in.
+        do:
+          - send: { what: document, from: app, to: reader }
+
+  - side: blue
+    label: Test cleanup
+    evidence: The app now shows an empty preview.
+    stage: [preview, analyst]
+    beats:
+      - say: Blue repeats the switch after the preview lifetime is shortened.
+        do:
+          - pose: { who: analyst, as: give }
+      - do:
+          - pose: { who: analyst, as: rest }

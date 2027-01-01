@@ -1,0 +1,145 @@
+title: A list before a rule
+remember: First find out what is used. Then write one page that people follow.
+
+cast:
+  all: { name: Employees, looks: crowd }
+  maya: { name: Responsible person, looks: veil }
+  bot: { name: AI services, looks: robot }
+  law: { name: Law, looks: bank }
+  tomas: { name: Tomas, looks: short }
+  lina: { name: Lina, looks: curls }
+
+screens:
+  ask:
+    kind: mail
+    title: A question to all
+    lines:
+      - { id: a, text: "Which AI do you use, and for what?" }
+      - { id: b, text: Nobody gets into trouble. }
+      - { id: c, text: It takes three minutes. }
+  list:
+    kind: board
+    title: What we use
+    lines:
+      - { id: a, later: true, row: [Write texts, Lina, harmless] }
+      - { id: b, later: true, row: [Translate mails, Rina, customer data] }
+      - { id: c, later: true, row: [Sort applicants, HR, decides about people] }
+      - { id: d, later: true, row: [Write code, Tomas, company code] }
+  page1:
+    kind: paper
+    title: One page
+    lines:
+      - { id: a, row: [Fine, texts without names] }
+      - { id: b, row: [Ask first, customer data] }
+      - { id: c, row: [Never, decide about people alone] }
+      - { id: d, small: "Questions? Maya, room 12" }
+  look:
+    kind: board
+    title: March
+    lines:
+      - { id: a, pair: [In the list, "34"] }
+      - { id: b, pair: [New this month, "3"] }
+      - { id: c, pair: [Stopped, "1"] }
+
+scenes:
+  - side: neutral
+    label: It's here already
+    evidence: In use, in every department
+    stage: [lina, bot, tomas]
+    beats:
+      - say: Management is still discussing whether to allow AI. And downstairs, everybody has been using it for a year.
+        do:
+          - send: { what: document, from: lina, to: bot }
+          - send: { what: document, from: tomas, to: bot }
+      - say: Nobody waited for permission.
+        do:
+          - feel: { who: lina, as: happy }
+
+  - side: red
+    label: A rule without a look
+    evidence: Use that nobody talks about
+    stage: [maya, all, bot]
+    beats:
+      - say: "So let's just forbid it? Then they go on. Only quietly, on their own phones."
+        do:
+          - pose: { who: maya, as: up }
+          - shake: all
+          - send: { what: document, from: all, to: bot, times: 4 }
+      - say: Now you know even less than before.
+        do:
+          - feel: { who: maya, as: worried }
+
+  - side: blue
+    label: Ask, and don't threaten
+    evidence: "34 answers"
+    stage: [maya, ask, all]
+    beats:
+      - say: So she asks. Kindly, and with a promise.
+        look: ask
+        do:
+          - feel: { who: maya, as: calm }
+          - pose: { who: maya, as: rest }
+          - read: ask
+          - send: { what: mail, from: maya, to: all }
+      - say: Who is afraid stays silent. Thirty-four people answer.
+        do:
+          - mark: { at: ask.b }
+          - send: { what: mail, from: all, to: maya, times: 6 }
+          - feel: { who: maya, as: happy }
+
+  - side: blue
+    label: Write it down
+    evidence: The first list
+    stage: [list, maya]
+    beats:
+      - say: And now there's a list. What, who, and with which data.
+        look: list
+        do:
+          - add: list.a
+          - add: list.b
+          - add: list.c
+          - add: list.d
+
+  - side: neutral
+    label: "How much harm could it do?"
+    evidence: A class for each line
+    stage: [law, list, maya]
+    beats:
+      - say: Not every line is the same. Helping with a text is harmless. Deciding about people isn't.
+        look: list
+        do:
+          - tick: list.a
+          - mark: { at: list.c }
+          - ring: law
+      - say: For that, there are laws. And this is the line where you begin.
+        do:
+          - feel: { who: maya, as: worried }
+
+  - side: blue
+    label: One page
+    evidence: One page, with a date
+    stage: [maya, page1, all]
+    beats:
+      - say: Then she writes the rules. One page. What's fine, what needs a question, and what never happens.
+        look: page1
+        do:
+          - feel: { who: maya, as: calm }
+          - read: page1
+          - cross: page1.c
+          - tick: page1.a
+      - say: And whom you ask. That's the most important line.
+        do:
+          - mark: { at: page1.d }
+          - send: { what: document, from: maya, to: all }
+
+  - side: blue
+    label: And again in spring
+    evidence: What's new, and what has ended
+    stage: [look, maya, bot]
+    beats:
+      - say: In March, she asks again. Three new ones. One has ended.
+        look: look
+        do:
+          - mark: { at: look.b }
+          - feel: { who: maya, as: happy }
+      - say: A list like that is never finished. That's fine, as long as somebody looks after it.

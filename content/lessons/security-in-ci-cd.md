@@ -5,10 +5,10 @@ attack:
   - T1677
   - T1195.002
   - T1552.001
-animation: cicd
+film: cicd
 sources:
   - name: OWASP Top 10 CI/CD security risks
-    url: https://owasp.org/www-project-top-10-ci-cd-security-risks/
+    url: https://owasp.org/projects/top-10-cicd-security-risks
   - name: "OWASP: CI CD Security cheat sheet"
     url: https://cheatsheetseries.owasp.org/cheatsheets/CI_CD_Security_Cheat_Sheet.html
   - name: "OWASP: GitHub Actions Security cheat sheet"

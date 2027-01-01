@@ -62,7 +62,6 @@ impl Values {
         let mut numbers = BTreeMap::from([
             ("findings".to_owned(), data.findings.len() as u32),
             ("tests".to_owned(), tests.clone().count() as u32),
-            ("assets".to_owned(), data.assets.len() as u32),
             (
                 "needs_work".to_owned(),
                 data.findings
@@ -78,7 +77,6 @@ impl Values {
         let mut values = BTreeMap::from([
             ("as_of", self.moment(data.changed_at.as_deref())),
             ("findings", Value::from(findings)),
-            ("assets", Value::from(self.assets(data))),
             ("counts", Value::from(numbers)),
             (
                 "charts",
@@ -159,11 +157,7 @@ impl Values {
 
     fn finding(&mut self, number: usize, finding: &Finding, matrix: Option<&Matrix>) -> Value {
         let technique = finding.technique.as_deref().unwrap_or_default();
-        let assets: Vec<_> = finding
-            .assets
-            .iter()
-            .map(|asset| text(&asset.name))
-            .collect();
+        let assets: Vec<_> = finding.assets.iter().map(|name| text(name)).collect();
         context! {
             number,
             title => text(&finding.title),
@@ -215,20 +209,6 @@ impl Values {
                     picture,
                     sha256 => &*file.sha256,
                     added => self.moment(Some(&file.added_at)),
-                }
-            })
-            .collect()
-    }
-
-    fn assets(&self, data: &ReportData) -> Vec<Value> {
-        data.assets
-            .iter()
-            .map(|asset| {
-                context! {
-                    name => text(&asset.name),
-                    kind => asset.kind.as_text(),
-                    owner => text(asset.owner.as_deref().unwrap_or_default()),
-                    exposure => asset.exposure.as_text(),
                 }
             })
             .collect()

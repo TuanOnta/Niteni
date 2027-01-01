@@ -1,0 +1,101 @@
+title: A gate that writes everything down
+remember: A rule says what may pass. Everything else stays outside, and is written down.
+
+cast:
+  laptop: { name: Office laptop, looks: laptop }
+  gate: { name: Firewall, looks: gate }
+  web: { name: Web server, looks: server }
+  data: { name: Database, looks: database }
+  analyst: { name: Analyst, looks: veil }
+  attacker: { name: Attacker, looks: hood }
+
+screens:
+  rules:
+    kind: board
+    title: Rules of the firewall
+    lines:
+      - { id: a, row: [Office, Web server, Port 443] }
+      - { id: b, row: [Web server, Database, Port 5432] }
+      - { id: c, row: [Anyone, Anything, "No"] }
+  log:
+    kind: code
+    title: Firewall log
+    lines:
+      - { id: a, code: "09:14:02 ALLOW office-17 > web-01:443" }
+      - { id: b, code: "09:14:31 ALLOW web-01 > db-01:5432" }
+      - { id: c, later: true, code: "09:15:07 DENY  office-17 > db-01:5432" }
+      - { id: d, later: true, code: "09:15:09 DENY  office-17 > db-01:22" }
+
+scenes:
+  - side: neutral
+    label: Ask for the website
+    evidence: An allowed connection
+    stage: [laptop, gate, web]
+    beats:
+      - say: An office laptop asks for the website. Between them stands a firewall.
+        do:
+          - send: { what: Port 443, from: laptop, to: gate }
+      - say: The firewall reads the address on the parcel, and compares it with its rules.
+        do:
+          - ring: gate
+
+  - side: neutral
+    label: Allowed
+    evidence: The rule that let it in
+    stage: [rules, gate, web]
+    beats:
+      - say: It goes through the list from the top. The first rule that fits decides.
+        look: rules
+        do:
+          - read: rules
+          - mark: { at: rules.a }
+      - say: This one fits. The gate opens.
+        do:
+          - tick: rules.a
+          - open: gate
+          - send: { what: Port 443, from: gate, to: web }
+
+  - side: red
+    label: Ask for the database
+    evidence: An office laptop asks for a database
+    stage: [attacker, laptop, gate, data]
+    beats:
+      - say: Now somebody else works on this laptop. They ask for the database directly.
+        do:
+          - hold: { who: laptop, what: skull }
+          - send: { what: Port 5432, from: laptop, to: gate, refused: true }
+      - say: No rule allows that. So nothing gets through.
+        do:
+          - send: { what: Port 22, from: laptop, to: gate, refused: true }
+          - feel: { who: attacker, as: angry }
+
+  - side: blue
+    label: Write it down
+    evidence: Two refused connections
+    stage: [log, analyst]
+    beats:
+      - say: Every decision of the firewall becomes a line in its log.
+        look: log
+        do:
+          - add: log.c
+          - add: log.d
+      - say: Two refusals from one laptop, within two seconds. That's worth a question.
+        do:
+          - mark: { at: log.c, words: DENY }
+          - mark: { at: log.d, words: DENY }
+          - pose: { who: analyst, as: chin }
+
+  - side: blue
+    label: Ask why
+    evidence: One laptop that wants too much
+    stage: [laptop, rules, analyst]
+    beats:
+      - say: The analyst doesn't open the gate. She looks at the laptop.
+        do:
+          - pose: { who: analyst, as: point }
+          - shake: laptop
+      - say: "And the last rule stays as it is: whatever nobody allowed, is forbidden."
+        look: rules
+        do:
+          - mark: { at: rules.c }
+          - send: { what: shield, from: analyst, to: laptop, keep: true }

@@ -116,7 +116,7 @@ fn every_assessment_has_its_own_matrix() {
     store.add_test(second, &retest).unwrap();
     assert_eq!(store.assessment(first).unwrap().coverage, before);
 
-    // Together, the newest test on the same asset counts.
+    // Together, the newest test in the same place counts.
     let together = store.coverage().unwrap();
     assert!(
         together

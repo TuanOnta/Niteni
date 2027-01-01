@@ -1,0 +1,57 @@
+# A simple film, made by a program from a few steps. Write a better one, and delete this line.
+title: An unexpected certificate
+
+cast:
+  applicant: { name: Applicant, looks: laptop }
+  issuer: { name: Issuer, looks: server }
+  template: { name: Template, looks: gear }
+  service: { name: Service, looks: server }
+  analyst: { name: Analyst, looks: veil }
+
+scenes:
+  - side: red
+    label: A different identity
+    evidence: "4886 records the request."
+    stage: [applicant, issuer]
+    beats:
+      - say: An enrolment request claims a name outside the applicant's role.
+        do:
+          - send: { what: document, from: applicant, to: issuer }
+
+  - side: neutral
+    label: Policy check
+    evidence: The template allows applicant input.
+    stage: [issuer, template]
+    beats:
+      - say: The issuer consults a permissive template.
+        do:
+          - ring: issuer
+
+  - side: neutral
+    label: Issue
+    evidence: "4887 records the issue."
+    stage: [applicant, issuer]
+    beats:
+      - say: The authority signs the certificate under its current policy.
+        do:
+          - send: { what: document, from: issuer, to: applicant }
+
+  - side: red
+    label: Later use
+    evidence: A new session names a different account.
+    stage: [applicant, service]
+    beats:
+      - say: The service accepts proof with a weak account mapping.
+        do:
+          - ring: applicant
+
+  - side: blue
+    label: Trace the grant
+    evidence: The requester differs from the mapped user.
+    stage: [issuer, analyst]
+    beats:
+      - say: Blue matches the certificate to its request and template version.
+        do:
+          - pose: { who: analyst, as: give }
+      - do:
+          - pose: { who: analyst, as: rest }

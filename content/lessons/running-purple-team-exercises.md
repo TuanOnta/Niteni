@@ -1,7 +1,7 @@
 ---
 title: Running purple team exercises
 status: draft
-animation: purpleday
+film: purpleday
 sources:
   - name: "MITRE ATT&CK"
     url: https://attack.mitre.org/

@@ -4,7 +4,7 @@ status: draft
 attack:
   - T1213.003
   - T1552.001
-animation: cicd
+film: cicd
 sources:
   - name: Pro Git
     url: https://git-scm.com/book/en/v2

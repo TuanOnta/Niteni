@@ -43,9 +43,6 @@ pub struct Host {
     pub address: String,
     /// Its name, if the scan knew one.
     pub name: Option<String>,
-    /// The asset it belongs to, if there is one.
-    #[ts(type = "number | null")]
-    pub asset_id: Option<i64>,
     /// Every port that the scan listed, in order.
     pub ports: Vec<Port>,
 }
@@ -192,16 +189,6 @@ pub struct SavedScan {
     pub hints: Vec<Hint>,
     /// The hosts that answered.
     pub hosts: Vec<Host>,
-}
-
-/// What the newest scan says about one asset.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
-#[ts(export_to = "types.ts")]
-pub struct LastSeen {
-    /// The scan.
-    pub scan: ScanSummary,
-    /// The asset in it.
-    pub host: Host,
 }
 
 #[cfg(test)]

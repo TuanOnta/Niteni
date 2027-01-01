@@ -1,0 +1,117 @@
+title: An access review that works
+remember: Rights don't disappear by themselves. Someone has to take them back.
+
+cast:
+  boss: { name: Manager, looks: elder }
+  tomas: { name: Tomas, looks: short }
+  system: { name: Identity system, looks: gear }
+  safe: { name: Salaries, looks: safe }
+  sec: { name: Security, looks: veil }
+
+screens:
+  long:
+    kind: board
+    title: "4,812 rights to confirm"
+    lines:
+      - { id: a, code: APP_FIN_RW_07   rina }
+      - { id: b, code: GRP_X2_DL_ALL   tomas }
+      - { id: c, code: SVC_HR_READ     tomas }
+      - { id: d, code: APP_CRM_US_11   lina }
+      - { id: ok, button: Confirm all }
+  short:
+    kind: board
+    title: Three questions for you
+    lines:
+      - { id: a, row: [Rina, may pay invoices, used today] }
+      - { id: b, row: [Tomas, may read salaries, "11 months ago"] }
+      - { id: c, row: [Lina, may delete customers, used Monday] }
+  end:
+    kind: board
+    title: Tomas, project Aurora
+    lines:
+      - { id: a, pair: [May read, salaries] }
+      - { id: b, pair: [Until, the project ends] }
+
+scenes:
+  - side: neutral
+    label: He only needed it once
+    evidence: A right without an end date
+    stage: [tomas, safe, boss]
+    beats:
+      - say: A year ago, Tomas worked on a project. For that, he was allowed to read the salaries.
+        do:
+          - hold: { who: tomas, what: key }
+          - open: safe
+      - say: The project ended. Tomas changed his team. The key stayed.
+        do:
+          - time: A year later
+          - feel: { who: boss, as: calm }
+
+  - side: red
+    label: The review that nobody reads
+    evidence: Everything confirmed in four seconds
+    stage: [boss, long]
+    beats:
+      - say: Once a year, every manager gets a list. Almost five thousand lines, in a secret language.
+        look: long
+        do:
+          - read: long
+      - say: There's only one thing people do with that.
+        do:
+          - click: long.ok
+          - stamp: { on: long, text: Confirmed }
+
+  - side: blue
+    label: Ask only what matters
+    evidence: A short list, with the last use
+    stage: [system, short, boss]
+    beats:
+      - say: So ask less. Only the dangerous rights, in plain words, and when they were last used.
+        look: short
+        do:
+          - read: short
+          - mark: { at: short.b, words: "11 months ago" }
+      - say: Three lines. Now the manager really looks.
+        do:
+          - pose: { who: boss, as: chin }
+
+  - side: blue
+    label: Keep, remove, or ask
+    evidence: Name and date of the answer
+    stage: [short, boss, tomas]
+    beats:
+      - say: "Does he still need that? No."
+        do:
+          - pose: { who: boss, as: rest }
+          - tick: short.a
+          - cross: short.b
+          - tick: short.c
+      - say: Nobody did anything wrong. The key just comes back.
+        do:
+          - send: { what: key, from: tomas, to: boss }
+          - hold: { who: tomas }
+
+  - side: blue
+    label: It happens at once
+    evidence: A change with a reason
+    stage: [boss, system, safe]
+    beats:
+      - say: One click is enough. The right is gone, without another ticket that nobody works on.
+        do:
+          - send: { what: key, from: boss, to: system }
+          - close: safe
+          - feel: { who: boss, as: happy }
+
+  - side: blue
+    label: Give it an end from the start
+    evidence: An end date on the first day
+    stage: [sec, end, system]
+    beats:
+      - say: And next time, a right gets its end on the first day.
+        look: end
+        do:
+          - mark: { at: end.b }
+      - say: Then you don't need to remember. It leaves by itself.
+        do:
+          - ring: system
+          - feel: { who: sec, as: happy }

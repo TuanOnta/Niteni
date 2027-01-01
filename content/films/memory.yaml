@@ -1,0 +1,109 @@
+title: It never touched the disk
+remember: The disk is clean. Ask the memory, before you pull the plug.
+
+cast:
+  thief: { name: Attacker, looks: hood }
+  app: { name: Calendar, looks: gear }
+  disk: { name: Disk, looks: database }
+  mem: { name: Memory, looks: chip }
+  maya: { name: Investigator, looks: veil }
+  pc: { name: Computer, looks: laptop }
+  kind: { name: Helpful colleague, looks: curls }
+
+screens:
+  ls:
+    kind: board
+    title: Running programs
+    lines:
+      - { id: a, row: [calendar, normal] }
+      - { id: b, row: [mail, normal] }
+      - { id: c, row: [browser, normal] }
+  net:
+    kind: code
+    title: Connections
+    lines:
+      - { id: a, code: "browser   > news.example.test" }
+      - { id: b, code: "calendar  > 198.51.100.9" }
+  two:
+    kind: board
+    title: Two lists
+    lines:
+      - { id: a, row: [From the system, "calendar, mail, browser"] }
+      - { id: b, row: [From the memory, "calendar, mail, browser"] }
+
+scenes:
+  - side: red
+    label: Slip inside
+    evidence: Memory that can be written and run
+    stage: [thief, app]
+    beats:
+      - say: An attacker doesn't always bring a file along. Here, they write their code right into a running program.
+        do:
+          - send: { what: bug, from: thief, to: app, keep: true }
+      - say: From outside, it's still the calendar.
+        do:
+          - feel: { who: thief, as: happy }
+
+  - side: red
+    label: Under a good name
+    evidence: A connection from an odd program
+    stage: [ls, app, thief]
+    beats:
+      - say: In the list of programs, everything looks fine. Calendar, mail, browser.
+        look: ls
+        do:
+          - read: ls
+
+  - side: neutral
+    label: Nothing on the disk
+    evidence: A clean disk
+    stage: [disk, maya]
+    beats:
+      - say: On the disk, there is nothing either. No strange file, no trace.
+        do:
+          - send: { what: magnifier, from: maya, to: disk }
+          - feel: { who: maya, as: worried }
+      - say: Most people stop here. Everything's fine, they say.
+
+  - side: blue
+    label: "But who is calling there?"
+    evidence: A calendar that calls abroad
+    stage: [net, maya]
+    beats:
+      - say: "But one thing is strange. Why does a calendar call an unknown address?"
+        look: net
+        do:
+          - read: net
+          - mark: { at: net.b }
+          - feel: { who: maya, as: shocked }
+
+  - side: blue
+    label: "Don't switch it off!"
+    evidence: A copy of the memory
+    stage: [kind, pc, maya]
+    beats:
+      - say: And now please don't touch the power button.
+        do:
+          - pose: { who: maya, as: up }
+          - send: { what: key, from: kind, to: pc, refused: true }
+          - feel: { who: kind, as: shocked }
+      - say: Whatever runs has to be in memory. Without power, it's gone forever. So copy it first.
+        do:
+          - pose: { who: maya, as: rest }
+          - send: { what: database, from: pc, to: maya, keep: true }
+
+  - side: blue
+    label: Compare two lists
+    evidence: A program that only one list knows
+    stage: [two, maya, mem]
+    beats:
+      - say: "Then she compares. What does the system say? And what does she find in the memory itself?"
+        look: two
+        do:
+          - change: { at: two.b, to: "the same, and one more" }
+          - mark: { at: two.b }
+      - say: One more. The system was lied to. The memory wasn't.
+        do:
+          - cross: two.a
+          - tick: two.b
+          - feel: { who: maya, as: happy }

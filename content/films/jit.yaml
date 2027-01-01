@@ -1,0 +1,111 @@
+title: Power for one hour
+remember: Nobody needs all the power all day. Borrow it, and give it back.
+
+cast:
+  admin: { name: Administrator, looks: curls }
+  safe: { name: Access service, looks: safe }
+  mate: { name: Colleague, looks: long }
+  host: { name: Domain controller, looks: server }
+  thief: { name: Attacker, looks: hood }
+  cam: { name: Recording, looks: camera }
+
+screens:
+  old:
+    kind: board
+    title: Administrators
+    lines:
+      - { id: a, row: [Bayu, always] }
+      - { id: b, row: [Dewi, always] }
+      - { id: c, row: [Old service account, always] }
+  ask:
+    kind: paper
+    title: Request 318
+    lines:
+      - { id: a, pair: [Who, Bayu] }
+      - { id: b, pair: [What for, "repair sign-in, ticket 77"] }
+      - { id: c, pair: [How long, "1 hour"] }
+  clock:
+    kind: board
+    title: Role of Bayu
+    lines:
+      - { id: a, bar: [Time left, "60 minutes"] }
+      - { id: b, text: Then it ends by itself. }
+
+scenes:
+  - side: red
+    label: Always powerful
+    evidence: Three accounts that may do everything
+    stage: [thief, old]
+    beats:
+      - say: In many companies, a few accounts may do everything. Day and night.
+        look: old
+        do:
+          - mark: { at: old.a }
+          - mark: { at: old.b }
+          - mark: { at: old.c }
+      - say: An attacker only needs to wait for one of them.
+        do:
+          - feel: { who: thief, as: happy }
+          - hold: { who: thief, what: key }
+
+  - side: blue
+    label: Nobody is, until they ask
+    evidence: A request with a reason
+    stage: [admin, ask, safe]
+    beats:
+      - say: So we take the power away from everyone, and put it into a safe.
+        do:
+          - close: safe
+      - say: Who needs it, says what for, and for how long.
+        look: ask
+        do:
+          - read: ask
+          - send: { what: document, from: admin, to: safe }
+
+  - side: blue
+    label: A second person
+    evidence: The approval, and when
+    stage: [safe, mate, admin]
+    beats:
+      - say: For the strongest role, a colleague has to agree. She knows if that ticket is real.
+        do:
+          - send: { what: "Is it okay?", from: safe, to: mate }
+          - feel: { who: mate, as: happy }
+          - talk: { who: mate, text: "Yes, I saw the ticket." }
+          - open: safe
+          - send: { what: key, from: safe, to: admin, keep: true }
+
+  - side: neutral
+    label: One hour of work
+    evidence: The computer he came from
+    stage: [admin, clock, host]
+    beats:
+      - say: He works from a clean computer that never reads mail. That keeps the key away from strangers.
+        do:
+          - send: { what: key, from: admin, to: host }
+          - change: { at: clock.a, to: "55 minutes" }
+
+  - side: blue
+    label: Keep a record
+    evidence: A recording of every command
+    stage: [cam, host, admin]
+    beats:
+      - say: Everything he does is recorded. Not because nobody trusts him. Because someone could be using his name.
+        do:
+          - ring: cam
+          - send: { what: gear, from: admin, to: host }
+
+  - side: blue
+    label: And it's gone
+    evidence: The role has ended
+    stage: [admin, clock, thief]
+    beats:
+      - say: After an hour, the power ends by itself.
+        look: clock
+        do:
+          - change: { at: clock.a, to: "0 minutes" }
+          - hold: { who: admin }
+      - say: Whoever steals his account tonight, steals very little.
+        do:
+          - hold: { who: thief }
+          - feel: { who: thief, as: angry }

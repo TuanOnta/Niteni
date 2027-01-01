@@ -1,0 +1,126 @@
+title: "Whose rules apply here?"
+remember: Data crosses borders. Ask a lawyer before it happens, and take the strictest.
+
+cast:
+  lina: { name: Customer in Lyon, looks: curls }
+  srv: { name: "Server, Singapore", looks: server }
+  firm: { name: "Company, Jakarta", looks: office }
+  maya: { name: Security, looks: veil }
+  law: { name: Lawyer, looks: long }
+  thief: { name: Attacker, looks: hood }
+
+screens:
+  ord:
+    kind: page
+    title: shop.example.test
+    lines:
+      - { title: Your order }
+      - { id: a, pair: [Name, Lina M.] }
+      - { id: b, pair: [Address, "Lyon, France"] }
+      - { id: b2, button: Buy }
+  map2:
+    kind: board
+    title: "Which laws?"
+    lines:
+      - { id: a, row: [Where the customer lives, European Union] }
+      - { id: b, row: [Where the server stands, Singapore] }
+      - { id: c, row: [Where the company sits, Indonesia] }
+  dl:
+    kind: board
+    title: "How long do we have?"
+    lines:
+      - { id: a, row: [Law 1, "72 hours"] }
+      - { id: b, row: [Law 2, "3 days"] }
+      - { id: c, row: [Law 3, at once] }
+      - { id: d, later: true, row: [For all, "72 hours or faster"] }
+  q5:
+    kind: paper
+    title: Questions for the lawyer
+    lines:
+      - { id: a, row: ["Which laws apply to us?"] }
+      - { id: b, row: ["Whom do we tell, and when?"] }
+      - { id: c, row: ["May we test this at all?"] }
+
+scenes:
+  - side: neutral
+    label: An order
+    evidence: Personal data crosses a border
+    stage: [lina, ord, srv]
+    beats:
+      - say: Lina lives in Lyon. She buys shoes.
+        look: ord
+        do:
+          - click: ord.b2
+          - send: { what: document, from: lina, to: srv }
+      - say: One click, and her name travels around half the world. The server stands in Singapore.
+        do:
+          - ring: srv
+
+  - side: neutral
+    label: And on it goes
+    evidence: Access from a third country
+    stage: [srv, firm, maya]
+    beats:
+      - say: And the company that reads it sits in Jakarta. Three countries, in less than a second.
+        do:
+          - send: { what: document, from: srv, to: firm }
+      - say: Data doesn't notice borders. Laws do.
+
+  - side: neutral
+    label: "Whose law?"
+    evidence: A list of three laws
+    stage: [map2, maya]
+    beats:
+      - say: "So whose law applies? That of the customer? Of the server? Of the company?"
+        look: map2
+        do:
+          - mark: { at: map2.a }
+          - mark: { at: map2.b }
+          - mark: { at: map2.c }
+          - pose: { who: maya, as: chin }
+      - say: Often more than one at the same time.
+
+  - side: red
+    label: And then something happens
+    evidence: A deadline that has started
+    stage: [thief, srv, maya]
+    beats:
+      - say: And you notice that when something happens. On a Friday evening.
+        do:
+          - pose: { who: maya, as: rest }
+          - send: { what: document, from: srv, to: thief, times: 6, keep: true }
+          - feel: { who: maya, as: shocked }
+      - say: "Now a clock is running. Which one?"
+        do:
+          - count: { on: maya, text: Hours left, from: 72, to: 70 }
+
+  - side: blue
+    label: Ask before
+    evidence: A paper with questions
+    stage: [maya, q5, law]
+    beats:
+      - say: That's the wrong evening to look for a lawyer. So ask in spring.
+        look: q5
+        do:
+          - feel: { who: maya, as: calm }
+          - read: q5
+          - send: { what: document, from: maya, to: law }
+      - do:
+          - talk: { who: law, text: Good that you ask now. }
+
+  - side: blue
+    label: Take the strictest
+    evidence: One deadline for everyone
+    stage: [dl, maya, law]
+    beats:
+      - say: "And then make it simple. Three deadlines? Take the shortest one, for everybody."
+        look: dl
+        do:
+          - mark: { at: dl.a }
+          - mark: { at: dl.b }
+          - mark: { at: dl.c }
+          - add: dl.d
+          - tick: dl.d
+      - say: One way that everyone knows is better than three that nobody can find at night.
+        do:
+          - feel: { who: maya, as: happy }

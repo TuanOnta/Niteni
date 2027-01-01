@@ -3,7 +3,7 @@ title: Fuzzing
 status: draft
 attack:
   - T1587.004
-animation: fuzz
+film: fuzz
 sources:
   - name: "AFL++: fuzzing in depth"
     url: https://github.com/AFLplusplus/AFLplusplus/blob/stable/docs/fuzzing_in_depth.md

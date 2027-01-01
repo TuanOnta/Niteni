@@ -1,0 +1,130 @@
+title: Look first, then clean
+remember: First ask where else. Then close everything at once.
+
+cast:
+  maya: { name: Lead, looks: veil }
+  one: { name: laptop-31, looks: laptop }
+  two: { name: files-02, looks: server }
+  thief: { name: Attacker, looks: hood }
+  all: { name: Everyone else, looks: crowd }
+  tomas: { name: Technician, looks: short }
+
+screens:
+  log:
+    kind: paper
+    title: Log of the case
+    lines:
+      - { id: a, row: ["09:20", "One alert, laptop-31"] }
+      - { id: b, row: ["09:31", Nobody cleans anything yet] }
+  find:
+    kind: board
+    title: "Where else?"
+    lines:
+      - { id: a, row: [laptop-31, found] }
+      - { id: b, later: true, row: [files-02, found] }
+      - { id: c, later: true, row: ["412 others", clean] }
+  close:
+    kind: board
+    title: "11:00, all together"
+    lines:
+      - { id: a, row: [Two computers] }
+      - { id: b, row: [Three accounts] }
+      - { id: c, row: [One address] }
+  msg:
+    kind: mail
+    title: To everyone
+    lines:
+      - { id: a, text: Two computers were attacked. }
+      - { id: b, text: Please change no passwords yet. }
+      - { id: c, pair: [Next message, "13:30"] }
+
+scenes:
+  - side: neutral
+    label: It looks small
+    evidence: A single alert
+    stage: [tomas, one]
+    beats:
+      - say: "One laptop is infected. The first wish is always the same: wipe it, and done."
+        do:
+          - hold: { who: one, what: skull }
+          - talk: { who: tomas, text: "I'll clean it right away!" }
+
+  - side: blue
+    label: Stop. Write first
+    evidence: The first line, with a time
+    stage: [maya, log, tomas]
+    beats:
+      - say: "But somebody takes the lead, and says: wait. And writes down the first line."
+        look: log
+        do:
+          - feel: { who: tomas, as: worried }
+          - talk: { who: maya, text: "Not yet. What time is it?" }
+          - mark: { at: log.a }
+      - say: From now on, everything stands there. Who did what, when, and why.
+        do:
+          - feel: { who: tomas, as: calm }
+
+  - side: blue
+    label: "Where else?"
+    evidence: A second computer
+    stage: [find, maya, two]
+    beats:
+      - say: "Then the most important question of the day. Where else?"
+        look: find
+        do:
+          - send: { what: magnifier, from: maya, to: two }
+          - add: find.b
+          - mark: { at: find.b }
+      - say: The same file lies on a server. Nobody had noticed that.
+        do:
+          - hold: { who: two, what: skull }
+          - feel: { who: maya, as: shocked }
+          - add: find.c
+
+  - side: red
+    label: If we had cleaned at once
+    evidence: A new tool, a new address
+    stage: [one, two, thief]
+    beats:
+      - say: Imagine we had only cleaned the laptop. The attacker would have noticed.
+        do:
+          - hold: { who: one, what: shield }
+          - ring: one
+          - feel: { who: thief, as: angry }
+      - say: And would have changed everything on the second one. New tools, new ways. And we would be blind.
+        do:
+          - hold: { who: two, what: bug }
+          - feel: { who: thief, as: happy }
+
+  - side: blue
+    label: Everything at once
+    evidence: Accounts, computers and addresses, all closed
+    stage: [maya, close, thief]
+    beats:
+      - say: So we wait until we know all of it. And then, within one hour, every door closes.
+        look: close
+        do:
+          - time: "11:00"
+          - tick: close.a
+          - tick: close.b
+          - tick: close.c
+      - say: They have nothing left to change.
+        do:
+          - send: { what: shield, from: maya, to: thief }
+          - feel: { who: thief, as: angry }
+          - leave: thief
+
+  - side: blue
+    label: Say when you'll speak again
+    evidence: A message every two hours
+    stage: [maya, msg, all]
+    beats:
+      - say: Meanwhile, everybody is asking. So write. Short, honest, and with a time.
+        look: msg
+        do:
+          - read: msg
+          - send: { what: mail, from: maya, to: all }
+      - say: Who knows when the next message comes doesn't call every five minutes.
+        do:
+          - mark: { at: msg.c }
+          - feel: { who: maya, as: calm }

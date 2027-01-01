@@ -1,0 +1,165 @@
+title: An invoice with a new account number
+remember: A new account number always gets a phone call, to a number you already had.
+
+cast:
+  attacker: { name: Attacker, looks: hood }
+  supplier: { name: Supplier, looks: short }
+  accountant: { name: Accountant, looks: bun }
+
+screens:
+  inbox:
+    kind: mail
+    title: Mailbox of the supplier
+    locked: true
+    lines:
+      - { id: a, row: [Rina, We pay invoice 2041 on 30 March] }
+      - { id: b, row: [Warehouse, Delivery on Thursday] }
+      - { id: c, row: [Rina, Payments go out on Fridays] }
+      - { id: d, row: [Office, New coffee machine] }
+  rules:
+    kind: page
+    title: Mailbox settings
+    lines:
+      - { title: New rule }
+      - { id: if, field: [When a mail contains, invoice] }
+      - { id: then, field: [Move it to the folder, Old newsletters] }
+      - { id: save, button: Save }
+  hidden:
+    kind: mail
+    title: Mailbox of the supplier
+    lines:
+      - { id: new, later: true, row: [Rina, "Is this invoice right?"] }
+      - { id: b, row: [Warehouse, Delivery on Thursday] }
+      - { id: d, row: [Office, New coffee machine] }
+      - { id: folder, folder: [Old newsletters, "0"] }
+  mail:
+    kind: mail
+    title: "Re: Invoice 2041"
+    lines:
+      - { id: old, small: "Rina wrote: We pay invoice 2041 on 30 March." }
+      - { id: text, text: Our bank has changed. Please pay here today. }
+      - { id: account, pair: [Account, "3301 4471"] }
+      - { id: phone, pair: ["Questions?", "555 0199"] }
+      - { id: sign, small: "Kind regards, your supplier" }
+  contract:
+    kind: paper
+    title: Contract
+    lines:
+      - { id: who, pair: [Supplier, since 2019] }
+      - { id: account, pair: [Account, "3301 4471"] }
+      - { id: phone, pair: [Phone, "555 0142"] }
+  payment:
+    kind: page
+    title: Payments
+    lines:
+      - { title: Invoice 2041 }
+      - { id: amount, pair: [Amount, "48,000"] }
+      - { id: account, pair: [To account, "8820 9038"] }
+      - { id: pay, button: Pay now }
+
+scenes:
+  - side: red
+    label: Read along for weeks
+    evidence: A sign-in from a new place
+    stage: [attacker, inbox, supplier]
+    unaware: supplier
+    beats:
+      - say: The attacker has a stolen password. It opens the mailbox of a supplier.
+        do:
+          - send: { what: key, from: attacker, to: inbox }
+          - open: inbox
+      - say: They write nothing yet. For weeks, they only read.
+        do:
+          - count: { on: inbox, text: Day, from: 1, to: 19 }
+          - with: { read: inbox }
+      - say: "Who pays? When? How do these people write to each other?"
+        look: inbox
+        do:
+          - mark: { at: inbox.a, words: "30 March" }
+          - mark: { at: inbox.c, words: Fridays }
+
+  - side: red
+    label: Hide the answers
+    evidence: A new rule in the mailbox
+    stage: [attacker, rules, hidden]
+    beats:
+      - say: Then they add a rule to the mailbox.
+        do:
+          - type: rules.if
+          - type: rules.then
+          - click: rules.save
+      - say: Every mail about an invoice now lands in a folder that nobody opens.
+        do:
+          - add: hidden.new
+          - wait: 600
+          - drop: { at: hidden.new, into: hidden.folder }
+          - change: { at: hidden.folder, to: "1" }
+
+  - side: red
+    label: "\"Our bank has changed\""
+    evidence: Same conversation, new account number
+    stage: [attacker, mail, accountant]
+    beats:
+      - say: On the right day, they answer in the real conversation.
+        do:
+          - type: mail.text
+      - say: Only one thing is different. The account number.
+        look: mail
+        do:
+          - change: { at: mail.account, to: "8820 9038" }
+          - mark: { at: mail.account }
+      - say: The mail comes from the real mailbox. A filter sees nothing wrong.
+        do:
+          - send: { what: mail, from: mail, to: accountant }
+
+  - side: blue
+    label: Call back
+    evidence: A note about the call
+    stage: [accountant, mail, contract]
+    beats:
+      - say: The accountant compares it with the contract, and stops.
+        do:
+          - mark: { at: contract.account }
+          - feel: { who: accountant, as: worried }
+      - say: The phone number in the mail may belong to the attacker.
+        look: mail
+        do:
+          - strike: mail.phone
+      - say: So the call goes to the number in the contract.
+        do:
+          - mark: { at: contract.phone }
+          - pose: { who: accountant, as: call }
+
+  - side: blue
+    label: "\"We never wrote that\""
+    evidence: A second person confirms it
+    stage: [accountant, supplier]
+    beats:
+      - say: One question is enough.
+        do:
+          - pose: { who: supplier, as: call }
+      - do:
+          - talk: { who: accountant, text: "Do you have a new bank account?" }
+      - do:
+          - feel: { who: supplier, as: shocked }
+          - with: { talk: { who: supplier, text: "No! We never wrote that." } }
+      - say: One minute on the phone saves the money, and warns the supplier.
+        do:
+          - feel: { who: accountant, as: happy }
+          - with: { feel: { who: supplier, as: calm } }
+
+  - side: blue
+    label: Stop the payment
+    evidence: The payment is on hold
+    stage: [accountant, payment, attacker]
+    beats:
+      - say: The payment is stopped, before any money moves.
+        do:
+          - pose: { who: accountant, as: rest }
+          - with: { pose: { who: attacker, as: give } }
+          - stamp: { on: payment, text: On hold }
+      - say: The bank hears about the false account, and the supplier locks the attacker out.
+        do:
+          - send: { what: shield, from: accountant, to: attacker }
+          - feel: { who: attacker, as: angry }
+          - leave: attacker

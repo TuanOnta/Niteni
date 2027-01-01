@@ -7,7 +7,6 @@ import { Button } from "../../ui/button";
 import { count } from "../../ui/count";
 import { Alert, Field, TextInput } from "../../ui/field";
 import { DeleteDialog } from "../../ui/form-dialog";
-import { TextLink } from "../../ui/link";
 import { readable } from "../../ui/moment";
 import { Loading, Problem } from "../../ui/notice";
 import { PageHead } from "../../ui/page-head";
@@ -98,7 +97,7 @@ function Details({ scan: { summary, hints, hosts, sha256 } }: { scan: SavedScan 
           onDelete={() => remove.mutate(undefined, { onSuccess: () => navigate("/scans") })}
           onClose={() => setDeleting(false)}
         >
-          The assets that came from it stay. Only a backup can bring the scan back.
+          The original file goes with it. Only a backup can bring it back.
         </DeleteDialog>
       )}
     </div>
@@ -171,13 +170,7 @@ function Hosts({ hosts }: { hosts: Host[] }) {
             className="grid gap-x-8 gap-y-2 border-b border-line py-4 md:grid-cols-[minmax(0,2fr)_3fr]"
           >
             <div className="min-w-0 wrap-anywhere">
-              <p className="text-lg font-bold">
-                {host.asset_id === null ? (
-                  (host.name ?? host.address)
-                ) : (
-                  <TextLink to={`/assets/${host.asset_id}`}>{host.name ?? host.address}</TextLink>
-                )}
-              </p>
+              <p className="text-lg font-bold">{host.name ?? host.address}</p>
               {host.name && <p className="text-ink-soft">{host.address}</p>}
             </div>
             <PortList ports={host.ports} />

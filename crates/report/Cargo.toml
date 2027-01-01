@@ -1,6 +1,6 @@
 [package]
 name = "niteni-report"
-description = "Turns saved records into reports: templates, web pages and Excel files."
+description = "Turns saved records into reports and notes: templates, web pages, Excel files and Markdown."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -15,9 +15,11 @@ rust_xlsxwriter.workspace = true
 serde.workspace = true
 thiserror.workspace = true
 ts-rs.workspace = true
+zip.workspace = true
 
 [dev-dependencies]
 niteni-content.workspace = true
+serde-saphyr.workspace = true
 
 [lints]
 workspace = true

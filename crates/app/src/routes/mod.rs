@@ -1,14 +1,13 @@
 //! The API. Each file holds one area.
 
 pub(crate) mod assessments;
-mod assets;
 mod attack;
-pub(crate) mod cves;
 pub(crate) mod detections;
 pub(crate) mod evidence;
 mod findings;
 mod follow_ups;
 pub(crate) mod learn;
+mod places;
 mod queries;
 pub(crate) mod reports;
 mod scans;
@@ -26,14 +25,13 @@ pub(crate) fn api() -> Router<AppState> {
     Router::new()
         .nest("/vault", vault::routes())
         .nest("/assessments", assessments::routes())
-        .nest("/assets", assets::routes())
         .nest("/attack", attack::routes())
-        .nest("/cves", cves::routes())
         .nest("/detections", detections::routes())
         .nest("/evidence", evidence::routes())
         .nest("/findings", findings::routes())
         .nest("/follow-ups", follow_ups::routes())
         .nest("/learn", learn::routes())
+        .nest("/places", places::routes())
         .nest("/queries", queries::routes())
         .nest("/reports", reports::routes())
         .nest("/scans", scans::routes())

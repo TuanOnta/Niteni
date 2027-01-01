@@ -1,0 +1,148 @@
+title: Three things, and a list of what not
+remember: A good plan disappoints somebody. It says what you won't do.
+
+cast:
+  boss: { name: Management, looks: elder }
+  maya: { name: Security, looks: veil }
+  tomas: { name: Tomas, looks: short }
+  shop: { name: Seller, looks: box }
+  coin: { name: Budget, looks: coin }
+  back: { name: Backup, looks: safe }
+
+screens:
+  wish2:
+    kind: board
+    title: Everybody's wishes
+    lines:
+      - { id: a, row: [New firewall] }
+      - { id: b, row: [AI for everything] }
+      - { id: c, row: [Backup that works] }
+      - { id: d, row: [Second factor for all] }
+      - { id: e, row: [A control room] }
+  end2:
+    kind: paper
+    title: "What would end us?"
+    lines:
+      - { id: a, text: Three weeks without orders. }
+      - { id: b, text: All customer data in public. }
+  plan2:
+    kind: paper
+    title: Three years
+    lines:
+      - { id: a, row: [Year 1, we can come back] }
+      - { id: b, row: [Year 2, nobody gets in with a password] }
+      - { id: c, row: [Year 3, we see it within an hour] }
+  not:
+    kind: board
+    title: Not now
+    lines:
+      - { id: a, row: [AI for everything] }
+      - { id: b, row: [A control room] }
+      - { id: c, row: [New firewall] }
+  cost:
+    kind: board
+    title: What it really costs
+    lines:
+      - { id: a, bar: [The price, "25"] }
+      - { id: b, bar: [People, "50"] }
+      - { id: c, bar: [Running it, "25"] }
+  q7:
+    kind: paper
+    title: After 90 days
+    lines:
+      - { id: a, pair: [Promised, try the restore] }
+      - { id: b, pair: [Done, "11 of 14 systems"] }
+      - { id: c, pair: [Next, the other 3] }
+
+scenes:
+  - side: neutral
+    label: A long list
+    evidence: Five wishes
+    stage: [wish2, maya, tomas]
+    beats:
+      - say: Everybody has a good idea. That isn't a strategy. That's a shopping list.
+        look: wish2
+        do:
+          - read: wish2
+          - feel: { who: tomas, as: happy }
+
+  - side: blue
+    label: "What would end us?"
+    evidence: Two sentences
+    stage: [boss, end2, maya]
+    beats:
+      - say: "So ask the management one single question. What would end us?"
+        look: end2
+        do:
+          - talk: { who: boss, text: Three weeks without orders. }
+      - say: Two sentences. Everything else has to fit to them.
+        do:
+          - mark: { at: end2.a }
+          - mark: { at: end2.b }
+
+  - side: blue
+    label: Three things
+    evidence: One page, with three aims
+    stage: [maya, plan2, boss]
+    beats:
+      - say: Three years, three things. And at each one, you can see whether it worked.
+        look: plan2
+        do:
+          - read: plan2
+          - mark: { at: plan2.a }
+
+  - side: blue
+    label: "And what not?"
+    evidence: A list of what stays out
+    stage: [maya, not, tomas]
+    beats:
+      - say: And now comes the hardest part. Good ideas that we won't do.
+        look: not
+        do:
+          - strike: not.a
+          - strike: not.b
+          - strike: not.c
+          - feel: { who: tomas, as: worried }
+      - say: If nobody is disappointed, you haven't decided anything.
+        do:
+          - feel: { who: maya, as: calm }
+
+  - side: blue
+    label: The small part is the price
+    evidence: The costs of three years
+    stage: [shop, cost, maya]
+    beats:
+      - say: And then somebody wants to sell you something. This is the price.
+        look: cost
+        do:
+          - send: { what: box, from: shop, to: maya }
+          - mark: { at: cost.a }
+      - say: And this is what it costs. Somebody has to look after it, every single day.
+        do:
+          - mark: { at: cost.b }
+          - mark: { at: cost.c }
+
+  - side: blue
+    label: Begin with something visible
+    evidence: The first result
+    stage: [maya, coin, back]
+    beats:
+      - say: Begin with something that people can see after ninety days.
+        do:
+          - send: { what: coin, from: coin, to: back }
+          - open: back
+          - feel: { who: maya, as: happy }
+
+  - side: blue
+    label: Tell them
+    evidence: A page after a quarter
+    stage: [maya, q7, boss]
+    beats:
+      - say: And then tell them. This was the promise. This is what happened.
+        look: q7
+        do:
+          - read: q7
+          - tick: q7.b
+          - mark: { at: q7.c }
+          - feel: { who: boss, as: happy }
+      - say: Who does that gets the next budget more easily.

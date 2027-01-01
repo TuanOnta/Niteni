@@ -25,7 +25,7 @@ sources:
   - name: "CISA: the attacks on MOVEit Transfer"
     url: https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a
   - name: OWASP Application Security Verification Standard
-    url: https://owasp.org/www-project-application-security-verification-standard/
+    url: https://asvs.owasp.org/
   - name: "OWASP: Secure Product Design cheat sheet"
     url: https://cheatsheetseries.owasp.org/cheatsheets/Secure_Product_Design_Cheat_Sheet.html
 ---

@@ -1,0 +1,117 @@
+title: When a page runs someone else's script
+remember: What people write is text. Show it as text.
+
+cast:
+  thief: { name: Attacker, looks: hood }
+  forum: { name: Forum, looks: server }
+  rina: { name: Rina, looks: bun }
+  dev: { name: Developer, looks: short }
+  far: { name: Unknown address, looks: cloud }
+
+screens:
+  write:
+    kind: page
+    title: forum.example.test/bikes
+    lines:
+      - { title: New comment }
+      - { id: t, field: [Your comment, "Nice bike! <script>…</script>"] }
+      - { id: b, button: Send }
+  show:
+    kind: page
+    title: forum.example.test/bikes
+    lines:
+      - { title: Bikes }
+      - { id: a, said: [Tomas, I sell my red bike.] }
+      - { id: b, said: [guest77, "Nice bike!"] }
+      - { id: c, later: true, small: This page just sent a message as Rina. }
+  safe:
+    kind: page
+    title: forum.example.test/bikes
+    lines:
+      - { title: Bikes }
+      - { id: a, said: [Tomas, I sell my red bike.] }
+      - { id: b, said: [guest77, "Nice bike! <script>…</script>"] }
+  rule:
+    kind: board
+    title: Rules for the browser
+    lines:
+      - { id: a, row: [Scripts from this site, allowed] }
+      - { id: b, row: [Scripts in the page, forbidden] }
+      - { id: c, row: [Scripts from elsewhere, forbidden] }
+
+scenes:
+  - side: red
+    label: A comment with something extra
+    evidence: A comment that contains code
+    stage: [thief, write, forum]
+    beats:
+      - say: "In a forum, anyone may write. This comment has something behind it: a small script."
+        look: write
+        do:
+          - type: write.t
+          - mark: { at: write.t, words: "<script>…</script>" }
+          - click: write.b
+      - say: The forum stores it. To the forum, it is only text.
+        do:
+          - send: { what: document, from: thief, to: forum, keep: true }
+
+  - side: neutral
+    label: Somebody reads it
+    evidence: An ordinary request
+    stage: [rina, show, forum]
+    beats:
+      - say: Rina opens the page. She sees a friendly comment, and nothing else.
+        look: show
+        do:
+          - read: show
+
+  - side: red
+    label: The browser runs it
+    evidence: Nothing unusual on the server
+    stage: [forum, show, rina]
+    beats:
+      - say: But her browser sees a script, in a page of the forum. So it must belong to the forum.
+        do:
+          - send: { what: bug, from: forum, to: rina }
+      - say: It can't tell who wrote it. It just does what it says.
+        do:
+          - add: show.c
+          - mark: { at: show.c }
+          - feel: { who: rina, as: shocked }
+
+  - side: red
+    label: As if it were her
+    evidence: A request to an unknown address
+    stage: [rina, far, thief]
+    beats:
+      - say: The script may do everything that Rina may do here. Write, read, and carry things away.
+        do:
+          - send: { what: document, from: rina, to: far }
+          - send: { what: document, from: far, to: thief }
+          - feel: { who: thief, as: happy }
+
+  - side: blue
+    label: Text stays text
+    evidence: The page shows the signs themselves
+    stage: [dev, safe, rina]
+    beats:
+      - say: "The repair: whatever people write is shown as text. Sign by sign."
+        look: safe
+        do:
+          - mark: { at: safe.b, words: "<script>…</script>" }
+      - say: Now it looks a little silly. And it does nothing.
+        do:
+          - feel: { who: rina, as: happy }
+
+  - side: blue
+    label: A second net
+    evidence: A report from the browser
+    stage: [dev, rule, far]
+    beats:
+      - say: "And a second net: the site tells the browser which scripts it really uses."
+        look: rule
+        do:
+          - tick: rule.a
+          - cross: rule.b
+          - cross: rule.c
+      - say: Everything else stays still. And the browser even sends a report about it.

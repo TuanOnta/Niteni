@@ -3,7 +3,7 @@ title: Race conditions
 status: draft
 attack:
   - T1190
-animation: race
+film: race
 sources:
   - name: "CWE-362: Concurrent Execution using Shared Resource with Improper Synchronization ('Race Condition')"
     url: https://cwe.mitre.org/data/definitions/362.html

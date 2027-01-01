@@ -11,7 +11,7 @@ use ts_rs::TS;
 use crate::{
     Attention, Blocked, Checked, FieldError, Mention, asset, attack,
     evidence::Evidence,
-    field::{Form, named},
+    field::{Form, PERSON_MAX, named},
     prose::Prose,
 };
 
@@ -64,7 +64,7 @@ pub struct FindingInput {
     pub title: String,
     /// How serious it is.
     pub severity: Severity,
-    /// The names of the assets that have it. New names add new assets.
+    /// The names of the hosts, websites or applications that have it.
     pub assets: Vec<String>,
     /// The ATT&CK technique that uses it. May be empty.
     pub technique: String,
@@ -100,7 +100,7 @@ impl FindingInput {
             severity: self.severity,
             assets: asset::names(&mut form, &self.assets),
             technique: technique(&mut form, &self.technique),
-            owner: form.line("owner", &self.owner, asset::OWNER_MAX),
+            owner: form.line("owner", &self.owner, PERSON_MAX),
             due: form.day("due", &self.due),
             problem: form.text("problem", &self.problem, TEXT_MAX),
             impact: form.text("impact", &self.impact, TEXT_MAX),
@@ -115,7 +115,7 @@ impl FindingInput {
 }
 
 impl Checked<FindingInput> {
-    /// The names of its assets, ready to be added if they aren't known yet.
+    /// The names of what has it, ready to be saved.
     pub fn asset_names(&self) -> impl Iterator<Item = Checked<String>> {
         self.assets.iter().cloned().map(Checked::new)
     }
@@ -202,7 +202,7 @@ impl StepInput {
 
         let (person, review_on) = match self.kind {
             StepKind::RiskAccepted => {
-                let person = form.line("person", &self.person, asset::OWNER_MAX);
+                let person = form.line("person", &self.person, PERSON_MAX);
                 let person = form.needed("person", person, "Say who accepted it.");
                 let day = form.day("review_on", &self.review_on);
                 let day = form.needed("review_on", day, "Choose when to look at it again.");
@@ -373,9 +373,9 @@ pub struct FindingSummary {
     pub owner: Option<String>,
     /// The day it should be fixed.
     pub due: Option<String>,
-    /// The first of its assets, by name.
+    /// The first name of what has it.
     pub asset: Option<String>,
-    /// How many assets have it.
+    /// How many hosts, websites or applications have it.
     pub assets: u32,
 }
 
@@ -394,8 +394,8 @@ pub struct Finding {
     pub status: FindingStatus,
     /// Why it needs someone now, if it does.
     pub attention: Option<Attention>,
-    /// The assets that have it, by name.
-    pub assets: Vec<Mention>,
+    /// What has it, by name.
+    pub assets: Vec<String>,
     /// The ATT&CK technique that uses it, if one was chosen.
     pub technique: Option<String>,
     /// Who fixes it, if anyone.
@@ -486,7 +486,7 @@ mod tests {
     }
 
     #[test]
-    fn an_asset_that_is_named_twice_counts_once() {
+    fn a_name_that_is_there_twice_counts_once() {
         let twice = FindingInput {
             assets: ["web01", " WEB01 ", "", "web02"].map(str::to_owned).into(),
             ..input()

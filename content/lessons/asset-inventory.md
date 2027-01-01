@@ -4,7 +4,7 @@ status: draft
 attack:
   - T1590.005
   - T1018
-animation: inventory
+film: inventory
 sources:
   - name: CIS Critical Security Controls
     url: https://www.cisecurity.org/controls

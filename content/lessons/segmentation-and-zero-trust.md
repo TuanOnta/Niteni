@@ -4,7 +4,7 @@ status: draft
 attack:
   - T1021
   - T1210
-animation: zero
+film: zero
 sources:
   - name: "NIST SP 800-207: Zero trust architecture"
     url: https://doi.org/10.6028/NIST.SP.800-207

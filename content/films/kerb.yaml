@@ -1,0 +1,111 @@
+title: Signing in with Kerberos
+remember: Tickets instead of passwords. So watch who collects tickets.
+
+cast:
+  rina: { name: Rina, looks: bun }
+  dc: { name: Domain controller, looks: server }
+  files: { name: File server, looks: database }
+  thief: { name: Attacker, looks: hood }
+  analyst: { name: Analyst, looks: veil }
+
+screens:
+  first:
+    kind: paper
+    title: First ticket
+    lines:
+      - { id: a, pair: [Belongs to, Rina] }
+      - { id: b, pair: [Good for, asking for more tickets] }
+      - { id: c, pair: [Until, tonight] }
+  second:
+    kind: paper
+    title: Ticket for the file server
+    lines:
+      - { id: a, pair: [From, Rina] }
+      - { id: b, small: Locked with the key of the file server }
+  log:
+    kind: code
+    title: Domain controller
+    lines:
+      - { id: a, code: "09:01 4768 rina    first ticket" }
+      - { id: b, code: "09:02 4769 rina    files-01" }
+      - { id: c, later: true, code: "14:20 4769 tomas   sql-01" }
+      - { id: d, later: true, code: "14:20 4769 tomas   web-03" }
+      - { id: e, later: true, code: "14:20 4769 tomas   backup" }
+      - { id: f, later: true, code: "14:20 4769 tomas   print-02" }
+
+scenes:
+  - side: neutral
+    label: In the morning
+    evidence: "Event 4768: a ticket was requested"
+    stage: [rina, dc]
+    beats:
+      - say: Rina signs in. Her computer proves that it knows the password, without ever sending it.
+        do:
+          - send: { what: It's me, from: rina, to: dc }
+
+  - side: neutral
+    label: A ticket for the day
+    evidence: The account, and the kind of encryption
+    stage: [dc, first, rina]
+    beats:
+      - say: She gets a ticket. It stands in for her password until the evening.
+        look: first
+        do:
+          - read: first
+          - send: { what: ticket, from: dc, to: rina, keep: true }
+
+  - side: neutral
+    label: I want to go to the files
+    evidence: "Event 4769: a ticket for a service"
+    stage: [rina, dc, files]
+    beats:
+      - say: Now she needs the file server. She shows her first ticket, and asks for a second one.
+        do:
+          - send: { what: ticket, from: rina, to: dc }
+          - send: { what: ticket, from: dc, to: rina }
+
+  - side: neutral
+    label: A letter for the server
+    evidence: The name of the service
+    stage: [second, rina, files]
+    beats:
+      - say: The second ticket is closed. Only the file server can open it, with its own key.
+        look: second
+        do:
+          - mark: { at: second.b }
+      - say: "It opens the letter, and reads: this is Rina."
+        do:
+          - send: { what: ticket, from: rina, to: files }
+          - ring: files
+      - say: What she may do there, the server still decides itself.
+
+  - side: red
+    label: One account, many tickets
+    evidence: An unusual number of tickets
+    stage: [thief, dc]
+    beats:
+      - say: Everybody may ask for such letters. So an attacker asks for all of them.
+        do:
+          - send: { what: "Ticket, please", from: thief, to: dc, times: 6 }
+          - send: { what: ticket, from: dc, to: thief, times: 6, keep: true }
+      - say: At home, they try to guess the key that closed each one. Nobody notices that.
+        do:
+          - feel: { who: thief, as: happy }
+
+  - side: blue
+    label: Count the tickets
+    evidence: Many events 4769 in one minute
+    stage: [log, analyst]
+    beats:
+      - say: But the asking can be seen. One person, four services, in the same minute.
+        look: log
+        do:
+          - add: log.c
+          - add: log.d
+          - add: log.e
+          - add: log.f
+      - say: Nobody works like that. And a service account with a long random password can't be guessed anyway.
+        do:
+          - mark: { at: log.c, words: tomas }
+          - mark: { at: log.f, words: tomas }
+          - feel: { who: analyst, as: happy }

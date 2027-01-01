@@ -4,7 +4,7 @@ status: draft
 attack:
   - T1552.004
   - T1553.002
-animation: hsm
+film: hsm
 sources:
   - name: "NIST SP 800-57pt1r5: Recommendation for key management"
     url: https://doi.org/10.6028/NIST.SP.800-57pt1r5

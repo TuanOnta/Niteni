@@ -4,7 +4,7 @@ severity: low
 technique: T1557
 sources:
   - name: "RFC 6797: HTTP Strict Transport Security"
-    url: https://www.rfc-editor.org/rfc/rfc6797
+    url: https://www.rfc-editor.org/info/rfc6797
   - name: "OWASP: HTTP Strict Transport Security"
     url: https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html
 ---

@@ -3,7 +3,7 @@ title: Awareness that works
 status: draft
 attack:
   - T1566
-animation: awareness
+film: awareness
 sources:
   - name: "NIST SP 800-50r1: Building a cybersecurity and privacy learning program"
     url: https://doi.org/10.6028/NIST.SP.800-50r1

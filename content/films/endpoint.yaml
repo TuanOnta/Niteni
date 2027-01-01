@@ -1,0 +1,122 @@
+title: A family tree of programs
+remember: Every program has a parent. Go up, and then go down.
+
+cast:
+  rina: { name: Rina, looks: bun }
+  pc: { name: laptop-31, looks: laptop }
+  far: { name: Unknown address, looks: cloud }
+  ana: { name: Investigator, looks: veil }
+
+screens:
+  t:
+    kind: code
+    title: Processes on laptop-31
+    lines:
+      - { id: a, code: outlook.exe }
+      - { id: b, code: "└ winword.exe    invoice.docm" }
+      - { id: c, later: true, code: "  └ powershell.exe -enc JABz..." }
+      - { id: d, later: true, code: "    └ connects to 203.0.113.66" }
+      - { id: e, later: true, code: "    └ writes to Run key" }
+  six:
+    kind: board
+    title: powershell.exe
+    lines:
+      - { id: a, pair: [Parent, winword.exe] }
+      - { id: b, pair: [Time, "09:14:22"] }
+      - { id: c, pair: [Person, rina] }
+      - { id: d, pair: [Signed, "yes, by the system"] }
+  run:
+    kind: board
+    title: Starts at every sign-in
+    lines:
+      - { id: a, row: [Cloud sync, known] }
+      - { id: b, row: [Printer, known] }
+      - { id: c, later: true, row: ["\"Updater\"", "since 09:15"] }
+
+scenes:
+  - side: neutral
+    label: A file is opened
+    evidence: winword.exe, started by outlook.exe
+    stage: [rina, t, pc]
+    beats:
+      - say: Rina opens an attachment. The mail program starts Word. That happens a thousand times a day.
+        look: t
+        do:
+          - mark: { at: t.b }
+
+  - side: red
+    label: Word starts a shell
+    evidence: powershell.exe, started by winword.exe
+    stage: [t, pc]
+    beats:
+      - say: "And then Word gets a child of its own: a shell. Documents don't do that."
+        look: t
+        do:
+          - add: t.c
+          - mark: { at: t.c, words: powershell.exe }
+          - hold: { who: pc, what: skull }
+
+  - side: red
+    label: It calls out
+    evidence: A new connection from powershell.exe
+    stage: [pc, far]
+    beats:
+      - say: The shell loads something, from an address that nobody here has ever used.
+        do:
+          - send: { what: Hello, from: pc, to: far }
+          - send: { what: box, from: far, to: pc }
+
+  - side: red
+    label: It wants to stay
+    evidence: A new entry for the next start
+    stage: [run, pc]
+    beats:
+      - say: And it puts itself on the list of things that start every morning.
+        look: run
+        do:
+          - add: run.c
+          - mark: { at: run.c }
+      - say: Now a restart doesn't help any more.
+
+  - side: blue
+    label: Ask about the parent
+    evidence: Six facts about one process
+    stage: [six, ana]
+    beats:
+      - say: The program itself is genuine. It belongs to the system, and it's signed.
+        look: six
+        do:
+          - read: six
+          - tick: six.d
+      - say: So don't ask whether it's evil. Ask who started it.
+        do:
+          - mark: { at: six.a }
+          - feel: { who: ana, as: shocked }
+
+  - side: blue
+    label: Up, and then down
+    evidence: The whole chain, with times
+    stage: [t, ana]
+    beats:
+      - say: "Start at the odd one. Go up: Word. The mail program. Then go down."
+        look: t
+        do:
+          - add: t.d
+          - add: t.e
+          - mark: { at: t.b }
+          - mark: { at: t.d }
+          - mark: { at: t.e }
+      - say: What came in, what it did, and how it wanted to stay. That's the whole story.
+
+  - side: blue
+    label: Cut the line, but leave it on
+    evidence: Isolated, with a reason
+    stage: [ana, pc, far]
+    beats:
+      - say: Now take the laptop off the network. But don't switch it off.
+        do:
+          - send: { what: shield, from: ana, to: pc, keep: true }
+          - send: { what: Hello, from: pc, to: far, refused: true }
+      - say: In its memory are still the things that stand nowhere else.
+        do:
+          - feel: { who: ana, as: happy }

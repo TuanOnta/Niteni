@@ -6,7 +6,7 @@ attack:
   - T1683.002
   - T1566.004
   - T1657
-animation: deepfake
+film: deepfake
 sources:
   - name: "MITRE ATT&CK: Impersonation"
     url: https://attack.mitre.org/techniques/T1684/001/

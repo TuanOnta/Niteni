@@ -1,0 +1,152 @@
+title: Every possible evening
+remember: A test looks at some evenings. A proof looks at all of them.
+
+cast:
+  dev: { name: Engineer, looks: short }
+  lock1: { name: Door up, looks: door }
+  lock2: { name: Door down, looks: door }
+  bot: { name: Checker, looks: robot }
+  boat: { name: Boat, looks: box }
+  maya: { name: Reviewer, looks: veil }
+
+screens:
+  rule2:
+    kind: paper
+    title: The rule
+    lines:
+      - { id: a, text: Never are both doors }
+      - { id: b, text: open at the same time. }
+      - { id: c, small: "For every state, without exception." }
+  mod:
+    kind: code
+    title: The model
+    lines:
+      - { id: a, code: "door up:    open, closed" }
+      - { id: b, code: "door down:  open, closed" }
+      - { id: c, code: "water:      high, low" }
+      - { id: d, code: "button A, button B" }
+  st:
+    kind: board
+    title: Looked at
+    lines:
+      - { id: a, bar: [States, "5"] }
+      - { id: b, pair: [Found, nothing yet] }
+  path:
+    kind: code
+    title: How it happens
+    lines:
+      - { id: a, later: true, code: "1  water is high" }
+      - { id: b, later: true, code: "2  somebody presses A" }
+      - { id: c, later: true, code: "3  in the same second: B" }
+      - { id: d, later: true, code: "4  door up opens" }
+      - { id: e, later: true, code: "5  door down opens" }
+  lim2:
+    kind: paper
+    title: What a proof doesn't say
+    lines:
+      - { id: a, row: [That the rule is the right one] }
+      - { id: b, row: [That the motor works] }
+      - { id: c, row: [That somebody built it like this] }
+
+scenes:
+  - side: neutral
+    label: A lock for boats
+    evidence: Two doors, and water between them
+    stage: [lock1, boat, lock2]
+    beats:
+      - say: A lock lifts boats from the low river to the high one. It has two doors.
+        do:
+          - open: lock1
+          - wait: 500
+          - close: lock1
+          - ring: boat
+      - say: If both were open at once, the whole river would come through.
+        do:
+          - open: lock1
+          - open: lock2
+          - shake: boat
+
+  - side: blue
+    label: Say it exactly
+    evidence: "One sentence, without any \"usually\""
+    stage: [dev, rule2, maya]
+    beats:
+      - say: So he writes down one sentence that must always be true.
+        look: rule2
+        do:
+          - type: rule2.a
+          - type: rule2.b
+          - mark: { at: rule2.c }
+      - say: That sounds easy. Half of all mistakes show up right here.
+
+  - side: blue
+    label: Only what matters
+    evidence: A small model
+    stage: [dev, mod]
+    beats:
+      - say: And then a small copy. Two doors, two buttons, and the water. No colour, no motor, no weather.
+        look: mod
+        do:
+          - read: mod
+
+  - side: neutral
+    label: Try everything
+    evidence: "214 states, all of them visited"
+    stage: [bot, st, mod]
+    beats:
+      - say: Now the machine begins. It doesn't try some evenings. It tries all of them.
+        look: st
+        do:
+          - ring: bot
+          - change: { at: st.a, to: "100" }
+          - count: { on: st, text: States, from: 0, to: 214 }
+      - say: In every order in which anything can ever happen.
+
+  - side: red
+    label: An evening nobody thought of
+    evidence: Five steps to the mistake
+    stage: [bot, path, dev]
+    beats:
+      - say: And then it finds one.
+        look: path
+        do:
+          - add: path.a
+          - add: path.b
+          - add: path.c
+          - add: path.d
+          - add: path.e
+      - say: Two people press two buttons, in the same second. In ten years, that happens once.
+        do:
+          - mark: { at: path.c }
+          - feel: { who: dev, as: shocked }
+
+  - side: blue
+    label: Repair, and ask again
+    evidence: No way to the mistake any more
+    stage: [dev, st, bot]
+    beats:
+      - say: He repairs it. Only one button counts at a time. And asks again.
+        look: st
+        do:
+          - feel: { who: dev, as: calm }
+          - send: { what: gear, from: dev, to: bot }
+          - change: { at: st.b, to: no way to it }
+          - tick: st.b
+      - say: Nothing. In no state at all. That's not a hope any more.
+        do:
+          - feel: { who: dev, as: happy }
+
+  - side: blue
+    label: "And what does it not say?"
+    evidence: The limits of a proof
+    stage: [lim2, maya, dev]
+    beats:
+      - say: "And then the reviewer asks the good question. Is it the right sentence at all?"
+        look: lim2
+        do:
+          - mark: { at: lim2.a }
+          - pose: { who: maya, as: chin }
+      - say: A proof is exactly as good as what you ask for.
+        do:
+          - cross: lim2.b
+          - cross: lim2.c

@@ -1,0 +1,130 @@
+title: From a report to a stage play
+remember: Play the one who would really come. And open a door when it gets stuck.
+
+cast:
+  maya: { name: Small circle, looks: veil }
+  red: { name: Red, looks: hood }
+  boss: { name: Business, looks: elder }
+  blue: { name: Blue, looks: short }
+  pay5: { name: Payments, looks: safe }
+  news2: { name: Reports, looks: book }
+  door1: { name: The way in, looks: door }
+
+screens:
+  who3:
+    kind: board
+    title: "Who would come to us?"
+    lines:
+      - { id: a, row: [Group A, looks for payments, likely] }
+      - { id: b, row: [Group B, looks for plans, unlikely] }
+      - { id: c, row: [Anyone, looks for open doors, always] }
+  hurt:
+    kind: paper
+    title: "What would hurt?"
+    lines:
+      - { id: a, text: Payments stop for a day. }
+  acts2:
+    kind: board
+    title: Three acts
+    lines:
+      - { id: a, row: ["1", Get in] }
+      - { id: b, row: ["2", Move on] }
+      - { id: c, row: ["3", Stand in front of payments] }
+      - { id: d, row: [Never, touch them] }
+  learn:
+    kind: board
+    title: "Where could we have seen it?"
+    lines:
+      - { id: a, row: [Act 1, missed] }
+      - { id: b, row: [Act 2, missed] }
+      - { id: c, row: [Act 3, seen after 20 minutes] }
+
+scenes:
+  - side: blue
+    label: "Who would really come?"
+    evidence: A page about the likely ones
+    stage: [news2, who3, maya]
+    beats:
+      - say: "A normal test checks a list. This one plays a story. So first: who would really come?"
+        look: who3
+        do:
+          - send: { what: document, from: news2, to: maya }
+          - mark: { at: who3.a }
+          - strike: who3.b
+      - say: Not the most famous one. The one who wants what you have.
+
+  - side: blue
+    label: "What would hurt?"
+    evidence: A function that the business chose
+    stage: [boss, hurt, maya]
+    beats:
+      - say: "And what would really hurt? The business says that, and not the technicians."
+        look: hurt
+        do:
+          - talk: { who: boss, text: No payments for a day. }
+          - mark: { at: hurt.a }
+
+  - side: blue
+    label: Only a few know
+    evidence: A circle of four people
+    stage: [maya, blue, boss]
+    beats:
+      - say: Only four people know that this is a test. Blue isn't one of them.
+        do:
+          - pose: { who: maya, as: up }
+          - feel: { who: blue, as: calm }
+      - say: Otherwise you'd test how well they can wait.
+
+  - side: blue
+    label: Three acts, and a limit
+    evidence: A script, with aims
+    stage: [acts2, red, maya]
+    beats:
+      - say: Then a script is written. Three acts. And one line that nobody crosses.
+        look: acts2
+        do:
+          - read: acts2
+          - mark: { at: acts2.d }
+      - say: They stand in front of the payments. They never touch them.
+
+  - side: red
+    label: The first act is stuck
+    evidence: Three weeks without progress
+    stage: [red, door1, pay5]
+    beats:
+      - say: And then it's stuck. For three weeks, the door doesn't open.
+        do:
+          - count: { on: red, text: Days, from: 0, to: 21 }
+          - send: { what: key, from: red, to: door1, refused: true }
+      - say: That's good news. But the second and the third act would never be played.
+        do:
+          - feel: { who: red, as: worried }
+
+  - side: blue
+    label: Open a door
+    evidence: Help, and it is written down
+    stage: [maya, door1, red]
+    beats:
+      - say: So the small circle opens a door. Here, have an account. And writes it down.
+        do:
+          - open: door1
+          - send: { what: key, from: maya, to: red, keep: true }
+          - feel: { who: red, as: happy }
+      - say: A real attacker has three years. You only have three months.
+
+  - side: blue
+    label: "What did we learn?"
+    evidence: Two chances missed, one used
+    stage: [learn, blue, maya]
+    beats:
+      - say: And at the end, nobody asks whether they got in. But where we could have seen it.
+        look: learn
+        do:
+          - cross: learn.a
+          - cross: learn.b
+          - tick: learn.c
+          - feel: { who: blue, as: shocked }
+      - say: Two chances missed. Now we know where to build.
+        do:
+          - feel: { who: blue, as: calm }
+          - feel: { who: maya, as: happy }

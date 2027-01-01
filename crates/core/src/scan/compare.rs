@@ -38,9 +38,6 @@ pub struct Change {
     pub kind: ChangeKind,
     /// The name of the host, or its address.
     pub host: String,
-    /// The asset it belongs to, if there is one.
-    #[ts(type = "number | null")]
-    pub asset_id: Option<i64>,
     /// The port with its protocol, for example `443/tcp`.
     pub port: String,
     /// What the first scan saw there. Empty when it wasn't open.
@@ -113,7 +110,6 @@ fn ports(old: Option<&Host>, new: Option<&Host>, before: &Scan, after: &Scan) ->
         .map(|port| (port.number, &*port.protocol))
         .collect();
     let host = new.or(old).map(Host::label).unwrap_or_default();
-    let asset_id = new.or(old).and_then(|host| host.asset_id);
 
     numbers
         .into_iter()
@@ -139,7 +135,6 @@ fn ports(old: Option<&Host>, new: Option<&Host>, before: &Scan, after: &Scan) ->
             Change {
                 kind,
                 host: host.to_owned(),
-                asset_id,
                 port: format!("{number}/{protocol}"),
                 before: open(old).as_ref().map(describe).unwrap_or_default(),
                 after: open(new).as_ref().map(describe).unwrap_or_default(),

@@ -1,0 +1,58 @@
+# A simple film, made by a program from a few steps. Write a better one, and delete this line.
+title: One file with two names
+
+cast:
+  container: { name: Container, looks: gear }
+  shared-folder: { name: Shared folder, looks: document }
+  host: { name: Host, looks: server }
+  analyst: { name: Analyst, looks: veil }
+
+scenes:
+  - side: neutral
+    label: Shared directory
+    evidence: The runtime records a writable mount.
+    stage: [shared-folder, host]
+    beats:
+      - say: The host supplies a directory for the job.
+        do:
+          - ring: host
+
+  - side: red
+    label: Unexpected change
+    evidence: The writer belongs to the container.
+    stage: [container, shared-folder]
+    beats:
+      - say: The workload edits a file outside its intended output.
+        do:
+          - send: { what: document, from: container, to: shared-folder }
+
+  - side: neutral
+    label: Same underlying file
+    evidence: Both paths refer to one file.
+    stage: [shared-folder, host]
+    beats:
+      - say: A host process sees the edited contents.
+        do:
+          - send: { what: document, from: shared-folder, to: host }
+
+  - side: blue
+    label: Locate the writer
+    evidence: The process remains in its original container.
+    stage: [container, analyst]
+    beats:
+      - say: Blue matches the process to the workload and image.
+        do:
+          - pose: { who: analyst, as: give }
+      - do:
+          - pose: { who: analyst, as: rest }
+
+  - side: blue
+    label: Reduce exposure
+    evidence: Other host files stay unchanged.
+    stage: [host, analyst]
+    beats:
+      - say: The approved job now gets only a dedicated output directory.
+        do:
+          - pose: { who: analyst, as: give }
+      - do:
+          - pose: { who: analyst, as: rest }

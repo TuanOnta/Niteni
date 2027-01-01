@@ -1,0 +1,142 @@
+title: A number that changes something
+remember: If nobody decides anything because of it, leave the number out.
+
+cast:
+  maya: { name: Security, looks: veil }
+  boss: { name: Management, looks: elder }
+  robot: { name: Report machine, looks: robot }
+  back: { name: Restore, looks: safe }
+  tomas: { name: Team, looks: short }
+
+screens:
+  old2:
+    kind: board
+    title: Security report, page 1 of 40
+    lines:
+      - { id: v, value: [Blocked, "4.2 million"] }
+  q6:
+    kind: paper
+    title: Before the number
+    lines:
+      - { id: a, text: "What do we have to decide?" }
+      - { id: b, text: "What must they know for it?" }
+  new2:
+    kind: board
+    title: Restored this year
+    lines:
+      - { id: v, value: [Important systems, "11 of 14"] }
+      - { id: p, pair: [Aim, "14 of 14"] }
+  page2:
+    kind: paper
+    title: One page
+    lines:
+      - { id: a, row: [Where we stand, "11 of 14 restored"] }
+      - { id: b, row: [What worries us, "3 never tried"] }
+      - { id: c, row: [What we ask for, "2 people, for 6 weeks"] }
+  bad3:
+    kind: board
+    title: What is measured gets done
+    lines:
+      - { id: a, row: [Closed tickets, "closed quickly, not solved"] }
+      - { id: b, row: [Few reports, nobody dares any more] }
+  dec2:
+    kind: paper
+    title: Decision
+    lines:
+      - { id: a, pair: [What, try all 14] }
+      - { id: b, pair: [Who, Tomas] }
+      - { id: c, pair: [Until, June] }
+
+scenes:
+  - side: neutral
+    label: "4.2 million"
+    evidence: A large number without a consequence
+    stage: [robot, old2, boss]
+    beats:
+      - say: "Every month, a report arrives. Forty pages. Four point two million attacks were blocked!"
+        look: old2
+        do:
+          - send: { what: document, from: robot, to: boss }
+          - count: { on: old2, text: Blocked, from: 0, to: 4200000 }
+          - feel: { who: boss, as: shocked }
+      - say: "And what should he do now? Nothing. He nods, and puts it away."
+        do:
+          - feel: { who: boss, as: calm }
+
+  - side: blue
+    label: Ask the other way round
+    evidence: One question before each number
+    stage: [maya, q6]
+    beats:
+      - say: So turn it around. Don't ask what you can count. Ask what has to be decided.
+        look: q6
+        do:
+          - read: q6
+          - mark: { at: q6.a }
+
+  - side: blue
+    label: A number with an edge
+    evidence: A number with an aim
+    stage: [maya, new2, back]
+    beats:
+      - say: "Could we come back after an attack? That's what it's about."
+        look: new2
+        do:
+          - mark: { at: new2.v }
+          - mark: { at: new2.p }
+          - ring: back
+      - say: Eleven of fourteen. Everybody understands at once what is missing.
+        do:
+          - feel: { who: maya, as: happy }
+
+  - side: red
+    label: Numbers bite back
+    evidence: A number that looked good
+    stage: [bad3, maya, tomas]
+    beats:
+      - say: And be careful. People do what is measured.
+        look: bad3
+        do:
+          - feel: { who: maya, as: worried }
+          - mark: { at: bad3.a }
+          - mark: { at: bad3.b }
+          - feel: { who: tomas, as: worried }
+      - say: If you reward few reports, you get silence.
+
+  - side: blue
+    label: One page
+    evidence: A page with three lines
+    stage: [maya, page2, boss]
+    beats:
+      - say: Then she writes one page. Where we stand, what worries us, and what we ask for.
+        look: page2
+        do:
+          - feel: { who: maya, as: calm }
+          - read: page2
+          - send: { what: document, from: maya, to: boss }
+      - say: The last line is the reason for the page.
+        do:
+          - mark: { at: page2.c }
+
+  - side: neutral
+    label: Two minutes
+    evidence: Questions
+    stage: [boss, page2, maya]
+    beats:
+      - say: He reads it in two minutes. And then he asks. That's new.
+        look: page2
+        do:
+          - mark: { at: page2.b }
+          - talk: { who: boss, text: "Which three?" }
+
+  - side: blue
+    label: Do it by June
+    evidence: Decision, name and date
+    stage: [boss, dec2, tomas]
+    beats:
+      - say: And at the end stands a decision. That was all this number was for.
+        look: dec2
+        do:
+          - read: dec2
+          - stamp: { on: dec2, text: "Yes" }
+          - feel: { who: tomas, as: happy }

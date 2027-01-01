@@ -1,0 +1,119 @@
+title: The program that trusted its folder
+remember: Who may write into the folder decides what the program does.
+
+cast:
+  rina: { name: Rina, looks: bun }
+  prog: { name: Program, looks: laptop }
+  thief: { name: Malware, looks: hood }
+  admin: { name: Administrator, looks: helmet }
+  far: { name: Update server, looks: cloud }
+
+screens:
+  dir:
+    kind: board
+    title: "Where is print.dll?"
+    lines:
+      - { id: a, row: ["1", its own folder, not there] }
+      - { id: b, row: ["2", system folder, found] }
+  dir2:
+    kind: board
+    title: "Where is print.dll?"
+    lines:
+      - { id: a, row: ["1", its own folder, found] }
+      - { id: b, row: ["2", system folder, found] }
+  who:
+    kind: board
+    title: "Who may write here?"
+    lines:
+      - { id: a, row: ["C:\\Tools\\Paint", everyone] }
+      - { id: b, row: ["C:\\Program Files", administrators] }
+  link:
+    kind: page
+    title: "Open with Paint?"
+    lines:
+      - { id: a, text: "paint://open?settings=" }
+      - { id: b, text: "\\\\203.0.113.5\\share" }
+      - { id: ok, button: Open }
+
+scenes:
+  - side: neutral
+    label: "Where are my parts?"
+    evidence: The files that were loaded
+    stage: [rina, dir, prog]
+    beats:
+      - say: Programs don't bring everything along. At the start, this one looks for a library.
+        look: dir
+        do:
+          - ring: prog
+      - say: First in its own folder. Then in the one of the system. There it is.
+        do:
+          - cross: dir.a
+          - tick: dir.b
+          - send: { what: gear, from: dir, to: prog }
+
+  - side: red
+    label: Put another one there
+    evidence: A new file next to the program
+    stage: [thief, who, prog]
+    beats:
+      - say: "And who may write into the first folder? Everyone. Also a small piece of malware."
+        look: who
+        do:
+          - mark: { at: who.a, words: everyone }
+      - say: It puts a file there, with exactly the right name.
+        do:
+          - send: { what: bug, from: thief, to: prog }
+          - feel: { who: thief, as: happy }
+
+  - side: red
+    label: The wrong one
+    evidence: An unsigned file in a trusted program
+    stage: [dir2, prog, rina]
+    unaware: rina
+    beats:
+      - say: The next morning, Rina starts the program. It looks in its own folder first.
+        look: dir2
+        do:
+          - tick: dir2.a
+          - mark: { at: dir2.a }
+      - say: And it takes what it finds. Every morning, with all of Rina's rights.
+        do:
+          - hold: { who: prog, what: bug }
+
+  - side: red
+    label: Or just a link
+    evidence: A program that was started by the browser
+    stage: [rina, link, prog]
+    beats:
+      - say: There's a second way in. A link in the browser can start a program, with foreign settings.
+        look: link
+        do:
+          - mark: { at: link.b }
+          - click: link.ok
+      - say: What comes along with a link was written by a stranger.
+
+  - side: blue
+    label: A folder for administrators
+    evidence: The rights of the folder
+    stage: [admin, who, prog]
+    beats:
+      - say: The repair is simple. Programs belong where only administrators may write.
+        look: who
+        do:
+          - strike: who.a
+          - tick: who.b
+          - hold: { who: prog }
+          - send: { what: shield, from: admin, to: prog, keep: true }
+
+  - side: blue
+    label: And the updates
+    evidence: A refused update
+    stage: [far, prog, admin]
+    beats:
+      - say: "One more way remains: the update. It may come from anywhere."
+        do:
+          - send: { what: box, from: far, to: prog }
+      - say: So the program checks the signature first. And what isn't from the maker, stays outside.
+        do:
+          - send: { what: skull, from: far, to: prog, refused: true }
+          - feel: { who: admin, as: happy }

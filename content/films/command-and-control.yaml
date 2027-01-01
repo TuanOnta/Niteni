@@ -1,0 +1,56 @@
+# A simple film, made by a program from a few steps. Write a better one, and delete this line.
+title: A quiet workstation keeps calling
+
+cast:
+  workstation: { name: Workstation, looks: laptop }
+  web-service: { name: Web service, looks: cloud }
+  relay: { name: Relay, looks: server }
+  analyst: { name: Analyst, looks: veil }
+
+scenes:
+  - side: red
+    label: Another check-in
+    evidence: A new process uses an old destination.
+    stage: [workstation, web-service]
+    beats:
+      - say: An unfamiliar background process contacts a familiar service.
+        do:
+          - ring: workstation
+
+  - side: red
+    label: Forwarded message
+    evidence: The workstation sees only the first hop.
+    stage: [web-service, relay]
+    beats:
+      - say: The service passes a message to an intermediary.
+        do:
+          - send: { what: document, from: web-service, to: relay }
+
+  - side: red
+    label: Reply
+    evidence: A small response precedes local activity.
+    stage: [workstation, web-service]
+    beats:
+      - say: A short reply reaches the waiting process.
+        do:
+          - send: { what: document, from: web-service, to: workstation }
+
+  - side: red
+    label: Uneven rhythm
+    evidence: The intervals vary across the hour.
+    stage: [workstation, web-service]
+    beats:
+      - say: The process checks again after a slightly different pause.
+        do:
+          - ring: workstation
+
+  - side: blue
+    label: Identify the caller
+    evidence: There is no matching scheduled update.
+    stage: [workstation, analyst]
+    beats:
+      - say: Blue compares the process with approved update jobs.
+        do:
+          - pose: { who: analyst, as: give }
+      - do:
+          - pose: { who: analyst, as: rest }

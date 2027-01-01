@@ -4,7 +4,7 @@ severity: medium
 technique: T1557
 sources:
   - name: "RFC 8996: Deprecating TLS 1.0 and TLS 1.1"
-    url: https://www.rfc-editor.org/rfc/rfc8996
+    url: https://www.rfc-editor.org/info/rfc8996
   - name: "OWASP: Transport Layer Security"
     url: https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html
 ---

@@ -1,0 +1,56 @@
+# A simple film, made by a program from a few steps. Write a better one, and delete this line.
+title: Two connections through one workstation
+
+cast:
+  client: { name: Client, looks: laptop }
+  workstation: { name: Workstation, looks: gear }
+  archive: { name: Archive, looks: database }
+  analyst: { name: Analyst, looks: veil }
+
+scenes:
+  - side: neutral
+    label: Direct path closed
+    evidence: The boundary logs a denial.
+    stage: [client, archive]
+    beats:
+      - say: The archive network refuses direct client traffic.
+        do:
+          - ring: client
+
+  - side: red
+    label: First connection
+    evidence: An incoming connection on the workstation.
+    stage: [client, workstation]
+    beats:
+      - say: The client reaches a compromised workstation.
+        do:
+          - ring: client
+
+  - side: red
+    label: A different source
+    evidence: The archive sees the workstation address.
+    stage: [workstation, archive]
+    beats:
+      - say: A process on the workstation starts a second connection.
+        do:
+          - ring: workstation
+
+  - side: neutral
+    label: Separate decision
+    evidence: A session begins but no record has been read.
+    stage: [workstation, archive]
+    beats:
+      - say: The archive asks the connecting client to authenticate.
+        do:
+          - send: { what: document, from: archive, to: workstation }
+
+  - side: blue
+    label: Link both sides
+    evidence: The process lifetime spans both flows.
+    stage: [workstation, analyst]
+    beats:
+      - say: Blue finds both connections under the same unexpected process.
+        do:
+          - pose: { who: analyst, as: give }
+      - do:
+          - pose: { who: analyst, as: rest }

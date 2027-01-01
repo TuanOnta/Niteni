@@ -4,7 +4,7 @@ severity: medium
 technique: T1684.002
 sources:
   - name: "RFC 7489: DMARC"
-    url: https://www.rfc-editor.org/rfc/rfc7489
+    url: https://www.rfc-editor.org/info/rfc7489
   - name: "MITRE ATT&CK T1684.002: Email Spoofing"
     url: https://attack.mitre.org/techniques/T1684/002/
 ---

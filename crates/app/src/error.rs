@@ -125,16 +125,6 @@ impl IntoResponse for ApiError {
                 Code::Exists,
                 "There is already a database here. It was not changed.",
             ),
-            Self::Store(StoreError::DuplicateAsset) => (
-                StatusCode::CONFLICT,
-                Code::Exists,
-                "Another asset already has this name.",
-            ),
-            Self::Store(StoreError::DuplicateCve) => (
-                StatusCode::CONFLICT,
-                Code::Exists,
-                "This CVE is in your list already.",
-            ),
             Self::Store(StoreError::Missing) => (
                 StatusCode::NOT_FOUND,
                 Code::NotFound,

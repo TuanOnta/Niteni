@@ -3,7 +3,7 @@ title: Scripting for security
 status: draft
 attack:
   - T1059.006
-animation: logs
+film: logs
 sources:
   - name: The Python tutorial
     url: https://docs.python.org/3/tutorial/

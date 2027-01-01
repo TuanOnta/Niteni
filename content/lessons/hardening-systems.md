@@ -5,7 +5,7 @@ attack:
   - T1068
   - T1078.001
   - T1190
-animation: harden
+film: harden
 sources:
   - name: CIS Benchmarks
     url: https://www.cisecurity.org/cis-benchmarks

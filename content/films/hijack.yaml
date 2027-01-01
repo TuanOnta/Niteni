@@ -1,0 +1,101 @@
+title: When the map of the internet is wrong
+remember: Networks believe their neighbours. Sign your addresses, so nobody else can claim them.
+
+cast:
+  bank: { name: Your network, looks: bank }
+  next: { name: Your provider, looks: router }
+  world: { name: Other networks, looks: router }
+  thief: { name: Wrong origin, looks: hood }
+  people: { name: Your customers, looks: crowd }
+  check: { name: Route check, looks: gate }
+
+screens:
+  sign:
+    kind: paper
+    title: Signed origin
+    lines:
+      - { id: a, pair: [Addresses, "203.0.113.0/24"] }
+      - { id: b, pair: [May be announced by, network 64500] }
+      - { id: c, pair: [Nobody else, right] }
+  map:
+    kind: board
+    title: The way to 203.0.113.0/24
+    lines:
+      - { id: a, row: [Network 64500, your bank] }
+      - { id: b, later: true, row: [Network 64666, "?"] }
+
+scenes:
+  - side: neutral
+    label: We live here
+    evidence: Your own announcement
+    stage: [bank, next]
+    beats:
+      - say: The internet has no map in the middle. There are only neighbours who tell each other things.
+        do:
+          - ring: bank
+      - say: "So your network says: these addresses are mine."
+        do:
+          - send: { what: We live here, from: bank, to: next }
+
+  - side: neutral
+    label: Pass it on
+    evidence: The path, seen from all over the world
+    stage: [bank, next, world]
+    beats:
+      - say: The neighbour tells its neighbours. After a few minutes, the whole world knows the way.
+        do:
+          - send: { what: We live here, from: next, to: world }
+          - ring: world
+      - say: Nobody asks for proof. It works by trust.
+
+  - side: red
+    label: Me too
+    evidence: A second origin for the same addresses
+    stage: [thief, map, world]
+    beats:
+      - say: Then another network says the same. Maybe by mistake. Maybe not.
+        do:
+          - send: { what: I live here, from: thief, to: world }
+      - say: Now there are two answers. And the second one may look shorter.
+        look: map
+        do:
+          - add: map.b
+          - mark: { at: map.b }
+
+  - side: red
+    label: The wrong way
+    evidence: Longer, stranger paths
+    stage: [people, world, thief, bank]
+    beats:
+      - say: Your customers only wanted to go to their bank.
+        do:
+          - send: { what: coin, from: people, to: world }
+      - say: But the world sends them somewhere else. And nobody gets an error message.
+        do:
+          - send: { what: coin, from: world, to: thief, keep: true }
+          - feel: { who: thief, as: happy }
+
+  - side: blue
+    label: "Who may say this?"
+    evidence: A signed record
+    stage: [bank, sign, check]
+    beats:
+      - say: You can prove what is yours. A signed record says which network may announce these addresses.
+        look: sign
+        do:
+          - read: sign
+          - mark: { at: sign.b }
+          - send: { what: document, from: bank, to: check }
+
+  - side: blue
+    label: Refuse the wrong one
+    evidence: An announcement marked as invalid
+    stage: [thief, check, world, bank]
+    beats:
+      - say: Now every network can check before it believes.
+        do:
+          - send: { what: I live here, from: thief, to: check, refused: true }
+          - feel: { who: thief, as: angry }
+      - say: And the customers arrive where they wanted to go.
+        do:
+          - send: { what: coin, from: world, to: bank }

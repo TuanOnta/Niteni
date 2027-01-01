@@ -1,0 +1,131 @@
+title: A request to a Kubernetes cluster
+remember: "Ask three questions before it runs: who are you, may you, and is it safe?"
+
+cast:
+  engineer: { name: Engineer, looks: curls }
+  api: { name: API server, looks: gate }
+  node: { name: Node, looks: server }
+  box: { name: Container, looks: box }
+  watcher: { name: Sensor, looks: camera }
+  attacker: { name: Attacker, looks: hood }
+
+screens:
+  wish:
+    kind: paper
+    title: What I want
+    lines:
+      - { id: a, pair: [Name, web-shop] }
+      - { id: b, pair: [Copies, "3"] }
+      - { id: c, pair: [Image, "shop:4.2"] }
+      - { id: d, pair: [Full rights, "no"] }
+  bad:
+    kind: paper
+    title: What I want
+    lines:
+      - { id: a, pair: [Name, helper] }
+      - { id: b, pair: [Image, unknown/tool] }
+      - { id: c, pair: [Full rights, "yes"] }
+  policy:
+    kind: board
+    title: Before it runs
+    lines:
+      - { id: a, row: ["Who are you?"] }
+      - { id: b, row: ["May you do this?"] }
+      - { id: c, row: ["Is the image known?"] }
+      - { id: d, row: ["No full rights?"] }
+  log:
+    kind: code
+    title: Inside container web-shop-2
+    lines:
+      - { id: a, code: "10:00 web-server started" }
+      - { id: b, code: "10:04 web-server answers" }
+      - { id: c, later: true, code: "03:12 shell started" }
+      - { id: d, later: true, code: "03:13 connects to 198.51.100.9" }
+
+scenes:
+  - side: neutral
+    label: Create this, please
+    evidence: "Audit log: who asked for what"
+    stage: [engineer, wish, api]
+    beats:
+      - say: "A container is a parcel: one program, with everything that it needs."
+        do:
+          - read: wish
+      - say: The engineer doesn't start it himself. He tells the cluster what he wants.
+        do:
+          - send: { what: document, from: engineer, to: api }
+
+  - side: blue
+    label: "Who are you? May you?"
+    evidence: Allowed, or forbidden
+    stage: [engineer, policy, api]
+    beats:
+      - say: "Every wish goes through one gate, the API server. First it asks: who are you?"
+        do:
+          - mark: { at: policy.a }
+          - send: { what: key, from: engineer, to: api }
+          - tick: policy.a
+      - say: "Then: may you do this, in this corner of the cluster?"
+        do:
+          - mark: { at: policy.b }
+          - tick: policy.b
+
+  - side: blue
+    label: "Is it safe?"
+    evidence: The rule, and its decision
+    stage: [wish, policy, api]
+    beats:
+      - say: "Then a rule reads the wish itself. Is the image known? Does it ask for full rights?"
+        look: policy
+        do:
+          - tick: policy.c
+          - tick: policy.d
+      - say: All four answers are good. The cluster writes it down, and the gate opens.
+        do:
+          - stamp: { on: wish, text: Accepted }
+          - open: api
+
+  - side: red
+    label: A wish with full rights
+    evidence: A refused request
+    stage: [attacker, bad, api]
+    beats:
+      - say: Somebody else asks for a parcel with full rights. Whoever has those, owns the whole computer.
+        look: bad
+        do:
+          - mark: { at: bad.c }
+          - mark: { at: bad.b }
+          - send: { what: document, from: attacker, to: api, refused: true }
+      - say: The rule says no, before anything runs.
+        do:
+          - stamp: { on: bad, text: Refused }
+          - feel: { who: attacker, as: angry }
+
+  - side: neutral
+    label: Run it
+    evidence: Which image, on which node
+    stage: [api, box, node]
+    beats:
+      - say: Now a computer in the cluster fetches the parcel, and starts it. That computer is called a node.
+        do:
+          - send: { what: box, from: api, to: node }
+          - open: box
+      - say: If the parcel breaks, the cluster simply starts a new one.
+        do:
+          - fall: box
+          - rise: box
+
+  - side: blue
+    label: Watch it run
+    evidence: A shell where there never was one
+    stage: [watcher, log]
+    beats:
+      - say: But a good start isn't enough. Somebody has to watch.
+        look: log
+        do:
+          - ring: watcher
+          - add: log.c
+          - add: log.d
+      - say: A web server never opens a shell at three in the morning. That is your alarm.
+        do:
+          - mark: { at: log.c, words: shell started }

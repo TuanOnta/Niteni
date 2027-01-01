@@ -19,8 +19,8 @@ test("locking closes everything, in every tab, until the passphrase is back", as
 }) => {
   await setUp(page);
   const second = await context.newPage();
-  await second.goto("/assets");
-  await expect(second.getByRole("heading", { level: 1 })).toHaveText("Assets");
+  await second.goto("/findings");
+  await expect(second.getByRole("heading", { level: 1 })).toHaveText("Findings");
 
   await page.getByRole("button", { name: "Lock", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Welcome back");
@@ -36,11 +36,11 @@ test("locking closes everything, in every tab, until the passphrase is back", as
 
 test("a backup brings everything to another computer", async ({ page, another }) => {
   await setUp(page);
-  await page.goto("/assets");
-  await page.getByRole("button", { name: "Add an asset" }).click();
-  await page.getByLabel("Name").fill("web01.example.test");
-  await page.getByRole("button", { name: "Add asset" }).click();
-  await expect(page.getByRole("link", { name: "web01.example.test" })).toBeVisible();
+  await page.goto("/work-log");
+  await page.getByRole("button", { name: "Add an entry" }).click();
+  await page.getByLabel("What did you do?").fill("Met the platform team.");
+  await page.getByRole("button", { name: "Add", exact: true }).click();
+  await expect(page.getByText("Met the platform team.")).toBeVisible();
 
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "Download a backup" }).click();
@@ -51,6 +51,6 @@ test("a backup brings everything to another computer", async ({ page, another })
   await page.getByLabel("Backup file").setInputFiles(backup);
   await page.getByLabel("Passphrase", { exact: true }).fill(PASSPHRASE);
   await page.getByRole("button", { name: "Restore" }).click();
-  await page.getByRole("link", { name: "Assets", exact: true }).click();
-  await expect(page.getByRole("link", { name: "web01.example.test" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What needs you" })).toBeVisible();
+  await expect(page.getByText("Met the platform team.")).toBeVisible();
 });

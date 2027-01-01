@@ -1,0 +1,138 @@
+title: A map before the first packet
+remember: Look it up before you knock. And make sure it's really yours.
+
+cast:
+  red: { name: Mapper, looks: hood }
+  maya: { name: Owner, looks: veil }
+  old3: { name: Forgotten server, looks: server }
+  reg: { name: Public registers, looks: book }
+  other: { name: Another company, looks: office }
+  thief: { name: Attacker, looks: hood }
+
+screens:
+  cert:
+    kind: code
+    title: All certificates of example.test
+    lines:
+      - { id: a, code: www.example.test }
+      - { id: b, code: shop.example.test }
+      - { id: c, code: vpn2.example.test }
+      - { id: d, code: fair-2023.example.test }
+      - { id: e, code: test-old.example.test }
+  own4:
+    kind: board
+    title: "Does this belong to us?"
+    lines:
+      - { id: a, row: [shop, "203.0.113.10", "yes"] }
+      - { id: b, row: [vpn2, "203.0.113.20", "yes"] }
+      - { id: c, row: [test-old, "198.51.100.7", not any more] }
+      - { id: d, row: [fair-2023, "203.0.113.44", "?"] }
+  card2:
+    kind: board
+    title: fair-2023
+    lines:
+      - { id: a, pair: [Made for, a trade fair] }
+      - { id: b, pair: [Running since, "4 years"] }
+      - { id: c, pair: [Updates, none] }
+      - { id: d, later: true, pair: [Owner, "found: Tomas"] }
+  live:
+    kind: board
+    title: The list
+    lines:
+      - { id: a, pair: [Names, "40"] }
+      - { id: b, pair: [With an owner, "40"] }
+      - { id: c, pair: [Looked at, every week] }
+
+scenes:
+  - side: red
+    label: Without knocking
+    evidence: Nothing at your side
+    stage: [red, reg]
+    beats:
+      - say: "You want to know what a company has on the internet. So you begin to scan? No. You read."
+        do:
+          - send: { what: magnifier, from: red, to: reg }
+          - feel: { who: red, as: happy }
+      - say: Every certificate stands in a public book. And there stand the names.
+        do:
+          - ring: reg
+
+  - side: red
+    label: Forty names
+    evidence: A list, with its sources
+    stage: [cert, red]
+    beats:
+      - say: Forty names. And some of them sound interesting.
+        look: cert
+        do:
+          - read: cert
+          - mark: { at: cert.c }
+          - mark: { at: cert.d }
+          - mark: { at: cert.e }
+      - say: "Who calls a server \"test-old\"? Somebody who has forgotten it."
+
+  - side: blue
+    label: "Is that really ours?"
+    evidence: A list that was confirmed
+    stage: [own4, maya, other]
+    beats:
+      - say: "And now the most important step. Does that still belong to us?"
+        look: own4
+        do:
+          - tick: own4.a
+          - tick: own4.b
+          - cross: own4.c
+          - ring: other
+      - say: This address belongs to somebody else by now. If you test it, you attack a stranger.
+        do:
+          - feel: { who: maya, as: shocked }
+
+  - side: red
+    label: Now knock, carefully
+    evidence: The first packets
+    stage: [red, old3]
+    beats:
+      - say: Only now does somebody knock. At addresses that were confirmed.
+        do:
+          - send: { what: "Hello?", from: red, to: old3 }
+          - send: { what: "Yes?", from: old3, to: red }
+
+  - side: blue
+    label: Nobody knew about it
+    evidence: A server with its owner
+    stage: [card2, maya, old3]
+    beats:
+      - say: And one of them answers that nobody knows. It was made for a trade fair. Four years ago.
+        look: card2
+        do:
+          - mark: { at: card2.a }
+          - mark: { at: card2.b }
+          - mark: { at: card2.c }
+          - feel: { who: maya, as: worried }
+          - add: card2.d
+      - say: It was fun, back then.
+
+  - side: blue
+    label: Turn it off
+    evidence: One server less
+    stage: [maya, old3, thief]
+    beats:
+      - say: Turn it off. That costs nothing. And nobody can break in there any more.
+        do:
+          - fall: old3
+          - send: { what: key, from: thief, to: old3, refused: true }
+          - feel: { who: thief, as: angry }
+          - feel: { who: maya, as: happy }
+
+  - side: blue
+    label: A list that lives
+    evidence: Forty names, forty owners
+    stage: [live, maya, reg]
+    beats:
+      - say: And then keep this list. Every week, a machine looks for new names.
+        look: live
+        do:
+          - tick: live.b
+          - mark: { at: live.c }
+          - ring: reg
+      - say: Who has the list first is ahead. That can be you.

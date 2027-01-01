@@ -16,7 +16,7 @@ export function TestCard({
   action,
 }: {
   activity: string;
-  /** Short facts below the activity: technique, asset, time. */
+  /** Short facts below the activity: technique, place, time. */
   details: ReactNode;
   outcome: Outcome;
   seen: string;

@@ -1,0 +1,155 @@
+title: First the ground floor
+remember: Practise the way back before you need it. And write down the order.
+
+cast:
+  ana: { name: Orders, looks: bun }
+  boss: { name: Management, looks: elder }
+  tech: { name: Technician, looks: helmet }
+  net: { name: Network and sign-in, looks: router }
+  data: { name: Data, looks: database }
+  app: { name: Programs, looks: gear }
+  copy: { name: Copy out of reach, looks: safe }
+  thief: { name: Extortion, looks: hood }
+
+screens:
+  two2:
+    kind: board
+    title: Two numbers
+    lines:
+      - { id: a, pair: ["How long can we stand still?", "2 days"] }
+      - { id: b, pair: ["How much may be lost?", "1 day"] }
+  paper2:
+    kind: paper
+    title: Order, by hand
+    lines:
+      - { id: a, pair: [Name, Rina] }
+      - { id: b, pair: [What, "2 boxes"] }
+      - { id: c, pair: [Written at, "09:12"] }
+  ord2:
+    kind: board
+    title: In this order
+    lines:
+      - { id: a, row: ["1", Network and sign-in] }
+      - { id: b, row: ["2", Data] }
+      - { id: c, row: ["3", Orders and wages] }
+      - { id: d, row: ["4", Everything else] }
+  chk2:
+    kind: board
+    title: "Is that us?"
+    lines:
+      - { id: a, row: [Orders of yesterday, there] }
+      - { id: b, row: [Last invoice, "2041"] }
+      - { id: c, row: [Salaries, right] }
+  try2:
+    kind: board
+    title: Practised
+    lines:
+      - { id: a, row: [In March, "9 hours too long"] }
+      - { id: b, row: [In June, "3 hours too long"] }
+      - { id: c, row: [In October, fits] }
+
+scenes:
+  - side: red
+    label: Everything is gone
+    evidence: Nothing starts any more
+    stage: [thief, data, app]
+    beats:
+      - say: Fire, water, extortion, or one wrong click. In the morning, nothing starts.
+        do:
+          - send: { what: skull, from: thief, to: data }
+          - fall: data
+          - fall: app
+      - say: The reason is different each time. The question isn't.
+
+  - side: blue
+    label: Two numbers
+    evidence: Two numbers from the management
+    stage: [boss, two2, ana]
+    beats:
+      - say: "How long can we stand still? And how much work may be lost?"
+        look: two2
+        do:
+          - mark: { at: two2.a }
+          - mark: { at: two2.b }
+          - feel: { who: boss, as: worried }
+      - say: Only the management can answer that. And please before.
+        do:
+          - feel: { who: boss, as: calm }
+
+  - side: blue
+    label: By hand
+    evidence: Forms from a drawer
+    stage: [ana, paper2, boss]
+    beats:
+      - say: Until then, it goes on with paper. In a drawer lie forms, for exactly this week.
+        look: paper2
+        do:
+          - read: paper2
+          - talk: { who: ana, text: Just like in the old days. }
+
+  - side: blue
+    label: First the ground floor
+    evidence: Network and sign-in work
+    stage: [tech, ord2, net]
+    beats:
+      - say: And downstairs, they begin. Not with the loudest, but with the lowest.
+        look: ord2
+        do:
+          - mark: { at: ord2.a }
+          - send: { what: gear, from: tech, to: net }
+          - ring: net
+          - tick: ord2.a
+      - say: Without sign-in and network, nothing else gets up.
+
+  - side: blue
+    label: Then the data
+    evidence: The state of last night
+    stage: [copy, data, tech]
+    beats:
+      - say: Then the data comes back. From the one copy that nobody could reach.
+        do:
+          - open: copy
+          - send: { what: database, from: copy, to: data }
+          - rise: data
+          - feel: { who: tech, as: happy }
+
+  - side: blue
+    label: Then what matters
+    evidence: Orders before the calendar
+    stage: [app, ord2, tech]
+    beats:
+      - say: Then orders and wages. The calendar can wait.
+        look: ord2
+        do:
+          - rise: app
+          - tick: ord2.b
+          - tick: ord2.c
+          - mark: { at: ord2.d }
+
+  - side: blue
+    label: "Is that really us?"
+    evidence: A yes from the department
+    stage: [ana, chk2, tech]
+    beats:
+      - say: And before the doors open, somebody has a look who knows these numbers.
+        look: chk2
+        do:
+          - tick: chk2.a
+          - tick: chk2.b
+          - tick: chk2.c
+          - talk: { who: ana, text: Yes. That's us. }
+      - say: Not the technician. She works with them every day.
+
+  - side: blue
+    label: "And who has tried it?"
+    evidence: Three rehearsals
+    stage: [try2, tech, boss]
+    beats:
+      - say: It went well because it was the fourth time.
+        look: try2
+        do:
+          - cross: try2.a
+          - cross: try2.b
+          - tick: try2.c
+          - feel: { who: boss, as: happy }
+      - say: A backup that nobody has ever restored is only a wish.

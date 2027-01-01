@@ -1,0 +1,145 @@
+title: The camera at the door
+remember: Give it a network of its own, a new password, and an end date.
+
+cast:
+  cam: { name: Camera, looks: camera }
+  maker: { name: Maker's cloud, looks: cloud }
+  thief: { name: Attacker, looks: hood }
+  rina: { name: Rina, looks: bun }
+  files: { name: Her files, looks: server }
+  wifi: { name: Two networks, looks: router }
+  all: { name: "100,000 others", looks: crowd }
+
+screens:
+  man:
+    kind: paper
+    title: Manual, page 12
+    lines:
+      - { id: a, pair: [Name, admin] }
+      - { id: b, pair: [Password, admin] }
+  count2:
+    kind: board
+    title: At home
+    lines:
+      - { id: a, row: [Laptop, updated] }
+      - { id: b, row: [Phone, updated] }
+      - { id: c, row: [Camera, "2019"] }
+      - { id: d, row: ["Lamp, TV, doorbell", "?"] }
+  buy:
+    kind: paper
+    title: Before you buy
+    lines:
+      - { id: a, row: ["How long are there updates?"] }
+      - { id: b, row: ["Does it work without the cloud?"] }
+      - { id: c, row: ["Can I change the password?"] }
+  dev:
+    kind: board
+    title: Devices
+    lines:
+      - { id: a, row: [Camera, own network] }
+      - { id: b, row: [New password, "yes"] }
+      - { id: c, row: [Goes out, "2028"] }
+
+scenes:
+  - side: neutral
+    label: A small computer
+    evidence: A connection to the outside
+    stage: [rina, cam, maker]
+    beats:
+      - say: Rina hangs up a camera at the door. It's a computer, but nobody calls it one.
+        do:
+          - feel: { who: rina, as: happy }
+          - send: { what: "Hello, I'm new", from: cam, to: maker }
+      - say: Nobody asked. It just did it.
+
+  - side: neutral
+    label: Count them
+    evidence: Devices that nobody had counted
+    stage: [rina, count2]
+    beats:
+      - say: "How many computers does she have at home? She says two."
+        look: count2
+        do:
+          - tick: count2.a
+          - tick: count2.b
+          - mark: { at: count2.c }
+          - mark: { at: count2.d }
+          - feel: { who: rina, as: shocked }
+
+  - side: red
+    label: Page 12
+    evidence: "A sign-in with \"admin\""
+    stage: [thief, man, cam]
+    beats:
+      - say: The password stands in the manual. Of every camera of this kind, in the whole world.
+        look: man
+        do:
+          - read: man
+          - mark: { at: man.b }
+          - send: { what: admin / admin, from: thief, to: cam }
+      - say: And thousands of machines try it, all day.
+        do:
+          - hold: { who: cam, what: skull }
+
+  - side: red
+    label: One of a hundred thousand
+    evidence: Steady traffic to an unknown server
+    stage: [thief, all, cam]
+    beats:
+      - say: From now on, the camera listens to somebody else. Together with a hundred thousand others.
+        do:
+          - send: { what: "Attack!", from: thief, to: all }
+          - send: { what: "Attack!", from: thief, to: cam }
+          - ring: all
+      - say: It still films the door. Rina notices nothing.
+
+  - side: red
+    label: And it looks around
+    evidence: The camera asks for other devices
+    stage: [cam, files, rina]
+    beats:
+      - say: And it's in the same network as everything else. So it looks around.
+        do:
+          - send: { what: magnifier, from: cam, to: files }
+          - send: { what: document, from: files, to: cam, keep: true }
+          - feel: { who: rina, as: worried }
+
+  - side: blue
+    label: A network of its own
+    evidence: Refused connections inside
+    stage: [cam, wifi, files, rina]
+    beats:
+      - say: So it gets a network of its own. It may call the internet, but not the files.
+        do:
+          - hold: { who: cam }
+          - send: { what: magnifier, from: cam, to: wifi, refused: true }
+          - feel: { who: rina, as: calm }
+      - say: Every better home router can do that. It's called a guest network.
+        do:
+          - ring: wifi
+
+  - side: blue
+    label: Change it, or drop it
+    evidence: A list of devices, with dates
+    stage: [dev, rina, cam]
+    beats:
+      - say: A new password. Updates by themselves. And a day on which it goes out.
+        look: dev
+        do:
+          - tick: dev.a
+          - tick: dev.b
+          - mark: { at: dev.c }
+          - feel: { who: rina, as: happy }
+
+  - side: blue
+    label: And before the next one
+    evidence: Three questions before buying
+    stage: [buy, rina]
+    beats:
+      - say: And before she buys the next one, she asks three questions.
+        look: buy
+        do:
+          - tick: buy.a
+          - tick: buy.b
+          - tick: buy.c
+      - say: Cheap is expensive, when nobody repairs it any more.

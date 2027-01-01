@@ -1,0 +1,109 @@
+title: How a website remembers you
+remember: Whoever has the cookie is you. Protect it like a password.
+
+cast:
+  you: { name: You, looks: curls }
+  site: { name: Website, looks: server }
+  store: { name: Sessions, looks: database }
+  thief: { name: Attacker, looks: hood }
+
+screens:
+  login:
+    kind: page
+    title: shop.example.test/sign-in
+    lines:
+      - { title: Sign in }
+      - { id: "n", field: [Name, lina] }
+      - { id: p, field: [Password, "••••••••••"] }
+      - { id: b, button: Sign in }
+  table:
+    kind: board
+    title: Sessions
+    lines:
+      - { id: a, row: ["51c0…", tomas] }
+      - { id: b, later: true, row: ["9f2e…", lina] }
+      - { id: c, row: ["77ab…", rina] }
+  page:
+    kind: page
+    title: shop.example.test/orders
+    lines:
+      - { title: Hello Lina }
+      - { id: a, row: [Order 311, Shoes] }
+      - { id: b, row: [Order 287, Umbrella] }
+      - { id: o, button: Sign out }
+
+scenes:
+  - side: neutral
+    label: Name and password
+    evidence: "Sign-in log: account, address, result"
+    stage: [you, login, site]
+    beats:
+      - say: A browser and a website send each other short messages. The website forgets you after each one.
+      - say: So you sign in once, and prove who you are.
+        do:
+          - type: login.n
+          - type: login.p
+          - click: login.b
+          - send: { what: key, from: login, to: site }
+
+  - side: neutral
+    label: A number for you
+    evidence: Session created
+    stage: [site, table, store]
+    beats:
+      - say: The website makes up a long random number, and writes down whose it is.
+        look: table
+        do:
+          - add: table.b
+          - mark: { at: table.b }
+
+  - side: neutral
+    label: Set-Cookie
+    evidence: Cookie flags to check in a review
+    stage: [you, site]
+    beats:
+      - say: It sends you this number. Your browser keeps it, and calls it a cookie.
+        do:
+          - send: { what: cookie, from: site, to: you, keep: true }
+      - say: From now on, it shows the cookie with every single click. Nobody asks for your password again.
+        do:
+          - send: { what: cookie, from: you, to: site, times: 3 }
+
+  - side: blue
+    label: "Who is this? And may they?"
+    evidence: Access denied events
+    stage: [you, page, site]
+    beats:
+      - say: "The website looks up the number each time: this is Lina. Then it has to ask: may Lina see this?"
+        do:
+          - ring: site
+          - tick: page.a
+          - tick: page.b
+      - say: A website that forgets the second question shows you the orders of others.
+        do:
+          - feel: { who: you, as: worried }
+
+  - side: red
+    label: A stolen cookie
+    evidence: One session, two places
+    stage: [thief, site, you]
+    unaware: you
+    beats:
+      - say: An attacker who copies the cookie doesn't need your password. To the website, they are you.
+        do:
+          - send: { what: cookie, from: you, to: thief, keep: true }
+          - send: { what: cookie, from: thief, to: site }
+
+  - side: blue
+    label: Sign out
+    evidence: The old session number is rejected
+    stage: [thief, table, site]
+    beats:
+      - say: When you sign out, the website must delete the number itself, and not only the cookie.
+        look: table
+        do:
+          - strike: table.b
+      - say: Then a stolen copy opens nothing any more.
+        do:
+          - send: { what: cookie, from: thief, to: site, refused: true }
+          - feel: { who: thief, as: angry }

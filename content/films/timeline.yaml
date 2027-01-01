@@ -1,0 +1,130 @@
+title: Three clocks, one story
+remember: First put all clocks right. Then read the story.
+
+cast:
+  maya: { name: Investigator, looks: veil }
+  pc: { name: "Laptop, Jakarta", looks: laptop }
+  host: { name: Server, looks: server }
+  post: { name: "Mail server, abroad", looks: mail }
+
+screens:
+  f:
+    kind: code
+    title: File
+    lines:
+      - { id: a, code: invoice.docm }
+      - { id: b, code: "created 09:14" }
+  l:
+    kind: code
+    title: Server log
+    lines:
+      - { id: a, code: connection to }
+      - { id: b, code: "203.0.113.66   02:16" }
+  m:
+    kind: code
+    title: Mail log
+    lines:
+      - { id: a, code: delivered }
+      - { id: b, code: "to rina        04:13" }
+  t:
+    kind: board
+    title: All in UTC
+    lines:
+      - { id: a, later: true, row: ["02:13", mail arrives] }
+      - { id: b, later: true, row: ["02:14", file is opened] }
+      - { id: c, later: true, row: ["02:16", connection to the outside] }
+      - { id: d, later: true, row: ["02:16 to 05:40", nothing at all] }
+      - { id: e, later: true, row: ["05:40", large upload] }
+  old:
+    kind: code
+    title: tool.exe
+    lines:
+      - { id: a, code: "created:        3 May 2019" }
+      - { id: b, code: "first seen here: today, 02:15" }
+
+scenes:
+  - side: neutral
+    label: Three clocks
+    evidence: Three times that don't fit together
+    stage: [f, l, m]
+    beats:
+      - say: Three traces of one attack. The file says quarter past nine.
+        look: f
+        do:
+          - ring: f
+          - mark: { at: f.b }
+      - say: "The server says quarter past two. The mail says quarter past four. Who's lying?"
+        do:
+          - mark: { at: l.b }
+          - mark: { at: m.b }
+
+  - side: neutral
+    label: Nobody is lying
+    evidence: Each clock, and its time zone
+    stage: [pc, host, post]
+    beats:
+      - say: Nobody. Their clocks are in different places.
+        do:
+          - ring: pc
+          - ring: host
+          - ring: post
+      - say: Jakarta is seven hours ahead. The server uses world time, and doesn't say so. The mail server is two hours ahead.
+
+  - side: blue
+    label: One clock for all
+    evidence: Three lines within three minutes
+    stage: [t, maya]
+    beats:
+      - say: So she moves everything to one single clock.
+        look: t
+        do:
+          - add: t.a
+          - add: t.b
+          - add: t.c
+      - say: And now it's a story. A mail, a click, a connection. All within three minutes.
+        do:
+          - feel: { who: maya, as: happy }
+
+  - side: blue
+    label: The gaps
+    evidence: Three hours without a trace
+    stage: [t, maya]
+    beats:
+      - say: "Then the gaps. Three hours, and nothing at all. Was it really quiet?"
+        look: t
+        do:
+          - add: t.d
+          - mark: { at: t.d }
+          - add: t.e
+      - say: "Or is a log missing? A gap is a question, and not an answer."
+        do:
+          - pose: { who: maya, as: chin }
+
+  - side: blue
+    label: This time is wrong
+    evidence: Two times that contradict each other
+    stage: [old, maya, pc]
+    beats:
+      - say: And this file claims to be from 2019.
+        look: old
+        do:
+          - pose: { who: maya, as: rest }
+          - mark: { at: old.a }
+      - say: But on this computer, it was seen for the first time today. Attackers turn back clocks.
+        do:
+          - cross: old.a
+          - mark: { at: old.b }
+          - feel: { who: maya, as: shocked }
+
+  - side: blue
+    label: Write it for people
+    evidence: A page that others can read
+    stage: [maya, t, post]
+    beats:
+      - say: At the end, others have to read it. So write sentences, and not only numbers.
+        do:
+          - feel: { who: maya, as: calm }
+          - talk: { who: maya, text: "At 2:13, a mail arrived." }
+      - say: And where you're only guessing, say so.
+        do:
+          - send: { what: document, from: maya, to: post }

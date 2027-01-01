@@ -1,0 +1,120 @@
+title: Spotting a beacon
+remember: One request says nothing. The rhythm gives it away.
+
+cast:
+  laptop: { name: Infected laptop, looks: laptop }
+  proxy: { name: Proxy, looks: gate }
+  far: { name: Control server, looks: cloud }
+  analyst: { name: Analyst, looks: veil }
+
+screens:
+  lines:
+    kind: code
+    title: Proxy log
+    lines:
+      - { id: a, code: "10:00 laptop-31 qx7.example.test 412 B" }
+      - { id: b, code: "10:05 laptop-31 qx7.example.test 412 B" }
+      - { id: c, code: "10:10 laptop-31 qx7.example.test 418 B" }
+      - { id: d, code: "10:15 laptop-31 qx7.example.test 412 B" }
+  human:
+    kind: board
+    title: A person on the web
+    lines:
+      - { id: g, graph: [9, 1, 0, 7, 8, 0, 0, 2, 9, 3, 0, 0, 0, 6, 1, 9, 4, 0] }
+      - { id: t, small: "Busy, then quiet, then busy again" }
+  machine:
+    kind: board
+    title: laptop-31 to qx7
+    lines:
+      - { id: g, graph: [5, 0, 0, 5, 0, 0, 5, 0, 0, 5, 0, 0, 5, 0, 0, 5, 0, 0] }
+      - { id: t, small: "Every five minutes, day and night" }
+  proc:
+    kind: code
+    title: laptop-31
+    lines:
+      - { id: a, code: "10:20:00 updater.exe" }
+      - { id: b, code: "  signed by: nobody" }
+      - { id: c, code: "  started by: script tool" }
+
+scenes:
+  - side: red
+    label: "Any orders?"
+    evidence: A tiny request to a rare address
+    stage: [laptop, far]
+    beats:
+      - say: There is malware on this laptop. It doesn't know what to do, so it asks its master.
+        do:
+          - hold: { who: laptop, what: skull }
+          - send: { what: "Any orders?", from: laptop, to: far }
+
+  - side: red
+    label: Not yet
+    evidence: A small, boring answer
+    stage: [laptop, far]
+    beats:
+      - say: Nearly always, the answer is no. It looks like ordinary web traffic.
+        do:
+          - send: { what: Not yet, from: far, to: laptop }
+      - say: Then the malware sleeps. And asks again.
+        do:
+          - time: "5 minutes later"
+          - send: { what: "Any orders?", from: laptop, to: far }
+
+  - side: blue
+    label: Everything passes here
+    evidence: Computer, address, bytes, time
+    stage: [laptop, proxy, far]
+    beats:
+      - say: Attackers can hide on a laptop. But sooner or later, they have to talk to someone.
+        do:
+          - open: proxy
+          - send: { what: mail, from: laptop, to: proxy }
+          - send: { what: mail, from: proxy, to: far }
+      - say: And this road goes through the proxy, which writes everything down.
+        do:
+          - ring: proxy
+
+  - side: blue
+    label: Not one line looks bad
+    evidence: The same size, again and again
+    stage: [lines, analyst]
+    beats:
+      - say: Look at the lines. None of them is suspicious on its own.
+        look: lines
+        do:
+          - read: lines
+      - say: "But the size is always the same. And the minutes?"
+        do:
+          - mark: { at: lines.a, words: "412" }
+          - mark: { at: lines.b, words: "412" }
+          - mark: { at: lines.d, words: "412" }
+          - pose: { who: analyst, as: chin }
+
+  - side: blue
+    label: Look at the rhythm
+    evidence: Regular gaps, a rare address
+    stage: [human, machine, analyst]
+    beats:
+      - say: People click in bursts. They read, they get coffee, they come back.
+        do:
+          - type: human.g
+      - say: A machine has a heartbeat. Five minutes, five minutes, five minutes.
+        look: machine
+        do:
+          - type: machine.g
+          - mark: { at: machine.g, words: "5" }
+
+  - side: blue
+    label: "Who is asking?"
+    evidence: The program, and who started it
+    stage: [proc, analyst]
+    beats:
+      - say: Before you cut the line, find out which program it was.
+        look: proc
+        do:
+          - mark: { at: proc.a, words: updater.exe }
+          - cross: proc.b
+          - cross: proc.c
+      - say: Nobody signed it, and a script started it. That's your answer.
+        do:
+          - feel: { who: analyst, as: happy }

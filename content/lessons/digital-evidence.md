@@ -1,7 +1,7 @@
 ---
 title: Digital evidence
 status: draft
-animation: evidence
+film: evidence
 sources:
   - name: "RFC 3227: Guidelines for Evidence Collection and Archiving"
     url: https://www.rfc-editor.org/info/rfc3227

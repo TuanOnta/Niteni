@@ -1,0 +1,151 @@
+title: One table, one step at a time
+remember: A gap is found at ten, closed at eleven, and tested again before lunch.
+
+cast:
+  red: { name: Red, looks: hood }
+  blue: { name: Blue, looks: veil }
+  rule: { name: Rule, looks: gear }
+  bell: { name: Alert, looks: bell }
+  cup: { name: Engineer, looks: short }
+  host: { name: Test computer, looks: server }
+
+screens:
+  old5:
+    kind: board
+    title: The old way
+    lines:
+      - { id: a, row: [Week 1, red tests] }
+      - { id: b, row: [Week 4, red writes 60 pages] }
+      - { id: c, row: [Week 7, blue reads them] }
+      - { id: d, row: [Week 12, "somebody repairs it, maybe"] }
+  ev:
+    kind: code
+    title: Logs
+    lines:
+      - { id: a, code: "10:08 backup finished" }
+      - { id: b, code: "10:10 test-7 opens payroll-copy.xlsx" }
+      - { id: c, code: "10:11 printer online" }
+  q9:
+    kind: chat
+    title: At the table
+    lines:
+      - { id: a, said: [Blue, "What is typical of it?"] }
+      - { id: b, later: true, said: [Red, It always reads the whole folder.] }
+      - { id: c, later: true, said: [Blue, "Then I'll look for that!"] }
+  rul:
+    kind: code
+    title: Rule 31
+    lines:
+      - { id: a, code: one account }
+      - { id: b, code: more than 50 files }
+      - { id: c, code: within a minute }
+  res7:
+    kind: board
+    title: T1005, files from a computer
+    lines:
+      - { id: a, row: ["10:10", missed] }
+      - { id: b, later: true, row: ["10:50", detected after 40 seconds] }
+
+scenes:
+  - side: neutral
+    label: Twelve weeks
+    evidence: A report that arrives too late
+    stage: [old5, blue]
+    beats:
+      - say: Red tests. Then red writes. Then blue reads. And after twelve weeks, somebody repairs something. Maybe.
+        look: old5
+        do:
+          - read: old5
+          - feel: { who: blue, as: worried }
+      - say: Nobody remembers by then what it was about.
+
+  - side: blue
+    label: The same table
+    evidence: Time, computer and account
+    stage: [red, blue, host]
+    beats:
+      - say: So they sit down at one table. And nobody plays hide and seek.
+        do:
+          - feel: { who: blue, as: calm }
+          - talk: { who: red, text: "I'm starting now. 10:10, test-7." }
+
+  - side: red
+    label: One harmless step
+    evidence: One event, or none
+    stage: [red, host, blue]
+    beats:
+      - say: Red does one single thing. A test account opens a planted file.
+        do:
+          - time: "10:10"
+          - send: { what: document, from: host, to: red }
+
+  - side: blue
+    label: Look for it together
+    evidence: It was only logged
+    stage: [ev, blue, red]
+    beats:
+      - say: "Did you see that? They look for it together."
+        look: ev
+        do:
+          - read: ev
+          - mark: { at: ev.b }
+      - say: It's there. But it never told anybody.
+        do:
+          - feel: { who: blue, as: shocked }
+
+  - side: blue
+    label: The best question of the day
+    evidence: A hint that stands in no report
+    stage: [red, q9, blue]
+    beats:
+      - say: "And now the question that no report can answer. What is typical of it?"
+        look: q9
+        do:
+          - feel: { who: blue, as: calm }
+          - add: q9.b
+          - add: q9.c
+          - feel: { who: blue, as: happy }
+      - say: Red knows that. Nobody had ever asked them.
+        do:
+          - feel: { who: red, as: happy }
+
+  - side: blue
+    label: Write it now
+    evidence: A first version, after 20 minutes
+    stage: [blue, rul, rule]
+    beats:
+      - say: Twenty minutes later, there's a rule.
+        look: rul
+        do:
+          - time: "10:45"
+          - type: rul.a
+          - type: rul.b
+          - type: rul.c
+          - send: { what: document, from: blue, to: rule }
+
+  - side: red
+    label: Again, please
+    evidence: An alert after 40 seconds
+    stage: [red, host, bell]
+    beats:
+      - say: Again, please. Exactly the same.
+        do:
+          - time: "10:50"
+          - send: { what: document, from: host, to: red, times: 6 }
+          - ring: bell
+          - feel: { who: red, as: happy }
+      - say: It rings. Forty seconds.
+
+  - side: blue
+    label: Write down both
+    evidence: Two results for one technique
+    stage: [res7, blue, cup]
+    beats:
+      - say: And both go into the book. Missed at ten past ten. Detected at ten to eleven.
+        look: res7
+        do:
+          - mark: { at: res7.a }
+          - add: res7.b
+          - mark: { at: res7.b }
+          - feel: { who: blue, as: happy }
+      - say: And before lunch, there's time for two more.

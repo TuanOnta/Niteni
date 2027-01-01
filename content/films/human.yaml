@@ -1,0 +1,142 @@
+title: The door that is always propped open
+remember: Don't ask what is wrong with people. Ask what is wrong with the door.
+
+cast:
+  bima: { name: Warehouse worker, looks: helmet }
+  door: { name: Heavy door, looks: door }
+  maya: { name: Security, looks: veil }
+  boss: { name: Head of security, looks: elder }
+  wedge: { name: Wedge, looks: box }
+  thief: { name: Passer-by, looks: hood }
+
+screens:
+  sign3:
+    kind: paper
+    title: "Attention!"
+    lines:
+      - { id: a, text: "Always close the door!" }
+      - { id: b, later: true, text: "Really always!!" }
+  day2:
+    kind: board
+    title: One morning
+    lines:
+      - { id: g, graph: [4, 5, 6, 5, 6, 5, 4, 5] }
+      - { id: t, small: "Trips through the door, for each hour" }
+      - { id: p, pair: [Altogether, "40"] }
+      - { id: q, pair: [Hands free, "0"] }
+  kind2:
+    kind: board
+    title: Three kinds
+    lines:
+      - { id: a, row: [Slip, wrong button] }
+      - { id: b, row: [Mistake, didn't know better] }
+      - { id: c, row: [Way round, the rule gets in the way] }
+  buy2:
+    kind: paper
+    title: New door
+    lines:
+      - { id: a, pair: [Opens, by itself] }
+      - { id: b, pair: [Closes, "by itself, after 4 seconds"] }
+      - { id: c, pair: [Price, less than one break-in] }
+
+scenes:
+  - side: neutral
+    label: A good rule
+    evidence: A sign on the wall
+    stage: [sign3, door, bima]
+    beats:
+      - say: On this door hangs a sign. Always close it. Everybody knows that.
+        look: sign3
+        do:
+          - read: sign3
+          - close: door
+
+  - side: red
+    label: Both hands full
+    evidence: The door stands open
+    stage: [bima, wedge, door]
+    beats:
+      - say: And forty times a day, somebody comes along with boxes.
+        do:
+          - hold: { who: bima, what: box }
+          - ring: door
+          - feel: { who: bima, as: worried }
+      - say: On the third day, there's a wedge.
+        do:
+          - hold: { who: bima }
+          - enter: wedge
+          - open: door
+          - feel: { who: bima, as: happy }
+
+  - side: red
+    label: Anyone can walk in
+    evidence: Somebody whom nobody knows
+    stage: [thief, door, bima]
+    unaware: bima
+    beats:
+      - say: And then the door is open for everybody.
+        do:
+          - open: door
+          - send: { what: magnifier, from: thief, to: door }
+          - feel: { who: thief, as: happy }
+
+  - side: red
+    label: One more sign
+    evidence: A second sign, and the same wedge
+    stage: [boss, sign3, bima]
+    beats:
+      - say: So they hang up a second sign. And talk about careless people.
+        look: sign3
+        do:
+          - add: sign3.b
+          - feel: { who: boss, as: angry }
+      - say: "Who reads two signs, with both hands full?"
+        do:
+          - feel: { who: bima, as: worried }
+
+  - side: blue
+    label: Go and look
+    evidence: A morning in the warehouse
+    stage: [maya, day2, bima]
+    beats:
+      - say: Somebody else goes there, and watches. For one morning.
+        look: day2
+        do:
+          - type: day2.g
+          - mark: { at: day2.p }
+          - mark: { at: day2.q }
+          - feel: { who: maya, as: shocked }
+      - say: "And asks: when is it in your way?"
+        do:
+          - feel: { who: bima, as: calm }
+          - talk: { who: bima, text: All day long. }
+
+  - side: blue
+    label: It isn't carelessness
+    evidence: Three kinds of mistakes
+    stage: [kind2, maya, boss]
+    beats:
+      - say: That isn't carelessness. He goes round the rule, because otherwise he can't do his work.
+        look: kind2
+        do:
+          - mark: { at: kind2.c }
+      - say: A poster helps against the second kind. Never against this one.
+        do:
+          - feel: { who: boss, as: calm }
+
+  - side: blue
+    label: Build it so that it fits
+    evidence: Nobody needs the wedge
+    stage: [bima, door, buy2]
+    beats:
+      - say: So they change the door, and not the people.
+        look: buy2
+        do:
+          - read: buy2
+          - open: door
+          - wait: 500
+          - close: door
+      - say: It opens by itself, and closes by itself. The wedge lies in a corner.
+        do:
+          - feel: { who: bima, as: happy }
+          - mark: { at: buy2.c }

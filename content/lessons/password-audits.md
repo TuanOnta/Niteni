@@ -4,7 +4,7 @@ status: draft
 attack:
   - T1110.002
   - T1003.003
-animation: pwaudit
+film: pwaudit
 sources:
   - name: "NIST SP 800-63B-4: authentication"
     url: https://pages.nist.gov/800-63-4/sp800-63b.html

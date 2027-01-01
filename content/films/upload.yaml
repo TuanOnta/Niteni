@@ -1,0 +1,136 @@
+title: A picture that isn't one
+remember: Don't believe the name. Look inside, rename it, and never run it.
+
+cast:
+  thief: { name: Attacker, looks: hood }
+  form: { name: Upload form, looks: gate }
+  web: { name: Web server, looks: server }
+  store: { name: Storage, looks: bucket }
+  rina: { name: Rina, looks: bun }
+
+screens:
+  mine:
+    kind: page
+    title: Your profile picture
+    lines:
+      - { id: p, picture: [elder, photo.jpg] }
+      - { id: b, button: Save }
+  bad:
+    kind: page
+    title: Your profile picture
+    lines:
+      - { id: f, field: [File, photo.php] }
+      - { id: b, button: Save }
+  dir:
+    kind: board
+    title: Folder of the website
+    lines:
+      - { id: a, row: [index.html, page] }
+      - { id: b, row: [photo.jpg, picture] }
+      - { id: c, later: true, row: [photo.php, program] }
+  check:
+    kind: board
+    title: "What is it really?"
+    lines:
+      - { id: a, row: [Name says, photo.jpg] }
+      - { id: b, row: [First bytes say, program] }
+      - { id: c, row: [Made new as a picture, not possible] }
+  log:
+    kind: code
+    title: Web server
+    lines:
+      - { id: a, code: "10:02 rina   /photo.jpg" }
+      - { id: b, later: true, code: "03:17 ?      /photo.php" }
+      - { id: c, later: true, code: "03:18 shell started by web server" }
+
+scenes:
+  - side: neutral
+    label: A new profile picture
+    evidence: A file called photo.jpg
+    stage: [rina, mine, web]
+    beats:
+      - say: A field for a picture. Harmless, you would say.
+        look: mine
+        do:
+          - click: mine.b
+          - send: { what: document, from: mine, to: web }
+
+  - side: red
+    label: Something else
+    evidence: An unusual file name
+    stage: [thief, bad, form]
+    beats:
+      - say: But it is a door through which strangers put files on your server. This one isn't a picture.
+        look: bad
+        do:
+          - type: bad.f
+          - mark: { at: bad.f, words: ".php" }
+          - click: bad.b
+      - say: The form only looks at the name. Or at nothing at all.
+        do:
+          - open: form
+          - send: { what: skull, from: thief, to: form }
+
+  - side: red
+    label: In the wrong place
+    evidence: A new file in the web folder
+    stage: [dir, web, thief]
+    beats:
+      - say: It lands in the folder of the website. And there, programs are run, not shown.
+        look: dir
+        do:
+          - add: dir.c
+          - mark: { at: dir.c }
+
+  - side: red
+    label: Just open it
+    evidence: A request for a page that nobody knew
+    stage: [thief, log, web]
+    beats:
+      - say: Now the attacker opens its address. The server obeys, and starts it.
+        look: log
+        do:
+          - add: log.b
+          - send: { what: mail, from: thief, to: web }
+      - say: From now on, they have a remote control.
+        do:
+          - add: log.c
+          - mark: { at: log.c }
+          - hold: { who: web, what: skull }
+
+  - side: blue
+    label: "What is it really?"
+    evidence: A refused file
+    stage: [thief, check, form]
+    beats:
+      - say: "The repair has three parts. First: don't look at the name. Look inside."
+        look: check
+        do:
+          - cross: check.b
+      - say: And make every picture new. What can't be drawn again wasn't a picture.
+        do:
+          - cross: check.c
+          - send: { what: skull, from: thief, to: form, refused: true }
+
+  - side: blue
+    label: A new name, another place
+    evidence: Stored outside of the web folder
+    stage: [form, store, web]
+    beats:
+      - say: "Second: give it a random name, and keep it where nothing is ever run."
+        do:
+          - hold: { who: web }
+          - send: { what: a81f.jpg, from: form, to: store }
+
+  - side: blue
+    label: Only to look at
+    evidence: A safe file type
+    stage: [store, web, rina]
+    beats:
+      - say: "Third: hand it out as a picture, and as nothing else."
+        do:
+          - send: { what: document, from: store, to: web }
+          - send: { what: document, from: web, to: rina }
+      - say: Even if something slips through, it just lies there.
+        do:
+          - feel: { who: rina, as: happy }

@@ -5,7 +5,7 @@ attack:
   - T1059.007
   - T1185
   - T1539
-animation: xss
+film: xss
 sources:
   - name: "OWASP: Cross Site Scripting Prevention cheat sheet"
     url: https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html

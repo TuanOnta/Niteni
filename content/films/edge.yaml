@@ -1,0 +1,143 @@
+title: The guard at the gate falls asleep
+remember: Repairing closes the hole. It doesn't throw out who is already inside.
+
+cast:
+  world: { name: Internet, looks: cloud }
+  gw: { name: VPN device, looks: gate }
+  thief: { name: Attacker, looks: hood }
+  net: { name: Internal network, looks: server }
+  maya: { name: Defender, looks: veil }
+  files: { name: Customer files, looks: safe }
+
+screens:
+  news3:
+    kind: paper
+    title: Notice, Tuesday
+    lines:
+      - { id: a, pair: [Product, NetBox Gateway] }
+      - { id: b, pair: [Repaired in, "9.4"] }
+      - { id: c, pair: [We have, "9.1"] }
+  race2:
+    kind: board
+    title: After the notice
+    lines:
+      - { id: a, row: [Tuesday, repair is published] }
+      - { id: b, row: [Thursday, first attacks] }
+      - { id: c, row: [Our next window, in 3 weeks] }
+  in2:
+    kind: code
+    title: On the device
+    lines:
+      - { id: a, code: no virus scanner }
+      - { id: b, code: "log: the last 2 hours" }
+      - { id: c, later: true, code: "new file: .cache.php" }
+  comp:
+    kind: board
+    title: Compared with a clean one
+    lines:
+      - { id: a, row: [System files, the same] }
+      - { id: b, row: [Web folder, "1 file more"] }
+      - { id: c, row: [Accounts, "1 more"] }
+  way2:
+    kind: board
+    title: Who comes in here
+    lines:
+      - { id: a, row: [Sales, the order app] }
+      - { id: b, row: [Service, the heating] }
+      - { id: c, row: [Anyone, the whole network] }
+
+scenes:
+  - side: neutral
+    label: Everyone may knock
+    evidence: A door that is open to the whole world
+    stage: [world, gw, maya]
+    beats:
+      - say: This device protects all the others. So it has to stand outside, where everyone can knock.
+        do:
+          - send: { what: Knock, from: world, to: gw, times: 6 }
+          - feel: { who: maya, as: happy }
+      - say: Nobody asks who protects it.
+
+  - side: neutral
+    label: A notice on Tuesday
+    evidence: A version that is too old
+    stage: [news3, maya, gw]
+    beats:
+      - say: On Tuesday, the maker publishes a repair. For a hole that nobody knew until then.
+        look: news3
+        do:
+          - read: news3
+          - mark: { at: news3.c }
+          - feel: { who: maya, as: worried }
+      - say: But attackers can read, too.
+
+  - side: red
+    label: Two days
+    evidence: Strange requests before any sign-in
+    stage: [race2, thief, gw]
+    beats:
+      - say: They compare the old version with the new one. And then they know where to look.
+        look: race2
+        do:
+          - mark: { at: race2.a }
+          - mark: { at: race2.b }
+          - mark: { at: race2.c }
+          - send: { what: bug, from: thief, to: gw, keep: true }
+      - say: Two days. And our next maintenance window is in three weeks.
+        do:
+          - feel: { who: thief, as: happy }
+
+  - side: red
+    label: Nobody looks inside
+    evidence: A new file on the device
+    stage: [in2, thief, gw]
+    beats:
+      - say: And once they're in, nobody sees them. No scanner runs here. And the log forgets after two hours.
+        look: in2
+        do:
+          - mark: { at: in2.a }
+          - mark: { at: in2.b }
+          - add: in2.c
+          - mark: { at: in2.c }
+
+  - side: red
+    label: It's inside already
+    evidence: Sign-ins from the address of the device
+    stage: [gw, net, files]
+    beats:
+      - say: From here, they don't even need to break in. This device may go everywhere.
+        do:
+          - send: { what: key, from: gw, to: net }
+          - send: { what: magnifier, from: net, to: files }
+          - hold: { who: net, what: skull }
+
+  - side: blue
+    label: Repairing isn't enough
+    evidence: A comparison with a clean one
+    stage: [maya, comp, gw]
+    beats:
+      - say: So you install the repair. And everybody breathes out. Too early.
+        look: comp
+        do:
+          - send: { what: gear, from: maya, to: gw }
+          - mark: { at: comp.b }
+          - mark: { at: comp.c }
+          - feel: { who: maya, as: shocked }
+      - say: Who was inside before is still inside. So compare it with a clean one.
+        do:
+          - hold: { who: gw }
+          - feel: { who: maya, as: calm }
+
+  - side: blue
+    label: Smaller doors
+    evidence: Refused connections
+    stage: [way2, maya, files]
+    beats:
+      - say: And then make the door smaller. Who comes in gets one app, and not the whole house.
+        look: way2
+        do:
+          - tick: way2.a
+          - tick: way2.b
+          - strike: way2.c
+          - feel: { who: maya, as: happy }
+      - say: Then next time, a stolen guard only opens the cellar.

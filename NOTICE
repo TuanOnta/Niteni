@@ -1,7 +1,8 @@
 Niteni
 Copyright 2026 The Niteni contributors
 
-This product includes work by others:
+This product includes work by others. In a download, the full texts of their licenses are in
+the folder "licenses", together with those of all the packages Niteni is built from.
 
 MITRE ATT&CK®
   Names and IDs of tactics and techniques, in crates/core/data/attack.
@@ -24,5 +25,10 @@ SQLCipher
 OpenSSL
   Used by SQLCipher, compiled into the program.
   License: Apache License 2.0, https://www.openssl.org/source/license.html
+
+Kokoro-82M
+  The voice that speaks in the films, in content/voices. Only its recordings are part of Niteni,
+  and not the program that made them.
+  License: Apache License 2.0, https://huggingface.co/hexgrad/Kokoro-82M
 
 The lessons in content/ have their own license: CC BY 4.0, in content/LICENSE.

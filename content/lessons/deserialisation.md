@@ -4,7 +4,7 @@ status: draft
 attack:
   - T1190
   - T1203
-animation: deser
+film: deser
 sources:
   - name: "OWASP: Deserialization cheat sheet"
     url: https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html

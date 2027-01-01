@@ -34,7 +34,7 @@ export function LessonPage() {
 }
 
 function Read({ lesson }: { lesson: Lesson }) {
-  const { text, area, next } = lesson;
+  const { text, film, area, next } = lesson;
   const practice = usePractice(text.key);
   return (
     <article className="grid gap-12">
@@ -56,7 +56,7 @@ function Read({ lesson }: { lesson: Lesson }) {
         )}
       </div>
 
-      {text.animation && <Player animation={text.animation} />}
+      {film && <Player film={film} topic={text.title} />}
 
       <div className="grid items-start gap-x-14 gap-y-12 lg:grid-cols-[minmax(0,1fr)_19rem]">
         <div className="grid min-w-0 gap-12 text-[1.0625rem] leading-relaxed">

@@ -1,0 +1,57 @@
+# A simple film, made by a program from a few steps. Write a better one, and delete this line.
+title: "Who can change the archive's trust?"
+
+cast:
+  support: { name: Support, looks: gear }
+  directory: { name: Directory, looks: server }
+  portal: { name: Portal, looks: laptop }
+  archive: { name: Archive, looks: database }
+  analyst: { name: Analyst, looks: veil }
+
+scenes:
+  - side: red
+    label: A hidden right
+    evidence: "5136 identifies the changed object."
+    stage: [support, directory]
+    beats:
+      - say: A compromised support account edits the archive's trust record.
+        do:
+          - ring: support
+
+  - side: neutral
+    label: Wider trust
+    evidence: The directory records a new delegate.
+    stage: [directory, archive]
+    beats:
+      - say: The new rule allows the portal to act for users.
+        do:
+          - send: { what: document, from: directory, to: archive }
+
+  - side: red
+    label: Acting for a reader
+    evidence: The service sees a delegated identity.
+    stage: [portal, archive]
+    beats:
+      - say: The portal presents a ticket on behalf of a reader.
+        do:
+          - send: { what: document, from: portal, to: archive }
+
+  - side: neutral
+    label: A private report
+    evidence: The read comes from the portal.
+    stage: [portal, archive]
+    beats:
+      - say: The archive accepts the reader and returns a report.
+        do:
+          - send: { what: document, from: archive, to: portal }
+
+  - side: blue
+    label: Break the path
+    evidence: A later review finds only approved delegates.
+    stage: [directory, analyst]
+    beats:
+      - say: Blue removes the unexpected grant and the underlying edit right.
+        do:
+          - pose: { who: analyst, as: give }
+      - do:
+          - pose: { who: analyst, as: rest }

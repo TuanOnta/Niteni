@@ -1,0 +1,70 @@
+# A simple film, made by a program from a few steps. Write a better one, and delete this line.
+title: The night job runs with greater rights
+
+cast:
+  clerk: { name: Clerk, looks: bun }
+  job-file: { name: Job file, looks: document }
+  scheduler: { name: Scheduler, looks: gear }
+  machine: { name: Machine, looks: server }
+  analyst: { name: Analyst, looks: veil }
+
+scenes:
+  - side: red
+    label: Unintended edit
+    evidence: File auditing identifies the writer and path.
+    stage: [clerk, job-file]
+    beats:
+      - say: An ordinary session changes a file meant for administrators.
+        do:
+          - pose: { who: clerk, as: give }
+      - do:
+          - pose: { who: clerk, as: rest }
+
+  - side: neutral
+    label: Scheduled start
+    evidence: The task definition is unchanged.
+    stage: [job-file, scheduler]
+    beats:
+      - say: The night job opens the file it has always used.
+        do:
+          - ring: scheduler
+
+  - side: neutral
+    label: Different contents
+    evidence: The file digest has changed.
+    stage: [job-file, scheduler]
+    beats:
+      - say: The scheduler receives the changed instructions.
+        do:
+          - send: { what: document, from: job-file, to: scheduler }
+
+  - side: red
+    label: Greater authority
+    evidence: The job runs as the service account.
+    stage: [scheduler, machine]
+    beats:
+      - say: The job acts under its powerful service account.
+        do:
+          - ring: scheduler
+
+  - side: blue
+    label: Reconstruct the change
+    evidence: The two writes came from different accounts.
+    stage: [machine, analyst]
+    beats:
+      - say: Blue links the privileged write to the scheduled process.
+        do:
+          - pose: { who: analyst, as: give }
+      - do:
+          - pose: { who: analyst, as: rest }
+
+  - side: blue
+    label: Repair the boundary
+    evidence: The job runs. Unauthorised edits fail.
+    stage: [job-file, analyst]
+    beats:
+      - say: Only maintainers may now edit the input.
+        do:
+          - pose: { who: analyst, as: give }
+      - do:
+          - pose: { who: analyst, as: rest }

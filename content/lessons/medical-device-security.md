@@ -1,10 +1,10 @@
 ---
 title: Medical device security
 status: draft
-animation: medical
+film: medical
 sources:
   - name: "FDA: cybersecurity in medical devices"
-    url: https://www.fda.gov/medical-devices/digital-health-center-excellence/cybersecurity
+    url: https://www.fda.gov/medical-devices/medical-device-cybersecurity
   - name: "NIST SP 1800-8: Securing wireless infusion pumps in healthcare delivery organizations"
     url: https://doi.org/10.6028/NIST.SP.1800-8
   - name: "NIST SP 800-82r3: Guide to operational technology (OT) security"

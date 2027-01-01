@@ -1,7 +1,7 @@
 ---
 title: Standards compared
 status: draft
-animation: standards
+film: standards
 sources:
   - name: ISO/IEC 27001
     url: https://www.iso.org/standard/27001

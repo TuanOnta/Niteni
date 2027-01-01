@@ -1,0 +1,102 @@
+title: The life of a key
+remember: Encryption doesn't remove the problem. It moves it into one key.
+
+cast:
+  vault: { name: Key service, looks: safe }
+  app: { name: Application, looks: server }
+  data: { name: Customer data, looks: database }
+  thief: { name: Attacker, looks: hood }
+  sec: { name: Security team, looks: veil }
+
+screens:
+  list:
+    kind: board
+    title: Keys
+    lines:
+      - { id: a, later: true, row: [customers-1, "Owner: Sales", until June] }
+      - { id: b, later: true, row: [customers-2, "Owner: Sales", until December] }
+  file:
+    kind: code
+    title: config of the application
+    lines:
+      - { id: a, code: "database = db-01" }
+      - { id: b, code: "key name = customers" }
+      - { id: c, code: "key = ask the key service" }
+
+scenes:
+  - side: blue
+    label: Born in a good place
+    evidence: Owner, purpose and end date
+    stage: [vault, list, sec]
+    beats:
+      - say: A key is only as good as its birth. It is made from real chance, inside the key service.
+        do:
+          - ring: vault
+      - say: And from the first minute, it has an owner and an end.
+        look: list
+        do:
+          - add: list.a
+          - mark: { at: list.a }
+
+  - side: neutral
+    label: Please open this
+    evidence: Who used which key, and when
+    stage: [app, vault, data]
+    beats:
+      - say: Now the customer data is locked. When the application needs it, it asks.
+        do:
+          - send: { what: document, from: app, to: vault }
+      - say: The service opens it, and gives back the text. The key itself never leaves.
+        do:
+          - send: { what: document, from: vault, to: app }
+
+  - side: red
+    label: Look for the key
+    evidence: Somebody searches in files
+    stage: [thief, file, app]
+    beats:
+      - say: An attacker gets into the application, and looks for the key in its files.
+        look: file
+        do:
+          - read: file
+          - mark: { at: file.c }
+      - say: All they find is a name.
+        do:
+          - feel: { who: thief, as: angry }
+
+  - side: blue
+    label: A new one, in time
+    evidence: A new version in use
+    stage: [vault, list, sec]
+    beats:
+      - say: After half a year, a new key takes over.
+        look: list
+        do:
+          - add: list.b
+          - strike: list.a
+      - say: The old one stays for a while, for old data. But nothing new is locked with it.
+
+  - side: blue
+    label: "What if it was stolen?"
+    evidence: A plan that was tried before
+    stage: [vault, sec, data]
+    beats:
+      - say: "And if somebody stole it after all? Then you need to know what it opened, and lock all of that again."
+        do:
+          - feel: { who: sec, as: worried }
+          - ring: data
+      - say: With a list, this takes an afternoon. Without one, nobody can say.
+        do:
+          - feel: { who: sec, as: calm }
+          - send: { what: key, from: vault, to: data }
+
+  - side: blue
+    label: The end
+    evidence: Date and name
+    stage: [vault, list, sec]
+    beats:
+      - say: When nothing needs the old key any more, it is destroyed. For good.
+        look: list
+        do:
+          - cross: list.a
+      - say: Whatever was still locked with it stays locked for ever. That can be useful, too.

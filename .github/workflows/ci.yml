@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # release.yml does all of this before it makes a release.
+  workflow_call:
 
 permissions:
   contents: read
@@ -55,7 +57,11 @@ jobs:
         run: git diff --exit-code -- web/src/api/types.ts
 
   browser:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -78,7 +84,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
-          name: browser-report
+          name: browser-report-${{ matrix.os }}
           path: web/playwright-report
           retention-days: 7
 
@@ -92,17 +98,23 @@ jobs:
       - run: npm audit --audit-level=high
         working-directory: web
 
-  # The finished program for each system. Download it from the run's page.
+  # What people download: the finished program for each system, and its licenses. You find
+  # it on the run's page.
   program:
     needs: [web, rust]
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { os: ubuntu-latest, name: niteni-linux, file: target/release/niteni }
-          - { os: windows-latest, name: niteni-windows, file: target/release/niteni.exe }
-          - { os: macos-latest, name: niteni-macos, file: target/release/niteni }
+          # The program only starts on this Linux and newer ones, so it is an old one.
+          - { os: ubuntu-22.04, name: niteni-linux, program: niteni }
+          - { os: windows-latest, name: niteni-windows, program: niteni.exe }
+          - { os: macos-latest, name: niteni-macos-apple, program: niteni }
+          - { os: macos-15-intel, name: niteni-macos-intel, program: niteni }
     runs-on: ${{ matrix.os }}
+    env:
+      # Otherwise niteni.exe needs a library from Microsoft that a new Windows doesn't have.
+      CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS: -C target-feature=+crt-static
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -118,9 +130,23 @@ jobs:
       - run: npm run build
         working-directory: web
       - run: cargo build --release --locked
+      - name: Put the program and its licenses in one folder
+        shell: bash
+        run: |
+          mkdir niteni
+          cp LICENSE NOTICE target/release/${{ matrix.program }} niteni
+          node scripts/licenses.mjs niteni/licenses
+      - name: The program starts
+        run: ./niteni/${{ matrix.program }} --version
+      - name: Pack it
+        if: runner.os != 'Windows'
+        run: tar -czf ${{ matrix.name }}.tar.gz niteni
+      - name: Pack it for Windows
+        if: runner.os == 'Windows'
+        run: Compress-Archive niteni ${{ matrix.name }}.zip
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ matrix.name }}
-          path: ${{ matrix.file }}
+          path: ${{ matrix.name }}.*
           if-no-files-found: error
           retention-days: 14

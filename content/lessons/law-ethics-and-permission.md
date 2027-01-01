@@ -1,7 +1,7 @@
 ---
 title: "Law, ethics and permission"
 status: draft
-animation: scope
+film: scope
 sources:
   - name: "Council of Europe: Convention on Cybercrime"
     url: https://www.coe.int/en/web/cybercrime/the-budapest-convention

@@ -1,0 +1,109 @@
+title: "Who may use this socket?"
+remember: A socket in the wall is a door. Ask before you open it.
+
+cast:
+  guest: { name: Visitor, looks: curls }
+  rina: { name: Rina, looks: bun }
+  switch: { name: Switch, looks: router }
+  desk: { name: Decision server, looks: gate }
+  net: { name: Internet only, looks: cloud }
+  inside: { name: Office network, looks: office }
+  thief: { name: Stranger, looks: hood }
+
+screens:
+  card:
+    kind: paper
+    title: Certificate
+    lines:
+      - { id: a, pair: [Laptop, LT-0417] }
+      - { id: b, pair: [Belongs to, Rina] }
+      - { id: c, pair: [Valid until, March 2028] }
+  check:
+    kind: board
+    title: LT-0417
+    lines:
+      - { id: a, row: ["Real certificate?"] }
+      - { id: b, row: ["Still on our list?"] }
+      - { id: c, row: ["Healthy?"] }
+  ports:
+    kind: board
+    title: Sockets
+    lines:
+      - { id: a, row: [Room 2, Printer 7] }
+      - { id: b, later: true, row: [Lobby, Printer 7] }
+
+scenes:
+  - side: neutral
+    label: Plug it in
+    evidence: Socket in use, a hardware address
+    stage: [rina, switch]
+    beats:
+      - say: A meeting room, and a socket in the wall. Rina plugs in her laptop.
+        do:
+          - send: { what: laptop, from: rina, to: switch }
+
+  - side: blue
+    label: "Who are you?"
+    evidence: A question to the laptop
+    stage: [rina, switch, inside]
+    beats:
+      - say: Behind the socket waits a switch. It lets nothing through yet, except for one answer.
+        do:
+          - send: { what: "Who are you?", from: switch, to: rina }
+          - send: { what: Hello, from: switch, to: inside, refused: true }
+
+  - side: neutral
+    label: Here is my card
+    evidence: The name in the certificate
+    stage: [rina, card, switch]
+    beats:
+      - say: Her laptop shows a certificate. That is a card which nobody can copy.
+        look: card
+        do:
+          - read: card
+          - send: { what: card, from: rina, to: switch }
+
+  - side: blue
+    label: "Is it one of ours?"
+    evidence: Certificate and state of the laptop
+    stage: [switch, check, desk]
+    beats:
+      - say: The switch doesn't decide this. It asks a server that knows all devices.
+        look: check
+        do:
+          - send: { what: card, from: switch, to: desk }
+          - tick: check.a
+          - tick: check.b
+          - tick: check.c
+      - say: Real, known, and healthy. Now the door opens to the office.
+        do:
+          - open: desk
+
+  - side: red
+    label: The address of a printer
+    evidence: A known address at another socket
+    stage: [thief, ports, switch]
+    beats:
+      - say: "In the lobby sits somebody else. Their device has no card. So it says: I'm the printer."
+        do:
+          - send: { what: I'm Printer 7, from: thief, to: switch }
+      - say: An address is only a name on a label. Anyone can write it. But one printer can't stand in two rooms.
+        look: ports
+        do:
+          - add: ports.b
+          - mark: { at: ports.a }
+          - mark: { at: ports.b }
+
+  - side: blue
+    label: Only the internet
+    evidence: The network that was given
+    stage: [guest, desk, net, inside]
+    beats:
+      - say: Who can't show a card isn't thrown out. Visitors need the web too.
+        do:
+          - send: { what: laptop, from: guest, to: desk }
+          - open: desk
+          - send: { what: laptop, from: desk, to: net }
+      - say: They get their own network, and the office isn't in it.
+        do:
+          - send: { what: laptop, from: guest, to: inside, refused: true }

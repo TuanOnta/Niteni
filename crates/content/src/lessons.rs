@@ -1,17 +1,22 @@
-//! Lessons, their animations, areas and role paths.
+//! Lessons, areas and role paths.
 
-use std::{collections::HashMap, sync::LazyLock};
+use std::{
+    collections::{BTreeSet, HashMap},
+    sync::LazyLock,
+};
 
 use niteni_core::{
     lesson::{
-        Animation, AreaText, Choice, LessonStatus, LessonText, PathText, Question, Section, Side,
-        Source,
+        AreaText, Choice, LessonStatus, LessonText, PathText, Question, Section, Side, Source,
     },
     prose::{Block, Inline, blocks_of_file, plain_blocks},
 };
 use serde::Deserialize;
 
-use crate::file::{FileError, part, parts, read_all, split};
+use crate::{
+    file::{FileError, part, parts, read_all, split},
+    films,
+};
 
 /// Most people read about this many words in a minute, when they want to remember them.
 const WORDS_PER_MINUTE: usize = 180;
@@ -28,8 +33,8 @@ struct LessonSettings {
     status: LessonStatus,
     #[serde(default)]
     attack: Vec<String>,
-    /// The name of a file in `animations`.
-    animation: Option<String>,
+    /// The name of a file in `films`.
+    film: Option<String>,
     sources: Vec<Source>,
 }
 
@@ -130,11 +135,9 @@ impl Curriculum {
     }
 
     fn read() -> Self {
-        let animations: HashMap<_, _> = read_all("animations", read_animation)
-            .filter_map(|(key, animation)| Some((key, animation.ok()?)))
-            .collect();
+        let films = films::names();
         let mut lessons: HashMap<_, _> =
-            read_all("lessons", |key, text| read_lesson(key, text, &animations))
+            read_all("lessons", |key, text| read_lesson(key, text, &films))
                 .filter_map(|(key, lesson)| Some((key, lesson.ok()?)))
                 .collect();
 
@@ -167,24 +170,16 @@ impl Curriculum {
     }
 }
 
-fn read_animation(_key: &str, text: &str) -> Result<Animation, FileError> {
-    Ok(serde_saphyr::from_str(text)?)
-}
-
-fn read_lesson(
-    key: &str,
-    text: &str,
-    animations: &HashMap<String, Animation>,
-) -> Result<LessonText, FileError> {
+fn read_lesson(key: &str, text: &str, films: &BTreeSet<&str>) -> Result<LessonText, FileError> {
     let (settings, body): (LessonSettings, _) = split(text)?;
     let (intro, parts) = parts(body);
-    let animation = match settings.animation {
-        Some(name) => match animations.get(&name) {
-            Some(animation) => Some(animation.clone()),
-            None => return Err(FileError::Unknown("animation", name)),
-        },
-        None => None,
-    };
+    if let Some(name) = settings
+        .film
+        .as_ref()
+        .filter(|name| !films.contains(name.as_str()))
+    {
+        return Err(FileError::Unknown("film", name.clone()));
+    }
     let sections: Vec<_> = parts
         .iter()
         .filter(|(title, _)| !matches!(*title, GOALS | PRACTICE | QUESTIONS))
@@ -203,7 +198,7 @@ fn read_lesson(
         intro: blocks_of_file(&intro),
         goals: blocks_of_file(&part(body, GOALS)?),
         sections,
-        animation,
+        film: settings.film,
         practice: blocks_of_file(&part(body, PRACTICE)?),
         questions: questions(blocks_of_file(&part(body, QUESTIONS)?))?,
         sources: settings.sources,
@@ -353,44 +348,16 @@ mod tests {
 
     use super::*;
 
-    fn all_animations() -> HashMap<String, Animation> {
-        read_all("animations", read_animation)
-            .map(|(key, animation)| {
-                let animation =
-                    animation.unwrap_or_else(|error| panic!("animations/{key}.yaml: {error}"));
-                (key, animation)
-            })
-            .collect()
-    }
-
     #[test]
     fn every_lesson_can_be_read() {
-        let animations = all_animations();
-        for (key, lesson) in read_all("lessons", |key, text| read_lesson(key, text, &animations)) {
+        let films = films::names();
+        for (key, lesson) in read_all("lessons", |key, text| read_lesson(key, text, &films)) {
             let lesson = lesson.unwrap_or_else(|error| panic!("lessons/{key}.md: {error}"));
             for id in &lesson.attack {
                 assert!(is_known(id), "lessons/{key}.md: {id} is not a technique");
             }
             assert!(!lesson.sources.is_empty(), "lessons/{key}.md: no source");
             assert_https(&format!("lessons/{key}.md"), &lesson.sources);
-        }
-    }
-
-    #[test]
-    fn every_animation_moves_between_its_own_actors() {
-        for (key, animation) in all_animations() {
-            let actors = animation.actors.len();
-            assert!(
-                (2..=6).contains(&actors),
-                "animations/{key}.yaml: {actors} actors"
-            );
-            for step in &animation.steps {
-                assert!(
-                    step.from < actors && step.to < actors,
-                    "animations/{key}.yaml: \"{}\" goes to an actor that isn't there",
-                    step.label
-                );
-            }
         }
     }
 
@@ -473,6 +440,24 @@ mod tests {
     fn a_lesson_is_found_by_its_technique() {
         let found = curriculum().search("t1505.003");
         assert!(found.iter().any(|lesson| lesson.key == "file-upload"));
+    }
+
+    #[test]
+    fn missed_credential_reuse_and_token_tests_suggest_their_windows_lessons() {
+        for (technique, key) in [
+            ("T1550.002", "lateral-movement"),
+            ("T1550.003", "lateral-movement"),
+            ("T1134", "windows-privilege-escalation"),
+            ("T1134.001", "windows-privilege-escalation"),
+            ("T1134.002", "windows-privilege-escalation"),
+        ] {
+            let found = curriculum().lessons_about(technique);
+            assert_eq!(
+                found.first().map(|lesson| lesson.key.as_str()),
+                Some(key),
+                "{technique}"
+            );
+        }
     }
 
     #[test]

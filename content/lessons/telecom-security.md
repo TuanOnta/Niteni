@@ -5,7 +5,7 @@ attack:
   - T1111
   - T1557
   - T1684.001
-animation: telecom
+film: telecom
 sources:
   - name: "GSMA: security"
     url: https://www.gsma.com/solutions-and-impact/technologies/security/

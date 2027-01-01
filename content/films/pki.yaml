@@ -1,0 +1,110 @@
+title: How a certificate comes to be trusted
+remember: Everything hangs on the top key. So it sleeps in a vault.
+
+cast:
+  root: { name: Root authority, looks: safe }
+  helper: { name: Issuing authority, looks: bank }
+  web: { name: Server, looks: server }
+  tech: { name: Technician, looks: helmet }
+  you: { name: You, looks: curls }
+
+screens:
+  ask:
+    kind: paper
+    title: Request
+    lines:
+      - { id: a, pair: [Name, wiki.example.test] }
+      - { id: b, pair: [Public key, "9d41…"] }
+  chain:
+    kind: board
+    title: "Who vouches for whom?"
+    lines:
+      - { id: a, row: [wiki.example.test, checked by City Trust 3] }
+      - { id: b, row: [City Trust 3, checked by City Trust Root] }
+      - { id: c, row: [City Trust Root, in your browser] }
+  list:
+    kind: board
+    title: New certificates today
+    lines:
+      - { id: a, row: [wiki.example.test, City Trust 3] }
+      - { id: b, later: true, row: [wiki.example.test, Cheap Certs] }
+
+scenes:
+  - side: neutral
+    label: The key at the top
+    evidence: A rare, planned ceremony
+    stage: [tech, root, helper]
+    beats:
+      - say: At the top of all trust stands one single key. It is used perhaps once a year.
+        do:
+          - open: root
+          - send: { what: document, from: root, to: helper, keep: true }
+      - say: It signs a helper who does the daily work. Then it goes back into the vault.
+        do:
+          - close: root
+
+  - side: neutral
+    label: Please sign my key
+    evidence: A request with a name and a public key
+    stage: [web, ask, helper]
+    beats:
+      - say: A server wants a certificate. It makes its own pair of keys, and sends only the public half.
+        look: ask
+        do:
+          - mark: { at: ask.b }
+          - send: { what: document, from: web, to: helper }
+
+  - side: blue
+    label: Prove your name
+    evidence: A check over the web
+    stage: [helper, web]
+    beats:
+      - say: Anybody could claim this name. So the helper gives it a small task.
+        do:
+          - send: { what: Show 4711, from: helper, to: web }
+      - say: Only who really controls the server can show that number there.
+        do:
+          - send: { what: "4711", from: web, to: helper }
+          - send: { what: card, from: helper, to: web, keep: true }
+
+  - side: blue
+    label: Write it down in public
+    evidence: Time, name and issuer
+    stage: [helper, list, tech]
+    beats:
+      - say: Every new certificate goes into a public book. Everyone may read it.
+        do:
+          - send: { what: document, from: helper, to: list }
+          - mark: { at: list.a }
+      - say: You should, for your own names. If somebody else gets one, you'll see it there.
+        look: list
+        do:
+          - add: list.b
+          - cross: list.b
+          - feel: { who: tech, as: shocked }
+
+  - side: neutral
+    label: Show the chain
+    evidence: The chain in the greeting
+    stage: [web, chain, you]
+    beats:
+      - say: Now you visit the server. It shows its card, and the card of its helper.
+        look: chain
+        do:
+          - mark: { at: chain.a }
+          - mark: { at: chain.b }
+
+  - side: blue
+    label: "Do I know the top?"
+    evidence: A root that the device already trusts
+    stage: [web, chain, you]
+    beats:
+      - say: Your browser climbs from card to card, until it finds a name it already knows.
+        look: chain
+        do:
+          - tick: chain.a
+          - tick: chain.b
+          - tick: chain.c
+      - say: If one link is missing, or taken back, the whole chain is worth nothing.
+        do:
+          - feel: { who: you, as: happy }

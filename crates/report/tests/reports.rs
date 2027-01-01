@@ -4,9 +4,8 @@
 
 use jiff::tz::TimeZone;
 use niteni_core::{
-    Attention, Mention,
+    Attention,
     assessment::Assessment,
-    asset::{Asset, AssetKind, Exposure},
     evidence::{Evidence, FileKind},
     finding::{Finding, FindingStatus, Severity, Step, StepKind},
     log::{Outcome, Test},
@@ -21,7 +20,6 @@ fn test(id: i64, outcome: Outcome) -> Test {
         assessment_id: 1,
         technique: "T1552.001".to_owned(),
         tactic: "TA0006".to_owned(),
-        asset_id: 1,
         asset: "build01.example.test".to_owned(),
         activity: "Searched for *.env files.\nFound one | with a password.".to_owned(),
         outcome,
@@ -43,10 +41,7 @@ fn finding(id: i64, severity: Severity, status: FindingStatus) -> Finding {
             text: "3 days overdue".to_owned(),
             urgent: true,
         }),
-        assets: vec![Mention {
-            id: 1,
-            name: "build01.example.test".to_owned(),
-        }],
+        assets: vec!["build01.example.test".to_owned()],
         technique: Some("T1552.001".to_owned()),
         owner: None,
         due: Some("2026-12-26".to_owned()),
@@ -104,18 +99,6 @@ fn data() -> ReportData {
             finding(1, Severity::High, FindingStatus::Open),
             finding(2, Severity::Low, FindingStatus::Closed),
         ],
-        assets: vec![Asset {
-            id: 1,
-            name: "build01.example.test".to_owned(),
-            kind: AssetKind::Host,
-            owner: None,
-            exposure: Exposure::Internal,
-            note: String::new(),
-            tests: 2,
-            findings: 2,
-            created_at: String::new(),
-            updated_at: String::new(),
-        }],
         changed_at: Some("2026-12-28T08:15:00Z".to_owned()),
     }
 }
@@ -147,7 +130,6 @@ fn every_template_works_with_full_and_with_empty_records() {
             assessment.tests.clear();
         }
         empty.findings.clear();
-        empty.assets.clear();
         for data in [full, empty] {
             let report = render(&template.body, &data, TimeZone::UTC)
                 .unwrap_or_else(|error| panic!("{}: {error}", template.key));

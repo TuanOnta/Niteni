@@ -78,7 +78,7 @@ export function FindingsPage() {
                   <TextInput
                     {...props}
                     type="search"
-                    placeholder="Title, owner or asset"
+                    placeholder="Title, owner or place"
                     value={search}
                     onChange={(event) => setSearch(event.target.value)}
                   />

@@ -1,0 +1,118 @@
+title: A door without a sign
+remember: Nobody broke in. The door was open, and someone tried the handle.
+
+cast:
+  owner: { name: Owner, looks: bun }
+  store: { name: Storage, looks: bucket }
+  guest: { name: Customer, looks: curls }
+  thief: { name: Searcher, looks: hood }
+  lock: { name: Lock for all, looks: lock }
+
+screens:
+  dir:
+    kind: board
+    title: company-backup
+    lines:
+      - { id: a, row: [brochure.pdf, for the customer] }
+      - { id: b, row: [customers.csv, "90,000 lines"] }
+      - { id: c, row: [passwords.txt, old] }
+  set:
+    kind: page
+    title: Access
+    lines:
+      - { title: "Who may see this?" }
+      - { id: a, row: [Only we] }
+      - { id: b, row: [Everyone on the internet] }
+  guess:
+    kind: code
+    title: Is there a...
+    lines:
+      - { id: a, code: company-photos     no }
+      - { id: b, code: company-archive    no }
+      - { id: c, later: true, code: company-backup     yes }
+  link:
+    kind: mail
+    title: For you
+    lines:
+      - { id: a, text: Here is the brochure. }
+      - { id: b, pair: [The link ends, in 1 hour] }
+
+scenes:
+  - side: neutral
+    label: Just one file
+    evidence: The access was changed
+    stage: [owner, dir, guest]
+    beats:
+      - say: A customer needs a brochure. It lies in a storage in the cloud, a so-called bucket.
+        look: dir
+        do:
+          - mark: { at: dir.a }
+          - ring: guest
+
+  - side: red
+    label: The quick way
+    evidence: "Who may see it: everyone"
+    stage: [owner, set, store]
+    beats:
+      - say: "How do you share it? There's a quick way."
+        look: set
+        do:
+          - click: set.b
+          - tick: set.b
+      - say: Now the customer can open it. And everybody else can open everything.
+        do:
+          - send: { what: document, from: store, to: owner }
+          - shake: store
+
+  - side: red
+    label: Guess the name
+    evidence: Nothing at your side yet
+    stage: [thief, guess]
+    beats:
+      - say: Buckets have names. And companies like simple names.
+        look: guess
+        do:
+          - read: guess
+          - add: guess.c
+          - mark: { at: guess.c }
+          - feel: { who: thief, as: happy }
+
+  - side: red
+    label: Just look inside
+    evidence: Reads without a name, in the storage log
+    stage: [thief, dir, store]
+    beats:
+      - say: Nobody asks who they are. One request shows the whole list.
+        look: dir
+        do:
+          - mark: { at: dir.b }
+          - mark: { at: dir.c }
+          - send: { what: document, from: store, to: thief, times: 6, keep: true }
+      - say: Three lines in a log that nobody reads. And ninety thousand customers.
+
+  - side: blue
+    label: One lock over all
+    evidence: A setting at the very top
+    stage: [owner, lock, store]
+    beats:
+      - say: One setting at the top forbids it. For every bucket, also for those of next year.
+        do:
+          - close: lock
+          - send: { what: lock, from: owner, to: store, keep: true }
+      - say: Then a wrong click further down doesn't matter any more.
+        do:
+          - send: { what: key, from: owner, to: store }
+          - feel: { who: owner, as: happy }
+
+  - side: blue
+    label: A link that ends
+    evidence: A link with an end
+    stage: [owner, link, guest]
+    beats:
+      - say: "And the brochure? It gets a link of its own. One file, one person, one hour."
+        look: link
+        do:
+          - read: link
+          - mark: { at: link.b }
+          - send: { what: mail, from: owner, to: guest }
+          - feel: { who: guest, as: happy }

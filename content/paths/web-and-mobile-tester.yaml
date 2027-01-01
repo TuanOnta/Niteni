@@ -15,6 +15,10 @@ advanced:
   - xml-parsing
   - business-logic
   - mobile-app-security
+  - graphql-and-websockets
+  - caching-flaws
+  - android-assessment
+  - ios-assessment
 skills:
   - List every function of an app before testing one
   - Test access with two accounts

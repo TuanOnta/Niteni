@@ -1,0 +1,143 @@
+title: One line through the whole house
+remember: Nobody fears fourteen findings. Everybody understands one story.
+
+cast:
+  maya: { name: Author, looks: veil }
+  boss: { name: Reader, looks: elder }
+  thief: { name: Attacker, looks: hood }
+  post: { name: A mail, looks: mail }
+  pw: { name: Old password, looks: key }
+  srv2: { name: Server, looks: server }
+  safe7: { name: Everything, looks: safe }
+  dev: { name: Engineer, looks: short }
+
+screens:
+  list7:
+    kind: board
+    title: "14 findings"
+    lines:
+      - { id: a, row: ["1", No second factor, high] }
+      - { id: b, row: ["2", Old password works, medium] }
+      - { id: c, row: ["3", Server has too many rights, medium] }
+      - { id: d, row: ["4", Updates missing, high] }
+      - { id: e, row: ["5", And ten more, "..."] }
+  line:
+    kind: board
+    title: One line
+    lines:
+      - { id: a, row: [Monday, Rina opens a mail] }
+      - { id: b, row: [Tuesday, an old password still works] }
+      - { id: c, row: [Wednesday, this server may do everything] }
+      - { id: d, row: [Thursday, and then they had it all] }
+  cut:
+    kind: board
+    title: "Where would it have ended?"
+    lines:
+      - { id: a, row: [Step 1, "300 people would have to be perfect"] }
+      - { id: b, row: [Step 2, one setting] }
+      - { id: c, row: [Step 3, "6 months of work"] }
+  gain:
+    kind: board
+    title: One change
+    lines:
+      - { id: a, row: [Second factor, breaks this line] }
+      - { id: b, row: [and, line 2] }
+      - { id: c, row: [and, line 5] }
+
+scenes:
+  - side: neutral
+    label: Fourteen findings
+    evidence: A list, sorted by severity
+    stage: [list7, maya, boss]
+    beats:
+      - say: A test ends with a list. Fourteen findings. Each of them is right.
+        look: list7
+        do:
+          - read: list7
+          - feel: { who: boss, as: calm }
+      - say: And nobody knows what they mean.
+        do:
+          - pose: { who: boss, as: chin }
+
+  - side: blue
+    label: Put them in a row
+    evidence: Four steps, one line
+    stage: [maya, line]
+    beats:
+      - say: A list is like fourteen single words. So make a sentence out of them.
+        look: line
+        do:
+          - type: line.a
+          - type: line.b
+          - type: line.c
+          - type: line.d
+
+  - side: red
+    label: It begins with a mail
+    evidence: A mail that was opened
+    stage: [thief, post, pw]
+    beats:
+      - say: It begins quite harmlessly. With a mail. And with a password from an old project.
+        do:
+          - send: { what: mail, from: thief, to: post }
+          - send: { what: key, from: pw, to: thief, keep: true }
+      - say: Medium, it says in the list. Nobody gets up for that.
+
+  - side: red
+    label: And then
+    evidence: A server with too many rights
+    stage: [thief, srv2, safe7]
+    beats:
+      - say: And this password opens a server that may do far too much.
+        do:
+          - send: { what: key, from: thief, to: srv2 }
+          - hold: { who: srv2, what: skull }
+          - send: { what: key, from: srv2, to: safe7 }
+          - open: safe7
+      - say: "Medium plus medium plus high. That makes: everything."
+        do:
+          - feel: { who: thief, as: happy }
+
+  - side: blue
+    label: And then they had it all
+    evidence: One page with a picture
+    stage: [line, boss, maya]
+    beats:
+      - say: Now he sees it. Not fourteen dots. One line, through his own house.
+        look: line
+        do:
+          - read: line
+          - mark: { at: line.d }
+          - feel: { who: boss, as: shocked }
+      - do:
+          - talk: { who: boss, text: "Where could we have stopped that?" }
+
+  - side: blue
+    label: "Where does it break?"
+    evidence: The cheapest link
+    stage: [cut, maya, boss]
+    beats:
+      - say: "And that's the best question of all. Everywhere. But where is it cheapest?"
+        look: cut
+        do:
+          - cross: cut.a
+          - tick: cut.b
+          - cross: cut.c
+          - mark: { at: cut.b }
+          - feel: { who: boss, as: calm }
+      - say: One setting. At step two.
+
+  - side: blue
+    label: That one first
+    evidence: The order of the work
+    stage: [gain, dev, boss]
+    beats:
+      - say: And this one setting breaks two other lines as well. So it comes first.
+        look: gain
+        do:
+          - tick: gain.a
+          - tick: gain.b
+          - tick: gain.c
+          - feel: { who: dev, as: happy }
+          - feel: { who: boss, as: happy }
+      - say: "And be honest: it's a story. It could have happened like this. It didn't have to."

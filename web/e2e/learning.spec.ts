@@ -39,13 +39,79 @@ test("a lesson is read, answered wrongly, and then learned", async ({ page }) =>
   await expect(practised).toBeChecked();
 });
 
-test("an animation is walked through with the keyboard", async ({ page }) => {
+/** The film of the lesson, and how far it is. */
+function filmOn(page: Page) {
+  const player = page.getByRole("group", { name: "Four questions about a new feature" });
+  const bar = player.getByRole("slider", { name: "Go to another moment" });
+  return { player, seconds: async () => Number(await bar.inputValue()) };
+}
+
+test("a film plays, stops, and goes wherever someone wants", async ({ page }) => {
   await setUp(page);
   await page.goto(`/learn/${LESSON}`);
-  const player = page.getByRole("group", { name: "Four questions about a new feature" });
-  await expect(player).toContainText("What are we building?");
-  await player.getByRole("button", { name: "Next" }).click();
-  await expect(player).toContainText("What can go wrong?");
+  const { player, seconds } = filmOn(page);
+  expect(await seconds()).toBe(0);
+  await player.getByRole("button", { name: "Watch", exact: true }).click();
+  await expect.poll(seconds).toBeGreaterThan(0.5);
+
+  const scene = player.getByRole("button", { name: "What can go wrong?" });
+  await scene.click();
+  await expect(scene).toHaveAttribute("aria-current", "step");
+  await player.getByRole("button", { name: "Pause" }).click();
+  const stopped = await seconds();
+  await page.keyboard.press("ArrowRight");
+  expect(await seconds()).toBeCloseTo(stopped + 5);
+  await page.keyboard.press("k");
+  await expect.poll(seconds).toBeGreaterThan(stopped + 5.5);
+
+  await page.getByText("Read the film").click();
+  const written = page.getByRole("listitem").getByText("Now everyone is allowed to be mean.");
+  await expect(written).toBeVisible();
+});
+
+test("a film goes on where the browser can't play its voice", async ({ page }) => {
+  await page.addInitScript(() => Reflect.deleteProperty(window, "AudioContext"));
+  await setUp(page);
+  await page.goto(`/learn/${LESSON}`);
+  const { player, seconds } = filmOn(page);
+  await player.getByRole("button", { name: "Watch", exact: true }).click();
+  await expect(page.getByText("This browser can't play the voice.")).toBeVisible();
+  await expect.poll(seconds).toBeGreaterThan(1);
+});
+
+test("in a narrow window, the words of a film stand under its picture", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await setUp(page);
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto(`/learn/${LESSON}`);
+  const { player } = filmOn(page);
+  await player.getByRole("button", { name: "What can go wrong?" }).click();
+  const words = player.getByRole("paragraph");
+  await expect(words.filter({ hasText: "The attacker: What can go wrong?" })).toBeVisible();
+  const narrator = words.filter({ hasText: "Now everyone is allowed to be mean." });
+  await expect(narrator).toContainText("I'd send a program.");
+});
+
+test("a film speaks, and stays silent for those who want that", async ({ page }) => {
+  const voices: number[] = [];
+  page.on("response", (response) => {
+    if (response.url().endsWith("/voice")) {
+      voices.push(response.status());
+    }
+  });
+  await setUp(page);
+  await page.goto(`/learn/${LESSON}`);
+  const { player, seconds } = filmOn(page);
+  await player.getByRole("button", { name: "Watch", exact: true }).click();
+  await expect.poll(() => voices).toEqual([200]);
+  await expect(page.getByText("This browser can't play the voice.")).toBeHidden();
+  await player.getByRole("button", { name: "Turn the voice off" }).click();
+
+  await page.reload();
+  await expect(player.getByRole("button", { name: "Turn the voice on" })).toBeVisible();
+  await player.getByRole("button", { name: "Watch", exact: true }).click();
+  await expect.poll(seconds).toBeGreaterThan(1);
+  expect(voices).toEqual([200]);
 });
 
 test("a role path is followed, and its skills are ticked", async ({ page }) => {

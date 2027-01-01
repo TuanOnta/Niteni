@@ -1,7 +1,7 @@
 ---
 title: Careers and certifications
 status: draft
-animation: career
+film: career
 sources:
   - name: NIST NICE framework
     url: https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center

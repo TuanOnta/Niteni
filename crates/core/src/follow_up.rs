@@ -4,7 +4,11 @@ use jiff::civil::Date;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-use crate::{Checked, FieldError, Mention, asset, attention::Attention, field::Form};
+use crate::{
+    Checked, FieldError, Mention,
+    attention::Attention,
+    field::{Form, PERSON_MAX},
+};
 
 const WHAT_MAX: usize = 200;
 const NOTE_MAX: usize = 5_000;
@@ -24,9 +28,6 @@ pub struct FollowUpInput {
     /// The finding it is about, if there is one.
     #[ts(type = "number | null")]
     pub finding_id: Option<i64>,
-    /// The vulnerability it is about, if there is one.
-    #[ts(type = "number | null")]
-    pub cve_id: Option<i64>,
 }
 
 impl FollowUpInput {
@@ -34,7 +35,7 @@ impl FollowUpInput {
     pub fn check(&self) -> Result<Checked<Self>, Vec<FieldError>> {
         let mut form = Form::default();
         let what = form.line("what", &self.what, WHAT_MAX);
-        let person = form.line("person", &self.person, asset::OWNER_MAX);
+        let person = form.line("person", &self.person, PERSON_MAX);
         let due = form.day("due", &self.due);
         let cleaned = Self {
             what: form.needed("what", what, "Say what you wait for."),
@@ -42,7 +43,6 @@ impl FollowUpInput {
             due: form.needed("due", due, "Choose when to ask again."),
             note: form.text("note", &self.note, NOTE_MAX),
             finding_id: self.finding_id,
-            cve_id: self.cve_id,
         };
         form.done(cleaned)
     }
@@ -103,8 +103,6 @@ pub struct FollowUp {
     pub note: String,
     /// The finding it is about.
     pub finding: Option<Mention>,
-    /// The vulnerability it is about.
-    pub cve: Option<Mention>,
     /// Every time that someone was asked again, oldest first.
     pub history: Vec<Ask>,
     /// When it was done, in UTC. Nothing while it is still open.
@@ -138,7 +136,6 @@ mod tests {
             due: String::new(),
             note: String::new(),
             finding_id: None,
-            cve_id: None,
         };
         assert_eq!(problems(input.check()), ["what", "person", "due"]);
     }

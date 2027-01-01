@@ -5,7 +5,7 @@ attack:
   - T1580
   - T1526
   - T1578.005
-animation: posture
+film: posture
 sources:
   - name: CIS Benchmarks
     url: https://www.cisecurity.org/cis-benchmarks

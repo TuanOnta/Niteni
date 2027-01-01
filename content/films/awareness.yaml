@@ -1,0 +1,140 @@
+title: From knowing to doing
+remember: One thing to do, one button, and a thank you on the same day.
+
+cast:
+  rina: { name: Rina, looks: bun }
+  maya: { name: Security team, looks: veil }
+  all: { name: Colleagues, looks: crowd }
+  btn: { name: Report, looks: button }
+  thief: { name: Attacker, looks: hood }
+  tomas: { name: Tomas, looks: short }
+
+screens:
+  slide:
+    kind: page
+    title: Security training 2027
+    lines:
+      - { title: Slide 31 of 40 }
+      - { id: a, bar: [Done, "77"] }
+      - { id: b, button: Next }
+  post:
+    kind: paper
+    title: This spring
+    lines:
+      - { id: a, text: "If something feels strange," }
+      - { id: b, text: press this button. }
+      - { id: c, small: That's all. }
+  odd:
+    kind: mail
+    title: Your account
+    lines:
+      - { id: a, text: "Please confirm your data by 12:00." }
+      - { id: b, button: Confirm }
+  thx2:
+    kind: mail
+    title: "Good eye!"
+    lines:
+      - { id: a, text: It was real. 40 others }
+      - { id: b, text: "didn't get it, thanks to you." }
+  num2:
+    kind: board
+    title: After ten minutes
+    lines:
+      - { id: a, bar: ["Report it, January", "6"] }
+      - { id: b, bar: ["Report it, June", "34"] }
+      - { id: c, bar: ["Click on it, June", "5"] }
+
+scenes:
+  - side: neutral
+    label: Forty slides
+    evidence: A certificate, once a year
+    stage: [rina, slide]
+    beats:
+      - say: "Once a year: forty slides, ten questions, and a certificate."
+        look: slide
+        do:
+          - click: slide.b
+          - change: { at: slide.a, to: "100" }
+          - stamp: { on: slide, text: Passed }
+      - say: The next day, everything is as before. She knew all of that already.
+        do:
+          - feel: { who: rina, as: calm }
+
+  - side: blue
+    label: One thing
+    evidence: One sentence, everywhere the same
+    stage: [maya, post, all]
+    beats:
+      - say: "So leave out thirty-nine. What should they do differently? One thing."
+        look: post
+        do:
+          - read: post
+          - send: { what: document, from: maya, to: all }
+      - say: If something feels strange, press this button.
+        do:
+          - mark: { at: post.b }
+
+  - side: red
+    label: Something arrives
+    evidence: A mail with a foreign link
+    stage: [thief, odd, rina]
+    beats:
+      - say: And then a real one comes along. It looks almost right.
+        look: odd
+        do:
+          - read: odd
+          - send: { what: mail, from: thief, to: rina }
+          - feel: { who: rina, as: worried }
+
+  - side: blue
+    label: One press
+    evidence: A report after four minutes
+    stage: [rina, btn, maya]
+    beats:
+      - say: She isn't sure. She presses anyway. No form, and nobody laughs.
+        do:
+          - send: { what: mail, from: rina, to: btn }
+          - ring: btn
+          - send: { what: mail, from: btn, to: maya }
+          - feel: { who: rina, as: calm }
+      - say: Four minutes. Faster than any machine.
+
+  - side: blue
+    label: On the same day
+    evidence: An answer to every report
+    stage: [maya, thx2, rina]
+    beats:
+      - say: And now the part that most people forget. Somebody answers.
+        look: thx2
+        do:
+          - send: { what: mail, from: maya, to: rina }
+          - read: thx2
+          - feel: { who: rina, as: happy }
+      - say: Who never hears anything stops reporting after the third time.
+
+  - side: blue
+    label: "And if somebody clicks?"
+    evidence: A call, and no blame
+    stage: [tomas, maya, all]
+    beats:
+      - say: "And if somebody clicks?"
+        do:
+          - feel: { who: tomas, as: worried }
+          - talk: { who: tomas, text: I think I did something stupid. }
+      - do:
+          - talk: { who: maya, text: "Thank you for calling!" }
+      - say: Who is punished for it says nothing the next time. And then you hear it from the attacker.
+        do:
+          - feel: { who: tomas, as: happy }
+
+  - side: blue
+    label: Count the right thing
+    evidence: "34 percent report it within ten minutes"
+    stage: [num2, maya, all]
+    beats:
+      - say: So don't count who clicks. Count who reports, and how quickly.
+        look: num2
+        do:
+          - mark: { at: num2.b }
+          - feel: { who: maya, as: happy }
+      - say: One report is enough to protect all the others.

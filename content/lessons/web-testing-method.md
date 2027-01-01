@@ -4,14 +4,14 @@ status: draft
 attack:
   - T1190
   - T1595.003
-animation: webtest
+film: webtest
 sources:
   - name: OWASP Web Security Testing Guide
-    url: https://owasp.org/www-project-web-security-testing-guide/
+    url: https://owasp.org/projects/web-security-testing-guide
   - name: OWASP Application Security Verification Standard
-    url: https://owasp.org/www-project-application-security-verification-standard/
+    url: https://asvs.owasp.org/
   - name: OWASP Juice Shop
-    url: https://owasp.org/www-project-juice-shop/
+    url: https://owasp.org/projects/juice-shop
 ---
 
 Good testers aren't the ones with the most tricks. They are the ones who look everywhere, in a fixed order, and can say afterwards what they looked at.

@@ -1,4 +1,4 @@
-import { expect, setUp, test } from "./niteni";
+import { copiedText, expect, setUp, test } from "./niteni";
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -58,7 +58,7 @@ test("a week of work can be copied as text", async ({ page, context }) => {
   await page.getByRole("link", { name: "Work log" }).click();
   await page.getByRole("button", { name: "Copy this week as text" }).click();
   await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
-  const text = await page.evaluate(() => navigator.clipboard.readText());
+  const text = await copiedText(page);
   expect(text).toMatch(/^Work log, \d+ \w+ \d+ to \d+ \w+ \d+\n/);
   expect(text).toContain("\n- Met the platform team about passwords.\n");
   expect(text).toContain("\n- Wrote to the network team.\n");
@@ -71,10 +71,11 @@ test("a week of work can be copied as text", async ({ page, context }) => {
 
 test("a backup makes its reminder go away", async ({ page }) => {
   await setUp(page);
-  await page.goto("/assets");
-  await page.getByRole("button", { name: "Add an asset" }).click();
-  await page.getByLabel("Name").fill("web01.example.test");
-  await page.getByRole("button", { name: "Add asset" }).click();
+  await page.goto("/work-log");
+  await page.getByRole("button", { name: "Add an entry" }).click();
+  await page.getByLabel("What did you do?").fill("Met the platform team.");
+  await page.getByRole("button", { name: "Add", exact: true }).click();
+  await expect(page.getByText("Met the platform team.")).toBeVisible();
   await page.goto("/");
   await expect(page.getByText("There is none yet")).toBeVisible();
   const download = page.waitForEvent("download");

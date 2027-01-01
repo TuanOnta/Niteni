@@ -1,20 +1,15 @@
 import { useState } from "react";
 
-import type { FollowUpInput } from "../../api/types";
 import { Button } from "../../ui/button";
 import { FollowUpDialog } from "./follow-up-dialog";
 import { FollowUpList } from "./follow-up-list";
 import { useFollowUps } from "./queries";
 
-/** The follow-ups about one finding or one CVE, and a way to add another. */
-export function FollowUpsAbout({ start }: { start: Partial<FollowUpInput> }) {
+/** The follow-ups about one finding, and a way to add another. */
+export function FollowUpsAbout({ finding, person }: { finding: number; person: string }) {
   const followUps = useFollowUps();
   const [adding, setAdding] = useState(false);
-  const about = followUps.data?.filter(
-    (one) =>
-      (start.finding_id != null && one.finding?.id === start.finding_id) ||
-      (start.cve_id != null && one.cve?.id === start.cve_id),
-  );
+  const about = followUps.data?.filter((one) => one.finding?.id === finding);
   return (
     <section className="grid gap-4">
       <h2 className="font-title text-3xl">Follow-ups</h2>
@@ -26,7 +21,13 @@ export function FollowUpsAbout({ start }: { start: Partial<FollowUpInput> }) {
       <Button className="justify-self-start" onClick={() => setAdding(true)}>
         Follow up
       </Button>
-      {adding && <FollowUpDialog followUp={null} start={start} onClose={() => setAdding(false)} />}
+      {adding && (
+        <FollowUpDialog
+          followUp={null}
+          start={{ finding_id: finding, person }}
+          onClose={() => setAdding(false)}
+        />
+      )}
     </section>
   );
 }

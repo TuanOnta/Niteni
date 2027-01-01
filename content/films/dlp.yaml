@@ -1,0 +1,112 @@
+title: Four ways out
+remember: Most leaks are mistakes. So first ask, and only then forbid.
+
+cast:
+  rina: { name: Rina, looks: bun }
+  data: { name: Customer list, looks: database }
+  out: { name: Check at the exit, looks: gate }
+  maria: { name: "Maria, elsewhere", looks: long }
+  cloud: { name: Private cloud, looks: cloud }
+  maya: { name: Security, looks: veil }
+
+screens:
+  m:
+    kind: mail
+    title: New mail
+    lines:
+      - { id: t, pair: [To, Mar] }
+      - { id: b, text: The list for our meeting. }
+      - { id: c, folder: [customers.xlsx, "400"] }
+  ask:
+    kind: page
+    title: Wait a moment
+    lines:
+      - { id: a, text: This mail goes outside. }
+      - { id: b, text: It contains 400 customer numbers. }
+      - { id: c, button: Correct the address }
+  zip:
+    kind: board
+    title: Upload
+    lines:
+      - { id: a, pair: [File, holiday.zip] }
+      - { id: b, pair: [Inside, closed with a password] }
+      - { id: c, pair: [Goes to, private account] }
+
+scenes:
+  - side: neutral
+    label: Needed for work
+    evidence: An ordinary read
+    stage: [data, rina]
+    beats:
+      - say: Rina needs the customer list. She may read it, and she should. It's her job.
+        do:
+          - send: { what: document, from: data, to: rina, keep: true }
+
+  - side: neutral
+    label: The wrong Maria
+    evidence: A mail to an address outside
+    stage: [rina, m, maria]
+    beats:
+      - say: She writes to Maria. The mail program helps, and completes the name.
+        look: m
+        do:
+          - change: { at: m.t, to: Maria Lopez }
+          - mark: { at: m.t }
+      - say: But that's another Maria. One who works somewhere else.
+        do:
+          - ring: maria
+
+  - side: blue
+    label: "Are you sure?"
+    evidence: A question, with the reason
+    stage: [rina, ask, out]
+    beats:
+      - say: At the exit, a machine looks at the mail. Four hundred customer numbers, and they want to go outside.
+        look: ask
+        do:
+          - send: { what: mail, from: rina, to: out, refused: true }
+          - read: ask
+      - say: "It doesn't say: forbidden. It asks."
+        do:
+          - mark: { at: ask.b }
+          - feel: { who: rina, as: shocked }
+
+  - side: blue
+    label: "Oh! Thank you"
+    evidence: The mail was changed before it left
+    stage: [rina, ask, out]
+    beats:
+      - say: And Rina sees it at once.
+        do:
+          - click: ask.c
+          - talk: { who: rina, text: "Oh! The wrong Maria." }
+      - say: "No ticket, no blame. Most leaks are exactly this: a tired moment."
+        do:
+          - feel: { who: rina, as: happy }
+
+  - side: red
+    label: On purpose
+    evidence: A closed file to a private account
+    stage: [rina, zip, cloud]
+    beats:
+      - say: But it also happens on purpose. Somebody packs the list, closes it with a password, and takes another way.
+        look: zip
+        do:
+          - feel: { who: rina, as: calm }
+          - become: { who: rina, looks: hood, name: Someone else }
+          - read: zip
+          - mark: { at: zip.b }
+
+  - side: blue
+    label: What can't be read has to ask
+    evidence: The upload was stopped, and reported
+    stage: [zip, out, maya]
+    beats:
+      - say: The machine can't look inside. And that is exactly why this one doesn't get through.
+        look: zip
+        do:
+          - send: { what: box, from: zip, to: out, refused: true }
+          - mark: { at: zip.c }
+      - say: It's not perfect. Anyone can take a photo of the screen. Say that honestly, before somebody asks.
+        do:
+          - pose: { who: maya, as: give }

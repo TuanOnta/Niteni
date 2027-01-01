@@ -1,0 +1,57 @@
+# A simple film, made by a program from a few steps. Write a better one, and delete this line.
+title: The workload asks for a Secret
+
+cast:
+  pod: { name: Pod, looks: gear }
+  service-account: { name: Service account, looks: key }
+  api: { name: API, looks: server }
+  secrets: { name: Secrets, looks: database }
+  analyst: { name: Analyst, looks: veil }
+
+scenes:
+  - side: red
+    label: Unexpected request
+    evidence: The source is a workload address.
+    stage: [pod, api]
+    beats:
+      - say: A compromised workload presents its existing token.
+        do:
+          - send: { what: key, from: pod, to: api }
+
+  - side: neutral
+    label: Identity check
+    evidence: The audit record names the account.
+    stage: [service-account, api]
+    beats:
+      - say: The API recognises the service account.
+        do:
+          - ring: api
+
+  - side: neutral
+    label: Broad permission
+    evidence: The verb and namespace identify its scope.
+    stage: [api, secrets]
+    beats:
+      - say: A role binding allows the requested read.
+        do:
+          - ring: api
+
+  - side: red
+    label: Data returned
+    evidence: The response code records success.
+    stage: [pod, api]
+    beats:
+      - say: The API returns the Secret to the workload.
+        do:
+          - send: { what: document, from: api, to: pod }
+
+  - side: blue
+    label: Reduce authority
+    evidence: The sample read now receives a denial.
+    stage: [api, analyst]
+    beats:
+      - say: Blue removes the unnecessary grant and checks the normal job.
+        do:
+          - pose: { who: analyst, as: give }
+      - do:
+          - pose: { who: analyst, as: rest }

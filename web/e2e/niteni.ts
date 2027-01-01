@@ -9,11 +9,9 @@ import { test as base, expect, type Page } from "@playwright/test";
 
 export const PASSPHRASE = "correct horse battery staple";
 
-const program = join(
-  import.meta.dirname,
-  "../../target/debug",
-  process.platform === "win32" ? "niteni.exe" : "niteni",
-);
+// Cargo puts it somewhere else when someone asked for that.
+const target = process.env.CARGO_TARGET_DIR ?? join(import.meta.dirname, "../../target");
+const program = join(target, "debug", process.platform === "win32" ? "niteni.exe" : "niteni");
 
 /** Starts the real program with an empty data folder of its own. */
 async function start(): Promise<{ url: string; stop: () => Promise<void> }> {
@@ -131,10 +129,16 @@ export async function logTest(
   await dialog.getByLabel("What was done?").fill(test.activity);
   await dialog.getByLabel("Technique", { exact: true }).fill(test.technique);
   await dialog.getByRole("listitem").getByRole("button").first().click();
-  await dialog.getByLabel("On which asset?").fill(test.asset);
+  await dialog.getByLabel("Where?", { exact: true }).fill(test.asset);
   await dialog.getByRole("radio", { name: test.outcome }).check();
   await dialog.getByRole("button", { name: "Log test" }).click();
   await expect(dialog).toBeHidden();
+}
+
+/** The text that was copied last. Windows ends its lines in another way. */
+export async function copiedText(page: Page): Promise<string> {
+  const text = await page.evaluate(() => navigator.clipboard.readText());
+  return text.replaceAll("\r\n", "\n");
 }
 
 export { expect };

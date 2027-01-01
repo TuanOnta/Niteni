@@ -34,14 +34,6 @@ pub enum StoreError {
     #[error("this build has no encryption and must not be used")]
     NoEncryption,
 
-    /// Another asset already has this name.
-    #[error("an asset with this name already exists")]
-    DuplicateAsset,
-
-    /// This vulnerability was added before.
-    #[error("this vulnerability exists already")]
-    DuplicateCve,
-
     /// The record doesn't exist.
     #[error("this record no longer exists")]
     NotFound,

@@ -4,7 +4,6 @@ import { messageOf } from "../../api/client";
 import type { Change, ChangeKind, Comparison } from "../../api/types";
 import { ButtonLink } from "../../ui/button";
 import { count } from "../../ui/count";
-import { TextLink } from "../../ui/link";
 import { readable } from "../../ui/moment";
 import { Loading, Problem } from "../../ui/notice";
 import { PageHead } from "../../ui/page-head";
@@ -156,13 +155,7 @@ function Group({ kind, changes }: { kind: ChangeKind; changes: Change[] }) {
                 key={`${change.host} ${change.port}`}
                 className="border-b border-line align-top wrap-anywhere"
               >
-                <td className="py-2.5 pr-6 font-bold">
-                  {change.asset_id === null ? (
-                    change.host
-                  ) : (
-                    <TextLink to={`/assets/${change.asset_id}`}>{change.host}</TextLink>
-                  )}
-                </td>
+                <td className="py-2.5 pr-6 font-bold">{change.host}</td>
                 <td className="py-2.5 pr-6 font-bold whitespace-nowrap tabular-nums">
                   {change.port}
                 </td>

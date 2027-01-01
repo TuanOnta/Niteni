@@ -61,7 +61,6 @@ pub const NAMES: &[Name] = &[
          assets, technique, technique_name, assessment, problem, impact, proof, fix, sources, \
          found, history (what, at, note, person, review_on), files (name, picture, sha256, added)",
     ),
-    name("assets", "A list: name, kind, owner, exposure"),
     name("counts.findings", "How many findings there are"),
     name("counts.needs_work", "How many findings need work"),
     name(
@@ -78,7 +77,6 @@ pub const NAMES: &[Name] = &[
         "How many tests nobody noticed. The same goes for prevented, detected, logged and \
          unchecked",
     ),
-    name("counts.assets", "How many assets are mentioned"),
     name(
         "charts.severity",
         "A chart of the findings that need work, by severity",

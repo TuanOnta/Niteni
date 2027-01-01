@@ -5,7 +5,7 @@ attack:
   - T1557.004
   - T1669
   - T1040
-animation: eviltwin
+film: eviltwin
 sources:
   - name: "NIST SP 800-153: Guidelines for securing Wireless Local Area Networks (WLANs)"
     url: https://doi.org/10.6028/NIST.SP.800-153

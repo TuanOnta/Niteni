@@ -20,11 +20,7 @@ const AssessmentsPage = onDemand(
   "AssessmentsPage",
   () => import("../features/assessments/assessments-page"),
 );
-const AssetPage = onDemand("AssetPage", () => import("../features/assets/asset-page"));
-const AssetsPage = onDemand("AssetsPage", () => import("../features/assets/assets-page"));
 const AttackPage = onDemand("AttackPage", () => import("../features/attack/attack-page"));
-const CvePage = onDemand("CvePage", () => import("../features/cves/cve-page"));
-const CvesPage = onDemand("CvesPage", () => import("../features/cves/cves-page"));
 const DetectionPage = onDemand(
   "DetectionPage",
   () => import("../features/detections/detection-page"),
@@ -103,13 +99,9 @@ function Screen() {
             <Route path="findings" element={<FindingsPage />} />
             <Route path="findings/write-ups" element={<WriteUpsPage />} />
             <Route path="findings/:id" element={<FindingPage />} />
-            <Route path="assets" element={<AssetsPage />} />
-            <Route path="assets/:id" element={<AssetPage />} />
             <Route path="scans" element={<ScansPage />} />
             <Route path="scans/compare" element={<ComparePage />} />
             <Route path="scans/:id" element={<ScanPage />} />
-            <Route path="cves" element={<CvesPage />} />
-            <Route path="cves/:id" element={<CvePage />} />
             <Route path="attack" element={<AttackPage />} />
             <Route path="detections" element={<DetectionsPage />} />
             <Route path="detections/queries" element={<QueriesPage />} />

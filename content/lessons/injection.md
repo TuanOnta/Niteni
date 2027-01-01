@@ -5,7 +5,7 @@ attack:
   - T1190
   - T1059
   - T1505.001
-animation: sqli
+film: sqli
 sources:
   - name: "OWASP: SQL Injection Prevention cheat sheet"
     url: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html

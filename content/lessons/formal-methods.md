@@ -1,7 +1,7 @@
 ---
 title: Formal methods
 status: draft
-animation: formal
+film: formal
 sources:
   - name: TLA+
     url: https://lamport.azurewebsites.net/tla/tla.html

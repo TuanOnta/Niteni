@@ -1,0 +1,144 @@
+title: From a worry to a decision
+remember: Turn a feeling into one sentence. Then somebody can decide.
+
+cast:
+  rina: { name: Rina, looks: bun }
+  maya: { name: Security, looks: veil }
+  boss: { name: Owner of the risk, looks: elder }
+  back: { name: Backups, looks: database }
+  cold: { name: Offline copy, looks: safe }
+  thief: { name: Extortion, looks: hood }
+
+screens:
+  feel2:
+    kind: paper
+    title: A worry
+    lines:
+      - { id: a, text: Our backups worry me. }
+  sen:
+    kind: paper
+    title: One sentence
+    lines:
+      - { id: a, later: true, text: "Because the backups hang in the same network," }
+      - { id: b, later: true, text: extortion could stop us }
+      - { id: c, later: true, text: for three weeks. }
+  how:
+    kind: board
+    title: "How big is it?"
+    lines:
+      - { id: a, bar: [How likely, "45"] }
+      - { id: b, bar: [How bad, "90"] }
+      - { id: c, pair: [Three weeks cost, "1.2 million"] }
+  ans:
+    kind: board
+    title: Four answers
+    lines:
+      - { id: a, row: [Reduce it] }
+      - { id: b, row: [Hand it over] }
+      - { id: c, row: [Avoid it] }
+      - { id: d, row: [Live with it] }
+  dec:
+    kind: paper
+    title: Decision
+    lines:
+      - { id: a, pair: [What, one copy goes offline] }
+      - { id: b, pair: [Who, the owner] }
+      - { id: c, pair: [Until, "31 March"] }
+
+scenes:
+  - side: neutral
+    label: I have a bad feeling
+    evidence: A note from a talk
+    stage: [rina, feel2, maya]
+    beats:
+      - say: Rina comes along with a worry. That's good. Many people keep such things to themselves.
+        look: feel2
+        do:
+          - feel: { who: rina, as: worried }
+          - talk: { who: rina, text: Our backups worry me. }
+      - say: But nobody can decide about a feeling.
+
+  - side: blue
+    label: One good sentence
+    evidence: Cause, event and effect
+    stage: [maya, sen, rina]
+    beats:
+      - say: "So they make one sentence out of it. What is the cause? What can happen? And what does it do to us?"
+        look: sen
+        do:
+          - add: sen.a
+          - add: sen.b
+          - add: sen.c
+      - say: Three parts. And suddenly everybody sees the same picture.
+        do:
+          - mark: { at: sen.a }
+          - mark: { at: sen.b }
+          - mark: { at: sen.c }
+          - feel: { who: rina, as: calm }
+
+  - side: red
+    label: "What would happen?"
+    evidence: Three weeks of standing still
+    stage: [thief, back, boss]
+    beats:
+      - say: Because this is what it means. The backup lies right next to everything else.
+        do:
+          - send: { what: skull, from: thief, to: back }
+          - fall: back
+          - feel: { who: boss, as: shocked }
+
+  - side: blue
+    label: "How likely, and how bad?"
+    evidence: An estimate, with reasons
+    stage: [maya, how, boss]
+    beats:
+      - say: "How likely is it? And how bad? Not with five decimal places. So that he understands it."
+        look: how
+        do:
+          - mark: { at: how.a }
+          - mark: { at: how.b }
+          - mark: { at: how.c }
+          - feel: { who: boss, as: worried }
+
+  - side: blue
+    label: Four answers
+    evidence: A decision
+    stage: [boss, ans, maya]
+    beats:
+      - say: Now it's his turn. There are only four answers.
+        look: ans
+        do:
+          - read: ans
+      - say: "And all four are allowed. Only \"I didn't know\" isn't."
+        do:
+          - tick: ans.a
+          - feel: { who: boss, as: calm }
+
+  - side: blue
+    label: Name and date
+    evidence: What, who and until when
+    stage: [boss, dec, cold]
+    beats:
+      - say: He chooses. One copy goes offline, by the end of March. And his name stands next to it.
+        look: dec
+        do:
+          - read: dec
+          - mark: { at: dec.b }
+          - mark: { at: dec.c }
+          - send: { what: database, from: dec, to: cold }
+
+  - side: blue
+    label: Look again
+    evidence: A new estimate
+    stage: [how, maya, cold]
+    beats:
+      - say: "And in April, somebody looks again. What is left of it?"
+        look: how
+        do:
+          - time: April
+          - change: { at: how.b, to: "30" }
+          - change: { at: how.a, to: "40" }
+          - tick: how.b
+      - say: A risk never goes away completely. But now it's one that he chose.
+        do:
+          - feel: { who: maya, as: happy }

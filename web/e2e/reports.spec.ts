@@ -73,3 +73,29 @@ test("a secret in a report gives a warning", async ({ page }) => {
   await page.goto("/reports");
   await expect(page.getByText("This report seems to contain a password.")).toBeVisible();
 });
+
+test("everything is saved as notes, after a warning that nothing protects them", async ({
+  page,
+}) => {
+  await setUp(page);
+  await page.goto("/findings");
+  await page.getByRole("button", { name: "Write a finding" }).click();
+  await page.getByLabel("What is wrong, in one line?").fill("Weak lock: door 3");
+  await page.getByRole("button", { name: "Save finding" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Weak lock: door 3");
+
+  await page.goto("/reports");
+  await page.getByRole("button", { name: "Save everything as notes" }).click();
+  const dialog = page.getByRole("dialog", { name: "Save everything as notes" });
+  await expect(dialog.getByText("These files are not encrypted")).toBeVisible();
+  await expect(dialog.getByText(/seem to contain/)).toBeHidden();
+
+  const saved = page.waitForEvent("download");
+  await dialog.getByRole("button", { name: "Save 3 notes" }).click();
+  const file = await saved;
+  expect(file.suggestedFilename()).toBe("Niteni notes.zip");
+  const zip = await readFile(await file.path(), "latin1");
+  expect(zip).toContain("Niteni/Read me first.md");
+  expect(zip).toContain("Niteni/Findings/Weak lock door 3.md");
+  await expect(dialog).toBeHidden();
+});

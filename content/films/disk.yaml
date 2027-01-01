@@ -1,0 +1,118 @@
+title: Deleted, but not gone
+remember: Deleting crosses out the line. The page stays, for a while.
+
+cast:
+  tomas: { name: User, looks: short }
+  bin: { name: Bin, looks: bucket }
+  disk: { name: Disk, looks: database }
+  maya: { name: Investigator, looks: veil }
+  ssd: { name: Modern disk, looks: chip }
+
+screens:
+  toc:
+    kind: board
+    title: Table of contents
+    lines:
+      - { id: a, row: [budget.xlsx, place 12] }
+      - { id: b, row: [plan.docx, place 31] }
+      - { id: c, row: [holiday.jpg, place 47] }
+  sec:
+    kind: code
+    title: On the disk
+    lines:
+      - { id: a, cells: "12 : B U D G E T" }
+      - { id: b, cells: "31 : P L A N 2 7" }
+      - { id: c, cells: "47 : P H O T O ." }
+  tr:
+    kind: board
+    title: "What else knows about it?"
+    lines:
+      - { id: a, row: [Recently opened, "plan.docx, Monday"] }
+      - { id: b, row: [Small preview, picture of page 1] }
+      - { id: c, row: [Link on the desktop, plan.docx] }
+  new:
+    kind: code
+    title: On a modern disk
+    lines:
+      - { id: a, cells: "31 : P L A N 2 7" }
+
+scenes:
+  - side: neutral
+    label: Delete it
+    evidence: An entry in the bin
+    stage: [tomas, bin, disk]
+    beats:
+      - say: Tomas deletes a file. It lands in the bin. Then he empties the bin. Gone.
+        do:
+          - send: { what: document, from: tomas, to: bin }
+          - shake: bin
+          - feel: { who: tomas, as: happy }
+
+  - side: neutral
+    label: Only the line is crossed out
+    evidence: The entry is marked as free
+    stage: [toc, sec, tomas]
+    beats:
+      - say: "Really? A disk is like a book with a table of contents. Only the line in there was crossed out."
+        look: toc
+        do:
+          - strike: toc.b
+      - say: The page itself still stands where it was. It's only marked as free.
+        look: sec
+        do:
+          - mark: { at: sec.b }
+
+  - side: blue
+    label: Read the free pages
+    evidence: A file without a name
+    stage: [maya, sec, disk]
+    beats:
+      - say: So somebody who can read turns to the free pages.
+        look: sec
+        do:
+          - send: { what: magnifier, from: maya, to: disk }
+          - read: sec
+      - say: Known kinds of files begin in the same way. That's how you find them, without a name.
+        do:
+          - mark: { at: sec.b, words: P L A N }
+          - feel: { who: maya, as: happy }
+
+  - side: neutral
+    label: Until somebody writes there
+    evidence: The page was used again
+    stage: [sec, disk, tomas]
+    beats:
+      - say: But only for a while. As soon as the place is needed, something new is written over it.
+        look: sec
+        do:
+          - change: { at: sec.b, to: "31 : M U S I C 4" }
+      - say: Then it's really gone.
+
+  - side: neutral
+    label: New disks tidy up
+    evidence: Only zeros
+    stage: [ssd, new, maya]
+    beats:
+      - say: And modern disks don't even wait. They clean up free pages by themselves.
+        look: new
+        do:
+          - ring: ssd
+          - change: { at: new.a, to: "31 : 0 0 0 0 0 0" }
+          - feel: { who: maya, as: worried }
+      - say: So be quick. And don't be surprised when there's nothing left.
+
+  - side: blue
+    label: Others remember it
+    evidence: Name, place and time
+    stage: [tr, maya, disk]
+    beats:
+      - say: Then ask the others. The list of recent files. The small preview. The link on the desktop.
+        look: tr
+        do:
+          - read: tr
+          - mark: { at: tr.a }
+          - mark: { at: tr.b }
+          - mark: { at: tr.c }
+      - say: The file is gone. That it was there, and who opened it on Monday, still stands in three places.
+        do:
+          - feel: { who: maya, as: happy }

@@ -1,0 +1,124 @@
+title: Ten thousand settings, one list
+remember: Don't repair four thousand findings. Repair the ten behind them.
+
+cast:
+  robot: { name: Checker, looks: robot }
+  acc: { name: Accounts, looks: cloud }
+  owner: { name: Team Shop, looks: short }
+  boss: { name: Security, looks: veil }
+  gate: { name: Prevention, looks: gate }
+
+screens:
+  all:
+    kind: board
+    title: Findings
+    lines:
+      - { id: b, value: [Found today, "4,000"] }
+  sort:
+    kind: board
+    title: "What stands together?"
+    lines:
+      - { id: a, row: [Public server, "212"] }
+      - { id: b, row: [Known hole, "640"] }
+      - { id: c, row: [Powerful role, "95"] }
+      - { id: d, later: true, row: [All three, "1"] }
+  task:
+    kind: paper
+    title: For team Shop
+    lines:
+      - { id: a, pair: [Where, shop-web-02] }
+      - { id: b, pair: [Why, "open, old, and powerful"] }
+      - { id: c, pair: [What, take away the role] }
+  code:
+    kind: code
+    title: shop.tf
+    lines:
+      - { id: a, code: "role = \"may do everything\"" }
+      - { id: b, code: "patch = \"every night\"" }
+
+scenes:
+  - side: blue
+    label: Look at everything
+    evidence: A role that can only read
+    stage: [robot, acc]
+    beats:
+      - say: A cloud has ten thousand switches. Every hour, a machine looks at each of them.
+        do:
+          - send: { what: magnifier, from: robot, to: acc }
+          - send: { what: document, from: acc, to: robot }
+      - say: It may only read. Otherwise it would be the most dangerous switch of all.
+        do:
+          - ring: robot
+
+  - side: blue
+    label: "And now?"
+    evidence: Findings for each rule
+    stage: [all, boss]
+    beats:
+      - say: The first answer is a shock. Four thousand things are wrong.
+        look: all
+        do:
+          - count: { on: all, text: Findings, from: 0, to: 4000 }
+          - feel: { who: boss, as: shocked }
+      - say: Nobody can repair four thousand things. So most people close the list again.
+        do:
+          - feel: { who: boss, as: worried }
+
+  - side: blue
+    label: "What stands together?"
+    evidence: The risk of several things at once
+    stage: [sort, boss]
+    beats:
+      - say: But look at it differently. Alone, each of these is boring.
+        look: sort
+        do:
+          - feel: { who: boss, as: calm }
+          - tick: sort.a
+          - tick: sort.b
+          - tick: sort.c
+      - say: "Open to the world, with a known hole, and with great power. Who has all three?"
+        look: sort
+        do:
+          - add: sort.d
+          - mark: { at: sort.d }
+      - say: One single server.
+        do:
+          - feel: { who: boss, as: happy }
+
+  - side: blue
+    label: Give it to those who built it
+    evidence: A task with a name
+    stage: [boss, task, owner]
+    beats:
+      - say: The team that built it gets one clear task. Where, why, and what.
+        look: task
+        do:
+          - read: task
+          - send: { what: document, from: boss, to: owner }
+
+  - side: blue
+    label: Repair it where it was made
+    evidence: The template was changed
+    stage: [owner, code, acc]
+    beats:
+      - say: They don't repair it in the cloud. They repair it in the file it was made from.
+        look: code
+        do:
+          - change: { at: code.a, to: "role = \"may update the shop\"" }
+          - mark: { at: code.a }
+      - say: Otherwise, the mistake comes back with the next release.
+        do:
+          - send: { what: gear, from: owner, to: acc }
+
+  - side: blue
+    label: Make it impossible
+    evidence: A refused change
+    stage: [owner, gate, acc]
+    beats:
+      - say: And then the rule moves to the front door. Nobody can build it like that any more.
+        do:
+          - send: { what: skull, from: owner, to: gate, refused: true }
+          - ring: gate
+      - say: "That is the best finding: the one that can't happen again."
+        do:
+          - feel: { who: owner, as: calm }

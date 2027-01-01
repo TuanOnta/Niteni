@@ -1,0 +1,102 @@
+title: How a name becomes an address
+remember: Every connection begins with a question. Write the questions down.
+
+cast:
+  laptop: { name: Your laptop, looks: laptop }
+  resolver: { name: Resolver, looks: server }
+  owner: { name: Name server, looks: book }
+
+screens:
+  browser:
+    kind: page
+    title: shop.example.test
+    lines:
+      - { title: Autumn shoes }
+      - { text: Free delivery this week }
+      - { id: b, button: Look at all shoes }
+  answer:
+    kind: paper
+    title: Record
+    lines:
+      - { id: "n", pair: [Name, shop.example.test] }
+      - { id: a, pair: [Address, "203.0.113.10"] }
+      - { id: t, pair: [Keep it for, "1 hour"] }
+  log:
+    kind: code
+    title: Questions to the resolver
+    lines:
+      - { id: a, code: "10:02 laptop-31 shop.example.test" }
+      - { id: b, code: "10:04 laptop-08 mail.example.test" }
+      - { id: c, later: true, code: "10:05 laptop-31 kq7x2vbn.example.test" }
+      - { id: d, later: true, code: "10:05 laptop-31 p0zj4wme.example.test" }
+      - { id: e, later: true, code: "10:05 laptop-31 x8tr5hda.example.test" }
+
+scenes:
+  - side: neutral
+    label: "Where is shop.example.test?"
+    evidence: "Resolver log: client, name, time"
+    stage: [laptop, resolver]
+    beats:
+      - say: You type a name. But computers only find each other by number.
+        do:
+          - ring: laptop
+      - say: So your laptop asks its resolver, a server that knows whom to ask.
+        do:
+          - send: { what: "Where is it?", from: laptop, to: resolver }
+
+  - side: neutral
+    label: Ask the owner
+    evidence: DNS traffic from the resolver
+    stage: [resolver, owner]
+    beats:
+      - say: The resolver doesn't know it yet. It asks the name server of that domain.
+        do:
+          - send: { what: "Where is it?", from: resolver, to: owner }
+      - say: The name server keeps the official book. What stands in there is true.
+        do:
+          - ring: owner
+
+  - side: neutral
+    label: The record
+    evidence: The answer, and how long it is kept
+    stage: [resolver, answer, owner]
+    beats:
+      - say: "Back comes a record: the address, and how long everyone may remember it."
+        look: answer
+        do:
+          - send: { what: document, from: owner, to: resolver }
+          - mark: { at: answer.a }
+          - mark: { at: answer.t }
+      - say: The resolver keeps a copy. The next question is answered at once.
+        do:
+          - hold: { who: resolver, what: document }
+
+  - side: neutral
+    label: Here is the address
+    evidence: "Next: a connection to 203.0.113.10"
+    stage: [laptop, browser, resolver]
+    beats:
+      - say: Your laptop gets the number, and opens the page.
+        do:
+          - send: { what: "203.0.113.10", from: resolver, to: laptop }
+          - ring: browser
+      - say: All of this took a few thousandths of a second. And it left a line in the log.
+
+  - side: red
+    label: Many odd names
+    evidence: One client, many failed lookups in a short time
+    stage: [laptop, log, resolver]
+    beats:
+      - say: Malware asks too. It needs a way home, and tries one invented name after the other.
+        look: log
+        do:
+          - hold: { who: resolver }
+          - with: { hold: { who: laptop, what: bug } }
+          - add: log.c
+          - add: log.d
+          - add: log.e
+      - say: No person types names like these. They stand out here first, before anything else happens.
+        do:
+          - mark: { at: log.c, words: kq7x2vbn }
+          - mark: { at: log.d, words: p0zj4wme }
+          - mark: { at: log.e, words: x8tr5hda }

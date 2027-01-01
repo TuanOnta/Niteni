@@ -153,19 +153,6 @@
   }
 }
 
-/* The line between two actors of an animation, drawn like wax on cloth. */
-@keyframes draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-  }
-}
-
 /* Reports are printed on white paper, always in the light colours. */
 @media print {
   :root,

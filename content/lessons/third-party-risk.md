@@ -5,14 +5,14 @@ attack:
   - T1199
   - T1195.002
   - T1078
-animation: vendor
+film: vendor
 sources:
   - name: "NIST SP 800-161r1: Cybersecurity supply chain risk management for systems and organizations"
     url: https://doi.org/10.6028/NIST.SP.800-161r1
   - name: "MITRE ATT&CK: Trusted Relationship"
     url: https://attack.mitre.org/techniques/T1199/
   - name: "CISA: software bill of materials"
-    url: https://www.cisa.gov/sbom
+    url: https://www.cisa.gov/topics/information-communications-technology-supply-chain-security/sbom
 ---
 
 Your company is as open as the weakest company that has a key to it. You can hand over work. You can't hand over the responsibility.

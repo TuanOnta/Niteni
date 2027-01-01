@@ -5,7 +5,7 @@ attack:
   - T1078.002
   - T1003
   - T1098.007
-animation: jit
+film: jit
 sources:
   - name: "Microsoft: securing Active Directory"
     url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory

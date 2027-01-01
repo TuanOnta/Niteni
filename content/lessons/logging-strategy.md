@@ -5,7 +5,7 @@ attack:
   - T1685
   - T1685.005
   - T1070
-animation: logplan
+film: logplan
 sources:
   - name: "NIST SP 800-92r1-ipd: Cybersecurity Log Management Planning Guide"
     url: https://doi.org/10.6028/NIST.SP.800-92r1.ipd

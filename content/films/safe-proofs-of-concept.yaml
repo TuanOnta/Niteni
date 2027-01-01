@@ -1,0 +1,60 @@
+# A simple film, made by a program from a few steps. Write a better one, and delete this line.
+title: One private note and two readers
+
+cast:
+  owner: { name: Owner, looks: bun }
+  training-app: { name: Training app, looks: server }
+  guest: { name: Guest, looks: curls }
+  reviewer: { name: Reviewer, looks: veil }
+
+scenes:
+  - side: neutral
+    label: Save a marker
+    evidence: The app records ownership.
+    stage: [owner, training-app]
+    beats:
+      - say: The owner creates one fictional private note.
+        do:
+          - send: { what: document, from: owner, to: training-app }
+
+  - side: neutral
+    label: Check normal access
+    evidence: The owner sees the marker.
+    stage: [owner, training-app]
+    beats:
+      - say: The owner opens the note in the running training app.
+        do:
+          - pose: { who: owner, as: give }
+      - do:
+          - pose: { who: owner, as: rest }
+
+  - side: red
+    label: Check the boundary
+    evidence: The app records a different account.
+    stage: [training-app, guest]
+    beats:
+      - say: The guest uses the exercise's built-in guest view.
+        do:
+          - pose: { who: guest, as: give }
+      - do:
+          - pose: { who: guest, as: rest }
+
+  - side: red
+    label: Unexpected result
+    evidence: One invented note crosses the boundary.
+    stage: [training-app, guest]
+    beats:
+      - say: The training app shows the private marker to the guest.
+        do:
+          - send: { what: document, from: training-app, to: guest }
+
+  - side: blue
+    label: Verify the repair
+    evidence: Both outcomes match the rule.
+    stage: [training-app, reviewer]
+    beats:
+      - say: The guest now sees a denial and the owner still sees the note.
+        do:
+          - pose: { who: reviewer, as: give }
+      - do:
+          - pose: { who: reviewer, as: rest }

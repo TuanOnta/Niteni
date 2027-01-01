@@ -14,8 +14,12 @@ advanced:
   - api-and-oauth-security
   - login-and-session-flaws
   - active-directory-security
+  - windows-privilege-boundaries
+  - linux-privilege-boundaries
   - cloud-identity
   - handling-evidence
+  - pivoting
+  - protocol-weaknesses
 skills:
   - Get scope and permission in writing before the first packet
   - Work through a target in a fixed order and take notes

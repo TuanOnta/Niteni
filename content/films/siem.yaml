@@ -1,0 +1,114 @@
+title: Two logs, one story
+remember: Give everything the same names and the same clock. Then ask.
+
+cast:
+  vpn: { name: VPN, looks: gate }
+  pc: { name: Laptop, looks: laptop }
+  siem: { name: SIEM, looks: database }
+  ana: { name: Analyst, looks: veil }
+  rule: { name: Rule, looks: gear }
+
+screens:
+  a:
+    kind: code
+    title: VPN
+    lines:
+      - { id: a, code: "09:15 user=rina  sign-in" }
+      - { id: b, code: from 203.0.113.60 }
+  b:
+    kind: code
+    title: Laptop
+    lines:
+      - { id: a, code: "02:16 AccountName=rina" }
+      - { id: b, code: "started: script tool" }
+  c:
+    kind: board
+    title: Put together
+    lines:
+      - { id: a, row: ["02:15", rina, sign-in from 203.0.113.60] }
+      - { id: b, row: ["02:16", rina, starts a script tool] }
+  ask:
+    kind: paper
+    title: The question
+    lines:
+      - { id: a, text: What did this account do }
+      - { id: b, text: in the ten minutes }
+      - { id: c, text: "after it signed in?" }
+
+scenes:
+  - side: neutral
+    label: The VPN speaks
+    evidence: "user=rina, 09:15"
+    stage: [vpn, a, siem]
+    beats:
+      - say: "Somebody signs in from outside. The VPN writes a line. It says \"user\", and it uses local time."
+        look: a
+        do:
+          - mark: { at: a.a, words: "user=rina" }
+          - send: { what: document, from: vpn, to: siem }
+
+  - side: neutral
+    label: The laptop speaks
+    evidence: "AccountName=rina, 02:16"
+    stage: [pc, b, siem]
+    beats:
+      - say: "A little later, the laptop writes something too. Here, the same person is called \"AccountName\"."
+        look: b
+        do:
+          - mark: { at: b.a, words: "AccountName=rina" }
+          - send: { what: document, from: pc, to: siem }
+      - say: And its clock is seven hours behind.
+        do:
+          - mark: { at: b.a, words: "02:16" }
+
+  - side: neutral
+    label: Two strangers
+    evidence: Two lines that don't seem to belong together
+    stage: [a, b, ana]
+    beats:
+      - say: Side by side, they look like two strangers. One in the morning, one in the night.
+        do:
+          - pose: { who: ana, as: chin }
+
+  - side: blue
+    label: The same words, the same clock
+    evidence: "account=rina, 02:15 and 02:16"
+    stage: [siem, c, ana]
+    beats:
+      - say: The SIEM translates. One name for the person, and one clock for all.
+        look: c
+        do:
+          - pose: { who: ana, as: rest }
+          - ring: siem
+          - mark: { at: c.a }
+          - mark: { at: c.b }
+      - say: One minute apart. Suddenly it's one story.
+        do:
+          - feel: { who: ana, as: shocked }
+
+  - side: blue
+    label: Ask one question
+    evidence: Both lines, in the right order
+    stage: [ana, ask, siem]
+    beats:
+      - say: Now you can ask. Not forty systems, but one.
+        look: ask
+        do:
+          - read: ask
+          - send: { what: "What happened then?", from: ana, to: siem }
+          - send: { what: document, from: siem, to: ana }
+      - say: It doesn't think for you. It answers exactly what you ask.
+
+  - side: blue
+    label: Keep the good questions
+    evidence: A rule with a name and an owner
+    stage: [ask, rule, ana]
+    beats:
+      - say: A question that helped you twice is worth keeping.
+        look: ask
+        do:
+          - send: { what: document, from: ana, to: rule, keep: true }
+          - ring: rule
+      - say: From now on, the machine asks it. Every minute, also on Sundays.
+        do:
+          - feel: { who: ana, as: happy }

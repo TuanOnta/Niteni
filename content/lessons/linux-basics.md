@@ -4,7 +4,7 @@ status: draft
 attack:
   - T1059.004
   - T1053.003
-animation: logs
+film: logs
 sources:
   - name: "Linux manual: the file system"
     url: https://man7.org/linux/man-pages/man7/hier.7.html

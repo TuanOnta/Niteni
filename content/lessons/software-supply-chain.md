@@ -5,12 +5,12 @@ attack:
   - T1195.001
   - T1195.002
   - T1554
-animation: supply
+film: supply
 sources:
   - name: "SLSA: supply chain levels"
     url: https://slsa.dev/
   - name: "CISA: software bill of materials"
-    url: https://www.cisa.gov/sbom
+    url: https://www.cisa.gov/topics/information-communications-technology-supply-chain-security/sbom
   - name: "OWASP: Software Supply Chain Security cheat sheet"
     url: https://cheatsheetseries.owasp.org/cheatsheets/Software_Supply_Chain_Security_Cheat_Sheet.html
 ---

@@ -5,7 +5,7 @@ attack:
   - T1566
   - T1598
   - T1684.001
-animation: pretext
+film: pretext
 sources:
   - name: "NCSC UK: phishing attacks"
     url: https://www.ncsc.gov.uk/guidance/phishing

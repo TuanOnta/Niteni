@@ -53,24 +53,6 @@ pub fn workbook(data: &ReportData, zone: &TimeZone) -> Result<Vec<u8>, XlsxError
         }
     }
     history(book.add_worksheet(), data, zone)?;
-    let mut assets = Sheet::new(
-        book.add_worksheet(),
-        "Assets",
-        &[
-            ("Name", 32),
-            ("Type", 14),
-            ("Owner", 26),
-            ("Reachable from", 16),
-        ],
-    )?;
-    for asset in &data.assets {
-        assets.row(&[
-            Cell::Text(&asset.name),
-            Cell::Text(asset.kind.as_text()),
-            Cell::Text(asset.owner.as_deref().unwrap_or_default()),
-            Cell::Text(asset.exposure.as_text()),
-        ])?;
-    }
     book.save_to_buffer()
 }
 
@@ -96,7 +78,6 @@ fn findings(sheet: &mut Worksheet, data: &ReportData, zone: &TimeZone) -> Result
         ],
     )?;
     for (index, finding) in data.findings.iter().enumerate() {
-        let names: Vec<_> = finding.assets.iter().map(|asset| &*asset.name).collect();
         let attention = finding
             .attention
             .as_ref()
@@ -109,7 +90,7 @@ fn findings(sheet: &mut Worksheet, data: &ReportData, zone: &TimeZone) -> Result
             Cell::Text(attention),
             Cell::Text(finding.owner.as_deref().unwrap_or_default()),
             Cell::Day(finding.due.as_deref()),
-            Cell::Text(&names.join(", ")),
+            Cell::Text(&finding.assets.join(", ")),
             Cell::Text(finding.technique.as_deref().unwrap_or_default()),
             Cell::Text(finding.assessment.as_ref().map_or("", |from| &*from.name)),
             Cell::Text(&finding.problem.source),
