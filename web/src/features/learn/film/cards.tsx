@@ -1,9 +1,12 @@
+import type { CSSProperties } from "react";
+
 import { Flower } from "../../../batik/flower";
 import { Tumpal } from "../../../batik/tumpal";
 import { GOLD } from "./colours";
+import { Print } from "./print";
 import { HEIGHT } from "./staging";
-import type { State } from "./state";
 import { mix, part, settle, smooth } from "./time";
+import type { Timeline } from "./timeline";
 import { OpenEye } from "./words";
 
 const LIGHT = "#fbf0dd";
@@ -11,6 +14,14 @@ const WHOLE = { position: "absolute", inset: 0 } as const;
 
 /** How far the cloth has to go until it can't be seen any more, with its teeth. */
 const AWAY = HEIGHT + 90;
+
+/** While a card moves, it is one piece. So nothing on it has to be painted again. */
+const cardAt = (away: number): CSSProperties => ({
+  ...WHOLE,
+  transform: `translateY(${-away * AWAY}px)`,
+  ...(away > 0 && { willChange: "transform" }),
+  ...(away >= 1 && { display: "none" }),
+});
 
 /** The teeth along the lower edge of the cloth. */
 const Edge = () => (
@@ -23,33 +34,60 @@ const Edge = () => (
   />
 );
 
+const PETALS = 8;
+const OUTLINED = <Flower filled={0} className="size-full" />;
+const DYED = <Flower className="size-full" />;
+
+/** The part of a flower in which so many petals lie, clockwise from the top. */
+function petalsOf(count: number): string {
+  // The corners lie outside of the flower, in the gap before each petal.
+  const corners = Array.from({ length: count + 1 }, (_, petal) => {
+    const angle = ((petal - 0.5) * 2 * Math.PI) / PETALS;
+    return `${50 + Math.sin(angle) * 80}% ${50 - Math.cos(angle) * 80}%`;
+  });
+  return count >= PETALS ? "none" : `polygon(50% 50%, ${corners.join(", ")})`;
+}
+
+/** The flower of the title. It turns, and gets its dye, one petal after the other. */
+function TitleFlower({ now }: { now: number }) {
+  const grown = settle(part(now, 0, 2.6));
+  const dyed = Math.floor(part(now, 0.35, 1.7) * 8.01);
+  const size = { width: 800, height: 800, density: 1.6 };
+  return (
+    <div
+      style={{
+        position: "absolute",
+        right: -230,
+        top: -40,
+        width: 800,
+        height: 800,
+        transform: `rotate(${(1 - grown) * -50}deg)`,
+        willChange: "transform",
+        opacity: part(now, 0, 0.5),
+      }}
+    >
+      <Print {...size}>{OUTLINED}</Print>
+      <Print {...size} style={{ clipPath: petalsOf(dyed) }}>
+        {DYED}
+      </Print>
+    </div>
+  );
+}
+
 /** A word can come twice, so its place is its name. */
 const wordsOf = (text: string) => text.split(" ").map((word, place) => ({ word, place }));
 
-/** A dark cloth with the title. It is drawn up, and the stage lies open. */
-export function Opening({ state: { line, now }, topic }: { state: State; topic: string }) {
+/**
+ * A dark cloth with the title. It is drawn up, and the stage lies open. Its flower stays, for
+ * those who watch the film again.
+ */
+export function Opening({ line, now, topic }: { line: Timeline; now: number; topic: string }) {
   const up = smooth(part(now, line.opening - 1, 1.05));
-  if (up >= 1) {
-    return null;
-  }
   const { title } = line.film;
-  const grown = settle(part(now, 0, 2.6));
   return (
-    <div style={{ ...WHOLE, zIndex: 900, transform: `translateY(${-up * AWAY}px)` }}>
+    <div style={{ ...cardAt(up), zIndex: 900 }}>
       <div className="cloth" style={{ ...WHOLE, overflow: "hidden" }}>
-        <div
-          style={{
-            position: "absolute",
-            right: -230,
-            top: -40,
-            width: 800,
-            height: 800,
-            transform: `rotate(${(1 - grown) * -50}deg)`,
-            opacity: part(now, 0, 0.5),
-          }}
-        >
-          <Flower filled={Math.floor(part(now, 0.35, 1.7) * 8.01)} className="size-full" />
-        </div>
+        <TitleFlower now={now} />
         <div
           style={{
             ...WHOLE,
@@ -100,7 +138,7 @@ export function Opening({ state: { line, now }, topic }: { state: State; topic: 
 }
 
 /** The cloth comes down again, with everything that could be seen, and one sentence to keep. */
-export function Closing({ state: { line, now } }: { state: State }) {
+export function Closing({ line, now }: { line: Timeline; now: number }) {
   const down = smooth(part(now, line.closing, 1));
   if (down <= 0) {
     return null;
@@ -114,7 +152,7 @@ export function Closing({ state: { line, now } }: { state: State }) {
   const spoken = line.end - 2 - keep;
   const isLong = words.length > 16;
   return (
-    <div style={{ ...WHOLE, zIndex: 910, transform: `translateY(${-(1 - down) * AWAY}px)` }}>
+    <div style={{ ...cardAt(1 - down), zIndex: 910 }}>
       <div className="cloth" style={WHOLE}>
         <div style={{ position: "absolute", left: 84, top: 64, width: film.remember ? 616 : 1100 }}>
           <div className="font-title" style={{ fontSize: 42, color: GOLD }}>

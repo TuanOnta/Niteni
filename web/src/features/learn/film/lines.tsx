@@ -1,11 +1,11 @@
 import type { CSSProperties, ReactNode } from "react";
 
 import type { Line } from "../../../api/types";
+import { Portrait } from "./canvas";
 import { CLOTH, GOLD, INK, INK_SOFT, LIGHT, LINE, PALE, PAPER, SAND, SOGA } from "./colours";
 import { type Columns, SIZES } from "./fit";
 import { Cursor, Marked, Rolled, Sign, Struck, Typed } from "./marks";
 import type { State } from "./state";
-import { Portrait } from "./strokes";
 import { bump, clamp, part, settle, smooth } from "./time";
 import { textOf } from "./timeline";
 

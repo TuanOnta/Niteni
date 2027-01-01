@@ -7,8 +7,7 @@ import { DYES } from "./ground";
 import { plus } from "./space";
 import { HEIGHT, type Place, WIDTH, WORDS } from "./staging";
 import type { State } from "./state";
-import { Layer } from "./strokes";
-import { bump, clamp, part, settle, smooth, spring } from "./time";
+import { clamp, part, settle, smooth, spring } from "./time";
 
 interface OnStage {
   set: Map<string, Place>;
@@ -38,11 +37,11 @@ export function Names({ set, state, camera, side }: OnStage & { side: Acting }) 
         key={name}
         style={{
           position: "absolute",
-          left: isIn ? clamp(x, half, WIDTH - half) : x,
-          top: Math.min(y, WORDS - 34),
+          left: 0,
+          top: 0,
           width: "max-content",
           maxWidth: most,
-          transform: "translate(-50%, -50%)",
+          transform: `translate(${isIn ? clamp(x, half, WIDTH - half) : x}px, ${Math.min(y, WORDS - 34)}px) translate(-50%, -50%)`,
           zIndex: 520,
           fontSize: 21,
           lineHeight: 1.05,
@@ -79,10 +78,10 @@ export function Bubbles({ set, state, camera }: OnStage) {
         key={name}
         style={{
           position: "absolute",
-          left: x,
-          top: Math.max(y, 214),
+          left: 0,
+          top: 0,
           zIndex: 530,
-          transform: `translate(${isLeft ? "-34px" : "calc(-100% + 34px)"}, calc(-100% - 20px)) scale(${pop})`,
+          transform: `translate(${x}px, ${Math.max(y, 214)}px) translate(${isLeft ? "-34px" : "calc(-100% + 34px)"}, calc(-100% - 20px)) scale(${pop})`,
           transformOrigin: foot,
         }}
       >
@@ -118,57 +117,6 @@ export function Bubbles({ set, state, camera }: OnStage) {
       </div>
     );
   });
-}
-
-/** Small waves: at a phone while somebody speaks, and around everything that rings. */
-export function Waves({ set, state, camera, side }: OnStage & { side: Acting }) {
-  const { now } = state;
-  const speaks = [...set.keys()].some((name) => {
-    const talk = state.last(name, "talk");
-    return talk !== undefined && now < talk.start + talk.length;
-  });
-  const arcs = (name: string, x: number, y: number, way: -1 | 1, large: number) =>
-    [0, 1, 2].map((wave) => {
-      const p = (now * 1.5 + wave / 3) % 1;
-      const r = (16 + p * 40) * large;
-      const [dx, dy] = [way * r * 0.5, r * 0.87];
-      return (
-        <path
-          key={`${name}-${way}-${wave}`}
-          d={`M${x + dx} ${y - dy}A${r} ${r} 0 0 ${way > 0 ? 1 : 0} ${x + dx} ${y + dy}`}
-          fill="none"
-          stroke={DYES[side].sign}
-          strokeWidth={(6 * (1 - p) + 1) * large}
-          opacity={bump(p)}
-          strokeLinecap="round"
-        />
-      );
-    });
-  return (
-    <Layer depth={525}>
-      {[...set].map(([name, place]) => {
-        const rings = state.last(name, "ring") !== undefined;
-        const calls =
-          place.is === "person" && speaks && state.last(name, "pose")?.does.as === "call";
-        if (calls) {
-          const way = place.side > 0 ? 1 : -1;
-          const at = plus(place.at, [way * place.size * 0.52, place.size * 1.56, 0.2]);
-          const [x, y] = onScreen(camera, at);
-          return arcs(name, x, y, way, 1);
-        }
-        if (!rings) {
-          return null;
-        }
-        const isScreen = place.is === "screen";
-        const [aside, high] = isScreen
-          ? [place.width / 2, place.height * 0.7]
-          : [place.size * 0.62, place.size * 1.1];
-        const [left, y] = onScreen(camera, plus(place.at, [-aside, high, 0.2]));
-        const [right] = onScreen(camera, plus(place.at, [aside, high, 0.2]));
-        return [...arcs(name, left, y, -1, 1.5), ...arcs(name, right, y, 1, 1.5)];
-      })}
-    </Layer>
-  );
 }
 
 /** Whose scene it is: its name, and the colours of its sign. */

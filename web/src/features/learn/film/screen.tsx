@@ -11,20 +11,29 @@ import { textOf } from "./timeline";
 /** The name of a line in a film. Lines without one are counted. */
 const nameOf = (screen: string, line: Line, index: number) => `${screen}.${line.id ?? index}`;
 
-/** A screen as it stands on the stage: what is on it, and what happened to it until now. */
-export function Screen({
-  name,
-  page,
-  width,
-  height,
-  state,
-}: {
+interface ScreenProps {
   name: string;
   page: Page;
   width: number;
   height: number;
   state: State;
-}) {
+}
+
+/**
+ * A screen as it stands on the stage: what is on it, and what happened to it until now. It is
+ * only made again when something happens to it. Otherwise it just moves with the camera.
+ */
+export const Screen = memo(
+  Written,
+  (before, after) =>
+    before.name === after.name &&
+    before.page === after.page &&
+    before.width === after.width &&
+    before.height === after.height &&
+    before.state.isStill(after.name, after.state),
+);
+
+function Written({ name, page, width, height, state }: ScreenProps) {
   const { moments } = state.line;
   const { scale, signs, columns } = useMemo(() => {
     const signs = new Set(

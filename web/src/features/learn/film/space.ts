@@ -1,7 +1,7 @@
 /**
  * The maths behind films: where a point lies in the picture, and which side of a thing
- * someone sees. Everything is drawn as SVG afterwards. That needs no graphics card, which
- * virtual machines often lack.
+ * someone sees. A flat canvas is enough to draw that. It needs no graphics card, which virtual
+ * machines often lack.
  */
 
 /** Where something is: to the right, up, and towards the reader. */
@@ -12,10 +12,9 @@ export function plus([a, b, c]: Point, [x, y, z]: Point, times = 1): Point {
   return [a + x * times, b + y * times, c + z * times];
 }
 
-/** How much two directions agree. */
-export function dot([a, b, c]: Point, [x, y, z]: Point): number {
-  return a * x + b * y + c * z;
-}
+/** How much two directions agree. Every face of every figure asks that for each picture. */
+export const dot = (one: Point, other: Point): number =>
+  one[0] * other[0] + one[1] * other[1] + one[2] * other[2];
 
 /** Turns a point around the axis that stands in the middle, anticlockwise from above. */
 export function spin([x, y, z]: Point, angle: number): Point {

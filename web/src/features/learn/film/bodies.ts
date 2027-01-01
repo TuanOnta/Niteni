@@ -38,6 +38,8 @@ export interface Figure {
   bodies: readonly Body[];
   partings: readonly Parting[];
   height: number;
+  /** How far it goes from the middle to any side. */
+  width: number;
 }
 
 function face(corners: readonly Point[], isDark = false): Face {
@@ -52,9 +54,8 @@ function face(corners: readonly Point[], isDark = false): Face {
 }
 
 /** Whether someone at this point can see the face, as long as nothing stands before it. */
-export function isSeenFrom(point: Point, { normal, offset }: Face): boolean {
-  return dot(normal, point) > offset;
-}
+export const isSeenFrom = (point: Point, face: Face): boolean =>
+  dot(face.normal, point) > face.offset;
 
 const cornersOf = (faces: readonly Face[]) => faces.flatMap(({ corners }) => corners);
 
@@ -171,7 +172,13 @@ export function figure(...bodies: Body[]): Figure {
       .flatMap((other) => partingOf(one, other) ?? partingOf(other, one) ?? []),
   );
   const corners = bodies.flatMap(({ walls }) => cornersOf(walls));
-  return { bodies, partings, height: Math.max(...corners.map(([, y]) => y)) };
+  const height = Math.max(...corners.map(([, y]) => y));
+  return {
+    bodies,
+    partings,
+    height,
+    width: Math.max(...corners.map(([x, , z]) => Math.hypot(x, z))),
+  };
 }
 
 /** The bodies in the order in which they are painted: what hides another one comes later. */

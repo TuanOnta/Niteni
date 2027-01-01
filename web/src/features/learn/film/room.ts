@@ -16,6 +16,27 @@ export function useRoom(target: RefObject<HTMLElement | null>): readonly [number
   return room;
 }
 
+/** Nobody knows it until somebody asks. */
+let card: boolean | undefined;
+
+/**
+ * Whether a graphics card draws this page. Virtual machines often have none. Then the processor
+ * does everything, and each layer that lies over another one costs it time. The first answer
+ * can take a browser a quarter of a second, so only ask while nothing else happens.
+ */
+export function hasGraphicsCard(): boolean {
+  if (card === undefined) {
+    const canvas = document.createElement("canvas");
+    const gl = canvas.getContext("webgl", { failIfMajorPerformanceCaveat: true });
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    card = gl !== null;
+  }
+  return card;
+}
+
+/** The same without asking. Until somebody has asked, there seems to be one. */
+export const seemsToHaveGraphicsCard = () => card ?? true;
+
 const LESS_MOTION = "(prefers-reduced-motion: reduce)";
 
 /** Whether someone asked their computer for less movement. */

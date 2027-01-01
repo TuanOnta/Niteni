@@ -61,6 +61,9 @@ export interface Pose {
 
 const HEAD: Point = [0, 1.42, 0];
 
+/** How much room people take to all sides, with a hand that points, and how high they are. */
+export const REACH = [1.16, 2.1] as const;
+
 const skirt = turned(
   [
     [0.5, 0],
@@ -350,7 +353,7 @@ export function person(looks: Person, pose: Pose, turn: number): Piece[] {
     const near = spin(to, turn)[2];
     const pieces: Piece[] = [
       { body: arm([side * 0.37, 0.9, 0.03], to), of: cloth },
-      { body: put(hand, to), of: isHooded ? "dark" : "skin" },
+      { body: hand, at: to, of: isHooded ? "dark" : "skin" },
     ];
     if (pose.phone[0] > 0.02 && side === pose.phone[1]) {
       const held = put(phone, plus(to, [0, 0.08, -0.02]), { spinning: side * 1.1 });

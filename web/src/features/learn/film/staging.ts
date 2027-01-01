@@ -226,7 +226,7 @@ export function standing(line: Timeline, now: number): Map<string, Place> {
   return set;
 }
 
-interface Sight {
+export interface Sight {
   time: number;
   target: Point;
   zoom: number;

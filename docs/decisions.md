@@ -35,7 +35,9 @@ surprise the next person.
 | A missed test suggests its lessons even after a good retest | The hole is closed, but nobody has learned anything yet. |
 | The order of techniques in a lesson decides which lesson is suggested first | The author knows best what a lesson is mostly about, and nothing has to be scored. |
 | A film is a text that the app draws, and not a video file | 192 video files would take about 3 GB, and nobody could repair a sentence in them. As text they take less than 1 MB, and everything in them can be read. |
-| Films are drawn as SVG and HTML, without WebGL or a library | It works without a graphics card, which virtual machines often lack. |
+| People and things in a film are painted on small canvases, and the rest is HTML. There is no WebGL and no library | It works without a graphics card, which virtual machines often lack. As SVG, a browser had to read thousands of shapes again for each picture, and fast screens lost up to every seventh one. |
+| The motifs in a film are painted once, before it starts, and then only moved | Painting them takes up to a third of a second. In the middle of a film, everybody stood still for that long. |
+| A film is rehearsed before someone starts it, too faintly to be seen | A graphics card needs up to a fifth of a second for a kind of drawing that it meets for the first time. That was just when the first people walked in. |
 | Every picture of a film depends only on its time | So it can be stopped, pulled back and tested. Nothing in it is left to chance. |
 | The voice of a film is spoken once, on a developer's computer, and ships as a file | The voices of browsers sound different everywhere, and some of them send the text to a server. |
 | The voice is played by the page itself, and not by an audio element | The security policy can stay as strict as it is: nothing may play a file from an address. |

@@ -12,8 +12,8 @@ import { PageHead } from "../../ui/page-head";
 import { SEVERITY_ORDER, SeverityTag } from "../../ui/severity-tag";
 import { StageStrip } from "../../ui/stage-strip";
 import { TestCard } from "../../ui/test-card";
+import { Portrait } from "../learn/film/canvas";
 import { PEOPLE } from "../learn/film/people";
-import { Portrait } from "../learn/film/strokes";
 import { THINGS } from "../learn/film/things";
 
 /** Every part of the look in one place. The rules behind it are in docs/design.md. */

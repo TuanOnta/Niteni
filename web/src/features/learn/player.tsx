@@ -76,7 +76,14 @@ export function Player({ film, topic }: { film: FilmText; topic: string }) {
           {width > 0 && (
             <div aria-hidden="true" style={{ width: WIDTH * scale, height: high * scale }}>
               <div style={{ width: WIDTH, transform: `scale(${scale})`, transformOrigin: "0 0" }}>
-                <Film line={line} now={shown} topic={topic} words={!isSmall} />
+                <Film
+                  line={line}
+                  now={shown}
+                  topic={topic}
+                  density={scale * window.devicePixelRatio}
+                  words={!isSmall}
+                  isWaiting={!hasBegun && !isStill}
+                />
               </div>
             </div>
           )}

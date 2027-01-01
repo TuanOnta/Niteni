@@ -110,6 +110,20 @@ describe("a film is planned", () => {
     expect(said(end + 0.1)).toEqual([]);
   });
 
+  it("a screen is only made again when something happened to it", () => {
+    const [first, second] = line.sentences;
+    const at = (time: number) => new State(line, time);
+    const opened = line.moments.find(({ kind }) => kind === "open");
+    const [before, after] = [(first?.start ?? 0) + 0.01, (opened?.start ?? 0) + 0.1];
+    expect(at(before).isStill("mail", at(before + 0.01))).toBe(true);
+    expect(at(before).isStill("mail", at(after))).toBe(false);
+    expect(at(after).isStill("mail", at(before))).toBe(false);
+    expect(at(after).isStill("mail", at(after + 0.01))).toBe(false);
+    expect(at(after).isStill("phone", at(after + 0.01))).toBe(true);
+    const later = (second?.start ?? 0) + 0.8;
+    expect(at(later).isStill("mail", at(later + 0.1))).toBe(true);
+  });
+
   it("the same moment always gives the same still picture", () => {
     const first = line.sentences[0];
     const begin = first?.start ?? 0;

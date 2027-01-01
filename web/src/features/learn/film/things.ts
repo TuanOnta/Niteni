@@ -19,7 +19,7 @@ import {
   turned,
 } from "./bodies";
 import type { Person } from "./people";
-import type { Material, Piece } from "./solid";
+import type { Material, Piece, Solid, Stand } from "./solid";
 import type { Point } from "./space";
 import { mix } from "./time";
 
@@ -1267,4 +1267,4 @@ const TABLE: Piece[] = (
     [0, height, 0],
   ),
 }));
-export const table = () => TABLE;
+export const table = (stand: Stand): Solid => ({ pieces: TABLE, stand, reach: [0.7, 1] });

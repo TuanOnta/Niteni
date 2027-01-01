@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-
+import { reachOf } from "./actors";
 import type { Body } from "./bodies";
 import { type Camera, eyeAt } from "./camera";
-import { HANDS, MOODS, PEOPLE, type Pose, person } from "./people";
-import { into, type Piece, paint, type Stand } from "./solid";
+import { HANDS, MOODS, PEOPLE, type Pose, person, REACH, reach } from "./people";
+import { boxOf, into, type Pen, paint, type Solid, type Stand } from "./solid";
 import { dot, type Point } from "./space";
 import { madeOf, piecesOf, THINGS } from "./things";
 
@@ -31,12 +31,48 @@ function volume({ walls, ends }: Body): number {
   }, 0);
 }
 
-function isDrawnWell(pieces: Piece[], stand: Stand, most: number) {
-  const strokes = paint(pieces, stand, camera);
-  expect(strokes.length).toBeGreaterThan(1);
-  expect(strokes.length).toBeLessThan(most);
-  const all = strokes.map(({ path, fill, inside }) => `${path}${fill}${inside ?? ""}`).join("");
-  expect(all).not.toMatch(/NaN|Infinity|undefined/);
+/** Writes down what is painted with it: how many shapes, in which colours, and every corner. */
+class Notes {
+  shapes = 0;
+  open = 0;
+  points: [number, number][] = [];
+  colours = new Set<string>();
+  fillStyle = "";
+  strokeStyle = "";
+  beginPath() {}
+  closePath() {}
+  stroke() {}
+  clip() {}
+  save() {
+    this.open += 1;
+  }
+  restore() {
+    this.open -= 1;
+  }
+  moveTo(x: number, y: number) {
+    this.points.push([x, y]);
+  }
+  lineTo(x: number, y: number) {
+    this.points.push([x, y]);
+  }
+  fill() {
+    this.shapes += 1;
+    this.colours.add(this.fillStyle);
+  }
+}
+
+function isDrawnWell(solid: Solid, most: number) {
+  const notes = new Notes();
+  paint(notes as unknown as Pen, solid, camera);
+  expect(notes.shapes).toBeGreaterThan(1);
+  expect(notes.shapes).toBeLessThan(most);
+  // Everyone has a canvas that is just large enough. Nothing may be cut off at its edge.
+  const { left, top, width, height } = boxOf([solid], camera);
+  const isIn = ([x, y]: readonly [number, number]) =>
+    x > left - 1 && x < left + width + 1 && y > top - 1 && y < top + height + 1;
+  expect(notes.points.filter((point) => !isIn(point))).toEqual([]);
+  expect([...notes.colours].filter((colour) => !colour.startsWith("rgb("))).toEqual([]);
+  expect(notes.open).toBe(0);
 }
 
 describe.each(THINGS)("a %s", (thing) => {
@@ -60,7 +96,8 @@ describe.each(THINGS)("a %s", (thing) => {
     for (const turn of AROUND) {
       for (const open of [0, 0.5, 1]) {
         const stand = standAt(turn);
-        isDrawnWell(piecesOf(thing, into(stand, eyeAt(camera)), { open }), stand, 130);
+        const pieces = piecesOf(thing, into(stand, eyeAt(camera)), { open });
+        isDrawnWell({ pieces, stand, reach: reachOf(thing, open) }, 130);
       }
     }
   });
@@ -81,7 +118,27 @@ describe.each(PEOPLE)("someone with the looks %s", (looks) => {
           mouth: 0.5,
           phone: [1, 1],
         };
-        isDrawnWell(person(looks, pose, turn), standAt(turn), 130);
+        isDrawnWell({ pieces: person(looks, pose, turn), stand: standAt(turn), reach: REACH }, 130);
+      }
+    }
+  });
+
+  it("is never cut off, while a hand goes from one gesture to another", () => {
+    const hands = Object.values(HANDS);
+    for (const [index, from] of hands.entries()) {
+      for (const share of [0.3, 0.5, 0.7]) {
+        const right = reach(from, hands[(index + 1) % hands.length] ?? from, share);
+        const pose: Pose = {
+          left: right,
+          right,
+          blink: 0,
+          gaze: 0,
+          mood: MOODS.calm,
+          mouth: 0,
+          phone: [1, -1],
+        };
+        const stand = { ...standAt(index), roll: 0.08, stretch: 1.1 };
+        isDrawnWell({ pieces: person(looks, pose, index), stand, reach: REACH }, 130);
       }
     }
   });

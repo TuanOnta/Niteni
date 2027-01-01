@@ -38,6 +38,22 @@ export class State {
     return this.begun.filter(({ kind }) => kind === "talk") as Moment<"talk">[];
   }
 
+  /**
+   * Whether a screen looks the same at another moment. Then it needn't be made again. Some
+   * things on it, such as a pointer, are there a little longer than what they do.
+   */
+  isStill(screen: string, other: State): boolean {
+    const [from, to] = [Math.min(this.now, other.now), Math.max(this.now, other.now)];
+    const isIn = (time: number) => from <= time && time <= to;
+    const happens = ({ start, length, until }: Moment) =>
+      (start <= to && from <= start + length + 0.6) || isIn(until);
+    return (
+      this.line === other.line &&
+      !this.line.chapters.some(({ start }) => isIn(start + 0.45)) &&
+      !this.line.moments.some((one) => ownerOf(one.target) === screen && happens(one))
+    );
+  }
+
   /** How much of a moment is over, from 0 to 1. */
   shareOf(moment: Moment | undefined): number {
     return moment ? part(this.now, moment.start, moment.length) : 0;
